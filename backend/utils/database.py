@@ -12,6 +12,7 @@ Uses environment variables:
 import os
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
+from sqlalchemy.pool import NullPool
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
@@ -24,14 +25,19 @@ if DATABASE_URL.startswith("postgresql://"):
     DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg2://", 1)
 
 IS_SQLITE = DATABASE_URL.startswith("sqlite")
+if IS_SQLITE:
+    pool_options = {}
+elif os.getenv("VERCEL"):
+    # Each serverless instance has its own engine. Release idle connections
+    # back to Supabase's session pool instead of retaining them per instance.
+    pool_options = {"poolclass": NullPool}
+else:
+    pool_options = {"pool_size": 5, "max_overflow": 10}
 
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True,
-    **({} if IS_SQLITE else {
-        "pool_size": 5,
-        "max_overflow": 10,
-    }),
+    **pool_options,
     echo=False,
 )
 
