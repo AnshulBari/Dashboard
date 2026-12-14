@@ -18,6 +18,11 @@ DATABASE_URL = os.getenv(
     "sqlite:///data/cricket_intelligence.db"
 )
 
+# SQLAlchemy's default PostgreSQL driver may change between releases.
+# Crease ships psycopg2, so resolve generic URLs explicitly to that driver.
+if DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg2://", 1)
+
 IS_SQLITE = DATABASE_URL.startswith("sqlite")
 
 engine = create_engine(
