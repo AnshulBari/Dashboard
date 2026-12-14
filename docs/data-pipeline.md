@@ -1,5 +1,67 @@
 # Data Pipeline
 
+## Completed scorecard pilot
+
+Use the incremental importer to preview a Cricsheet ZIP or one or more numbered
+Cricsheet JSON files against an existing SQLite catalog. For the first write run,
+use a disposable catalog copy created with SQLite's backup command.
+
+```bash
+python -m data_pipeline.ingestion.completed_scorecards --database path/to/catalog-copy.db path/to/matches.zip
+python -m data_pipeline.ingestion.completed_scorecards --apply --database path/to/catalog-copy.db path/to/matches.zip
+```
+
+The pilot covers men's internationals between two ICC Full Members and IPL.
+It writes match results, innings, batting and bowling cards, and available
+lineups. It records the source revision and fingerprint. Replays are skipped;
+newer revisions replace scorecards imported by this tool. Existing catalog
+matches are reported as `existing_catalog` and left for a separate baseline
+reconciliation. Player IDs are linked using existing Cricsheet mappings or
+exact names before creating a new identity. Ambiguous matches or players
+are reported for review.
+
+With no `--apply`, all changes are rolled back. With `--apply`, valid matches
+commit even if other matches need review. Review cases print the source match
+ID to stderr and return exit code 2.
+
+Career batting and bowling totals and team results and scoring averages are
+updated in the same transaction as the scorecard. The importer captures each
+affected player's pre-import career baseline and adds only contributions from
+its tracked matches. It recalculates those contributions after a correction,
+including career bests and players removed from a lineup. Team results and
+scoring averages are recalculated from completed catalog matches. The first
+run also incorporates any matches imported using the earlier scorecard-only
+pilot.
+
+Delivery-dependent fields, Impact Score, and precomputed recent, venue, and
+tournament analytics still use their existing snapshots. Avoid running the
+full-history analytics rebuild against the same pilot copy. A rebuild that
+already includes pilot matches requires a new reconciled baseline to avoid
+counting those matches twice.
+
+## Production scheduling
+
+The scheduled importer runs in the Tokyo FastAPI deployment and writes to
+Supabase Postgres. Apply the private import-tracking migration before testing
+the endpoint. Set `SCORECARD_JOB_SECRET` in Vercel Production and store the
+same value as `crease_completed_scorecards_token` in Supabase Vault.
+
+Send an authenticated POST to
+`/api/internal/completed-scorecards?dry_run=true` before enabling the schedule.
+The preview fetches and validates the real archive, runs the import in a
+transaction, and rolls it back. Check the response and review any flagged
+matches. The job rejects non-ZIP source responses before connecting to the
+database.
+
+Enable Supabase Cron and pg_net, then apply
+`database/schedule_completed_scorecards.sql` after a successful preview.
+It runs hourly at minute 17 UTC. Check both the scheduler history and the
+HTTP response or Vercel log, since a successful scheduler run can still
+enqueue an HTTP request that fails. Disable this job with
+`SELECT cron.unschedule('crease-completed-scorecards');`.
+The rolling archive covers recent releases. A multi-month backfill is a
+separate, reviewed import.
+
 ## Overview
 
 The data pipeline is the core data engineering component of the Cricket Intelligence Platform. It transforms raw Cricsheet match data into precomputed analytical datasets stored in SQLite (local development) or PostgreSQL (production).

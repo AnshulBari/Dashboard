@@ -2,7 +2,12 @@
 # reads from the DATABASE_URL configured in Vercel.
 data/
 database/
-data_pipeline/
+data_pipeline/analytics/
+data_pipeline/audit/
+data_pipeline/batch/
+data_pipeline/database/
+data_pipeline/jobs/
+data_pipeline/spark/
 
 # Development, migration, and test-only material.
 docs/

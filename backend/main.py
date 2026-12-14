@@ -25,6 +25,7 @@ import logging
 load_dotenv()
 
 from backend.routes import players, teams, venues, matches, matchups, rankings, news, live, competitions, analytics, dashboard
+from backend.routes import scorecard_job
 from backend.utils.cache_control import edge_cache_policy
 from backend.utils.database import init_db, close_db, engine
 
@@ -102,6 +103,7 @@ app.include_router(live.router, prefix="/api/live", tags=["Live"])
 app.include_router(competitions.router, prefix="/api/competitions", tags=["Competitions"])
 app.include_router(analytics.router, prefix="/api/analytics", tags=["Analytics"])
 app.include_router(dashboard.router, prefix="/api/dashboard", tags=["Dashboard"])
+app.include_router(scorecard_job.router, prefix="/api/internal")
 
 
 # Global exception handler for unhandled errors

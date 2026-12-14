@@ -11,12 +11,15 @@ Each Cricsheet JSON file contains one match with:
 We flatten this into one row per delivery with match-level context.
 """
 
+from __future__ import annotations
+
 import json
 import logging
 from pathlib import Path
-from typing import Optional
+from typing import Optional, TYPE_CHECKING
 
-import pandas as pd
+if TYPE_CHECKING:
+    import pandas as pd
 
 from data_pipeline.pipeline.competition_names import canonical_competition_name
 
@@ -260,6 +263,8 @@ def read_directory(
         f"{errors} errors"
     )
     
+    import pandas as pd
+
     df = pd.DataFrame(all_rows)
     
     # Convert date
@@ -308,4 +313,6 @@ def get_match_info(data_dir: str | Path, match_limit: Optional[int] = None) -> p
         except Exception:
             continue
     
+    import pandas as pd
+
     return pd.DataFrame(matches)
