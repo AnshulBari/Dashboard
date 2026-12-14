@@ -83,9 +83,25 @@ def _player_id(db, name, registry, team_id=None):
     canonical = canonical_player_name(name)
     if player_id is None:
         player_id = _one(
-            db, "SELECT id FROM players WHERE canonical_name = ? OR canonical_name = ?",
-            (canonical, name), name,
+            db, "SELECT id FROM players WHERE canonical_name = ?", (canonical,), canonical,
         )
+        if canonical != name:
+            source_profile = _one(
+                db, "SELECT id FROM players WHERE canonical_name = ?", (name,), name,
+            )
+            if player_id and source_profile:
+                # The curated alias can supersede a placeholder. A second career
+                # history needs explicit reconciliation before either is updated.
+                populated = db.execute(
+                    "SELECT 1 FROM player_batting_stats WHERE player_id = ? AND period = 'career' AND matches > 0 "
+                    "UNION ALL SELECT 1 FROM player_bowling_stats WHERE player_id = ? "
+                    "AND period = 'career' AND matches > 0 LIMIT 1",
+                    (source_profile, source_profile),
+                ).fetchone()
+                if populated:
+                    raise ReviewRequired(f"both {canonical} and {name} have catalog records with career stats")
+            elif source_profile:
+                player_id = source_profile
     if player_id is None:
         player_id = _insert(db, "players", canonical_name=canonical, team_id=team_id)
 
