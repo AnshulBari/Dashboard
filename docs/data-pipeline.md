@@ -62,6 +62,33 @@ enqueue an HTTP request that fails. Disable this job with
 The rolling archive covers recent releases. A multi-month backfill is a
 separate, reviewed import.
 
+## Catching up the 2026 archive
+
+The authenticated job endpoint accepts `backfill=true` to read the 2026 men's
+archive and select matches starting on or after 23 August 2026. Preview the
+first batch with `dry_run=true&backfill=true`. Apply it with `backfill=true`,
+then pass the returned `counts.next_after` as `start_after` on the next call.
+Continue until `next_after` is absent. Each call processes at most 20 eligible
+matches, including already imported matches. Source revisions and transactions
+make a repeated batch safe. Investigate any `review` counts before continuing.
+
+## Shared live feed
+
+The current-matches route shares its last successful response in
+`crease_ingest.live_snapshot`. Apply
+`database/migrations/20261215_shared_live_snapshot.sql` before deploying.
+Set `CRICKETDATA_API_KEY` in Vercel Production to connect the provider.
+`CRICKETDATA_DAILY_BUDGET` controls the shared current-matches request budget,
+with a default of 80 per UTC day. That default allows occasional free-plan
+refreshes. A value of 1800 suits a 2000-request/day plan and allows a refresh
+approximately once per minute. Match-detail API calls consume additional
+provider requests. Validate actual provider quota and latency before
+increasing the configured budget.
+
+Concurrent instances share a database lock and snapshot. A failed provider
+refresh keeps the previous scores and marks the response stale. The page shows
+the last refresh time, and hidden browser tabs stop polling.
+
 ## Overview
 
 The data pipeline is the core data engineering component of the Cricket Intelligence Platform. It transforms raw Cricsheet match data into precomputed analytical datasets stored in SQLite (local development) or PostgreSQL (production).

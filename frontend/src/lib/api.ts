@@ -967,6 +967,7 @@ export interface LiveMatch {
 }
 
 export interface LiveMatchesResponse {
+  refresh_after_seconds?: number
   matches: LiveMatch[]
   data: LiveMatch[]
   total: number

@@ -96,7 +96,10 @@ export default function Live() {
         {liveAvailable ? (
           <>
             <span className={liveMatches.length ? 'live-badge' : 'badge'}>{liveMatches.length > 0 && <span className="live-dot" />}{liveMatches.length ? 'Live' : 'Upcoming'}</span>
-            <span className="text-sm text-gray-300">Provider connected · Auto-refresh every 30s</span>
+            <span className="text-sm text-gray-300">
+              {live.data?.stale ? 'Showing the last available scores' : 'Scores update automatically'}
+              {live.data?.fetched_at && ` · Updated ${new Date(live.data.fetched_at).toLocaleTimeString()}`}
+            </span>
           </>
         ) : (
           <>

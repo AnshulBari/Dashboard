@@ -53,7 +53,10 @@ def shared_live_matches(service, engine):
         ), {"now": now, "day": now.date(), "calls": calls + 1})
         result = service.get_live_matches(force_refresh=True)
         if result.get("error") or result.get("stale"):
-            return _response(row["payload"], row["fetched_at"], now, minimum_interval, True)
+            return {
+                **_response(row["payload"], row["fetched_at"], now, minimum_interval, True),
+                "stale": True, "provider_available": row["payload"] is not None,
+            }
         conn.execute(text(
             "UPDATE crease_ingest.live_snapshot SET payload = CAST(:payload AS jsonb), "
             "fetched_at = :now WHERE id = 1"
