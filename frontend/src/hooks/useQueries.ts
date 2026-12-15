@@ -326,7 +326,7 @@ export function useLiveMatches() {
     queryKey: queryKeys.live.matches,
     queryFn: () => liveApi.getMatches(),
     refetchInterval: 30 * 1000, // 30 seconds - matches the backend cache
-    refetchIntervalInBackground: true,
+    refetchIntervalInBackground: false,
     staleTime: 15 * 1000, // 15 seconds
   })
 }
@@ -337,7 +337,7 @@ export function useLiveMatch(matchId: string) {
     queryFn: () => liveApi.getMatchState(matchId),
     enabled: !!matchId,
     refetchInterval: 30 * 1000,
-    refetchIntervalInBackground: true,
+    refetchIntervalInBackground: false,
     staleTime: 15 * 1000,
   })
 }

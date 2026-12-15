@@ -183,9 +183,8 @@ class CricketDataProvider(RankingsProvider, LiveDataProvider):
                 data = response.json()
                 
                 # Check for API-level errors
-                if "error" in data:
-                    logger.warning(f"CricketData.org API error: {data['error']}")
-                    return None
+                if "error" in data or data.get("status") == "failure":
+                    raise ValueError("Provider rejected the API request")
                 
                 return data
         except httpx.TimeoutException:
@@ -264,8 +263,10 @@ class CricketDataProvider(RankingsProvider, LiveDataProvider):
         # Actual CricAPI endpoint: /v1/currentMatches
         data = self._make_request("currentMatches")
 
-        if not data:
+        if not self.api_key:
             return []
+        if not data:
+            raise RuntimeError("Live provider request failed")
 
         matches = []
         fetched_at = datetime.now(timezone.utc)
@@ -276,7 +277,7 @@ class CricketDataProvider(RankingsProvider, LiveDataProvider):
             match_list = [match_list]
         if not isinstance(match_list, list):
             logger.warning(f"Unexpected response format: {type(match_list)}")
-            return []
+            raise RuntimeError("Live provider returned an invalid match list")
 
         for match in match_list:
             try:

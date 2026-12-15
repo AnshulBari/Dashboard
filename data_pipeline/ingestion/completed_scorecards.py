@@ -390,10 +390,24 @@ def _source_matches(path):
         raise ValueError(f"expected a Cricsheet ZIP or numeric match JSON filename: {path}")
 
 
-def import_sources(db, sources):
+def import_sources(db, sources, *, since=None, start_after=None, limit=None):
     counts = Counter()
+    attempted = 0
+    last_id = start_after
     for source in sources:
         for external_id, raw in _source_matches(source):
+            if start_after and external_id <= start_after:
+                continue
+            if since:
+                info = json.loads(raw)["info"]
+                if info["dates"][0] < since:
+                    continue
+                if _scope(info)[0] is None:
+                    continue
+            if limit and attempted >= limit:
+                return {**counts, "next_after": last_id}
+            attempted += 1
+            last_id = external_id
             db.execute("SAVEPOINT scorecard")
             try:
                 status = import_match(db, external_id, raw)
@@ -403,7 +417,7 @@ def import_sources(db, sources):
                 print(f"{external_id}: {exc}", file=sys.stderr)
             db.execute("RELEASE scorecard")
             counts[status] += 1
-    if not counts:
+    if not counts and since is None:
         raise ValueError("no numbered Cricsheet match files found")
     return counts
 

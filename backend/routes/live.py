@@ -18,6 +18,7 @@ from typing import Optional
 
 from backend.utils.database import engine
 from backend.services.live import LiveService
+from backend.services.shared_live import shared_live_matches
 from backend.providers.cricketdata import CricketDataProvider
 
 router = APIRouter()
@@ -32,7 +33,7 @@ _live_service = LiveService(
 
 
 @router.get("/")
-async def get_live_matches(
+def get_live_matches(
     refresh: bool = Query(False, description="Force refresh from provider"),
 ):
     """
@@ -45,9 +46,7 @@ async def get_live_matches(
     - Use refresh=true to force a provider call
     - Response includes 'cached' and 'stale' indicators
     """
-    result = _live_service.get_live_matches(force_refresh=refresh)
-    result["provider_available"] = _live_service.is_available()
-    return result
+    return shared_live_matches(_live_service, engine)
 
 
 @router.get("/{match_id}")
