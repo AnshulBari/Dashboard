@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import { competitionApi } from '@/lib/api'
 import { useCatalogUpdates } from '@/hooks/useQueries'
+import CatalogFreshness from '@/components/CatalogFreshness'
 
 const navItems = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
@@ -124,6 +125,10 @@ export default function Layout() {
             ))}
           </nav>
 
+        </div>
+
+        <div className="catalog-sidebar">
+          <CatalogFreshness />
         </div>
 
         <div className="context-bar">

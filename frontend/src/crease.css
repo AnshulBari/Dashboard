@@ -91,6 +91,9 @@ body {
 .crease-theme .text-amber-300,
 .crease-theme .text-amber-400 { color: #8c651a !important; }
 
+.catalog-sidebar { display: none; }
+.catalog-mobile-footer { display: block; }
+
 /* Desktop analysis rail */
 @media (min-width: 1024px) {
   .crease-theme .app-header {
@@ -120,6 +123,28 @@ body {
     align-items: stretch;
     gap: 14px;
     padding: 15px;
+    overflow-y: auto;
+  }
+
+  .catalog-mobile-footer { display: none; }
+  .catalog-sidebar {
+    display: block;
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: min(360px, 40vh);
+    overflow-y: auto;
+    margin: 0 12px 12px;
+  }
+  .catalog-sidebar > aside { padding: 12px; }
+  .catalog-sidebar > aside > div {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .catalog-sidebar > aside > div > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 
   .crease-theme .brand-lockup { margin: 0; width: 100%; }

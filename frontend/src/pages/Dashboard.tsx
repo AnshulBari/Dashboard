@@ -218,7 +218,6 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <CatalogFreshness className="mb-4" />
 
       <div className={`dashboard-grid${showWidget ? ' dashboard-grid-live-widget' : ''}`}>
         <aside className="dashboard-left space-y-4">
@@ -395,6 +394,7 @@ export default function Dashboard() {
           </div>
         </aside>
       </div>
+      <CatalogFreshness className="catalog-mobile-footer mt-5" />
     </div>
   )
 }

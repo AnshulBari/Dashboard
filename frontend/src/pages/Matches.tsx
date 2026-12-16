@@ -7,7 +7,6 @@ import EmptyState from '@/components/ui/EmptyState'
 import FormatBadge from '@/components/ui/FormatBadge'
 import CountryFlag from '@/components/ui/CountryFlag'
 import CricketPulseWidget from '@/components/CricketPulseWidget'
-import CatalogFreshness from '@/components/CatalogFreshness'
 import { USE_CRICKET_PULSE } from '@/lib/liveScores'
 import type { LiveMatch, MatchRow } from '@/lib/api'
 
@@ -142,7 +141,6 @@ export default function Matches() {
         </p>
       </div>
 
-      <CatalogFreshness />
 
       {(showWidget || live.isLoading || liveMatches.length > 0) && (
         <section className="space-y-3">

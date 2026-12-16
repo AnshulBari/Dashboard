@@ -3,7 +3,6 @@ import { useQuery } from '@tanstack/react-query'
 import { Database } from 'lucide-react'
 import { fetchJson } from '@/lib/api'
 import ErrorCard from '@/components/ui/ErrorCard'
-import CatalogFreshness from '@/components/CatalogFreshness'
 
 interface Counts { catalog_matches: number; scorecards_available: number; source_matches: number; source_missing: number }
 interface Report {
@@ -22,7 +21,6 @@ export default function Coverage() {
   const report = query.data
   return <div className="space-y-5">
     <div className="page-header"><div><h1 className="page-title flex items-center gap-2"><Database className="h-5 w-5" />Data coverage</h1><p className="page-subtitle">What the catalog contains, what the source provides, and what remains incomplete.</p></div></div>
-    <CatalogFreshness />
     {query.isError ? <ErrorCard message="Coverage report unavailable" onRetry={() => query.refetch()} /> : !report ? <div className="card-solid p-5">Loading coverage…</div> : <>
       <section className="card-solid p-5 space-y-3">
         <h2 className="section-title">{report.total_matches.toLocaleString()} catalog matches</h2>
