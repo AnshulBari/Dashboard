@@ -52,7 +52,7 @@ def compute_innings_totals(data: dict) -> list[dict]:
     players = info.get("players", {})
     totals = []
     for innings_number, innings in enumerate(data.get("innings", []), 1):
-        total_runs = 0
+        total_runs = sum(innings.get('penalty_runs', {}).values())
         total_wickets = 0
         legal_balls = 0
         for over in innings.get("overs", []):

@@ -1,0 +1,98 @@
+[
+  {
+    "source_id": "1030217",
+    "format": "Test",
+    "innings": 2,
+    "total": 294,
+    "extras": 0,
+    "batting_runs": 282,
+    "resolution": "corrected_from_source",
+    "corrected_total": 299,
+    "corrected_extras": 17,
+    "source_penalty_runs": 5
+  },
+  {
+    "source_id": "1140386",
+    "format": "Test",
+    "innings": 1,
+    "total": 285,
+    "extras": 0,
+    "batting_runs": 278,
+    "resolution": "corrected_from_source",
+    "corrected_total": 290,
+    "corrected_extras": 12,
+    "source_penalty_runs": 5
+  },
+  {
+    "source_id": "1183534",
+    "format": "Test",
+    "innings": 2,
+    "total": 251,
+    "extras": 0,
+    "batting_runs": 245,
+    "resolution": "corrected_from_source",
+    "corrected_total": 256,
+    "corrected_extras": 11,
+    "source_penalty_runs": 5
+  },
+  {
+    "source_id": "1268191",
+    "format": "T20I",
+    "innings": 2,
+    "total": 125,
+    "extras": 0,
+    "batting_runs": 115,
+    "resolution": "corrected_from_source",
+    "corrected_total": 130,
+    "corrected_extras": 15,
+    "source_penalty_runs": 5
+  },
+  {
+    "source_id": "1389401",
+    "format": "Test",
+    "innings": 2,
+    "total": 314,
+    "extras": 0,
+    "batting_runs": 299,
+    "resolution": "corrected_from_source",
+    "corrected_total": 319,
+    "corrected_extras": 20,
+    "source_penalty_runs": 5
+  },
+  {
+    "source_id": "1420222",
+    "format": "ODI",
+    "innings": 2,
+    "total": 229,
+    "extras": 0,
+    "batting_runs": 226,
+    "resolution": "corrected_from_source",
+    "corrected_total": 234,
+    "corrected_extras": 8,
+    "source_penalty_runs": 5
+  },
+  {
+    "source_id": "1453294",
+    "format": "Test",
+    "innings": 2,
+    "total": 154,
+    "extras": 0,
+    "batting_runs": 137,
+    "resolution": "corrected_from_source",
+    "corrected_total": 159,
+    "corrected_extras": 22,
+    "source_penalty_runs": 5
+  },
+  {
+    "source_id": "1486776",
+    "format": "ODI",
+    "innings": 2,
+    "total": 210,
+    "extras": 0,
+    "batting_runs": 193,
+    "resolution": "corrected_from_source",
+    "corrected_total": 220,
+    "corrected_extras": 27,
+    "source_penalty_runs": 10
+  }
+]

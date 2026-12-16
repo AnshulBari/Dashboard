@@ -30,6 +30,7 @@ test('historical detail, list, and platform ranking queries are invalidated toge
     ['competitions', 'dashboard', 'cwc', '2023'],
     ['matches', 'scorecard', '123'],
     ['analytics', 'dataCompleteness'],
+    ['catalog', 'coverage'],
     ['rankings', 'platform', 'T20I', 'batting'],
   ]) assert.equal(isHistoricalQuery(key), true)
   assert.equal(isHistoricalQuery([]), false)

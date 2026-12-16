@@ -37,6 +37,7 @@ export default function Layout() {
   const currentFormat = searchParams.get('format') || 'International'
   const routeLabel = location.pathname === '/'
     ? 'Overview'
+    : location.pathname === '/coverage' ? 'Data coverage'
     : navItems.find((item) => item.to !== '/' && location.pathname.startsWith(item.to))?.label || 'Intelligence'
 
   const setFormat = (format: string) => {

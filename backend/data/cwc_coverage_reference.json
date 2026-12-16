@@ -1,0 +1,31 @@
+{
+  "source": "ESPNcricinfo Statsguru, ODI World Cup trophy aggregates",
+  "source_url": "https://stats.espncricinfo.com/ci/engine/stats/index.html?class=2;filter=advanced;trophy=12;template=results",
+  "retrieved": "2026-09-11",
+  "editions": {
+    "2003": {
+      "scheduled_matches": 54,
+      "statistical_matches": 52
+    },
+    "2007": {
+      "scheduled_matches": 51,
+      "statistical_matches": 51
+    },
+    "2011": {
+      "scheduled_matches": 49,
+      "statistical_matches": 49
+    },
+    "2015": {
+      "scheduled_matches": 49,
+      "statistical_matches": 48
+    },
+    "2019": {
+      "scheduled_matches": 48,
+      "statistical_matches": 45
+    },
+    "2023": {
+      "scheduled_matches": 48,
+      "statistical_matches": 48
+    }
+  }
+}

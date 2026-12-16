@@ -109,6 +109,7 @@ export default function PlayerDetail() {
         </div>
       </section>
 
+      <p className="text-xs text-gray-400">These totals reflect available catalog matches and may not represent a complete career. <Link to="/coverage" className="text-brand-400 underline">Check data coverage</Link></p>
       <div className="profile-layout">
         <div className="space-y-4 lg:col-span-2">
           <section className="card-solid overflow-hidden">

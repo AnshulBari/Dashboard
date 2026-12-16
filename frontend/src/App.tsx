@@ -16,6 +16,7 @@ const MatchDetail = lazy(() => import('./pages/MatchDetail'))
 const Live = lazy(() => import('./pages/Live'))
 const Rankings = lazy(() => import('./pages/Rankings'))
 const CompetitionDetail = lazy(() => import('./pages/CompetitionDetail'))
+const Coverage = lazy(() => import('./pages/Coverage'))
 
 function PageLoader() {
   return (
@@ -61,6 +62,7 @@ function App() {
           <Route path="/matches" element={<LazyPage><Matches /></LazyPage>} />
           <Route path="/matches/:id" element={<LazyPage><MatchDetail /></LazyPage>} />
           <Route path="/live" element={<LazyPage><Live /></LazyPage>} />
+          <Route path="/coverage" element={<LazyPage><Coverage /></LazyPage>} />
           <Route path="/rankings" element={<LazyPage><Rankings /></LazyPage>} />
           <Route path="/competitions" element={<LazyPage><Rankings /></LazyPage>} />
           <Route path="/competitions/:id" element={<LazyPage><CompetitionDetail /></LazyPage>} />

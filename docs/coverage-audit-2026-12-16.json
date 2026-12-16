@@ -1,0 +1,1281 @@
+{
+  "source_checked_at": "2026-12-16T17:43:08.360694+00:00",
+  "source_note": "Inventory built from retained official Cricsheet archives; downloads were unavailable at audit time. Later releases may not be listed.",
+  "scope": "Men\u2019s matches between two Test-playing nations, plus IPL",
+  "source_url": "https://cricsheet.org/downloads/",
+  "notice": "Source coverage is not full cricket history. Matching counts do not prove every scorecard value is correct. Matches abandoned without play may have no innings.",
+  "reference": {
+    "source": "ESPNcricinfo Statsguru, ODI World Cup trophy aggregates",
+    "source_url": "https://stats.espncricinfo.com/ci/engine/stats/index.html?class=2;filter=advanced;trophy=12;template=results",
+    "retrieved": "2026-09-11"
+  },
+  "formats": [
+    {
+      "format": "ODI",
+      "catalog_matches": 2601,
+      "scorecards_available": 2601,
+      "source_matches": 2054,
+      "source_missing": 0,
+      "first_match": "2002-06-27",
+      "latest_match": "2026-12-16"
+    },
+    {
+      "format": "T20",
+      "catalog_matches": 1243,
+      "scorecards_available": 1243,
+      "source_matches": 1243,
+      "source_missing": 0,
+      "first_match": "2008-04-18",
+      "latest_match": "2026-05-31"
+    },
+    {
+      "format": "T20I",
+      "catalog_matches": 3559,
+      "scorecards_available": 3559,
+      "source_matches": 1120,
+      "source_missing": 0,
+      "first_match": "2005-02-17",
+      "latest_match": "2026-12-13"
+    },
+    {
+      "format": "Test",
+      "catalog_matches": 907,
+      "scorecards_available": 907,
+      "source_matches": 891,
+      "source_missing": 0,
+      "first_match": "2001-12-19",
+      "latest_match": "2026-12-09"
+    }
+  ],
+  "years": [
+    {
+      "format": "Test",
+      "year": "2026",
+      "catalog_matches": 31,
+      "scorecards_available": 31,
+      "source_matches": 16,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2025",
+      "catalog_matches": 40,
+      "scorecards_available": 40,
+      "source_matches": 40,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2024",
+      "catalog_matches": 50,
+      "scorecards_available": 50,
+      "source_matches": 50,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2023",
+      "catalog_matches": 33,
+      "scorecards_available": 33,
+      "source_matches": 33,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2022",
+      "catalog_matches": 43,
+      "scorecards_available": 43,
+      "source_matches": 43,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2021",
+      "catalog_matches": 42,
+      "scorecards_available": 42,
+      "source_matches": 42,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2020",
+      "catalog_matches": 22,
+      "scorecards_available": 22,
+      "source_matches": 22,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2019",
+      "catalog_matches": 36,
+      "scorecards_available": 36,
+      "source_matches": 36,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2018",
+      "catalog_matches": 47,
+      "scorecards_available": 47,
+      "source_matches": 47,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2017",
+      "catalog_matches": 47,
+      "scorecards_available": 47,
+      "source_matches": 47,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2016",
+      "catalog_matches": 47,
+      "scorecards_available": 47,
+      "source_matches": 47,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2015",
+      "catalog_matches": 43,
+      "scorecards_available": 43,
+      "source_matches": 43,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2014",
+      "catalog_matches": 41,
+      "scorecards_available": 41,
+      "source_matches": 41,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2013",
+      "catalog_matches": 44,
+      "scorecards_available": 44,
+      "source_matches": 44,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2012",
+      "catalog_matches": 42,
+      "scorecards_available": 42,
+      "source_matches": 42,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2011",
+      "catalog_matches": 39,
+      "scorecards_available": 39,
+      "source_matches": 39,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2010",
+      "catalog_matches": 43,
+      "scorecards_available": 43,
+      "source_matches": 43,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2009",
+      "catalog_matches": 41,
+      "scorecards_available": 41,
+      "source_matches": 41,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2008",
+      "catalog_matches": 43,
+      "scorecards_available": 43,
+      "source_matches": 43,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2007",
+      "catalog_matches": 30,
+      "scorecards_available": 30,
+      "source_matches": 30,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2006",
+      "catalog_matches": 39,
+      "scorecards_available": 39,
+      "source_matches": 39,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2005",
+      "catalog_matches": 24,
+      "scorecards_available": 24,
+      "source_matches": 23,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2004",
+      "catalog_matches": 17,
+      "scorecards_available": 17,
+      "source_matches": 17,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2003",
+      "catalog_matches": 20,
+      "scorecards_available": 20,
+      "source_matches": 20,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2002",
+      "catalog_matches": 2,
+      "scorecards_available": 2,
+      "source_matches": 2,
+      "source_missing": 0
+    },
+    {
+      "format": "Test",
+      "year": "2001",
+      "catalog_matches": 1,
+      "scorecards_available": 1,
+      "source_matches": 1,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2026",
+      "catalog_matches": 448,
+      "scorecards_available": 448,
+      "source_matches": 64,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2025",
+      "catalog_matches": 531,
+      "scorecards_available": 531,
+      "source_matches": 97,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2024",
+      "catalog_matches": 611,
+      "scorecards_available": 611,
+      "source_matches": 96,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2023",
+      "catalog_matches": 345,
+      "scorecards_available": 345,
+      "source_matches": 60,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2022",
+      "catalog_matches": 444,
+      "scorecards_available": 444,
+      "source_matches": 110,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2021",
+      "catalog_matches": 289,
+      "scorecards_available": 289,
+      "source_matches": 104,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2020",
+      "catalog_matches": 72,
+      "scorecards_available": 72,
+      "source_matches": 43,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2019",
+      "catalog_matches": 206,
+      "scorecards_available": 206,
+      "source_matches": 48,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2018",
+      "catalog_matches": 74,
+      "scorecards_available": 74,
+      "source_matches": 63,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2017",
+      "catalog_matches": 53,
+      "scorecards_available": 53,
+      "source_matches": 39,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2016",
+      "catalog_matches": 82,
+      "scorecards_available": 82,
+      "source_matches": 59,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2015",
+      "catalog_matches": 45,
+      "scorecards_available": 45,
+      "source_matches": 28,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2014",
+      "catalog_matches": 58,
+      "scorecards_available": 58,
+      "source_matches": 45,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2013",
+      "catalog_matches": 42,
+      "scorecards_available": 42,
+      "source_matches": 32,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2012",
+      "catalog_matches": 72,
+      "scorecards_available": 72,
+      "source_matches": 61,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2011",
+      "catalog_matches": 21,
+      "scorecards_available": 21,
+      "source_matches": 21,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2010",
+      "catalog_matches": 56,
+      "scorecards_available": 56,
+      "source_matches": 52,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2009",
+      "catalog_matches": 48,
+      "scorecards_available": 48,
+      "source_matches": 44,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2008",
+      "catalog_matches": 15,
+      "scorecards_available": 15,
+      "source_matches": 12,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2007",
+      "catalog_matches": 36,
+      "scorecards_available": 36,
+      "source_matches": 31,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2006",
+      "catalog_matches": 8,
+      "scorecards_available": 8,
+      "source_matches": 8,
+      "source_missing": 0
+    },
+    {
+      "format": "T20I",
+      "year": "2005",
+      "catalog_matches": 3,
+      "scorecards_available": 3,
+      "source_matches": 3,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2026",
+      "catalog_matches": 74,
+      "scorecards_available": 74,
+      "source_matches": 74,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2025",
+      "catalog_matches": 74,
+      "scorecards_available": 74,
+      "source_matches": 74,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2024",
+      "catalog_matches": 71,
+      "scorecards_available": 71,
+      "source_matches": 71,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2023",
+      "catalog_matches": 74,
+      "scorecards_available": 74,
+      "source_matches": 74,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2022",
+      "catalog_matches": 74,
+      "scorecards_available": 74,
+      "source_matches": 74,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2021",
+      "catalog_matches": 60,
+      "scorecards_available": 60,
+      "source_matches": 60,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2020",
+      "catalog_matches": 60,
+      "scorecards_available": 60,
+      "source_matches": 60,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2019",
+      "catalog_matches": 60,
+      "scorecards_available": 60,
+      "source_matches": 60,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2018",
+      "catalog_matches": 60,
+      "scorecards_available": 60,
+      "source_matches": 60,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2017",
+      "catalog_matches": 59,
+      "scorecards_available": 59,
+      "source_matches": 59,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2016",
+      "catalog_matches": 60,
+      "scorecards_available": 60,
+      "source_matches": 60,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2015",
+      "catalog_matches": 59,
+      "scorecards_available": 59,
+      "source_matches": 59,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2014",
+      "catalog_matches": 60,
+      "scorecards_available": 60,
+      "source_matches": 60,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2013",
+      "catalog_matches": 76,
+      "scorecards_available": 76,
+      "source_matches": 76,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2012",
+      "catalog_matches": 74,
+      "scorecards_available": 74,
+      "source_matches": 74,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2011",
+      "catalog_matches": 73,
+      "scorecards_available": 73,
+      "source_matches": 73,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2010",
+      "catalog_matches": 60,
+      "scorecards_available": 60,
+      "source_matches": 60,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2009",
+      "catalog_matches": 57,
+      "scorecards_available": 57,
+      "source_matches": 57,
+      "source_missing": 0
+    },
+    {
+      "format": "T20",
+      "year": "2008",
+      "catalog_matches": 58,
+      "scorecards_available": 58,
+      "source_matches": 58,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2026",
+      "catalog_matches": 94,
+      "scorecards_available": 94,
+      "source_matches": 30,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2025",
+      "catalog_matches": 108,
+      "scorecards_available": 108,
+      "source_matches": 69,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2024",
+      "catalog_matches": 89,
+      "scorecards_available": 89,
+      "source_matches": 41,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2023",
+      "catalog_matches": 195,
+      "scorecards_available": 195,
+      "source_matches": 112,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2022",
+      "catalog_matches": 148,
+      "scorecards_available": 148,
+      "source_matches": 68,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2021",
+      "catalog_matches": 65,
+      "scorecards_available": 65,
+      "source_matches": 42,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2020",
+      "catalog_matches": 44,
+      "scorecards_available": 44,
+      "source_matches": 34,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2019",
+      "catalog_matches": 127,
+      "scorecards_available": 127,
+      "source_matches": 100,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2018",
+      "catalog_matches": 105,
+      "scorecards_available": 105,
+      "source_matches": 83,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2017",
+      "catalog_matches": 107,
+      "scorecards_available": 107,
+      "source_matches": 97,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2016",
+      "catalog_matches": 85,
+      "scorecards_available": 85,
+      "source_matches": 78,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2015",
+      "catalog_matches": 127,
+      "scorecards_available": 127,
+      "source_matches": 114,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2014",
+      "catalog_matches": 104,
+      "scorecards_available": 104,
+      "source_matches": 95,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2013",
+      "catalog_matches": 124,
+      "scorecards_available": 124,
+      "source_matches": 118,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2012",
+      "catalog_matches": 84,
+      "scorecards_available": 84,
+      "source_matches": 82,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2011",
+      "catalog_matches": 137,
+      "scorecards_available": 137,
+      "source_matches": 117,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2010",
+      "catalog_matches": 105,
+      "scorecards_available": 105,
+      "source_matches": 102,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2009",
+      "catalog_matches": 116,
+      "scorecards_available": 116,
+      "source_matches": 112,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2008",
+      "catalog_matches": 99,
+      "scorecards_available": 99,
+      "source_matches": 89,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2007",
+      "catalog_matches": 151,
+      "scorecards_available": 151,
+      "source_matches": 125,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2006",
+      "catalog_matches": 119,
+      "scorecards_available": 119,
+      "source_matches": 112,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2005",
+      "catalog_matches": 67,
+      "scorecards_available": 67,
+      "source_matches": 63,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2004",
+      "catalog_matches": 79,
+      "scorecards_available": 79,
+      "source_matches": 75,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2003",
+      "catalog_matches": 119,
+      "scorecards_available": 119,
+      "source_matches": 93,
+      "source_missing": 0
+    },
+    {
+      "format": "ODI",
+      "year": "2002",
+      "catalog_matches": 3,
+      "scorecards_available": 3,
+      "source_matches": 3,
+      "source_missing": 0
+    }
+  ],
+  "tournaments": [
+    {
+      "name": "ICC Champions Trophy",
+      "format": "ODI",
+      "season": "2004",
+      "catalog_matches": 14,
+      "scorecards_available": 14,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC Champions Trophy",
+      "format": "ODI",
+      "season": "2006",
+      "catalog_matches": 21,
+      "scorecards_available": 21,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC Champions Trophy",
+      "format": "ODI",
+      "season": "2009",
+      "catalog_matches": 15,
+      "scorecards_available": 15,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC Champions Trophy",
+      "format": "ODI",
+      "season": "2013",
+      "catalog_matches": 15,
+      "scorecards_available": 15,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC Champions Trophy",
+      "format": "ODI",
+      "season": "2017",
+      "catalog_matches": 15,
+      "scorecards_available": 15,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC Champions Trophy",
+      "format": "ODI",
+      "season": "2025",
+      "catalog_matches": 10,
+      "scorecards_available": 10,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC Cricket World Cup",
+      "format": "ODI",
+      "season": "2003",
+      "catalog_matches": 49,
+      "scorecards_available": 49,
+      "expected_statistical_matches": 52,
+      "expected_scheduled_matches": 54,
+      "scorecard_gap": 3,
+      "status": "partial"
+    },
+    {
+      "name": "ICC Cricket World Cup",
+      "format": "ODI",
+      "season": "2007",
+      "catalog_matches": 50,
+      "scorecards_available": 50,
+      "expected_statistical_matches": 51,
+      "expected_scheduled_matches": 51,
+      "scorecard_gap": 1,
+      "status": "partial"
+    },
+    {
+      "name": "ICC Cricket World Cup",
+      "format": "ODI",
+      "season": "2011",
+      "catalog_matches": 49,
+      "scorecards_available": 49,
+      "expected_statistical_matches": 49,
+      "expected_scheduled_matches": 49,
+      "scorecard_gap": 0,
+      "status": "reference_count_met"
+    },
+    {
+      "name": "ICC Cricket World Cup",
+      "format": "ODI",
+      "season": "2015",
+      "catalog_matches": 42,
+      "scorecards_available": 42,
+      "expected_statistical_matches": 48,
+      "expected_scheduled_matches": 49,
+      "scorecard_gap": 6,
+      "status": "partial"
+    },
+    {
+      "name": "ICC Cricket World Cup",
+      "format": "ODI",
+      "season": "2019",
+      "catalog_matches": 36,
+      "scorecards_available": 36,
+      "expected_statistical_matches": 45,
+      "expected_scheduled_matches": 48,
+      "scorecard_gap": 9,
+      "status": "partial"
+    },
+    {
+      "name": "ICC Cricket World Cup",
+      "format": "ODI",
+      "season": "2023",
+      "catalog_matches": 39,
+      "scorecards_available": 39,
+      "expected_statistical_matches": 48,
+      "expected_scheduled_matches": 48,
+      "scorecard_gap": 9,
+      "status": "partial"
+    },
+    {
+      "name": "ICC Men's T20 World Cup",
+      "format": "T20I",
+      "season": "2007",
+      "catalog_matches": 26,
+      "scorecards_available": 26,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC Men's T20 World Cup",
+      "format": "T20I",
+      "season": "2009",
+      "catalog_matches": 27,
+      "scorecards_available": 27,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC Men's T20 World Cup",
+      "format": "T20I",
+      "season": "2010",
+      "catalog_matches": 25,
+      "scorecards_available": 25,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC Men's T20 World Cup",
+      "format": "T20I",
+      "season": "2012",
+      "catalog_matches": 25,
+      "scorecards_available": 25,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC Men's T20 World Cup",
+      "format": "T20I",
+      "season": "2014",
+      "catalog_matches": 32,
+      "scorecards_available": 32,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC Men's T20 World Cup",
+      "format": "T20I",
+      "season": "2016",
+      "catalog_matches": 27,
+      "scorecards_available": 27,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC Men's T20 World Cup",
+      "format": "T20I",
+      "season": "2021",
+      "catalog_matches": 40,
+      "scorecards_available": 40,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC Men's T20 World Cup",
+      "format": "T20I",
+      "season": "2022",
+      "catalog_matches": 39,
+      "scorecards_available": 39,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC Men's T20 World Cup",
+      "format": "T20I",
+      "season": "2024",
+      "catalog_matches": 44,
+      "scorecards_available": 44,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC Men's T20 World Cup",
+      "format": "T20I",
+      "season": "2026",
+      "catalog_matches": 49,
+      "scorecards_available": 49,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC World Test Championship",
+      "format": "Test",
+      "season": "2021",
+      "catalog_matches": 1,
+      "scorecards_available": 1,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC World Test Championship",
+      "format": "Test",
+      "season": "2023",
+      "catalog_matches": 1,
+      "scorecards_available": 1,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "ICC World Test Championship",
+      "format": "Test",
+      "season": "2025",
+      "catalog_matches": 1,
+      "scorecards_available": 1,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2008",
+      "catalog_matches": 58,
+      "scorecards_available": 58,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2009",
+      "catalog_matches": 57,
+      "scorecards_available": 57,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2010",
+      "catalog_matches": 60,
+      "scorecards_available": 60,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2011",
+      "catalog_matches": 73,
+      "scorecards_available": 73,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2012",
+      "catalog_matches": 74,
+      "scorecards_available": 74,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2013",
+      "catalog_matches": 76,
+      "scorecards_available": 76,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2014",
+      "catalog_matches": 60,
+      "scorecards_available": 60,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2015",
+      "catalog_matches": 59,
+      "scorecards_available": 59,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2016",
+      "catalog_matches": 60,
+      "scorecards_available": 60,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2017",
+      "catalog_matches": 59,
+      "scorecards_available": 59,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2018",
+      "catalog_matches": 60,
+      "scorecards_available": 60,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2019",
+      "catalog_matches": 60,
+      "scorecards_available": 60,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2020",
+      "catalog_matches": 60,
+      "scorecards_available": 60,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2021",
+      "catalog_matches": 60,
+      "scorecards_available": 60,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2022",
+      "catalog_matches": 74,
+      "scorecards_available": 74,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2023",
+      "catalog_matches": 74,
+      "scorecards_available": 74,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2024",
+      "catalog_matches": 71,
+      "scorecards_available": 71,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2025",
+      "catalog_matches": 74,
+      "scorecards_available": 74,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    },
+    {
+      "name": "Indian Premier League",
+      "format": "T20",
+      "season": "2026",
+      "catalog_matches": 74,
+      "scorecards_available": 74,
+      "expected_statistical_matches": null,
+      "expected_scheduled_matches": null,
+      "scorecard_gap": null,
+      "status": "unverified"
+    }
+  ],
+  "importable_missing": [],
+  "total_matches": 8310,
+  "source_matches": 5308,
+  "checks": {
+    "batting_totals_mismatch": 0,
+    "bowling_totals_mismatch": 0
+  }
+}

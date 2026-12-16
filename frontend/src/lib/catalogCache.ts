@@ -28,6 +28,7 @@ export function setCatalogRevision(value: string): void {
 /** Refresh catalog queries without disturbing live scores or official rankings. */
 export function isHistoricalQuery(queryKey: readonly unknown[]): boolean {
   const root = queryKey[0]
+  if (root === 'catalog') return queryKey[1] === 'coverage'
   return typeof root === 'string' && HISTORICAL_ROOTS.has(root)
     && !(root === 'rankings' && queryKey[1] === 'icc')
 }

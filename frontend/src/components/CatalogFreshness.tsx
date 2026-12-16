@@ -1,5 +1,6 @@
 import { Clock3, Database, RefreshCw } from 'lucide-react'
 import { useCatalogStatus } from '@/hooks/useQueries'
+import { Link } from 'react-router-dom'
 
 function matchDate(value: string | null): string | null {
   if (!value) return null
@@ -62,6 +63,7 @@ export default function CatalogFreshness({ className = '' }: { className?: strin
               </p>
               {hasAttempt && data.last_status !== 'not_configured' && <p>{data.update_schedule}.</p>}
               <p>Historical source: {data.source}. {data.source_delay_notice}</p>
+              <Link to="/coverage" className="inline-block text-brand-400 underline">View coverage by format, year and tournament</Link>
               {data.pending_review > 0 && <p>{data.pending_review} published scorecard{data.pending_review === 1 ? '' : 's'} awaiting review.</p>}
             </div>
           </details>

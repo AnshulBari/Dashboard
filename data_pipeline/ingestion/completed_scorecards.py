@@ -180,7 +180,7 @@ def _write_scorecard(db, match_id, innings, teams, players, totals, batting, bow
         extras = _innings_extras(source)
         row = {
             **total,
-            "total_runs": total["total_runs"] + sum(source.get("penalty_runs", {}).values()),
+            "total_runs": total["total_runs"],
             "batting_team_id": teams[batting_team],
             "bowling_team_id": next(team_id for name, team_id in teams.items() if name != batting_team),
             "total_extras": sum(extras.values()),

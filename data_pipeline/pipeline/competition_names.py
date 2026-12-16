@@ -6,6 +6,8 @@ from __future__ import annotations
 COMPETITION_NAME_ALIASES = {
     "icc world cup": "ICC Cricket World Cup",
     "world cup": "ICC Cricket World Cup",
+    "world t20": "ICC Men's T20 World Cup",
+    "icc world twenty20": "ICC Men's T20 World Cup",
 }
 
 

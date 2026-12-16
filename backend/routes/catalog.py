@@ -7,9 +7,15 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from backend.utils.database import get_db
+from backend.services.coverage import coverage_report
 
 
 router = APIRouter()
+
+
+@router.get('/coverage')
+def catalog_coverage(db: Session = Depends(get_db)):
+    return coverage_report(db)
 
 
 def _date(value):

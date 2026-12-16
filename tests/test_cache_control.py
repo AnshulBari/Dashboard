@@ -16,6 +16,7 @@ def test_live_data_uses_short_edge_cache() -> None:
 
 def test_dashboard_and_recent_lists_use_ten_minute_cache() -> None:
     assert edge_cache_policy("/api/dashboard/summary", {}) == RECENT
+    assert edge_cache_policy('/api/catalog/coverage', {}) == RECENT
     assert edge_cache_policy("/api/matches/", {"recent_only": "true"}) == RECENT
     assert edge_cache_policy("/api/players/", {"season": "latest"}) == RECENT
     assert RECENT.max_age == 600
