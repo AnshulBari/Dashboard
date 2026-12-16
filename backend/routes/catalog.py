@@ -1,0 +1,96 @@
+"""Public catalog coverage and ingestion freshness, without operational secrets."""
+
+from datetime import datetime, timedelta, timezone
+
+from fastapi import APIRouter, Depends, Response
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
+from backend.utils.database import get_db
+
+
+router = APIRouter()
+
+
+def _date(value):
+    return value.isoformat() if hasattr(value, 'isoformat') else value
+
+
+def _metadata_exists(db):
+    if db.get_bind().dialect.name == 'postgresql':
+        return db.execute(text(
+            "SELECT to_regclass('crease_ingest.scorecard_job_state') IS NOT NULL "
+            "AND to_regclass('crease_ingest.scorecard_job_runs') IS NOT NULL "
+            "AND to_regclass('crease_ingest.scorecard_import_reviews') IS NOT NULL"
+        )).scalar()
+    return db.execute(text(
+        "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' "
+        "AND name IN ('scorecard_job_state', 'scorecard_job_runs', 'scorecard_import_reviews')"
+    )).scalar() == 3
+
+
+@router.get('/status')
+def catalog_status(response: Response, db: Session = Depends(get_db)):
+    response.headers['Cache-Control'] = 'no-store'
+    latest = db.execute(text(
+        "SELECT MAX(match_date) FROM matches WHERE COALESCE(is_live, false) = false "
+        "AND match_date <= CURRENT_DATE "
+        "AND result_type IN ('win', 'tie', 'draw', 'no_result', 'abandoned')"
+    )).scalar()
+    result = {
+        'source': 'Cricsheet',
+        'latest_match_date': _date(latest),
+        'last_success_at': None,
+        'last_attempt_at': None,
+        'last_status': 'not_configured',
+        'catalog_revision': None,
+        'pending_review': 0,
+        'batch_pending': False,
+        'next_retry_at': None,
+        'coverage': {
+            'scope': 'Men\'s internationals between the 12 Test-playing nations, plus IPL',
+            'formats': ['T20I', 'ODI', 'Test', 'T20'],
+            'career_totals': 'Totals reflect matches covered by the catalog; historical careers may be incomplete.',
+            'advanced_analytics': 'Advanced ball-by-ball metrics have separate historical coverage and are not extended by scorecard-only updates.',
+        },
+        'update_schedule': 'Checks for published scorecards every 15 minutes',
+        'source_delay_notice': 'Updates follow Cricsheet publication, which can lag behind live match results.',
+    }
+    if not _metadata_exists(db):
+        return result
+    prefix = 'crease_ingest.' if db.get_bind().dialect.name == 'postgresql' else ''
+    dates = db.execute(text(
+        f'SELECT MAX(last_success_at), MAX(last_attempt_at) FROM {prefix}scorecard_job_state '
+        "WHERE job_name = 'completed-scorecards'"
+    )).one()
+    revision = db.execute(text(
+        f'SELECT MAX(last_data_at) FROM {prefix}scorecard_job_state'
+    )).scalar()
+    result.update(
+        last_success_at=_date(dates[0]), last_attempt_at=_date(dates[1]),
+        catalog_revision=_date(revision),
+    )
+    row = db.execute(text(
+        f"SELECT last_status, start_after, next_retry_at FROM {prefix}scorecard_job_state "
+        "WHERE job_name = 'completed-scorecards'"
+    )).first()
+    if row:
+        result.update(last_status=row[0], batch_pending=row[1] is not None, next_retry_at=_date(row[2]))
+    latest_run = db.execute(text(
+        f"SELECT status FROM {prefix}scorecard_job_runs WHERE mode = 'scheduled' "
+        "AND status <> 'busy' ORDER BY started_at DESC LIMIT 1"
+    )).scalar()
+    if latest_run:
+        result['last_status'] = latest_run
+    attempt = dates[1]
+    if attempt:
+        if isinstance(attempt, str):
+            attempt = datetime.fromisoformat(attempt)
+        if attempt.tzinfo is None:
+            attempt = attempt.replace(tzinfo=timezone.utc)
+        if datetime.now(timezone.utc) - attempt > timedelta(minutes=45):
+            result['last_status'] = 'delayed'
+    result['pending_review'] = db.execute(text(
+        f'SELECT COUNT(*) FROM {prefix}scorecard_import_reviews WHERE resolved_at IS NULL'
+    )).scalar() or 0
+    return result

@@ -139,3 +139,32 @@ def test_completed_scorecards_preview_replay_and_correct(tmp_path, monkeypatch, 
         assert _career(db, "player_bowling_stats", "Bowler", "wickets, best_bowling") == (1, "1/1")
         assert _career(db, "team_performance", "india", "wins, losses, avg_first_innings_score") == (0, 1, 1)
         assert _career(db, "team_performance", "england", "wins, losses") == (1, 0)
+
+    # Upgrade a previously imported card's derived snapshots exactly once;
+    # rebuilding recent statistics must never increment career totals again.
+    with sqlite3.connect(database) as db:
+        db.execute('UPDATE scorecard_imports SET analytics_version = 0')
+        db.execute("UPDATE player_recent_stats SET runs = 999999 WHERE player_id = 'batter'")
+    assert run(database, [match_file], apply=True) == {'analytics_refreshed': 1}
+    assert run(database, [match_file], apply=True) == {'unchanged': 1}
+    with sqlite3.connect(database) as db:
+        assert _career(db, 'player_batting_stats', 'Batter', 'runs') == (6,)
+        assert db.execute("SELECT runs FROM player_recent_stats WHERE player_id = 'batter'").fetchone() == (1,)
+        assert db.execute('SELECT analytics_version FROM scorecard_imports').fetchone() == (1,)
+
+    # A derived refresh failure rolls back the entire corrected scorecard,
+    # career totals and source revision, despite the per-match savepoint release.
+    from data_pipeline.ingestion import scorecard_analytics
+    corrected['meta']['revision'] = 4
+    ball['runs'] = {'batter': 2, 'extras': 0, 'total': 2}
+    match_file.write_text(json.dumps(corrected), encoding='utf-8')
+    def reject_derived(*_args, **_kwargs):
+        raise RuntimeError('derived refresh failed')
+    with monkeypatch.context() as failed:
+        failed.setattr(scorecard_analytics, 'refresh_derived_analytics', reject_derived)
+        with pytest.raises(RuntimeError, match='derived refresh failed'):
+            run(database, [match_file], apply=True)
+    with sqlite3.connect(database) as db:
+        assert db.execute('SELECT revision FROM scorecard_imports').fetchone() == (3,)
+        assert db.execute('SELECT SUM(runs) FROM match_batting_summary').fetchone() == (1,)
+        assert _career(db, 'player_batting_stats', 'Batter', 'runs') == (6,)

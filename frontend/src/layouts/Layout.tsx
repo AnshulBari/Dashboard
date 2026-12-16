@@ -5,6 +5,7 @@ import {
   Menu, Radio, Search, Shield, Swords, Trophy, Users, X,
 } from 'lucide-react'
 import { competitionApi } from '@/lib/api'
+import { useCatalogUpdates } from '@/hooks/useQueries'
 
 const navItems = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
@@ -26,6 +27,7 @@ const FORMATS = [
 ]
 
 export default function Layout() {
+  useCatalogUpdates()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [searchPending, setSearchPending] = useState(false)

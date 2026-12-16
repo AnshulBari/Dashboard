@@ -13,6 +13,7 @@ import FormatBadge from '@/components/ui/FormatBadge'
 import CountryFlag from '@/components/ui/CountryFlag'
 import PlayerPortrait from '@/components/ui/PlayerPortrait'
 import CricketPulseWidget from '@/components/CricketPulseWidget'
+import CatalogFreshness from '@/components/CatalogFreshness'
 import { USE_CRICKET_PULSE } from '@/lib/liveScores'
 import type { LiveMatch, MatchRow, PlayerRow, VenueRow } from '@/lib/api'
 
@@ -216,6 +217,8 @@ export default function Dashboard() {
           <small>deliveries analyzed</small>
         </div>
       </div>
+
+      <CatalogFreshness className="mb-4" />
 
       <div className={`dashboard-grid${showWidget ? ' dashboard-grid-live-widget' : ''}`}>
         <aside className="dashboard-left space-y-4">

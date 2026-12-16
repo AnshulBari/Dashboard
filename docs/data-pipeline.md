@@ -33,34 +33,72 @@ scoring averages are recalculated from completed catalog matches. The first
 run also incorporates any matches imported using the earlier scorecard-only
 pilot.
 
-Delivery-dependent fields, Impact Score, and precomputed recent, venue, and
-tournament analytics still use their existing snapshots. Avoid running the
-full-history analytics rebuild against the same pilot copy. A rebuild that
-already includes pilot matches requires a new reconciled baseline to avoid
-counting those matches twice.
+After each changed batch, rolling player statistics, Impact Score cohorts,
+venue summaries and competition-season leaderboards are refreshed from compact
+scorecards in the same transaction. Super overs are excluded from career and
+season aggregates; all regulation Test innings are retained. Impact Score keeps
+its historical contextual components. Delivery-dependent phase and head-to-head
+metrics retain their archived coverage, which is disclosed by the catalog status.
+Rolling windows and Impact cohorts also advance once per UTC day on a successful
+scheduled source check, even when that archive contains no newly imported match.
+Avoid running the full-history analytics rebuild against the same pilot copy.
+A rebuild that already includes pilot matches requires a new reconciled baseline
+to avoid counting those matches twice.
 
 ## Production scheduling
 
 The scheduled importer runs in the Tokyo FastAPI deployment and writes to
-Supabase Postgres. Apply the private import-tracking migration before testing
-the endpoint. Set `SCORECARD_JOB_SECRET` in Vercel Production and store the
+Supabase Postgres. Apply `20261215_scorecard_scheduling.sql` and then
+`20261216_scorecard_automation.sql` from `database/migrations/` before deploying
+code that uses the tracking tables. Set `SCORECARD_JOB_SECRET` in Vercel Production and store the
 same value as `crease_completed_scorecards_token` in Supabase Vault.
 
 Send an authenticated POST to
 `/api/internal/completed-scorecards?dry_run=true` before enabling the schedule.
 The preview fetches and validates the real archive, runs the import in a
-transaction, and rolls it back. Check the response and review any flagged
-matches. The job rejects non-ZIP source responses before connecting to the
-database.
+transaction, and rolls it back, including any review records. It does not update
+the scheduler's checkpoint, run history or public success timestamp. Check the
+response and review any flagged matches. Non-ZIP responses are rejected; applied
+runs record source failures without changing catalog data.
 
 Enable Supabase Cron and pg_net, then apply
 `database/schedule_completed_scorecards.sql` after a successful preview.
-It runs hourly at minute 17 UTC. Check both the scheduler history and the
+It updates the existing named job in place to run every 15 minutes. Check both the scheduler history and the
 HTTP response or Vercel log, since a successful scheduler run can still
 enqueue an HTTP request that fails. Disable this job with
 `SELECT cron.unschedule('crease-completed-scorecards');`.
 The rolling archive covers recent releases. A multi-month backfill is a
 separate, reviewed import.
+
+Each scheduled call handles at most 20 eligible matches, with a 55-second soft
+processing budget before final aggregate refresh. A private checkpoint resumes
+at the next batch and resets after the archive is exhausted. Scorecards,
+aggregates, analytics-version markers and the checkpoint commit together. An
+advisory transaction lock prevents concurrent writers. Interrupted runs are
+marked failed by the next invocation; idempotency makes retries safe.
+
+Source or database failures back off from 15 minutes to a maximum of six hours.
+Rejected individual scorecards use per-match savepoints and remain in a durable
+review table. Unchanged rejected content retries at most four times; a different
+source fingerprint immediately becomes eligible again. Rejections do not stop
+valid matches in the batch or disappear when the rolling archive expires.
+Applied run history is retained for 30 days. Inspect it without reading Vault:
+
+```sql
+SELECT started_at, finished_at, status, counts, error_code
+FROM crease_ingest.scorecard_job_runs ORDER BY started_at DESC LIMIT 20;
+SELECT external_id, attempts, reason, next_retry_at
+FROM crease_ingest.scorecard_import_reviews WHERE resolved_at IS NULL;
+```
+
+`GET /api/catalog/status` exposes aggregate freshness and coverage only. A
+successful check is distinct from a new data publication. A catalog revision
+changes only when scorecards or derived statistics change. The frontend uses it
+to invalidate active historical queries and use a fresh edge-cache key; live
+scores and ICC rankings keep their independent caches. Status checks happen
+every five minutes while the site is in use. Historical careers and advanced
+ball-by-ball metrics can have incomplete coverage, and source publication can
+lag behind a match finishing.
 
 ## Catching up the 2026 archive
 

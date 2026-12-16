@@ -10,10 +10,11 @@ import json
 from pathlib import Path
 import sqlite3
 import sys
+import time
 from uuid import uuid4
 from zipfile import BadZipFile, ZipFile
 
-from psycopg2 import IntegrityError as PostgresIntegrityError
+from psycopg2 import DataError as PostgresDataError, IntegrityError as PostgresIntegrityError
 
 from backend.utils.validation import FULL_MEMBER_TEAMS
 from data_pipeline.ingestion.scorecard_totals import (
@@ -21,6 +22,7 @@ from data_pipeline.ingestion.scorecard_totals import (
     match_players,
     refresh_career_totals,
 )
+from data_pipeline.ingestion.import_tracking import record_review, resolve_review, review_due
 from data_pipeline.pipeline.competition_names import canonical_competition_name
 from data_pipeline.pipeline.player_identity import canonical_player_name
 from data_pipeline.pipeline.reader import normalize_result_type
@@ -187,6 +189,13 @@ def _write_scorecard(db, match_id, innings, teams, players, totals, batting, bow
         batting_runs = sum(item["runs"] for (index, _), item in batting.items() if index == idx)
         if batting_runs + row["total_extras"] != row["total_runs"]:
             raise ReviewRequired(f"batting runs and extras do not reconcile in innings {number}")
+        dismissed = sum(not item["is_not_out"] for (index, _), item in batting.items() if index == idx)
+        credited_wickets = sum(item["wickets"] for (index, _), item in bowling.items() if index == idx)
+        bowler_runs = sum(item["runs"] for (index, _), item in bowling.items() if index == idx)
+        if dismissed != row["total_wickets"] or not 0 <= credited_wickets <= dismissed <= 10:
+            raise ReviewRequired(f"dismissals do not reconcile in innings {number}")
+        if bowler_runs + extras["byes"] + extras["legbyes"] + extras["penalty"] != row["total_runs"]:
+            raise ReviewRequired(f"bowling runs and extras do not reconcile in innings {number}")
         legal_balls = sum(item["balls"] for (index, _), item in bowling.items() if index == idx)
         row["run_rate"] = round(row["total_runs"] * 6 / legal_balls, 2) if legal_balls else None
         innings_id = _one(
@@ -390,35 +399,92 @@ def _source_matches(path):
         raise ValueError(f"expected a Cricsheet ZIP or numeric match JSON filename: {path}")
 
 
-def import_sources(db, sources, *, since=None, start_after=None, limit=None):
+def import_sources(
+    db, sources, *, since=None, start_after=None, limit=None,
+    eligible_only=False, track_reviews=False, max_seconds=None, refresh_analytics=False,
+    refresh_scopes=(),
+):
     counts = Counter()
     attempted = 0
     last_id = start_after
+    started = time.monotonic()
+    found_files = False
+    changed_matches = set()
+    previous_scopes = set(refresh_scopes)
+
+    def finalize():
+        if changed_matches or previous_scopes:
+            from data_pipeline.ingestion.scorecard_analytics import ANALYTICS_VERSION, refresh_derived_analytics
+            refresh_derived_analytics(db, changed_matches, previous_scopes=previous_scopes)
+            db.executemany(
+                "UPDATE scorecard_imports SET analytics_version = ? "
+                "WHERE external_id = (SELECT external_id FROM matches WHERE id = ?)",
+                ((ANALYTICS_VERSION, match_id) for match_id in sorted(changed_matches)),
+            )
+            if refresh_scopes:
+                counts['daily_analytics_refreshed'] = 1
     for source in sources:
         for external_id, raw in _source_matches(source):
+            found_files = True
             if start_after and external_id <= start_after:
                 continue
-            if since:
-                info = json.loads(raw)["info"]
-                if info["dates"][0] < since:
-                    continue
-                if _scope(info)[0] is None:
-                    continue
-            if limit and attempted >= limit:
+            if since or eligible_only:
+                try:
+                    info = json.loads(raw)["info"]
+                    if since and info["dates"][0] < since:
+                        continue
+                    if _scope(info)[0] is None:
+                        continue
+                except (ValueError, KeyError, TypeError, IndexError, AttributeError):
+                    pass  # Let the per-match savepoint quarantine malformed input.
+            if (limit and attempted >= limit) or (
+                max_seconds is not None and attempted and time.monotonic() - started >= max_seconds
+            ):
+                finalize()
                 return {**counts, "next_after": last_id}
             attempted += 1
             last_id = external_id
+            if track_reviews and not review_due(db, external_id, raw):
+                counts["review_deferred"] += 1
+                continue
+            before = None
+            if refresh_analytics:
+                before = db.execute(
+                    "SELECT id, format, venue_id, season_id FROM matches WHERE external_id = ?",
+                    (external_id,),
+                ).fetchone()
             db.execute("SAVEPOINT scorecard")
             try:
                 status = import_match(db, external_id, raw)
-            except (ValueError, KeyError, TypeError, IndexError, sqlite3.IntegrityError, PostgresIntegrityError) as exc:
+            except (
+                ValueError, KeyError, TypeError, IndexError, AttributeError, OverflowError,
+                sqlite3.IntegrityError, sqlite3.DataError, PostgresIntegrityError, PostgresDataError,
+            ) as exc:
                 db.execute("ROLLBACK TO scorecard")
                 status = "review"
+                if track_reviews:
+                    record_review(db, external_id, raw, exc)
                 print(f"{external_id}: {exc}", file=sys.stderr)
+            else:
+                if track_reviews:
+                    resolve_review(db, external_id)
             db.execute("RELEASE scorecard")
+            if refresh_analytics and status in {"added", "corrected", "unchanged", "older_revision"}:
+                current = db.execute(
+                    "SELECT m.id, src.analytics_version FROM matches m JOIN scorecard_imports src "
+                    "ON src.external_id = m.external_id WHERE m.external_id = ?", (external_id,),
+                ).fetchone()
+                from data_pipeline.ingestion.scorecard_analytics import ANALYTICS_VERSION
+                if current and (status in {"added", "corrected"} or current[1] < ANALYTICS_VERSION):
+                    changed_matches.add(current[0])
+                    if before:
+                        previous_scopes.add(tuple(before[1:]))
+                    if status in {"unchanged", "older_revision"}:
+                        status = "analytics_refreshed"
             counts[status] += 1
-    if not counts and since is None:
+    if not found_files:
         raise ValueError("no numbered Cricsheet match files found")
+    finalize()
     return counts
 
 
@@ -430,8 +496,11 @@ def run(database, sources, *, apply=False):
         db.execute(
             "CREATE TABLE IF NOT EXISTS scorecard_imports ("
             "external_id TEXT PRIMARY KEY REFERENCES matches(external_id), "
-            "revision INTEGER NOT NULL, fingerprint TEXT NOT NULL)"
+            "revision INTEGER NOT NULL, fingerprint TEXT NOT NULL, "
+            "analytics_version INTEGER NOT NULL DEFAULT 0)"
         )
+        if 'analytics_version' not in {row[1] for row in db.execute('PRAGMA table_info(scorecard_imports)')}:
+            db.execute('ALTER TABLE scorecard_imports ADD COLUMN analytics_version INTEGER NOT NULL DEFAULT 0')
         db.execute(
             "CREATE TABLE IF NOT EXISTS scorecard_player_ids ("
             "source_id TEXT PRIMARY KEY, player_id TEXT NOT NULL UNIQUE REFERENCES players(id))"
@@ -447,7 +516,7 @@ def run(database, sources, *, apply=False):
             "ON scorecard_lineups(player_id, match_id)"
         )
         initialize_career_totals(db)
-        counts = import_sources(db, sources)
+        counts = import_sources(db, sources, refresh_analytics=True)
         if apply:
             db.commit()
     finally:

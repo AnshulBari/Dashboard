@@ -8,6 +8,8 @@
  * CRICKETDATA_API_KEY is never exposed to the frontend.
  */
 
+import { withCatalogVersion } from './catalogCache'
+
 const API_BASE = import.meta.env.VITE_API_URL || '/api'
 
 export class ApiError extends Error {
@@ -23,7 +25,10 @@ export class ApiError extends Error {
 }
 
 export async function fetchJson<T>(endpoint: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${endpoint}`, {
+  const versionedEndpoint = !init?.method || init.method.toUpperCase() === 'GET'
+    ? withCatalogVersion(endpoint)
+    : endpoint
+  const response = await fetch(`${API_BASE}${versionedEndpoint}`, {
     ...init,
     headers: {
       'Content-Type': 'application/json',
@@ -123,7 +128,34 @@ export const queryKeys = {
   analytics: {
     dataCompleteness: ['analytics', 'dataCompleteness'] as const,
   },
+  catalog: {
+    status: ['catalog', 'status'] as const,
+  },
 } as const
+
+export interface CatalogStatus {
+  source: string
+  latest_match_date: string | null
+  last_success_at: string | null
+  last_attempt_at: string | null
+  last_status: string | null
+  catalog_revision: string | null
+  pending_review: number
+  batch_pending?: boolean
+  next_retry_at?: string | null
+  coverage: {
+    scope: string
+    formats: string[]
+    career_totals?: string
+    advanced_analytics?: string
+  }
+  update_schedule: string
+  source_delay_notice: string
+}
+
+export const catalogApi = {
+  getStatus: (signal?: AbortSignal) => fetchJson<CatalogStatus>('/catalog/status', { cache: 'no-store', signal }),
+}
 
 // ============================================================
 // API Functions (for use with React Query)

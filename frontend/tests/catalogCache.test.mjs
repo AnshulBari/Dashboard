@@ -1,0 +1,105 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { QueryClient, QueryObserver } from '@tanstack/react-query'
+import { getCatalogRevision, isHistoricalQuery, refreshHistoricalCatalog, setCatalogRevision, withCatalogVersion } from '../src/lib/catalogCache.ts'
+
+test('new catalog revisions preserve historical filters and give each import a new cache URL', () => {
+  const first = new URL(withCatalogVersion('/matches/?format=ODI&recent_only=true&limit=6', '2026-12-16T08:00:00Z'), 'https://crease.test')
+  const next = new URL(withCatalogVersion('/matches/?format=ODI&recent_only=true&limit=6', '2026-12-16T08:15:00Z'), 'https://crease.test')
+  assert.equal(first.searchParams.get('format'), 'ODI')
+  assert.equal(first.searchParams.get('recent_only'), 'true')
+  assert.equal(first.searchParams.get('limit'), '6')
+  assert.equal(next.searchParams.get('catalog_version'), '2026-12-16T08:15:00Z')
+  assert.notEqual(first.href, next.href)
+})
+
+test('live scores, ICC rankings, and status checks keep their independent cache behavior', () => {
+  for (const endpoint of ['/catalog/status', '/live/', '/live/123', '/rankings/icc?format=ODI', '/api/rankings/icc/']) {
+    assert.equal(withCatalogVersion(endpoint, 'new-revision'), endpoint)
+  }
+  assert.equal(isHistoricalQuery(['live', 'matches']), false)
+  assert.equal(isHistoricalQuery(['catalog', 'status']), false)
+  assert.equal(isHistoricalQuery(['rankings', 'icc', 'ODI', 'batting']), false)
+})
+
+test('historical detail, list, and platform ranking queries are invalidated together', () => {
+  for (const key of [
+    ['players', 'detail', 'kohli', 'Test'],
+    ['teams', 'analytics', 'india', 'ODI'],
+    ['venues', 'list', { recent_only: true }],
+    ['competitions', 'dashboard', 'cwc', '2023'],
+    ['matches', 'scorecard', '123'],
+    ['analytics', 'dataCompleteness'],
+    ['rankings', 'platform', 'T20I', 'batting'],
+  ]) assert.equal(isHistoricalQuery(key), true)
+  assert.equal(isHistoricalQuery([]), false)
+  assert.equal(isHistoricalQuery(['unrelated', 'feature']), false)
+})
+
+test('an existing version is replaced rather than duplicated', () => {
+  const result = new URL(withCatalogVersion('/players/p1?format=Test&catalog_version=old', 'new'), 'https://crease.test')
+  assert.deepEqual(result.searchParams.getAll('catalog_version'), ['new'])
+  assert.equal(result.searchParams.get('format'), 'Test')
+})
+
+test('an unknown revision leaves the request untouched', () => {
+  assert.equal(withCatalogVersion('/venues/?recent_only=true', null), '/venues/?recent_only=true')
+})
+
+test('revision updates work even when browser storage is unavailable', () => {
+  const existingStorage = Object.getOwnPropertyDescriptor(globalThis, 'sessionStorage')
+  Object.defineProperty(globalThis, 'sessionStorage', {
+    configurable: true,
+    get() { throw new Error('Storage disabled') },
+  })
+  try {
+    setCatalogRevision('latest-published-import')
+    assert.equal(getCatalogRevision(), 'latest-published-import')
+    assert.equal(new URL(withCatalogVersion('/teams/?format=ODI'), 'https://crease.test').searchParams.get('catalog_version'), 'latest-published-import')
+  } finally {
+    if (existingStorage) Object.defineProperty(globalThis, 'sessionStorage', existingStorage)
+    else delete globalThis.sessionStorage
+  }
+})
+
+test('an initial old-cache response cannot overwrite a newer imported revision', async () => {
+  setCatalogRevision('old-catalog')
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  const requests = []
+  const preservedCounts = { live: 0, icc: 0, status: 0 }
+  const subscriptions = []
+  const historical = new QueryObserver(queryClient, {
+    queryKey: ['players', 'list'],
+    queryFn: () => new Promise(resolve => requests.push({ version: getCatalogRevision(), resolve })),
+  })
+  subscriptions.push(historical.subscribe(() => {}))
+  for (const [name, queryKey] of [
+    ['live', ['live', 'matches']],
+    ['icc', ['rankings', 'icc', 'ODI', 'batting']],
+    ['status', ['catalog', 'status']],
+  ]) {
+    const observer = new QueryObserver(queryClient, {
+      queryKey,
+      queryFn: async () => { preservedCounts[name] += 1; return { name } },
+    })
+    subscriptions.push(observer.subscribe(() => {}))
+  }
+  try {
+    assert.equal(requests.length, 1)
+    const refresh = refreshHistoricalCatalog(queryClient, 'new-catalog')
+    for (let attempt = 0; attempt < 20 && requests.length < 2; attempt += 1) {
+      await new Promise(resolve => setImmediate(resolve))
+    }
+    assert.equal(requests.length, 2)
+    assert.deepEqual(requests.map(request => request.version), ['old-catalog', 'new-catalog'])
+    requests[1].resolve({ revision: 'new-catalog' })
+    await refresh
+    requests[0].resolve({ revision: 'old-catalog' })
+    await new Promise(resolve => setImmediate(resolve))
+    assert.deepEqual(queryClient.getQueryData(['players', 'list']), { revision: 'new-catalog' })
+    assert.deepEqual(preservedCounts, { live: 1, icc: 1, status: 1 })
+  } finally {
+    subscriptions.forEach(unsubscribe => unsubscribe())
+    queryClient.clear()
+  }
+})

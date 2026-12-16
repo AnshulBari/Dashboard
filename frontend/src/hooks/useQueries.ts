@@ -1,9 +1,39 @@
-import { useQuery } from '@tanstack/react-query'
+import { useEffect, useRef } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { 
   playerApi, teamApi, matchApi, venueApi, 
-  competitionApi, matchupApi, rankingApi, liveApi,
+  competitionApi, matchupApi, rankingApi, liveApi, catalogApi,
   queryKeys 
 } from '@/lib/api'
+import { refreshHistoricalCatalog } from '@/lib/catalogCache'
+
+export function useCatalogStatus() {
+  return useQuery({
+    queryKey: queryKeys.catalog.status,
+    queryFn: ({ signal }) => catalogApi.getStatus(signal),
+    staleTime: 5 * 60 * 1000,
+    refetchInterval: 5 * 60 * 1000,
+    refetchIntervalInBackground: false,
+    refetchOnWindowFocus: true,
+    retry: 1,
+  })
+}
+
+/** Mounted in the layout so direct profile visits also observe new source data. */
+export function useCatalogUpdates() {
+  const status = useCatalogStatus()
+  const queryClient = useQueryClient()
+  const observedRevision = useRef<string | null>(null)
+  const revision = status.data?.catalog_revision
+
+  useEffect(() => {
+    if (!revision || revision === observedRevision.current) return
+    observedRevision.current = revision
+    // Inactive queries are marked stale too, and refetch when opened. Do this
+    // once per revision, including the first status response, not every poll.
+    void refreshHistoricalCatalog(queryClient, revision)
+  }, [revision, queryClient])
+}
 
 // ============================================================
 // Player Hooks
