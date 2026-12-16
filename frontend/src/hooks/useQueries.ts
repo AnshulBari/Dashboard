@@ -321,10 +321,11 @@ export function useIccRankings(format: string, category: string) {
 // Live Hooks
 // ============================================================
 
-export function useLiveMatches() {
+export function useLiveMatches(enabled = true) {
   return useQuery({
     queryKey: queryKeys.live.matches,
     queryFn: () => liveApi.getMatches(),
+    enabled,
     refetchInterval: 30 * 1000, // 30 seconds - matches the backend cache
     refetchIntervalInBackground: false,
     staleTime: 15 * 1000, // 15 seconds

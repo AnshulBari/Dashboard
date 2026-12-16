@@ -1,10 +1,11 @@
-import { Radio, WifiOff } from 'lucide-react'
+import { Radio } from 'lucide-react'
 import { useLiveMatches } from '@/hooks/useQueries'
 import { SkeletonMatch } from '@/components/ui/Skeleton'
 import EmptyState from '@/components/ui/EmptyState'
-import ErrorCard from '@/components/ui/ErrorCard'
 import FormatBadge from '@/components/ui/FormatBadge'
 import CountryFlag from '@/components/ui/CountryFlag'
+import CricketPulseWidget from '@/components/CricketPulseWidget'
+import { USE_CRICKET_PULSE } from '@/lib/liveScores'
 import type { LiveMatch } from '@/lib/api'
 
 const FULL_MEMBER_TEAMS = new Set([
@@ -13,7 +14,7 @@ const FULL_MEMBER_TEAMS = new Set([
 ])
 
 function fullMemberName(team: string | null) {
-  return (team || '').trim().toLowerCase().replace(/\s+(men|women|xi|a)$/i, '')
+  return (team || '').trim().toLowerCase().replace(/\s+men$/i, '')
 }
 
 function isFullMemberMatch(match: LiveMatch) {
@@ -70,7 +71,7 @@ function LiveMatchCard({ match }: { match: LiveMatch }) {
 }
 
 export default function Live() {
-  const live = useLiveMatches()
+  const live = useLiveMatches(!USE_CRICKET_PULSE)
   const providerMatches = (live.data?.data || []).filter(isFullMemberMatch)
   const liveMatches = providerMatches.filter((match) => match.status?.toLowerCase() === 'live')
   const upcomingMatches = providerMatches
@@ -78,6 +79,7 @@ export default function Live() {
     .sort((a, b) => (a.start_time || '').localeCompare(b.start_time || ''))
   const displayedMatches = liveMatches.length ? liveMatches : upcomingMatches
   const liveAvailable = live.data?.provider_available ?? false
+  const showWidget = USE_CRICKET_PULSE || live.isError || live.data?.stale || (!live.isLoading && !liveAvailable)
 
   return (
     <div className="space-y-6">
@@ -87,33 +89,28 @@ export default function Live() {
           Live Center
         </h1>
         <p className="page-subtitle">
-          Live Full Member scores, followed by the next scheduled international fixtures
+          {showWidget
+            ? 'Follow men’s national team scores and fixtures. Choose from the 12 Test-playing nations.'
+            : 'Live Full Member scores, followed by the next scheduled international fixtures'}
         </p>
       </div>
 
       {/* Status banner */}
-      <div className={`card-solid p-4 flex items-center gap-3 ${liveAvailable ? 'border-emerald-500/20' : 'border-amber-500/20'}`}>
-        {liveAvailable ? (
-          <>
+      {!showWidget && !live.isLoading && (
+        <div className="card-solid p-4 flex items-center gap-3 border-emerald-500/20">
             <span className={liveMatches.length ? 'live-badge' : 'badge'}>{liveMatches.length > 0 && <span className="live-dot" />}{liveMatches.length ? 'Live' : 'Upcoming'}</span>
             <span className="text-sm text-gray-300">
               {live.data?.stale ? 'Showing the last available scores' : 'Scores update automatically'}
               {live.data?.fetched_at && ` · Updated ${new Date(live.data.fetched_at).toLocaleTimeString()}`}
             </span>
-          </>
-        ) : (
-          <>
-            <WifiOff className="h-4 w-4 text-amber-400" />
-            <span className="text-sm text-gray-400">
-              Live and upcoming schedule provider is offline
-            </span>
-          </>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Live matches */}
-      {live.isError ? (
-        <ErrorCard message="The live provider could not be reached" onRetry={() => live.refetch()} />
+      {showWidget ? (
+        <section className="card-solid p-4 sm:p-5" aria-label="Live cricket scores and fixtures">
+          <CricketPulseWidget />
+        </section>
       ) : live.isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {Array.from({ length: 3 }).map((_, i) => <SkeletonMatch key={i} />)}
@@ -125,17 +122,17 @@ export default function Live() {
       ) : (
         <EmptyState
           icon={<Radio className="h-10 w-10 text-gray-600" />}
-          title={liveAvailable ? 'No live or upcoming matches' : 'Schedule feed unavailable'}
-          message={liveAvailable ? 'No Full Member fixtures are currently listed.' : 'Connect CricketData.org to load live scores and upcoming fixtures.'}
+          title="No live or upcoming matches"
+          message="No Full Member fixtures are currently listed."
         />
       )}
 
       {/* Data source footer */}
-      <div className="text-center py-4">
+      {!showWidget && <div className="text-center py-4">
         <p className="text-[10px] text-gray-600">
           Live scores and fixture schedule: CricketData.org
         </p>
-      </div>
+      </div>}
     </div>
   )
 }

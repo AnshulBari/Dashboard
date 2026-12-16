@@ -74,6 +74,10 @@ make a repeated batch safe. Investigate any `review` counts before continuing.
 
 ## Shared live feed
 
+The website defaults to a free embedded Cricket Pulse Live feed, documented in
+[live scores](live-scores.md). The shared backend API below is an optional native
+provider, enabled with `VITE_LIVE_SCORE_SOURCE=cricketdata` on the frontend.
+
 The current-matches route shares its last successful response in
 `crease_ingest.live_snapshot`. Apply
 `database/migrations/20261215_shared_live_snapshot.sql` before deploying.

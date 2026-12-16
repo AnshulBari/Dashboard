@@ -195,6 +195,16 @@ body {
     align-items: stretch;
   }
 
+  /* Leave the embedded feed its supported 300px width after card padding. */
+  .crease-theme .dashboard-grid-live-widget {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(326px, 1fr);
+  }
+  .crease-theme .dashboard-grid-live-widget > .dashboard-left,
+  .crease-theme .dashboard-grid-live-widget > .dashboard-center,
+  .crease-theme .dashboard-grid-live-widget > .dashboard-right {
+    grid-column: auto;
+  }
+
   .crease-theme .dashboard-left,
   .crease-theme .dashboard-center,
   .crease-theme .dashboard-right {
@@ -636,6 +646,29 @@ body {
 .crease-theme .tournament-venue:hover { background: rgba(255,255,255,.55); }
 .crease-theme .tournament-venue strong { color: #344038; }
 .crease-theme .tournament-venue small { color: #7d857f; }
+
+/* Official third-party score feed; its content stays isolated inside the frame. */
+.cricket-pulse-widget { width: 100%; min-width: 0; max-width: 600px; margin-inline: auto; }
+.cricket-pulse-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cricket-pulse-toolbar label { font-size: 11px; color: var(--crease-muted); }
+.cricket-pulse-toolbar select {
+  flex: 1;
+  min-width: 100px;
+  max-width: 220px;
+  padding: 7px 10px;
+  border: 1px solid var(--crease-line-strong);
+  background: var(--crease-paper-strong);
+  color: var(--crease-ink);
+  font: inherit;
+  font-size: 12px;
+}
+.cricket-pulse-refresh { padding: 8px; color: var(--crease-green-dark); }
+.cricket-pulse-refresh:focus-visible,
+.cricket-pulse-toolbar select:focus-visible { outline: 2px solid var(--crease-blue); outline-offset: 2px; }
+.cricket-pulse-caption { margin-block: 8px; color: var(--crease-muted); font-size: 10px; line-height: 1.6; }
+.cricket-pulse-frame { display: block; width: 100%; border: 0; background: #fff; }
+.cricket-pulse-credit { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 10px; color: var(--crease-muted); font-size: 10px; }
+.cricket-pulse-credit a { color: var(--crease-green-dark); text-decoration: underline; text-underline-offset: 2px; }
 
 /* Mobile keeps a conventional top bar while retaining the new material system. */
 @media (max-width: 1023px) {

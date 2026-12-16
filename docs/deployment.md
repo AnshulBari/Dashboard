@@ -34,7 +34,11 @@ CORS_ORIGINS=http://localhost:5173    # Comma-separated allowed origins
 
 ```bash
 VITE_API_URL=/api                     # API base URL (proxied in dev)
+VITE_LIVE_SCORE_SOURCE=cricketpulse  # Default free embedded scores (no key needed)
 ```
+
+See [live scores](live-scores.md) for coverage, the 65-second browser refresh,
+and the optional native CricketData.org provider.
 
 ## Local Development
 

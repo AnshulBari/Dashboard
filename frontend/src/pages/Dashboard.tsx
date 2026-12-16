@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import {
   ArrowUpRight, ChevronRight,
-  Radio, WifiOff,
 } from 'lucide-react'
 import {
   useLiveMatches, useMatchList, usePlayerList, useTeamList, useVenueList,
@@ -13,6 +12,8 @@ import ErrorCard from '@/components/ui/ErrorCard'
 import FormatBadge from '@/components/ui/FormatBadge'
 import CountryFlag from '@/components/ui/CountryFlag'
 import PlayerPortrait from '@/components/ui/PlayerPortrait'
+import CricketPulseWidget from '@/components/CricketPulseWidget'
+import { USE_CRICKET_PULSE } from '@/lib/liveScores'
 import type { LiveMatch, MatchRow, PlayerRow, VenueRow } from '@/lib/api'
 
 interface DashboardContext { format: string }
@@ -30,7 +31,7 @@ const FULL_MEMBER_TEAMS = new Set([
 ])
 
 function fullMemberName(team: string | null) {
-  return (team || '').trim().toLowerCase().replace(/\s+(men|women|xi|a)$/i, '')
+  return (team || '').trim().toLowerCase().replace(/\s+men$/i, '')
 }
 
 function isFullMemberMatch(match: LiveMatch) {
@@ -183,7 +184,7 @@ export default function Dashboard() {
     recent_only: true, completed_only: true,
   })
   const venues = useVenueList({ format: formatParam, limit: 8, full_members_only: fullMembersOnly, recent_only: true })
-  const live = useLiveMatches()
+  const live = useLiveMatches(!USE_CRICKET_PULSE)
 
   const playerList = players.data?.players || []
   const filteredPlayers = playerList.filter((player) => {
@@ -201,6 +202,7 @@ export default function Dashboard() {
     .sort((a, b) => (a.start_time || '').localeCompare(b.start_time || ''))
   const liveCenterMatches = liveMatches.length ? liveMatches : upcomingMatches
   const liveAvailable = live.data?.provider_available ?? false
+  const showWidget = USE_CRICKET_PULSE || live.isError || live.data?.stale || (!live.isLoading && !liveAvailable)
   const featuredPlayer = filteredPlayers[0] || playerList[0]
   return (
     <div className="dashboard-stage">
@@ -215,7 +217,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="dashboard-grid">
+      <div className={`dashboard-grid${showWidget ? ' dashboard-grid-live-widget' : ''}`}>
         <aside className="dashboard-left space-y-4">
           <section className="card-solid overflow-hidden">
             <div className="panel-header block">
@@ -352,7 +354,7 @@ export default function Dashboard() {
           <section className="card-solid overflow-hidden">
             <div className="panel-header">
               <div>
-                <p className="panel-kicker">{liveMatches.length ? 'In play now' : 'Next on the calendar'}</p>
+                <p className="panel-kicker">{showWidget ? 'Scores & fixtures' : liveMatches.length ? 'In play now' : 'Next on the calendar'}</p>
                 <h2 className="mt-1 flex items-center gap-2 font-display text-sm font-semibold text-white">
                   Live center {liveMatches.length > 0 && <span className="live-dot" />}
                 </h2>
@@ -360,13 +362,12 @@ export default function Dashboard() {
               <Link to="/live" className="section-link">Open</Link>
             </div>
             <div className="space-y-2 p-3">
-              {live.isLoading ? <><SkeletonMatch /><SkeletonMatch /></> : liveCenterMatches.length ? (
+              {showWidget ? <CricketPulseWidget compact /> : live.isLoading ? <><SkeletonMatch /><SkeletonMatch /></> : liveCenterMatches.length ? (
                 liveCenterMatches.map((match) => <LiveTile key={match.match_id} match={match} />)
               ) : (
                 <div className="offline-tile">
-                  <span className="offline-icon">{liveAvailable ? <Radio /> : <WifiOff />}</span>
-                  <h3>{liveAvailable ? 'No upcoming fixtures' : 'Schedule feed unavailable'}</h3>
-                  <p>{liveAvailable ? 'There are no Full Member matches currently listed.' : 'Connect CricketData.org to load live and upcoming matches.'}</p>
+                  <h3>No upcoming fixtures</h3>
+                  <p>There are no Full Member matches currently listed.</p>
                   <Link to="/live">View live center <ChevronRight /></Link>
                 </div>
               )}

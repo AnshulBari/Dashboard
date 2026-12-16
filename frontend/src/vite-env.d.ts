@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly VITE_API_URL: string
+  readonly VITE_LIVE_SCORE_SOURCE?: 'cricketpulse' | 'cricketdata'
 }
 
 interface ImportMeta {

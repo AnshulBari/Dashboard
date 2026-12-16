@@ -6,6 +6,8 @@ import ErrorCard from '@/components/ui/ErrorCard'
 import EmptyState from '@/components/ui/EmptyState'
 import FormatBadge from '@/components/ui/FormatBadge'
 import CountryFlag from '@/components/ui/CountryFlag'
+import CricketPulseWidget from '@/components/CricketPulseWidget'
+import { USE_CRICKET_PULSE } from '@/lib/liveScores'
 import type { LiveMatch, MatchRow } from '@/lib/api'
 
 interface PageContext { format: string }
@@ -16,7 +18,7 @@ const FULL_MEMBER_TEAMS = new Set([
 ])
 
 function fullMemberName(team: string | null) {
-  return (team || '').trim().toLowerCase().replace(/\s+(men|women|xi|a)$/i, '')
+  return (team || '').trim().toLowerCase().replace(/\s+men$/i, '')
 }
 
 function isFullMemberMatch(match: LiveMatch) {
@@ -114,7 +116,9 @@ export default function Matches() {
     recent_only: true,
     completed_only: true,
   })
-  const live = useLiveMatches()
+  const live = useLiveMatches(!USE_CRICKET_PULSE)
+  const showWidget = USE_CRICKET_PULSE || live.isError || live.data?.stale
+    || (!live.isLoading && !live.data?.provider_available)
   const liveMatches = (live.data?.data || [])
     .filter(isFullMemberMatch)
     .filter((match) => matchesFormat(match, format))
@@ -137,17 +141,19 @@ export default function Matches() {
         </p>
       </div>
 
-      {(live.isLoading || liveMatches.length > 0) && (
+      {(showWidget || live.isLoading || liveMatches.length > 0) && (
         <section className="space-y-3">
           <div className="section-header">
             <div>
-              <p className="panel-kicker">In play now</p>
+              <p className="panel-kicker">{showWidget ? 'Follow your team' : 'In play now'}</p>
               <h2 className="mt-1 section-title flex items-center gap-2">
-                Live Full Member matches {liveMatches.length > 0 && <span className="live-dot" />}
+                {showWidget ? 'Live scores and fixtures' : 'Live Full Member matches'} {liveMatches.length > 0 && <span className="live-dot" />}
               </h2>
             </div>
           </div>
-          {live.isLoading ? (
+          {showWidget ? (
+            <div className="card-solid p-4 sm:p-5"><CricketPulseWidget compact /></div>
+          ) : live.isLoading ? (
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {Array.from({ length: 3 }).map((_, index) => <SkeletonMatch key={index} />)}
             </div>
