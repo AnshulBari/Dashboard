@@ -85,7 +85,7 @@ export default function Rankings() {
       </div>
 
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex border border-black/10 bg-white/60 p-1">
+        <div className="ranking-controls flex p-1">
           {FORMATS.map(format => (
             <button
               key={format}
@@ -93,8 +93,8 @@ export default function Rankings() {
               onClick={() => setRankFormat(format)}
               className={`min-w-[76px] px-4 py-2 text-xs font-bold uppercase tracking-[.12em] transition-colors ${
                 rankFormat === format
-                  ? 'bg-[#315fd5] text-white'
-                  : 'text-gray-500 hover:bg-white/70 hover:text-gray-900'
+                  ? 'ranking-control-active'
+                  : 'ranking-control'
               }`}
             >
               {format}
@@ -102,7 +102,7 @@ export default function Rankings() {
           ))}
         </div>
 
-        <div className="flex flex-wrap border border-black/10 bg-white/60 p-1">
+        <div className="ranking-controls flex flex-wrap p-1">
           {CATEGORIES.map(item => (
             <button
               key={item.value}
@@ -110,8 +110,8 @@ export default function Rankings() {
               onClick={() => setCategory(item.value)}
               className={`px-4 py-2 text-xs font-semibold transition-colors ${
                 category === item.value
-                  ? 'bg-white text-gray-900 shadow-sm'
-                  : 'text-gray-500 hover:text-gray-900'
+                  ? 'ranking-control-active'
+                  : 'ranking-control'
               }`}
             >
               {item.label}
@@ -131,7 +131,7 @@ export default function Rankings() {
         </div>
       ) : (
         <div className="card overflow-hidden">
-          <div className="flex items-center justify-between border-b border-black/10 px-5 py-4">
+          <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[.18em] text-brand-500">{rankFormat} · {sourceLabel}</p>
               <h2 className="mt-1 text-lg font-semibold text-gray-100">
@@ -209,7 +209,7 @@ export default function Rankings() {
             <button
               type="button"
               onClick={() => setVisibleCount(count => count + 25)}
-              className="w-full border-t border-black/10 bg-white/30 px-4 py-3 text-xs font-bold uppercase tracking-[.12em] text-brand-500 hover:bg-white/60"
+              className="ranking-more w-full border-t border-white/10 px-4 py-3 text-xs font-bold uppercase tracking-[.12em] text-brand-500"
             >
               Show next {Math.min(25, rankings.length - visibleCount)}
             </button>
@@ -217,7 +217,7 @@ export default function Rankings() {
         </div>
       )}
 
-      <div className="mt-4 border-l-2 border-brand-500 bg-white/55 px-4 py-3 text-xs text-gray-500">
+      <div className="ranking-note mt-4 border-l-2 border-brand-500 px-4 py-3 text-xs text-gray-500">
         Ratings, rank movement and career-best values come directly from the ICC&apos;s published men&apos;s rankings.
         Team tables retain the ICC&apos;s own match and points totals. The ranking date is shown above so a cached result is never mistaken for a newer table.
       </div>

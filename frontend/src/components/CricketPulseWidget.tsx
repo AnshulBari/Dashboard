@@ -14,7 +14,7 @@ export default function CricketPulseWidget({ compact = false }: CricketPulseWidg
   const refreshRef = useRef<() => void>(() => {})
   // Use the provider's maximum supported list size on every surface; the old
   // compact limit could omit ongoing matches. The provider controls selection.
-  const source = `${CRICKET_PULSE_ORIGIN}/embed/live?theme=light&limit=10`
+  const source = `${CRICKET_PULSE_ORIGIN}/embed/live?theme=dark&limit=10`
 
   useEffect(() => {
     const frame = frameRef.current
