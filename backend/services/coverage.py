@@ -6,7 +6,7 @@ from pathlib import Path
 
 from sqlalchemy import text
 from data_pipeline.pipeline.competition_names import canonical_competition_name
-from backend.data.coverage_snapshot import INVENTORY, CWC_REFERENCE
+from backend.coverage_snapshot import INVENTORY, CWC_REFERENCE
 
 
 @lru_cache(maxsize=1)
