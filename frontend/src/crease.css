@@ -12,8 +12,8 @@
   --crease-panel: rgba(24, 31, 28, .78);
   --crease-panel-solid: rgba(24, 31, 28, .88);
   --crease-ink: #f1f5f2;
-  --crease-muted: #b2beb6;
-  --crease-faint: #93a198;
+  --crease-muted: #d2ddd6;
+  --crease-faint: #b5c4bb;
   --crease-line: rgba(228, 244, 234, .12);
   --crease-line-strong: rgba(228, 244, 234, .22);
   --crease-green: #52bd8b;
@@ -355,7 +355,10 @@ body {
 .crease-theme .dashboard-heading h1,
 .crease-theme .page-title { color: var(--crease-ink); letter-spacing: -.05em; }
 .crease-theme .dashboard-heading p,
-.crease-theme .page-subtitle { color: var(--crease-muted); }
+.crease-theme .page-subtitle {
+  color: #edf3ef;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .95), 0 0 12px rgba(0, 0, 0, .65);
+}
 .crease-theme .eyebrow,
 .crease-theme .panel-kicker { color: var(--crease-green-dark); }
 .crease-theme .dashboard-meta span,
@@ -694,7 +697,14 @@ body {
 .cricket-pulse-refresh:focus-visible,
 .cricket-pulse-toolbar a:focus-visible { outline: 2px solid var(--crease-blue); outline-offset: 2px; }
 .cricket-pulse-caption { margin-block: 8px; color: var(--crease-muted); font-size: 10px; line-height: 1.6; }
-.cricket-pulse-frame { display: block; width: 100%; border: 0; background: #26312b; }
+.cricket-pulse-frame {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--crease-line);
+  border-radius: 12px !important;
+  background: var(--crease-paper-strong);
+  color-scheme: dark;
+}
 
 /* Rankings use the same controls as the rest of the workspace. */
 .crease-theme .ranking-controls {
