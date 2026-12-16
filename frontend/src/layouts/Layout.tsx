@@ -81,7 +81,9 @@ export default function Layout() {
       <header className="app-header">
         <div className="topbar">
           <NavLink to="/" className="brand-lockup" aria-label="Crease home">
-            <span className="brand-mark"><span className="brand-seam" /></span>
+            <span className="brand-mark">
+              <img src="/crease-ball.webp" alt="" width="38" height="38" decoding="async" />
+            </span>
             <span className="brand-copy">
               <span className="brand-name">CREASE</span>
               <span className="brand-subtitle">Cricket, clearly</span>

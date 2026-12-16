@@ -275,14 +275,9 @@ body {
   height: 38px;
   border: 1px solid var(--crease-line);
   border-radius: 11px !important;
-  background: linear-gradient(145deg, #354339, #1d2822);
+  background: #fff;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
 }
-.crease-theme .brand-mark::before {
-  background: radial-gradient(circle at 34% 28%, #ff8e82, #e9584d 72%);
-  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.26);
-}
-.crease-theme .brand-seam { border-color: var(--crease-line); }
 .crease-theme .brand-name { color: var(--crease-ink); font-size: 14px; letter-spacing: -.04em; }
 .crease-theme .brand-subtitle { color: var(--crease-muted); }
 
