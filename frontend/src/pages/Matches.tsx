@@ -148,7 +148,7 @@ export default function Matches() {
         <section className="space-y-3">
           <div className="section-header">
             <div>
-              <p className="panel-kicker">{showWidget ? 'Follow your team' : 'In play now'}</p>
+              <p className="panel-kicker">{showWidget ? 'Scores & fixtures' : 'In play now'}</p>
               <h2 className="mt-1 section-title flex items-center gap-2">
                 {showWidget ? 'Live scores and fixtures' : 'Live Full Member matches'} {liveMatches.length > 0 && <span className="live-dot" />}
               </h2>

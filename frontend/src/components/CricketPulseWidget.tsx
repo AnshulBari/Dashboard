@@ -1,16 +1,6 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ExternalLink, RefreshCw } from 'lucide-react'
-import { CRICKET_PULSE_ORIGIN, CRICKET_PULSE_TEAMS, LIVE_REFRESH_MS } from '@/lib/liveScores'
-
-const TEAM_STORAGE_KEY = 'crease-live-team'
-
-function savedTeam() {
-  try {
-    const saved = localStorage.getItem(TEAM_STORAGE_KEY)
-    if (CRICKET_PULSE_TEAMS.some((team) => team.id === saved)) return saved!
-  } catch { /* The feed also works when browser storage is unavailable. */ }
-  return '10'
-}
+import { CRICKET_PULSE_ORIGIN, LIVE_REFRESH_MS } from '@/lib/liveScores'
 
 interface CricketPulseWidgetProps {
   compact?: boolean
@@ -19,12 +9,12 @@ interface CricketPulseWidgetProps {
 export default function CricketPulseWidget({ compact = false }: CricketPulseWidgetProps) {
   const frameRef = useRef<HTMLIFrameElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
-  const labelId = useId()
-  const [teamId, setTeamId] = useState(savedTeam)
   const [height, setHeight] = useState(360)
   const [status, setStatus] = useState<'loading' | 'ready' | 'slow'>('loading')
   const refreshRef = useRef<() => void>(() => {})
-  const source = `${CRICKET_PULSE_ORIGIN}/embed/live?team=${teamId}&theme=light&limit=${compact ? 2 : 5}`
+  // Use the provider's maximum supported list size on every surface; the old
+  // compact limit could omit ongoing matches. The provider controls selection.
+  const source = `${CRICKET_PULSE_ORIGIN}/embed/live?theme=light&limit=10`
 
   useEffect(() => {
     const frame = frameRef.current
@@ -107,38 +97,27 @@ export default function CricketPulseWidget({ compact = false }: CricketPulseWidg
   return (
     <div ref={containerRef} className="cricket-pulse-widget">
       <div className="cricket-pulse-toolbar">
-        <label htmlFor={labelId}>Follow a team</label>
-        <select id={labelId} value={teamId} onChange={(event) => {
-          setTeamId(event.target.value)
-          try { localStorage.setItem(TEAM_STORAGE_KEY, event.target.value) } catch { /* Optional preference. */ }
-        }}>
-          {CRICKET_PULSE_TEAMS.map((team) => <option key={team.id} value={team.id}>{team.name}</option>)}
-        </select>
+        <p className="cricket-pulse-caption">All-match feed · Refreshes every 65 seconds</p>
         <button type="button" className="cricket-pulse-refresh" onClick={() => refreshRef.current()} aria-label="Refresh live scores" title="Refresh live scores">
           <RefreshCw className="h-3.5 w-3.5" />
         </button>
+        <a href={source} target="_blank" rel="noopener noreferrer" aria-label="Open live score feed in a new tab" title="Open score feed"><ExternalLink className="h-3.5 w-3.5" /></a>
       </div>
-      <p className="cricket-pulse-caption">Men’s national team feed · All formats · Refreshes every 65 seconds while in view</p>
       {status === 'loading' && <p className="cricket-pulse-caption" role="status">Loading scores and fixtures…</p>}
       {status === 'slow' && (
         <p className="cricket-pulse-caption" role="status">
-          The score feed is taking longer to load. Try refresh or open the provider below.
+          The score feed is taking longer to load. Try refresh or open the score feed above.
         </p>
       )}
       <iframe
         ref={frameRef}
         src={source}
-        title="Cricket Pulse Live team scores and fixtures"
-        className="cricket-pulse-frame"
+        title="Cricket Pulse Live scores and fixtures"
+        className={`cricket-pulse-frame${compact ? ' cricket-pulse-frame-compact' : ''}`}
         style={{ height }}
         loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
       />
-      <p className="cricket-pulse-credit">
-        Live cricket scores by{' '}
-        <a href={`${CRICKET_PULSE_ORIGIN}/`} target="_blank" rel="noopener noreferrer">Cricket Pulse Live</a>
-        <a href={source} target="_blank" rel="noopener noreferrer" aria-label="Open live score feed in a new tab"><ExternalLink className="h-3 w-3" /></a>
-      </p>
     </div>
   )
 }

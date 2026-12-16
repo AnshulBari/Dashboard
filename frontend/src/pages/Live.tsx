@@ -90,7 +90,7 @@ export default function Live() {
         </h1>
         <p className="page-subtitle">
           {showWidget
-            ? 'Follow men’s national team scores and fixtures. Choose from the 12 Test-playing nations.'
+            ? 'Live scores and fixtures across the provider’s available competitions.'
             : 'Live Full Member scores, followed by the next scheduled international fixtures'}
         </p>
       </div>
