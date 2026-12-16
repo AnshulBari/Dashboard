@@ -6,11 +6,12 @@ from pathlib import Path
 
 from sqlalchemy import text
 from data_pipeline.pipeline.competition_names import canonical_competition_name
+from backend.data.coverage_snapshot import INVENTORY, CWC_REFERENCE
 
 
 @lru_cache(maxsize=1)
 def source_inventory():
-    return json.loads((Path(__file__).resolve().parents[1] / 'data/coverage_inventory.json').read_text(encoding='utf-8'))
+    return INVENTORY
 
 
 def coverage_report(db):
@@ -54,7 +55,7 @@ def coverage_report(db):
         if absent:
             missing.append({'source_id': mid, 'format': fmt, 'date': day, 'competition': competition, 'season': season,
                             'action': 'import' if row is None else 'review_scorecard'})
-    reference = json.loads((Path(__file__).resolve().parents[1] / 'data/cwc_coverage_reference.json').read_text())
+    reference = CWC_REFERENCE
     for season in reference['editions']:
         editions[('ICC Cricket World Cup', 'ODI', season)]  # Include completely absent editions.
     tournaments = []
