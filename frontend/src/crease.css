@@ -195,9 +195,9 @@ body {
     align-items: stretch;
   }
 
-  /* Leave the embedded feed its supported 300px width after card padding. */
+  /* Leave 300px for the embedded feed after card padding and rail scrollbar. */
   .crease-theme .dashboard-grid-live-widget {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(326px, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(346px, 1fr);
   }
   .crease-theme .dashboard-grid-live-widget > .dashboard-left,
   .crease-theme .dashboard-grid-live-widget > .dashboard-center,
@@ -221,9 +221,28 @@ body {
   }
 
   .crease-theme .dashboard-left > section:last-child,
-  .crease-theme .dashboard-center > section:last-child,
-  .crease-theme .dashboard-right > section:last-child {
+  .crease-theme .dashboard-center > section:last-child {
     flex: 1 1 auto;
+  }
+
+  /* Let the main content set the row height. The long external score feed
+     scrolls inside that height instead of stretching every dashboard lane. */
+  .crease-theme .dashboard-right {
+    position: relative;
+    height: auto;
+    min-height: 0;
+  }
+  .crease-theme .dashboard-right-scroll {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-gutter: stable;
+    padding-right: 4px;
+  }
+  .crease-theme .dashboard-right-scroll:focus-visible {
+    outline: 2px solid var(--crease-blue);
+    outline-offset: 2px;
   }
 }
 

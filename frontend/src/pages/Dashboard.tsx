@@ -354,6 +354,7 @@ export default function Dashboard() {
         </div>
 
         <aside className="dashboard-right space-y-4">
+          <div className="dashboard-right-scroll space-y-4" tabIndex={0} role="region" aria-label="Live scores and scoring conditions">
           <section className="card-solid overflow-hidden">
             <div className="panel-header">
               <div>
@@ -391,6 +392,7 @@ export default function Dashboard() {
               ))}
             </div>
           </section>
+          </div>
         </aside>
       </div>
     </div>
