@@ -753,14 +753,15 @@ body {
   .crease-theme .cricket-pulse-refresh,
   .crease-theme .cricket-pulse-toolbar a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 
-  /* Reading pages use a compact bottom dock; the landing page keeps its
-     existing search/header. Space below content protects the final table row. */
+  /* All phone pages share a bottom dock. The landing header retains search
+     and format filters; reading pages hide it to leave room for the content. */
+  .crease-theme .desktop-nav { display: none !important; }
   .crease-theme.mobile-detail-page .app-header { display: none; }
   .crease-theme.mobile-detail-page .app-main { min-height: 100vh; }
-  .crease-theme.mobile-detail-page .content-frame {
+  .crease-theme .content-frame {
     padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
-  .mobile-detail-page .mobile-page-navigation { display: block; }
+  .crease-theme .mobile-page-navigation { display: block; }
   .crease-theme .mobile-bottom-nav {
     position: fixed;
     inset: auto 0 0;

@@ -167,8 +167,7 @@ export default function Layout() {
         </div>
       </main>
 
-      {!isLanding && (
-        <div className="mobile-page-navigation">
+      <div className="mobile-page-navigation">
           {moreOpen && (
             <>
               <button className="mobile-more-backdrop" aria-label="Close more navigation" onClick={() => { setMoreOpen(false); moreButton.current?.focus() }} />
@@ -205,8 +204,7 @@ export default function Layout() {
               <MoreHorizontal /><span>More</span>
             </button>
           </nav>
-        </div>
-      )}
+      </div>
     </div>
   )
 }
