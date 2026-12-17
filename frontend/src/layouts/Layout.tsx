@@ -2,11 +2,10 @@ import { FormEvent, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   BarChart3, LayoutDashboard, MapPin,
-  Menu, Radio, Search, Shield, Swords, Trophy, Users, X,
+  Database, Radio, Search, Shield, Swords, Trophy, Users,
 } from 'lucide-react'
 import { competitionApi } from '@/lib/api'
 import { useCatalogUpdates } from '@/hooks/useQueries'
-import CatalogFreshness from '@/components/CatalogFreshness'
 
 const navItems = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
@@ -29,7 +28,6 @@ const FORMATS = [
 
 export default function Layout() {
   useCatalogUpdates()
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [searchPending, setSearchPending] = useState(false)
   const [searchParams, setSearchParams] = useSearchParams()
@@ -63,13 +61,11 @@ export default function Layout() {
         if (currentFormat !== 'International') params.set('format', currentFormat)
         navigate(`/players?${params.toString()}`)
       }
-      setMobileMenuOpen(false)
     } catch {
       const params = new URLSearchParams()
       params.set('search', term)
       if (currentFormat !== 'International') params.set('format', currentFormat)
       navigate(`/players?${params.toString()}`)
-      setMobileMenuOpen(false)
     } finally {
       setSearchPending(false)
     }
@@ -102,15 +98,6 @@ export default function Layout() {
             <kbd>Enter</kbd>
           </form>
 
-          <button
-            className="mobile-menu-button"
-            onClick={() => setMobileMenuOpen((open) => !open)}
-            aria-label="Toggle navigation"
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X /> : <Menu />}
-          </button>
-
           <nav className="desktop-nav" aria-label="Primary navigation">
             {navItems.map((item) => (
               <NavLink
@@ -127,10 +114,6 @@ export default function Layout() {
             ))}
           </nav>
 
-        </div>
-
-        <div className="catalog-sidebar">
-          <CatalogFreshness />
         </div>
 
         <div className="context-bar">
@@ -150,39 +133,11 @@ export default function Layout() {
               </button>
             ))}
           </div>
-          <div className="data-status">
-            <span className="status-wave"><i /><i /><i /></span>
-            8,232 matches indexed
-          </div>
+          <NavLink to="/coverage" className="coverage-link" aria-label="Data coverage and updates">
+            <Database className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Coverage & updates</span>
+          </NavLink>
         </div>
-
-        {mobileMenuOpen && (
-          <nav className="mobile-nav" aria-label="Mobile navigation">
-            <form className="mobile-search" onSubmit={submitSearch} role="search">
-              <Search />
-              <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Players or tournaments..."
-                aria-label="Search players or tournaments"
-                disabled={searchPending}
-              />
-            </form>
-            {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                onClick={() => setMobileMenuOpen(false)}
-                className={({ isActive }) => `mobile-nav-item ${isActive ? 'active' : ''}`}
-              >
-                <item.icon />
-                <span>{item.label}</span>
-                {item.live && <i className="signal-dot" />}
-              </NavLink>
-            ))}
-          </nav>
-        )}
       </header>
 
       <main className="app-main">

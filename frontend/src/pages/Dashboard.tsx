@@ -207,17 +207,7 @@ export default function Dashboard() {
   const featuredPlayer = filteredPlayers[0] || playerList[0]
   return (
     <div className="dashboard-stage">
-      <div className="dashboard-heading">
-        <div>
-          <h1>Cricket dashboard</h1>
-          <p>{format === 'International' ? 'T20I, ODI and Test intelligence' : `${format} intelligence`} from ball-by-ball history and live match signals.</p>
-        </div>
-        <div className="dashboard-meta">
-          <strong>4.17M</strong>
-          <small>deliveries analyzed</small>
-        </div>
-      </div>
-
+      <h1 className="sr-only">Crease cricket overview</h1>
 
       <div className={`dashboard-grid${showWidget ? ' dashboard-grid-live-widget' : ''}`}>
         <aside className="dashboard-left space-y-4">
@@ -394,7 +384,7 @@ export default function Dashboard() {
           </div>
         </aside>
       </div>
-      <CatalogFreshness className="catalog-mobile-footer mt-5" />
+      <CatalogFreshness className="catalog-footer" />
     </div>
   )
 }
