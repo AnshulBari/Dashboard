@@ -8,20 +8,19 @@ accurate while the API reports scorecard coverage separately.
 
 from __future__ import annotations
 
-import json
 from functools import lru_cache
-from pathlib import Path
 from typing import Any
 
+from backend.cwc_snapshot import REFERENCE
 
-REFERENCE_PATH = Path(__file__).resolve().parents[2] / "data" / "reference" / "cwc_official_stats.json"
 CWC_NAME = "ICC Cricket World Cup"
 
 
 @lru_cache(maxsize=1)
 def load_cwc_reference() -> dict[str, Any]:
-    with REFERENCE_PATH.open(encoding="utf-8") as handle:
-        return json.load(handle)
+    # Importing the small snapshot makes it an explicit runtime dependency;
+    # Vercel excludes the local source-data folder from the deployed function.
+    return REFERENCE
 
 
 def cwc_edition(competition_name: str | None, season_name: str | None) -> dict[str, Any] | None:
