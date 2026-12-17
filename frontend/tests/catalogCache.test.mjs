@@ -32,6 +32,7 @@ test('historical detail, list, and platform ranking queries are invalidated toge
     ['analytics', 'dataCompleteness'],
     ['catalog', 'coverage'],
     ['rankings', 'platform', 'T20I', 'batting'],
+    ['search', 'suggestions', 'Kohli', 'International'],
   ]) assert.equal(isHistoricalQuery(key), true)
   assert.equal(isHistoricalQuery([]), false)
   assert.equal(isHistoricalQuery(['unrelated', 'feature']), false)

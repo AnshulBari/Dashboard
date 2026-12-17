@@ -1,7 +1,7 @@
 const REVISION_STORAGE_KEY = 'crease-catalog-revision'
 const HISTORICAL_ROOTS = new Set([
   'players', 'teams', 'matches', 'venues', 'competitions', 'matchups',
-  'analytics', 'rankings', 'dashboard', 'news',
+  'analytics', 'rankings', 'dashboard', 'news', 'search',
 ])
 
 function storedRevision(): string | null {

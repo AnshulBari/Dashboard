@@ -1,10 +1,10 @@
-import { FormEvent, useEffect, useRef, useState } from 'react'
-import { NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { NavLink, Outlet, useLocation, useSearchParams } from 'react-router-dom'
 import {
   BarChart3, LayoutDashboard, MapPin,
-  Database, Home, MoreHorizontal, Radio, Search, Shield, Swords, Trophy, Users, X,
+  Database, Home, MoreHorizontal, Radio, Shield, Swords, Trophy, Users, X,
 } from 'lucide-react'
-import { competitionApi } from '@/lib/api'
+import GlobalSearch from '@/components/GlobalSearch'
 import { useCatalogUpdates } from '@/hooks/useQueries'
 
 const navItems = [
@@ -28,13 +28,10 @@ const FORMATS = [
 
 export default function Layout() {
   useCatalogUpdates()
-  const [query, setQuery] = useState('')
-  const [searchPending, setSearchPending] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
   const moreButton = useRef<HTMLButtonElement>(null)
   const closeMoreButton = useRef<HTMLButtonElement>(null)
   const [searchParams, setSearchParams] = useSearchParams()
-  const navigate = useNavigate()
   const location = useLocation()
   const isLanding = location.pathname === '/'
   const moreActive = ['/teams', '/matchups', '/venues', '/rankings', '/coverage', '/competitions']
@@ -67,30 +64,6 @@ export default function Layout() {
     setSearchParams(params)
   }
 
-  const submitSearch = async (event: FormEvent) => {
-    event.preventDefault()
-    const term = query.trim()
-    if (!term) return
-    setSearchPending(true)
-    try {
-      const resolved = await competitionApi.resolve(term)
-      if (resolved.match) {
-        navigate(`/competitions/${resolved.match.id}?season=${resolved.match.season_id}`)
-      } else {
-        const params = new URLSearchParams()
-        params.set('search', term)
-        if (currentFormat !== 'International') params.set('format', currentFormat)
-        navigate(`/players?${params.toString()}`)
-      }
-    } catch {
-      const params = new URLSearchParams()
-      params.set('search', term)
-      if (currentFormat !== 'International') params.set('format', currentFormat)
-      navigate(`/players?${params.toString()}`)
-    } finally {
-      setSearchPending(false)
-    }
-  }
 
   return (
     <div className={`app-shell crease-theme${isLanding ? '' : ' mobile-detail-page'}`}>
@@ -107,17 +80,7 @@ export default function Layout() {
             </span>
           </NavLink>
 
-          <form className="global-search" onSubmit={submitSearch} role="search">
-            <Search className="h-4 w-4" />
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Players or tournaments..."
-              aria-label="Search players or tournaments"
-              disabled={searchPending}
-            />
-            <kbd>Enter</kbd>
-          </form>
+          <GlobalSearch format={currentFormat} />
 
           <nav className="desktop-nav" aria-label="Primary navigation">
             {navItems.map((item) => (

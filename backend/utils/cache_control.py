@@ -89,6 +89,8 @@ def edge_cache_policy(
     query_params: Mapping[str, str],
 ) -> EdgeCachePolicy | None:
     """Return the shared-cache policy for a public GET request."""
+    if _matches_prefix(path, "/api/search"):
+        return RECENT
     if _matches_prefix(path, '/api/catalog/coverage'):
         return RECENT
     if _matches_prefix(path, "/api/live"):

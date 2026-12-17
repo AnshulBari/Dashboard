@@ -157,6 +157,26 @@ export const catalogApi = {
   getStatus: (signal?: AbortSignal) => fetchJson<CatalogStatus>('/catalog/status', { cache: 'no-store', signal }),
 }
 
+export interface SearchSuggestion {
+  id: string
+  kind: 'player' | 'competition'
+  label: string
+  subtitle: string
+  href: string
+  image_url?: string | null
+}
+
+export interface SearchSuggestionsResponse {
+  query: string
+  suggestions: SearchSuggestion[]
+}
+
+export const searchApi = {
+  suggestions: (query: string, format: string, signal?: AbortSignal) => fetchJson<SearchSuggestionsResponse>(
+    `/search/suggestions?${new URLSearchParams({ q: query, format })}`, { signal },
+  ),
+}
+
 // ============================================================
 // API Functions (for use with React Query)
 // ============================================================
