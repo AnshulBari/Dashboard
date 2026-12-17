@@ -3,24 +3,23 @@ Player API Routes
 =================
 
 Endpoints for player intelligence data.
-Queries the database for precomputed analytical results.
+Serves career aggregates and date-bounded completed-scorecard statistics.
 """
 
+from datetime import date
+
 from fastapi import APIRouter, Query, HTTPException, Depends
-from datetime import date, timedelta
-import math
 from typing import Optional
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 
+from backend.services.player_statistics import player_population, window_bounds
+from backend.services.player_impact import score_population
 from backend.utils.database import get_db
 from backend.utils.player_images import get_player_image_url
 from backend.utils.stat_invariants import safe_not_outs_sql, sanitize_stat_record
 from backend.utils.validation import (
-    PLAYER_SORT_COLUMNS,
-    full_member_clause,
     format_scope_clause,
-    validate_sort_column,
     validate_sort_order,
     validate_uuid,
 )
@@ -38,59 +37,14 @@ def _row_to_dict(row) -> dict:
 SAFE_NOT_OUTS_SQL = safe_not_outs_sql()
 
 
-def _percentile_scores(rows: list[dict], key: str, valid, invert: bool = False) -> dict[str, float]:
-    """Return tie-aware percentile ranks keyed by player ID."""
-    eligible = [row for row in rows if valid(row) and row.get(key) is not None]
-    values = sorted(float(row[key]) for row in eligible)
-    if not values:
-        return {}
-    scores = {}
-    for row in eligible:
-        value = float(row[key])
-        first = values.index(value) + 1
-        last = len(values) - values[::-1].index(value)
-        rank = (first + last) / 2
-        percentile = rank / len(values) * 100.0
-        scores[str(row["id"])] = 100.0 - percentile + (100.0 / len(values)) if invert else percentile
-    return scores
-
-
 def _season_impact_scores(rows: list[dict]) -> None:
-    """Calculate role-aware impact entirely within one competition edition."""
-    bat_valid = lambda row: int(row.get("batting_innings") or 0) >= 3
-    bowl_valid = lambda row: int(row.get("bowling_innings") or 0) >= 3 and int(row.get("balls_bowled") or 0) > 0
-    bat_average = _percentile_scores(rows, "batting_average", bat_valid)
-    bat_strike = _percentile_scores(rows, "strike_rate", bat_valid)
-    bat_volume_rows = [{**row, "run_volume": math.log1p(int(row.get("career_runs") or 0))} for row in rows]
-    bat_volume = _percentile_scores(bat_volume_rows, "run_volume", bat_valid)
-    wicket_rate_rows = [{
-        **row,
-        "wickets_per_innings": (
-            int(row.get("career_wickets") or 0) / int(row.get("bowling_innings") or 1)
-        ),
-        "wicket_volume": math.log1p(int(row.get("career_wickets") or 0)),
-    } for row in rows]
-    wicket_rate = _percentile_scores(wicket_rate_rows, "wickets_per_innings", bowl_valid)
-    bowl_economy = _percentile_scores(rows, "economy", bowl_valid, invert=True)
-    wicket_volume = _percentile_scores(wicket_rate_rows, "wicket_volume", bowl_valid)
-
+    """Use the same model, scoped to one IPL edition rather than 18 months."""
     for row in rows:
-        player_id = str(row["id"])
-        batting = None
-        if player_id in bat_average:
-            raw = bat_average[player_id] * .45 + bat_strike[player_id] * .25 + bat_volume[player_id] * .30
-            innings = int(row.get("batting_innings") or 0)
-            batting = 50 + (raw - 50) * innings / (innings + 8)
-        bowling = None
-        if player_id in wicket_rate:
-            raw = wicket_rate[player_id] * .45 + bowl_economy[player_id] * .25 + wicket_volume[player_id] * .30
-            innings = int(row.get("bowling_innings") or 0)
-            bowling = 50 + (raw - 50) * innings / (innings + 8)
-        if batting is not None and bowling is not None:
-            impact = max(batting, bowling) * .75 + min(batting, bowling) * .25
-        else:
-            impact = batting if batting is not None else bowling
-        row["impact_score"] = round(max(0.0, min(100.0, impact)), 2) if impact is not None else None
+        row.update(format="T20", runs=row.get("career_runs", 0), wickets=row.get("career_wickets", 0))
+    score_population(rows, context="season")
+    for row in rows:
+        row["impact_context"] = "season"
+        row["impact_details"]["description"] = "Impact from this IPL edition only: contribution, format-relative efficiency and sample confidence."
 
 
 def _competition_season_players(
@@ -98,7 +52,7 @@ def _competition_season_players(
     sort_order: str, limit: int, offset: int,
 ) -> dict:
     competition_value = "Indian Premier League" if competition.strip().casefold() == "ipl" else competition.strip()
-    params = {"competition": competition_value}
+    params = {"competition": competition_value, "today": date.today().isoformat()}
     season_filter = ""
     if season and season.strip().casefold() != "latest":
         params["season"] = season.strip()
@@ -110,6 +64,7 @@ def _competition_season_players(
         FROM seasons s
         JOIN competitions c ON c.id = s.competition_id
         LEFT JOIN matches m ON m.season_id = s.id
+          AND m.match_date <= :today AND COALESCE(m.is_live, false) = false
         WHERE (LOWER(c.name) = LOWER(:competition) OR CAST(c.id AS TEXT) = :competition)
           {season_filter}
         GROUP BY s.id, s.name, s.start_date, s.end_date, c.id, c.name
@@ -148,7 +103,7 @@ def _competition_season_players(
                ROUND(1.0 * sp.runs / NULLIF(sp.batting_innings - sp.not_outs, 0), 2) AS batting_average,
                ROUND(100.0 * sp.runs / NULLIF(sp.balls_faced, 0), 2) AS strike_rate,
                ROUND(6.0 * sp.runs_conceded / NULLIF(sp.balls_bowled, 0), 2) AS economy,
-               sp.balls_bowled
+               sp.balls_bowled, sp.balls_faced, sp.not_outs, sp.runs_conceded
         FROM season_player_stats sp
         JOIN players p ON p.id = sp.player_id
         LEFT JOIN ranked_team rt ON rt.player_id = sp.player_id AND rt.team_rank = 1
@@ -169,10 +124,10 @@ def _competition_season_players(
     }
     sort_key = sort_keys.get(sort_by, "impact_score")
     descending = validate_sort_order(sort_order) == "DESC"
-    players.sort(
-        key=lambda row: (row.get(sort_key) is not None, row.get(sort_key) or 0),
-        reverse=descending,
-    )
+    rated = [row for row in players if row.get(sort_key) is not None]
+    unrated = [row for row in players if row.get(sort_key) is None]
+    rated.sort(key=lambda row: (row[sort_key], row["id"]), reverse=descending)
+    players = rated + unrated
     total = len(players)
     players = players[offset:offset + limit]
     for player in players:
@@ -187,7 +142,7 @@ def _competition_season_players(
         season_data[key] = str(season_data[key])
     return {
         "players": players, "total": total, "limit": limit, "offset": offset,
-        "format": "T20", "competition": {
+        "format": "T20", "impact_context": "season", "competition": {
             "id": season_data.pop("competition_id"),
             "name": season_data.pop("competition_name"),
         }, "season": season_data,
@@ -272,7 +227,7 @@ async def list_players(
     limit: int = Query(50, ge=1, le=200),
     offset: int = Query(0, ge=0),
     full_members_only: bool = Query(False, description="Restrict to the 12 ICC Full Members"),
-    recent_only: bool = Query(False, description="Require activity during the recent-performance window"),
+    recent_only: bool = Query(False, description="Calculate all statistics and impact from the rolling 18-month window"),
     competition: Optional[str] = Query(None, description="Competition name or ID"),
     season: Optional[str] = Query(None, description="Season name, ID, or latest"),
     db: Session = Depends(get_db),
@@ -288,162 +243,34 @@ async def list_players(
             sort_by, sort_order, limit, offset,
         )
 
-    target_format, batting_filter, params = format_scope_clause("format", format)
-    _, bowling_filter, bowling_params = format_scope_clause("format", format)
-    _, form_filter, form_params = format_scope_clause("format", format)
-    params.update(bowling_params)
-    params.update(form_params)
-
-    recent_activity_having = ""
-    if recent_only is True:
-        params["recent_cutoff"] = (date.today() - timedelta(days=548)).isoformat()
-        # Eligibility is recent, but the displayed International Impact Score
-        # must use the same complete format scope as the player profile.
-        recent_activity_having = " HAVING MAX(last_match_date) >= :recent_cutoff"
-
-    weighted_impact = (
-        "SUM(form_score * COALESCE(NULLIF(recent_innings_count, 0), 1)) / "
-        "NULLIF(SUM(COALESCE(NULLIF(recent_innings_count, 0), 1)), 0)"
-    )
-    impact_score_expression = f"ROUND({weighted_impact}, 2)"
-
-    if recent_only is True:
-        batting_summary = f"""
-            SELECT player_id, SUM(matches) AS matches,
-                   SUM(batting_innings) AS innings, SUM(runs) AS runs,
-                   SUM(balls_faced) AS balls_faced, 0 AS not_outs,
-                   ROUND(1.0 * SUM(runs) / NULLIF(SUM(batting_innings), 0), 2) AS batting_average,
-                   ROUND(100.0 * SUM(runs) / NULLIF(SUM(balls_faced), 0), 2) AS strike_rate
-            FROM player_recent_stats WHERE {batting_filter} GROUP BY player_id
-        """
-        bowling_summary = f"""
-            SELECT player_id, SUM(matches) AS matches,
-                   SUM(bowling_innings) AS innings, SUM(wickets) AS wickets,
-                   SUM(balls_bowled) AS balls_bowled, SUM(runs_conceded) AS runs_conceded,
-                   ROUND(1.0 * SUM(runs_conceded) / NULLIF(SUM(wickets), 0), 2) AS bowling_average,
-                   ROUND(1.0 * SUM(balls_bowled) / NULLIF(SUM(wickets), 0), 2) AS strike_rate,
-                   ROUND(6.0 * SUM(runs_conceded) / NULLIF(SUM(balls_bowled), 0), 2) AS economy
-            FROM player_recent_stats WHERE {bowling_filter} GROUP BY player_id
-        """
-    else:
-        batting_summary = f"""
-            SELECT player_id, SUM(matches) AS matches, SUM(innings) AS innings,
-                   SUM(runs) AS runs, SUM(balls_faced) AS balls_faced,
-                   {SAFE_NOT_OUTS_SQL} AS not_outs,
-                   ROUND(1.0 * SUM(runs) / NULLIF(SUM(innings) - ({SAFE_NOT_OUTS_SQL}), 0), 2) AS batting_average,
-                   ROUND(100.0 * SUM(runs) / NULLIF(SUM(balls_faced), 0), 2) AS strike_rate
-            FROM player_batting_stats
-            WHERE {batting_filter} AND period = 'career' GROUP BY player_id
-        """
-        bowling_summary = f"""
-            SELECT player_id, SUM(matches) AS matches, SUM(innings) AS innings,
-                   SUM(wickets) AS wickets, SUM(balls_bowled) AS balls_bowled,
-                   SUM(runs_conceded) AS runs_conceded,
-                   ROUND(1.0 * SUM(runs_conceded) / NULLIF(SUM(wickets), 0), 2) AS bowling_average,
-                   ROUND(1.0 * SUM(balls_bowled) / NULLIF(SUM(wickets), 0), 2) AS strike_rate,
-                   ROUND(6.0 * SUM(runs_conceded) / NULLIF(SUM(balls_bowled), 0), 2) AS economy
-            FROM player_bowling_stats
-            WHERE {bowling_filter} AND period = 'career' GROUP BY player_id
-        """
-
-    # Build query with either recent-window or career summaries.
-    query = text(f"""
-        WITH pbs AS ({batting_summary}),
-        pws AS ({bowling_summary}),
-        pf AS (
-            SELECT player_id,
-                   {impact_score_expression} AS impact_score
-                   , MAX(last_match_date) AS last_match_date
-                   , SUM(COALESCE(recent_innings_count, 0)) AS recent_innings_count
-            FROM player_form
-            WHERE {form_filter}
-            GROUP BY player_id{recent_activity_having}
-        )
-        SELECT
-            p.id,
-            p.canonical_name AS name,
-            p.full_name,
-            p.role,
-            p.country,
-            t.canonical_name AS team_name,
-            pf.impact_score,
-            pbs.batting_average,
-            pbs.strike_rate,
-            pbs.runs AS career_runs,
-            pws.wickets AS career_wickets
-        FROM players p
-        LEFT JOIN teams t ON p.team_id = t.id
-        LEFT JOIN pf ON p.id = pf.player_id
-        LEFT JOIN pbs ON p.id = pbs.player_id
-        LEFT JOIN pws ON p.id = pws.player_id
-        WHERE p.is_active = true
-          AND (pbs.player_id IS NOT NULL OR pws.player_id IS NOT NULL)
-    """)
-
-    if full_members_only is True:
-        member_filter, member_params = full_member_clause("t.canonical_name")
-        query = text(str(query) + f" AND {member_filter}")
-        params.update(member_params)
-
-    if recent_only is True:
-        query = text(
-            str(query)
-            + " AND pf.recent_innings_count >= 3"
-        )
-
-    if role:
-        query = text(str(query) + " AND p.role = :role")
-        params["role"] = role
-
-    if country:
-        query = text(str(query) + " AND p.country = :country")
-        params["country"] = country
-
-    search_term = search.strip().lower() if isinstance(search, str) else ""
+    target_format, _, _ = format_scope_clause("format", format)
+    players = player_population(db, target_format, recent_only is True, full_members_only is True)
+    if isinstance(role, str) and role:
+        players = [p for p in players if p.get("role") == role]
+    if isinstance(country, str) and country:
+        players = [p for p in players if p.get("country") == country]
+    search_term = search.strip().casefold() if isinstance(search, str) else ""
     if search_term:
-        query = text(
-            str(query)
-            + """ AND (
-                LOWER(p.canonical_name) LIKE :search
-                OR LOWER(COALESCE(p.full_name, '')) LIKE :search
-                OR EXISTS (
-                    SELECT 1
-                    FROM player_name_mappings pnm
-                    WHERE pnm.player_id = p.id
-                      AND LOWER(pnm.name_variant) LIKE :search
-                )
-            )"""
-        )
-        params["search"] = f"%{search_term}%"
-
-    # Count total
-    count_query = text(f"SELECT COUNT(*) FROM ({str(query)}) sub")
-    total = db.execute(count_query, params).scalar() or 0
-
-    # Sort (whitelisted columns only)
-    sort_column = validate_sort_column(sort_by, PLAYER_SORT_COLUMNS, "impact_score")
+        alias_ids = {str(row[0]) for row in db.execute(text(
+            "SELECT DISTINCT player_id FROM player_name_mappings WHERE LOWER(name_variant) LIKE :search"
+        ), {"search": f"%{search_term}%"}).fetchall()}
+        players = [p for p in players if search_term in (p.get("name") or "").casefold()
+                   or search_term in (p.get("full_name") or "").casefold() or p["id"] in alias_ids]
+    keys = {"runs": "career_runs", "wickets": "career_wickets", "name": "name", "impact_score": "impact_score",
+            "career_runs": "career_runs", "career_wickets": "career_wickets", "batting_average": "batting_average", "strike_rate": "strike_rate"}
+    sort_key = keys.get(sort_by, "impact_score")
     order = validate_sort_order(sort_order)
-    query = text(str(query) + f" ORDER BY {sort_column} {order} NULLS LAST")
-    query = text(str(query) + " LIMIT :limit OFFSET :offset")
-    params["limit"] = limit
-    params["offset"] = offset
-
-    rows = db.execute(query, params).fetchall()
-
-    players = []
-    for row in rows:
-        d = _row_to_dict(row)
-        d["id"] = str(d["id"])
-        d["image_url"] = get_player_image_url(d.get("name"), d.get("full_name"), d.get("id"))
-        players.append(d)
-
-    return {
-        "players": players,
-        "total": total,
-        "format": target_format,
-        "limit": limit,
-        "offset": offset,
-    }
+    available = [p for p in players if p.get(sort_key) is not None]
+    missing = [p for p in players if p.get(sort_key) is None]
+    available.sort(key=lambda p: (p[sort_key], p["id"]), reverse=order == "DESC")
+    players = available + missing
+    total = len(players)
+    selected = players[offset:offset + limit]
+    for p in selected:
+        p["image_url"] = get_player_image_url(p.get("name"), p.get("full_name"), p["id"])
+    return {"players": selected, "total": total, "format": target_format, "limit": limit, "offset": offset,
+            "impact_context": "recent" if recent_only is True else "career",
+            "window": window_bounds() if recent_only is True else None}
 
 
 @router.get("/{player_id}")
@@ -455,9 +282,7 @@ async def get_player(player_id: str, format: Optional[str] = Query(None), db: Se
 
     target_format, batting_filter, params = format_scope_clause("format", format)
     _, bowling_filter, bowling_params = format_scope_clause("format", format)
-    _, form_filter, form_params = format_scope_clause("format", format)
     params.update(bowling_params)
-    params.update(form_params)
     params["pid"] = player_id
 
     row = db.execute(
@@ -481,18 +306,11 @@ async def get_player(player_id: str, format: Optional[str] = Query(None), db: Se
                 FROM player_batting_stats
                 WHERE {batting_filter} AND period = 'career'
                 GROUP BY player_id
-            ),
-            pf AS (
-                SELECT player_id,
-                    ROUND(SUM(form_score * COALESCE(NULLIF(recent_innings_count, 0), 1)) /
-                          NULLIF(SUM(COALESCE(NULLIF(recent_innings_count, 0), 1)), 0), 2) AS impact_score
-                FROM player_form WHERE {form_filter} GROUP BY player_id
             )
             SELECT
                 p.id, p.canonical_name AS name, p.full_name, p.role, p.country,
                 p.batting_style, p.bowling_style, p.bowling_type,
                 t.canonical_name AS team_name,
-                pf.impact_score,
                 pbs.matches, pbs.innings, pbs.runs, pbs.batting_average, pbs.strike_rate,
                 pbs.highest_score, pbs.fours, pbs.sixes, pbs.fifties, pbs.hundreds,
                 pbs.balls_faced, pbs.not_outs, pbs.boundary_pct, pbs.dot_ball_pct,
@@ -501,7 +319,6 @@ async def get_player(player_id: str, format: Optional[str] = Query(None), db: Se
                 pbs.death_runs, pbs.death_strike_rate
             FROM players p
             LEFT JOIN teams t ON p.team_id = t.id
-            LEFT JOIN pf ON p.id = pf.player_id
             LEFT JOIN pbs ON p.id = pbs.player_id
             WHERE p.id = :pid
         """),
@@ -514,6 +331,10 @@ async def get_player(player_id: str, format: Optional[str] = Query(None), db: Se
     d = _row_to_dict(row)
     d["id"] = str(d["id"])
     d["format"] = target_format
+    impact_row = next((r for r in player_population(db, target_format) if r["id"] == player_id), None)
+    d["impact_score"] = impact_row["impact_score"] if impact_row else None
+    d["impact_context"] = "career"
+    d["impact_details"] = impact_row["impact_details"] if impact_row else {"description": "Insufficient catalog evidence to calculate career impact."}
     d["team_name"] = _player_display_team(db, player_id, target_format, d.get("team_name"))
     d["image_url"] = get_player_image_url(d.get("name"), d.get("full_name"), d.get("id"))
 
@@ -543,56 +364,15 @@ async def get_player(player_id: str, format: Optional[str] = Query(None), db: Se
 
 @router.get("/{player_id}/impact")
 async def get_player_impact(player_id: str, format: Optional[str] = Query(None), db: Session = Depends(get_db)):
-    """Get the unified Impact Score with its explainable component breakdown."""
+    """Explain the same career Impact Score served by the profile and list."""
     validate_uuid(player_id, "player_id")
-    target_format, form_filter, params = format_scope_clause("format", format)
-    params["pid"] = player_id
-
-    row = db.execute(
-        text(f"""
-            SELECT
-                player_id,
-                ROUND(SUM(form_score * COALESCE(NULLIF(recent_innings_count, 0), 1)) /
-                      NULLIF(SUM(COALESCE(NULLIF(recent_innings_count, 0), 1)), 0), 2) AS impact_score,
-                ROUND(AVG(recent_performance_component), 2) AS recent_form_component,
-                ROUND(AVG(consistency_component), 2) AS consistency_component,
-                ROUND(AVG(opposition_strength_component), 2) AS opposition_quality_component,
-                ROUND(AVG(venue_performance_component), 2) AS performance_impact_component,
-                ROUND(AVG(match_situation_component), 2) AS pressure_impact_component,
-                ROUND(AVG(efficiency_component), 2) AS efficiency_component,
-                SUM(recent_innings_count) AS recent_innings_count
-            FROM player_form
-            WHERE player_id = :pid AND {form_filter}
-            GROUP BY player_id
-        """),
-        params
-    ).fetchone()
-
+    target_format, _, _ = format_scope_clause("format", format)
+    row = next((r for r in player_population(db, target_format) if r["id"] == player_id), None)
     if not row:
         raise HTTPException(status_code=404, detail="Impact data not found")
-
-    d = _row_to_dict(row)
-    d["player_id"] = str(d["player_id"])
-
-    return {
-        "player_id": d["player_id"],
-        "impact_score": d["impact_score"],
-        "components": {
-            "performance_impact": {"score": d["performance_impact_component"], "weight": 0.35,
-                                   "description": "Sustained role-aware batting and bowling contribution"},
-            "recent_form": {"score": d["recent_form_component"], "weight": 0.30,
-                            "description": "Recent batting and bowling output with sample confidence"},
-            "pressure_impact": {"score": d["pressure_impact_component"], "weight": 0.15,
-                                "description": "Contribution in demanding match situations"},
-            "opposition_quality": {"score": d["opposition_quality_component"], "weight": 0.10,
-                                   "description": "Quality of opposition faced"},
-            "consistency": {"score": d["consistency_component"], "weight": 0.05,
-                            "description": "Reliability across innings"},
-            "efficiency": {"score": d["efficiency_component"], "weight": 0.05,
-                           "description": "Format-relative scoring or bowling efficiency"},
-        },
-        "recent_innings_count": d["recent_innings_count"],
-    }
+    return {"player_id": player_id, "format": target_format,
+            "impact_score": row["impact_score"], "impact_context": "career",
+            "components": row["impact_details"], "impact_details": row["impact_details"]}
 
 
 @router.get("/{player_id}/batting")

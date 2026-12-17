@@ -22,6 +22,7 @@ from sqlalchemy import text
 
 from backend.utils.database import get_db
 from backend.utils.validation import format_scope_clause
+from backend.services.player_statistics import player_population
 
 router = APIRouter()
 
@@ -50,9 +51,7 @@ async def dashboard_summary(
     - Database connection pressure
     """
     target_format, match_filter, params = format_scope_clause("m.format", format)
-    _, form_filter, form_params = format_scope_clause("format", format)
     _, venue_filter, venue_params = format_scope_clause("format", format)
-    params.update(form_params)
     params.update(venue_params)
     
     # 1. Entity counts (single efficient query)
@@ -67,29 +66,16 @@ async def dashboard_summary(
         params,
     ).fetchone()
     
-    # 2. Top players by Impact Score (limited to 10)
-    top_players = db.execute(
-        text(f"""
-            WITH pf AS (
-                SELECT player_id,
-                    ROUND(SUM(form_score * COALESCE(NULLIF(recent_innings_count, 0), 1)) /
-                          NULLIF(SUM(COALESCE(NULLIF(recent_innings_count, 0), 1)), 0), 2) AS impact_score
-                FROM player_form WHERE {form_filter} GROUP BY player_id
-            )
-            SELECT
-                p.id, p.canonical_name AS name, p.role, p.country,
-                t.canonical_name AS team_name,
-                pf.impact_score
-            FROM players p
-            LEFT JOIN teams t ON p.team_id = t.id
-            LEFT JOIN pf ON p.id = pf.player_id
-            WHERE p.is_active = true AND pf.impact_score IS NOT NULL
-            ORDER BY pf.impact_score DESC
-            LIMIT 10
-        """),
-        params,
-    ).fetchall()
-    
+    # The summary uses the same rolling scorecard population as the leaderboard.
+    # Never reuse career or legacy stored form scores for recent performers.
+    top_players = sorted(
+        (row for row in player_population(
+            db, target_format, recent_only=True,
+            full_members_only=target_format != "T20",
+        ) if row.get("impact_score") is not None),
+        key=lambda row: (-row["impact_score"], row.get("name") or "", str(row["id"])),
+    )[:10]
+
     # 3. Recent matches (limited to 8)
     recent_matches = db.execute(
         text(f"""
@@ -139,7 +125,7 @@ async def dashboard_summary(
     # Build response
     players_list = []
     for row in top_players:
-        d = _row_to_dict(row)
+        d = dict(row)
         d["id"] = str(d["id"])
         players_list.append(d)
     

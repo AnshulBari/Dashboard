@@ -565,45 +565,76 @@ class _RecordingDB:
         return _Result(scalar_value=3)
 
 
-def test_player_sorting_uses_public_career_wickets_alias():
-    from backend.routes.players import list_players
+def test_player_sorting_uses_public_career_wickets_alias(monkeypatch):
+    from backend.routes import players
 
-    db = _RecordingDB()
-    asyncio.run(list_players(
+    # The route must sort all candidates by the public wicket field, not impact,
+    # and keep unavailable values last before applying pagination.
+    population = [
+        {"id": "batting-star", "name": "Batting Star", "career_wickets": 3, "impact_score": 99},
+        {"id": "unknown", "name": "Unknown", "career_wickets": None, "impact_score": 100},
+        {"id": "bowling-star", "name": "Bowling Star", "career_wickets": 100, "impact_score": 60},
+    ]
+    monkeypatch.setattr(players, "player_population", lambda *_args, **_kwargs: population)
+    result = asyncio.run(players.list_players(
         format="T20", role=None, country=None, sort_by="career_wickets",
-        sort_order="desc", limit=10, offset=0, db=db,
+        sort_order="desc", limit=10, offset=0, db=_RecordingDB(),
     ))
-    assert "ORDER BY pws.wickets DESC" in db.calls[-1][0]
+    assert [row["id"] for row in result["players"]] == ["bowling-star", "batting-star", "unknown"]
+    assert result["total"] == 3
 
 
-def test_player_search_includes_registered_source_aliases():
-    from backend.routes.players import list_players
+def test_player_search_includes_registered_source_aliases(monkeypatch):
+    from backend.routes import players
 
-    db = _RecordingDB()
-    asyncio.run(list_players(
+    population = [
+        {"id": "kohli", "name": "Virat Kohli", "impact_score": 80},
+        {"id": "other", "name": "Rohit Sharma", "impact_score": 90},
+    ]
+    monkeypatch.setattr(players, "player_population", lambda *_args, **_kwargs: population)
+
+    class AliasDB(_RecordingDB):
+        def execute(self, statement, params=None):
+            self.calls.append((str(statement), params or {}))
+            return _Result(rows=[("kohli",)])
+
+    db = AliasDB()
+    result = asyncio.run(players.list_players(
         format=None, role=None, country=None, search="V Kohli",
         sort_by="impact_score", sort_order="desc", limit=10, offset=0, db=db,
     ))
-    sql = "\n".join(statement for statement, _ in db.calls)
-    assert "player_name_mappings" in sql
-    assert any(params.get("search") == "%v kohli%" for _, params in db.calls)
+    # "V Kohli" does not occur in the canonical name; the registered source
+    # alias must select the correct identity rather than dropping the result.
+    assert [row["id"] for row in result["players"]] == ["kohli"]
+    assert "player_name_mappings" in db.calls[0][0]
+    assert db.calls[0][1]["search"] == "%v kohli%"
 
 
-def test_recent_full_member_leaderboard_uses_windowed_stats():
-    from backend.routes.players import list_players
-    from backend.utils.validation import FULL_MEMBER_TEAMS
+def test_recent_full_member_leaderboard_uses_windowed_stats(monkeypatch):
+    from backend.routes import players
 
+    calls = []
+    population = [
+        {"id": "second", "name": "Second", "career_runs": 500, "impact_score": 95},
+        {"id": "first", "name": "First", "career_runs": 700, "impact_score": 80},
+    ]
+
+    def recent_population(db, scope, recent_only=False, full_members_only=False):
+        calls.append((db, scope, recent_only, full_members_only))
+        return population
+
+    monkeypatch.setattr(players, "player_population", recent_population)
     db = _RecordingDB()
-    asyncio.run(list_players(
+    result = asyncio.run(players.list_players(
         format=None, role=None, country=None, search=None,
         sort_by="career_runs", sort_order="desc", limit=10, offset=0,
         full_members_only=True, recent_only=True, db=db,
     ))
-    sql = "\n".join(statement for statement, _ in db.calls)
-    assert "player_recent_stats" in sql
-    assert "MAX(last_match_date) >= :recent_cutoff" in sql
-    params = db.calls[-1][1]
-    assert {params[f"full_member_{index}"] for index in range(12)} == set(FULL_MEMBER_TEAMS)
+    assert calls == [(db, "International", True, True)]
+    assert [row["id"] for row in result["players"]] == ["first", "second"]
+    assert result["players"][0]["career_runs"] == 700
+    assert result["impact_context"] == "recent"
+    assert result["window"]["start"] < result["window"]["end"]
 
 
 def test_player_profile_uses_national_team_and_latest_active_franchise():

@@ -10,14 +10,12 @@ Supports two ranking sources:
 """
 
 from fastapi import APIRouter, Query, Depends, HTTPException
-from typing import Optional
 from sqlalchemy.orm import Session
-from sqlalchemy import text
 
 from backend.utils.database import get_db, engine
-from backend.utils.stat_invariants import safe_not_outs_sql, sanitize_stat_record
-from backend.utils.validation import format_scope_clause, validate_format, VALID_FORMATS
+from backend.utils.validation import format_scope_clause, validate_format
 from backend.services.rankings import RankingsService
+from backend.services.player_statistics import player_population
 from backend.providers.icc_rankings import ICCRankingsProvider
 
 router = APIRouter()
@@ -31,18 +29,28 @@ _rankings_service = RankingsService(
 )
 
 
-def _row_to_dict(row) -> dict:
-    if row is None:
-        return None
-    return sanitize_stat_record(dict(row._mapping))
-
-
-SAFE_NOT_OUTS_SQL = safe_not_outs_sql()
-
-
 # ============================================================
 # Platform Rankings (existing)
 # ============================================================
+
+
+def _discipline_rating(row: dict, discipline: str) -> float | None:
+    """Use the new model's discipline rating, with overall impact as fallback."""
+    details = row.get("impact_details") or {}
+    direct = details.get(f"{discipline}_score")
+    if direct is not None:
+        return float(direct)
+    formats = details.get("formats") or []
+    rated = [
+        (float(item[f"{discipline}_score"]), float(item.get("weight") or 0))
+        for item in formats if item.get(f"{discipline}_score") is not None
+    ]
+    weight = sum(weight for _, weight in rated)
+    if weight:
+        return sum(score * weight for score, weight in rated) / weight
+    if formats:
+        return None
+    return row.get("impact_score")
 
 
 @router.get("/platform")
@@ -52,161 +60,53 @@ async def get_platform_rankings(
     limit: int = Query(25, ge=1, le=100),
     db: Session = Depends(get_db),
 ):
-    """
-    Get platform-computed rankings from historical analytics.
+    """Career platform ratings from the same model used on player profiles.
 
-    These are derived from the platform's own statistical analysis.
+    Eligibility follows actual statistical evidence, so stale role labels do not
+    hide a batter, bowler or all-rounder. These remain distinct from ICC ratings.
     """
-    target_format, batting_filter, params = format_scope_clause("format", format)
-    _, bowling_filter, bowling_params = format_scope_clause("format", format)
-    _, form_filter, form_params = format_scope_clause("format", format)
-    params.update(bowling_params)
-    params.update(form_params)
-    params["limit"] = limit
+    target_format, _, _ = format_scope_clause("format", format)
     if category not in {"batting", "bowling", "allrounder"}:
         raise HTTPException(
             status_code=400,
             detail="Invalid category. Must be one of: batting, bowling, allrounder",
         )
-
-    if category == "batting":
-        rows = db.execute(
-            text(f"""
-                WITH pbs AS (
-                    SELECT player_id, SUM(runs) AS runs, SUM(innings) AS innings,
-                        SUM(fifties) AS fifties, SUM(hundreds) AS hundreds,
-                        ROUND(1.0 * SUM(runs) / NULLIF(SUM(innings) - ({SAFE_NOT_OUTS_SQL}), 0), 2) AS batting_average,
-                        ROUND(100.0 * SUM(runs) / NULLIF(SUM(balls_faced), 0), 2) AS strike_rate
-                    FROM player_batting_stats WHERE {batting_filter} AND period = 'career' GROUP BY player_id
-                ),
-                pf AS (
-                    SELECT player_id,
-                        ROUND(SUM(form_score * COALESCE(NULLIF(recent_innings_count, 0), 1)) /
-                              NULLIF(SUM(COALESCE(NULLIF(recent_innings_count, 0), 1)), 0), 2) AS impact_score
-                    FROM player_form WHERE {form_filter} GROUP BY player_id
-                )
-                SELECT
-                    p.id, p.canonical_name AS name, p.country,
-                    t.short_name AS team,
-                    pbs.runs, pbs.batting_average, pbs.strike_rate,
-                    pbs.innings, pbs.fifties, pbs.hundreds,
-                    pf.impact_score,
-                    ROUND(
-                        COALESCE(pbs.batting_average, 0) * 0.4 +
-                        COALESCE(pbs.strike_rate, 0) * 0.3 +
-                        COALESCE(pf.impact_score, 50) * 0.3
-                    , 2) AS rating
-                FROM players p
-                LEFT JOIN teams t ON p.team_id = t.id
-                LEFT JOIN pbs ON p.id = pbs.player_id
-                LEFT JOIN pf ON p.id = pf.player_id
-                WHERE p.role IN ('batsman', 'allrounder', 'wicketkeeper')
-                    AND p.is_active = true
-                    AND pbs.innings >= 5
-                ORDER BY rating DESC NULLS LAST
-                LIMIT :limit
-            """),
-            params
-        ).fetchall()
-
-    elif category == "bowling":
-        rows = db.execute(
-            text(f"""
-                WITH pws AS (
-                    SELECT player_id, SUM(wickets) AS wickets, SUM(innings) AS innings,
-                        ROUND(6.0 * SUM(runs_conceded) / NULLIF(SUM(balls_bowled), 0), 2) AS economy,
-                        ROUND(1.0 * SUM(runs_conceded) / NULLIF(SUM(wickets), 0), 2) AS bowling_average,
-                        ROUND(1.0 * SUM(balls_bowled) / NULLIF(SUM(wickets), 0), 2) AS strike_rate
-                    FROM player_bowling_stats WHERE {bowling_filter} AND period = 'career' GROUP BY player_id
-                ),
-                pf AS (
-                    SELECT player_id,
-                        ROUND(SUM(form_score * COALESCE(NULLIF(recent_innings_count, 0), 1)) /
-                              NULLIF(SUM(COALESCE(NULLIF(recent_innings_count, 0), 1)), 0), 2) AS impact_score
-                    FROM player_form WHERE {form_filter} GROUP BY player_id
-                )
-                SELECT
-                    p.id, p.canonical_name AS name, p.country,
-                    t.short_name AS team,
-                    pws.wickets, pws.economy, pws.bowling_average, pws.strike_rate,
-                    pws.innings, pf.impact_score,
-                    ROUND(
-                        COALESCE(pws.wickets, 0) * 0.3 +
-                        (10 - CASE WHEN COALESCE(pws.economy, 15) < 10 THEN COALESCE(pws.economy, 15) ELSE 10 END) * 10 * 0.25 +
-                        COALESCE(30 - CASE WHEN COALESCE(pws.bowling_average, 60) < 30 THEN COALESCE(pws.bowling_average, 60) ELSE 30 END, 0) * 0.15 +
-                        COALESCE(pf.impact_score, 50) * 0.3
-                    , 2) AS rating
-                FROM players p
-                LEFT JOIN teams t ON p.team_id = t.id
-                LEFT JOIN pws ON p.id = pws.player_id
-                LEFT JOIN pf ON p.id = pf.player_id
-                WHERE p.role IN ('bowler', 'allrounder')
-                    AND p.is_active = true
-                    AND pws.innings >= 5
-                ORDER BY rating DESC NULLS LAST
-                LIMIT :limit
-            """),
-            params
-        ).fetchall()
-
-    else:  # allrounder
-        rows = db.execute(
-            text(f"""
-                WITH pbs AS (
-                    SELECT player_id, SUM(runs) AS runs,
-                        ROUND(1.0 * SUM(runs) / NULLIF(SUM(innings) - ({SAFE_NOT_OUTS_SQL}), 0), 2) AS batting_average,
-                        ROUND(100.0 * SUM(runs) / NULLIF(SUM(balls_faced), 0), 2) AS strike_rate
-                    FROM player_batting_stats WHERE {batting_filter} AND period = 'career' GROUP BY player_id
-                ),
-                pws AS (
-                    SELECT player_id, SUM(wickets) AS wickets,
-                        ROUND(6.0 * SUM(runs_conceded) / NULLIF(SUM(balls_bowled), 0), 2) AS economy
-                    FROM player_bowling_stats WHERE {bowling_filter} AND period = 'career' GROUP BY player_id
-                ),
-                pf AS (
-                    SELECT player_id,
-                        ROUND(SUM(form_score * COALESCE(NULLIF(recent_innings_count, 0), 1)) /
-                              NULLIF(SUM(COALESCE(NULLIF(recent_innings_count, 0), 1)), 0), 2) AS impact_score
-                    FROM player_form WHERE {form_filter} GROUP BY player_id
-                )
-                SELECT
-                    p.id, p.canonical_name AS name, p.country,
-                    t.short_name AS team,
-                    pbs.runs, pbs.batting_average, pbs.strike_rate,
-                    pws.wickets, pws.economy,
-                    pf.impact_score,
-                    ROUND(
-                        COALESCE(pbs.batting_average, 0) * 0.25 +
-                        COALESCE(pbs.strike_rate, 0) * 0.15 +
-                        COALESCE(pws.wickets, 0) * 0.3 +
-                        COALESCE(pf.impact_score, 50) * 0.3
-                    , 2) AS rating
-                FROM players p
-                LEFT JOIN teams t ON p.team_id = t.id
-                LEFT JOIN pbs ON p.id = pbs.player_id
-                LEFT JOIN pws ON p.id = pws.player_id
-                LEFT JOIN pf ON p.id = pf.player_id
-                WHERE p.role = 'allrounder'
-                    AND p.is_active = true
-                ORDER BY rating DESC NULLS LAST
-                LIMIT :limit
-            """),
-            params
-        ).fetchall()
-
     rankings = []
-    for idx, row in enumerate(rows, 1):
-        d = _row_to_dict(row)
-        d["id"] = str(d["id"])
-        d["rank"] = idx
-        rankings.append(d)
-
+    for source in player_population(db, target_format):
+        batting_innings = int(source.get("batting_innings") or 0)
+        bowling_innings = int(source.get("bowling_innings") or 0)
+        if category == "batting" and batting_innings < 5:
+            continue
+        if category == "bowling" and (
+            bowling_innings < 5 or not source.get("balls_bowled")
+        ):
+            continue
+        if category == "allrounder" and (
+            batting_innings < 5 or bowling_innings < 5
+            or not source.get("career_runs") or not source.get("career_wickets")
+        ):
+            continue
+        rating = (
+            source.get("impact_score") if category == "allrounder"
+            else _discipline_rating(source, category)
+        )
+        if rating is None:
+            continue
+        row = dict(source)
+        row.update({
+            "id": str(row["id"]), "rating": round(float(rating), 2),
+            "team": row.get("team_name") or row.get("country"),
+            "runs": row.get("career_runs"), "wickets": row.get("career_wickets"),
+            "innings": bowling_innings if category == "bowling" else batting_innings,
+        })
+        rankings.append(row)
+    rankings.sort(key=lambda row: (-row["rating"], row.get("name") or "", row["id"]))
+    rankings = rankings[:limit]
+    for rank, row in enumerate(rankings, 1):
+        row["rank"] = rank
     return {
-        "source": "platform",
-        "format": target_format,
-        "category": category,
-        "rankings": rankings,
-        "total": len(rankings),
+        "source": "platform", "format": target_format, "category": category,
+        "impact_context": "career", "rankings": rankings, "total": len(rankings),
     }
 
 

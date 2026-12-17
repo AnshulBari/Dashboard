@@ -295,14 +295,14 @@ class PlayerBowlingStats(Base):
 
 
 class PlayerForm(Base):
-    """Persistence model for unified Impact Scores (legacy table name)."""
+    """Legacy pipeline output; public impact v2 is calculated from scoped stats."""
     __tablename__ = "player_form"
     
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     player_id = Column(UUID(as_uuid=True), ForeignKey("players.id", ondelete="CASCADE"), nullable=False)
     format = Column(String(20), nullable=False)
     
-    form_score = Column(Float, nullable=False)  # Stores the public impact_score.
+    form_score = Column(Float, nullable=False)  # Retained for pipeline compatibility.
     recent_performance_component = Column(Float)
     consistency_component = Column(Float)
     opposition_strength_component = Column(Float)

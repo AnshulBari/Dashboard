@@ -383,6 +383,19 @@ export const liveApi = {
 // Type Definitions
 // ============================================================
 
+export type ImpactContext = 'recent' | 'career' | 'season'
+
+export interface ImpactDetails {
+  description?: string
+  [key: string]: unknown
+}
+
+export interface PlayerStatsWindow {
+  start: string
+  end: string
+  label?: string
+}
+
 export interface PlayerRow {
   id: string
   name: string
@@ -392,10 +405,19 @@ export interface PlayerRow {
   country: string | null
   team_name: string | null
   impact_score: number | null
+  impact_context?: ImpactContext
+  impact_details?: ImpactDetails | null
+  matches?: number | null
+  batting_innings?: number | null
+  bowling_innings?: number | null
+  last_match_date?: string | null
   batting_average: number | null
   strike_rate: number | null
   career_runs: number | null
   career_wickets: number | null
+  economy?: number | null
+  bowling_average?: number | null
+  bowling_strike_rate?: number | null
 }
 
 export interface PlayerListResponse {
@@ -404,6 +426,8 @@ export interface PlayerListResponse {
   limit: number
   offset: number
   format?: string
+  impact_context?: ImpactContext
+  window?: PlayerStatsWindow | null
   competition?: { id: string; name: string }
   season?: {
     id: string
@@ -428,6 +452,8 @@ export interface PlayerDetail {
   bowling_style: string | null
   bowling_type: string | null
   impact_score: number | null
+  impact_context?: ImpactContext
+  impact_details?: ImpactDetails | null
   matches: number | null
   innings: number | null
   runs: number | null
@@ -464,16 +490,11 @@ export interface PlayerDetail {
 
 export interface PlayerImpactResponse {
   player_id: string
-  impact_score: number
-  components: {
-    performance_impact: { score: number; weight: number; description: string }
-    recent_form: { score: number; weight: number; description: string }
-    pressure_impact: { score: number; weight: number; description: string }
-    opposition_quality: { score: number; weight: number; description: string }
-    consistency: { score: number; weight: number; description: string }
-    efficiency: { score: number; weight: number; description: string }
-  }
-  recent_innings_count: number
+  format?: string
+  impact_score: number | null
+  impact_context: ImpactContext
+  components: ImpactDetails
+  impact_details: ImpactDetails
 }
 
 export interface PlayerBattingStats {

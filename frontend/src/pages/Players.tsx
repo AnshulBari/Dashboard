@@ -34,12 +34,14 @@ export default function Players() {
   })
 
   const playerList = players.data?.players || []
-  const filtered = search
-    ? playerList.filter(p =>
-        p.name?.toLowerCase().includes(search.toLowerCase())
-        || p.full_name?.toLowerCase().includes(search.toLowerCase())
-      )
-    : playerList
+  const recentStats = players.data?.impact_context
+    ? players.data.impact_context === 'recent'
+    : !debouncedSearch
+  const impactLabel = recentStats ? '18-month impact' : 'Career impact'
+  const statsWindow = players.data?.window
+  // The API also resolves registered source-name aliases. A second local
+  // substring filter would incorrectly remove those canonical search results.
+  const filtered = playerList
 
   return (
     <div className="space-y-5">
@@ -50,7 +52,7 @@ export default function Players() {
             Players
           </h1>
           <p className="page-subtitle">
-            {debouncedSearch ? 'Search across Full Member player history' : 'Recently active players from the 12 Test-playing nations'}
+            {debouncedSearch ? 'Search across Full Member player history' : 'Players from the 12 Test-playing nations, ranked on the last 18 months'}
           </p>
         </div>
         <p className="page-subtitle">
@@ -75,13 +77,19 @@ export default function Players() {
           onChange={(e) => setSortBy(e.target.value)}
           className="form-select w-full sm:w-40"
         >
-          <option value="impact_score">Impact Score</option>
+          <option value="impact_score">{impactLabel}</option>
           <option value="batting_average">Batting Average</option>
           <option value="strike_rate">Strike Rate</option>
-          <option value="career_runs">Career Runs</option>
-          <option value="career_wickets">Wickets</option>
+          <option value="career_runs">{recentStats ? '18-month runs' : 'Career runs'}</option>
+          <option value="career_wickets">{recentStats ? '18-month wickets' : 'Career wickets'}</option>
         </select>
       </div>
+
+      <p className="text-[11px] text-gray-400">
+        {recentStats
+          ? `Statistics cover the same 18-month period${statsWindow ? `: ${statsWindow.start} to ${statsWindow.end}` : ''}, with at least three matches played. Open a profile for career statistics and career impact.`
+          : 'Search results show career statistics and career impact.'}
+      </p>
 
       {/* Player Grid */}
       {players.isLoading ? (
@@ -116,7 +124,7 @@ export default function Players() {
                   </div>
                 </div>
                 {player.impact_score != null && (
-                  <span className={`inline-flex items-center justify-center w-9 h-9 rounded-full text-xs font-bold ${
+                  <span title={`${impactLabel}: ${player.impact_score.toFixed(1)} / 100${player.impact_details?.description ? `. ${player.impact_details.description}` : ''}`} aria-label={`${impactLabel}: ${player.impact_score.toFixed(1)} out of 100`} className={`inline-flex items-center justify-center w-9 h-9 rounded-full text-xs font-bold ${
                     player.impact_score >= 70 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' :
                     player.impact_score >= 50 ? 'bg-blue-500/15 text-blue-400 border border-blue-500/30' :
                     'bg-amber-500/15 text-amber-400 border border-amber-500/30'
@@ -128,15 +136,15 @@ export default function Players() {
               <div className="grid grid-cols-3 gap-2 mt-3">
                 <div>
                   <p className="text-[10px] text-gray-500 uppercase tracking-wider">Avg</p>
-                  <p className="text-xs font-semibold text-gray-300">{player.batting_average?.toFixed(1) || '—'}</p>
+                  <p className="text-xs font-semibold text-gray-300">{player.batting_average?.toFixed(1) ?? '—'}</p>
                 </div>
                 <div>
                   <p className="text-[10px] text-gray-500 uppercase tracking-wider">SR</p>
-                  <p className="text-xs font-semibold text-gray-300">{player.strike_rate?.toFixed(1) || '—'}</p>
+                  <p className="text-xs font-semibold text-gray-300">{player.strike_rate?.toFixed(1) ?? '—'}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-gray-500 uppercase tracking-wider">Runs</p>
-                  <p className="text-xs font-semibold text-gray-300">{player.career_runs?.toLocaleString() || '—'}</p>
+                  <p className="text-[10px] text-gray-500 uppercase tracking-wider">{recentStats ? '18m runs' : 'Career runs'}</p>
+                  <p className="text-xs font-semibold text-gray-300">{player.career_runs?.toLocaleString() ?? '—'}</p>
                 </div>
               </div>
             </Link>

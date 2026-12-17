@@ -1,0 +1,109 @@
+"""Public consumers must retain recent/career context and discipline semantics."""
+
+import asyncio
+
+import pytest
+
+from backend.routes import dashboard, rankings
+from backend.services import analytics
+
+
+def _player(player_id, overall, batting, bowling, *, bat_innings=20, bowl_innings=20):
+    return {
+        "id": player_id, "name": player_id, "country": "India", "team_name": "India",
+        "impact_score": overall, "impact_context": "career", "career_runs": 1000,
+        "career_wickets": 20, "batting_innings": bat_innings,
+        "bowling_innings": bowl_innings, "balls_bowled": 600,
+        "impact_details": {"formats": [{
+            "format": "ODI", "weight": 1.0,
+            "batting_score": batting, "bowling_score": bowling,
+        }]},
+    }
+
+
+def test_platform_batting_uses_batting_evidence_not_a_bowlers_overall_impact(monkeypatch):
+    players = [
+        _player("bowling-star", 95, 20, 95),
+        _player("batting-star", 85, 85, 20),
+        _player("debut", 99, 99, None, bat_innings=1),
+    ]
+    monkeypatch.setattr(rankings, "player_population", lambda *_args, **_kwargs: players)
+    result = asyncio.run(rankings.get_platform_rankings(
+        format="ODI", category="batting", limit=10, db=object(),
+    ))
+    assert [row["id"] for row in result["rankings"]] == ["batting-star", "bowling-star"]
+    assert result["rankings"][0]["rating"] == 85
+    assert result["rankings"][1]["impact_score"] == 95
+    assert result["impact_context"] == "career"
+
+
+def test_platform_category_rating_normalizes_only_observed_discipline_weights():
+    row = {"impact_score": 90, "impact_details": {"formats": [
+        {"weight": .6, "batting_score": 80, "bowling_score": None},
+        {"weight": .3, "batting_score": 60, "bowling_score": 70},
+        {"weight": .1, "batting_score": None, "bowling_score": None},
+    ]}}
+    assert rankings._discipline_rating(row, "batting") == pytest.approx(73.333333)
+    assert rankings._discipline_rating(row, "bowling") == 70
+
+
+class _DashboardResult:
+    def fetchone(self):
+        return (10, 12, 30, 8)
+
+    def fetchall(self):
+        return []
+
+
+class _DashboardDB:
+    def execute(self, statement, params):
+        assert "player_form" not in str(statement)
+        return _DashboardResult()
+
+
+def test_dashboard_summary_requests_recent_full_member_scores(monkeypatch):
+    calls = []
+
+    def population(db, scope, **kwargs):
+        calls.append((scope, kwargs))
+        return [
+            {"id": "old-order", "name": "Old", "impact_score": 20},
+            {"id": "best", "name": "Best", "impact_score": 90},
+            {"id": "unknown", "name": "Unknown", "impact_score": None},
+        ]
+
+    monkeypatch.setattr(dashboard, "player_population", population)
+    result = asyncio.run(dashboard.dashboard_summary(format="ODI", db=_DashboardDB()))
+    assert calls == [("ODI", {"recent_only": True, "full_members_only": True})]
+    assert [row["id"] for row in result["top_players"]] == ["best", "old-order"]
+
+
+def test_career_analytics_uses_new_scores_for_each_observed_format(monkeypatch):
+    calls = []
+
+    def query(_conn, sql, _params):
+        assert "player_form" not in sql
+        return [{"format": "ODI", "runs": 1000}] if "player_batting_stats" in sql else []
+
+    def population(_conn, scope):
+        calls.append(scope)
+        return [{"id": "batter", "impact_score": 81, "impact_context": "career"}]
+
+    monkeypatch.setattr(analytics, "_query", query)
+    monkeypatch.setattr(analytics, "player_population", population)
+    result = analytics.player_career(object(), "batter")
+    assert calls == ["ODI"]
+    assert result["impact"]["ODI"]["impact_score"] == 81
+    assert result["impact"]["ODI"]["impact_context"] == "career"
+
+
+def test_ipl_season_impact_uses_same_model_with_edition_only_context():
+    from backend.routes.players import _season_impact_scores
+    row = {"id": "batter", "career_runs": 650, "career_wickets": 0,
+           "batting_innings": 14, "bowling_innings": 0, "not_outs": 3,
+           "balls_faced": 410, "balls_bowled": 0, "runs_conceded": 0}
+    _season_impact_scores([row])
+    assert row["impact_context"] == "season"
+    assert row["impact_details"]["model_version"] == "scorecard-impact-v2"
+    assert row["impact_details"]["weights"] == {"sustained": 1, "recent_form": 0}
+    assert 0 < row["impact_score"] < 100

@@ -88,7 +88,7 @@ export default function PlayerDetail() {
           <div className="profile-ratings">
             <div className="rating-ring rating-ring-primary">
               <strong>{display(data.impact_score, 1)}</strong>
-              <span>Impact</span>
+              <span>Career impact</span>
             </div>
             <div className="rating-ring">
               <strong>{display(data.batting_average, 1)}</strong>
@@ -208,9 +208,9 @@ export default function PlayerDetail() {
           <section className="profile-insight">
             <Sparkles />
             <div>
-              <span>Impact model</span>
+              <span>Career impact</span>
               <strong>{display(data.impact_score, 1)} / 100</strong>
-              <p>Blends sustained performance, recent form, pressure contribution, opposition quality, consistency, and efficiency.</p>
+              <p>{data.impact_details?.description || 'Format-relative batting and bowling output and efficiency, adjusted for sample size. Career performance carries 85% of the score and recent performance 15% when available.'}</p>
             </div>
           </section>
         </aside>

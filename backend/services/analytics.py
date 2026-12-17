@@ -21,6 +21,7 @@ from typing import Optional
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 from backend.utils.stat_invariants import sanitize_stat_record
+from backend.services.player_statistics import player_population
 
 logger = logging.getLogger(__name__)
 
@@ -70,12 +71,22 @@ def player_career(conn, player_id: str) -> dict:
            ORDER BY format""",
         {"pid": player_id},
     )
-    impact = _query(
-        conn,
-        """SELECT format, form_score AS impact_score, recent_innings_count
-           FROM player_form WHERE player_id = :pid ORDER BY format""",
-        {"pid": player_id},
-    )
+    impact = []
+    formats = sorted({row["format"] for row in batting + bowling})
+    for match_format in formats:
+        if match_format not in {"Test", "ODI", "T20I", "T20"}:
+            continue
+        player = next((
+            row for row in player_population(conn, match_format)
+            if str(row["id"]) == str(player_id)
+        ), None)
+        if player is not None:
+            impact.append({
+                "format": match_format,
+                "impact_score": player.get("impact_score"),
+                "impact_context": player.get("impact_context", "career"),
+                "impact_details": player.get("impact_details"),
+            })
     return {
         "player_id": player_id,
         "batting": {r["format"]: r for r in batting},

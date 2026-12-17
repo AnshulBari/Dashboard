@@ -61,6 +61,7 @@ function profileHref(playerId: string, format: string) {
 }
 
 function PerformerRow({ player, index, tab, format }: { player: PlayerRow; index: number; tab: PlayerTab; format: string }) {
+  const impactLabel = format === 'T20' ? 'Season impact' : '18-month impact'
   return (
     <Link to={profileHref(player.id, format)} className="performer-row group">
       <div className="performer-rank">{String(index + 1).padStart(2, '0')}</div>
@@ -75,8 +76,8 @@ function PerformerRow({ player, index, tab, format }: { player: PlayerRow; index
       </div>
       <div className="text-right">
         <p className="font-display text-sm font-bold text-white">{metricValue(player, tab)}</p>
-        <p className="text-[7px] font-bold tracking-[.14em] text-gray-600">
-          {playerTabs.find((item) => item.key === tab)?.metric}
+        <p className="text-[7px] font-bold tracking-[.14em] text-gray-600" title={tab === 'impact' ? impactLabel : undefined}>
+          {tab === 'impact' ? (format === 'T20' ? 'SEASON IMPACT' : '18M IMPACT') : playerTabs.find((item) => item.key === tab)?.metric}
         </p>
       </div>
     </Link>
@@ -205,6 +206,8 @@ export default function Dashboard() {
   const liveAvailable = live.data?.provider_available ?? false
   const showWidget = USE_CRICKET_PULSE || live.isError || live.data?.stale || (!live.isLoading && !liveAvailable)
   const featuredPlayer = filteredPlayers[0] || playerList[0]
+  const statsWindow = players.data?.window
+  const windowLabel = statsWindow ? `${statsWindow.start} to ${statsWindow.end}` : null
   return (
     <div className="dashboard-stage">
       <h1 className="sr-only">Crease cricket overview</h1>
@@ -215,17 +218,18 @@ export default function Dashboard() {
             <div className="panel-header block">
               <div className="mb-3 flex items-center justify-between">
                 <div>
-                  <p className="panel-kicker">
+                  <p className="panel-kicker" title={windowLabel || undefined}>
                     {isIpl ? `${players.data?.season?.name || 'Latest'} IPL leaderboard` : '18-month leaderboard'}
                   </p>
                   <h2 className="mt-1 font-display text-sm font-semibold text-white">
                     {isIpl ? 'Season performers' : 'Recent performers'}
                   </h2>
+                  {!isIpl && windowLabel && <p className="mt-1 text-[8px] text-gray-500">{windowLabel}</p>}
                 </div>
                 <Link
                   to={isIpl && players.data?.competition && players.data?.season
                     ? `/competitions/${players.data.competition.id}?season=${players.data.season.id}`
-                    : '/players'}
+                    : `/players${format === 'International' ? '' : `?format=${format}`}`}
                   className="section-link"
                 >See all</Link>
               </div>
@@ -313,10 +317,10 @@ export default function Dashboard() {
               />
             </div>
             <div className="spotlight-stats">
-              <div><strong>{featuredPlayer?.impact_score?.toFixed(1) || '—'}</strong><span>Impact</span></div>
-              <div><strong>{featuredPlayer?.career_runs?.toLocaleString() || '—'}</strong><span>Runs</span></div>
-              <div><strong>{featuredPlayer?.batting_average?.toFixed(1) || '—'}</strong><span>Average</span></div>
-              <div><strong>{featuredPlayer?.strike_rate?.toFixed(1) || '—'}</strong><span>Strike rate</span></div>
+              <div title={featuredPlayer?.impact_details?.description}><strong>{featuredPlayer?.impact_score?.toFixed(1) ?? '—'}</strong><span>{isIpl ? 'Season impact' : '18-month impact'}</span></div>
+              <div><strong>{(playerTab === 'bowling' ? featuredPlayer?.career_wickets : featuredPlayer?.career_runs)?.toLocaleString() ?? '—'}</strong><span>{isIpl ? 'Season' : '18-month'} {playerTab === 'bowling' ? 'wickets' : 'runs'}</span></div>
+              <div><strong>{(playerTab === 'bowling' ? featuredPlayer?.economy : featuredPlayer?.batting_average)?.toFixed(1) ?? '—'}</strong><span>{playerTab === 'bowling' ? 'Economy' : 'Average'}</span></div>
+              <div><strong>{(playerTab === 'bowling' ? featuredPlayer?.bowling_strike_rate : featuredPlayer?.strike_rate)?.toFixed(1) ?? '—'}</strong><span>{playerTab === 'bowling' ? 'Balls / wicket' : 'Strike rate'}</span></div>
             </div>
           </section>
 
