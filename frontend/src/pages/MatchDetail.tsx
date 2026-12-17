@@ -69,15 +69,15 @@ export default function MatchDetail() {
       ) : innings.length === 0 ? (
         <div className="card-solid"><EmptyState title="No scorecard data" message="A ball-by-ball scorecard has not been generated for this match." /></div>
       ) : (
-        <section className="card-solid overflow-hidden">
+        <section className="card-solid scorecard-panel overflow-hidden">
           <div className="panel-header flex-wrap gap-3">
             <div>
               <p className="panel-kicker">Full scorecard</p>
               <h2 className="mt-1 font-display text-sm font-semibold text-white">Innings breakdown</h2>
             </div>
-            <div className="tabs max-w-full overflow-x-auto">
+            <div className="tabs scorecard-innings-tabs max-w-full overflow-x-auto" aria-label="Choose innings">
               {innings.map((item, index) => (
-                <button key={item.innings_number} onClick={() => setActiveInnings(index)} className={`tab inline-flex items-center gap-1.5 whitespace-nowrap ${index === activeInnings ? 'tab-active' : 'tab-inactive'}`}>
+                <button type="button" key={item.innings_number} aria-pressed={index === activeInnings} aria-label={`${item.team || 'Team'} innings ${item.innings_number}, ${item.runs ?? 'unknown'} for ${item.wickets ?? 'unknown'}`} onClick={() => setActiveInnings(index)} className={`tab inline-flex items-center gap-1.5 whitespace-nowrap ${index === activeInnings ? 'tab-active' : 'tab-inactive'}`}>
                   <CountryFlag team={item.team} size="sm" /> {item.team || `Innings ${item.innings_number}`} · {item.runs ?? '—'}/{item.wickets ?? '—'}
                 </button>
               ))}
@@ -95,24 +95,26 @@ export default function MatchDetail() {
 
               <div className="scorecard-block">
                 <h3>Batting</h3>
-                <div className="overflow-x-auto">
-                  <table className="table">
-                    <thead><tr><th>Batter</th><th>Dismissal</th><th className="text-right">R</th><th className="text-right">B</th><th className="text-right">4s</th><th className="text-right">6s</th><th className="text-right">SR</th></tr></thead>
+                <div className="scorecard-table-wrap">
+                  <table className="table scorecard-table scorecard-batting-table" aria-label={`${selected.team || 'Selected innings'} batting scorecard`}>
+                    <colgroup><col className="scorecard-player-col" /><col className="scorecard-dismissal-desktop" /><col className="scorecard-runs-col" /><col className="scorecard-balls-col" /><col className="scorecard-boundary-col" /><col className="scorecard-boundary-col" /><col className="scorecard-rate-col" /></colgroup>
+                    <thead><tr><th scope="col">Batter</th><th scope="col" className="scorecard-dismissal-desktop">Dismissal</th><th scope="col" className="text-right" aria-label="Runs">R</th><th scope="col" className="text-right" aria-label="Balls faced">B</th><th scope="col" className="text-right" aria-label="Fours">4s</th><th scope="col" className="text-right" aria-label="Sixes">6s</th><th scope="col" className="text-right" aria-label="Strike rate">SR</th></tr></thead>
                     <tbody>
                       {selected.batting.map((player) => (
                         <tr key={player.player_id || player.player_name}>
-                          <td>
-                            <span className="flex items-center gap-2">
+                          <td className="scorecard-player-cell">
+                            <span className="scorecard-player-identity flex items-center gap-2">
                               <PlayerPortrait name={player.player_name} imageUrl={player.image_url} size="xs" />
-                              {player.player_id ? <Link className="font-semibold text-gray-100 hover:text-brand-300" to={`/players/${player.player_id}`}>{player.player_name}</Link> : player.player_name}
+                              <span className="scorecard-player-name">{player.player_id ? <Link className="font-semibold text-gray-100 hover:text-brand-300" to={`/players/${player.player_id}`}>{player.player_name}</Link> : player.player_name}</span>
                             </span>
+                            <span className="scorecard-dismissal-mobile">{player.dismissal || 'not out'}</span>
                           </td>
-                          <td className="max-w-[260px] truncate text-gray-500">{player.dismissal || 'not out'}</td>
+                          <td className="scorecard-dismissal-desktop max-w-[260px] truncate text-gray-500">{player.dismissal || 'not out'}</td>
                           <td className="text-right font-mono font-bold text-white">{player.runs ?? '—'}</td>
                           <td className="text-right font-mono">{player.balls ?? '—'}</td>
                           <td className="text-right font-mono">{player.fours ?? '—'}</td>
                           <td className="text-right font-mono">{player.sixes ?? '—'}</td>
-                          <td className="text-right font-mono text-brand-300">{player.strike_rate?.toFixed(1) || '—'}</td>
+                          <td className="text-right font-mono text-brand-300">{player.strike_rate?.toFixed(1) ?? '—'}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -122,23 +124,24 @@ export default function MatchDetail() {
 
               <div className="scorecard-block border-t border-white/[.07]">
                 <h3>Bowling</h3>
-                <div className="overflow-x-auto">
-                  <table className="table">
-                    <thead><tr><th>Bowler</th><th className="text-right">O</th><th className="text-right">M</th><th className="text-right">R</th><th className="text-right">W</th><th className="text-right">Econ</th></tr></thead>
+                <div className="scorecard-table-wrap">
+                  <table className="table scorecard-table scorecard-bowling-table" aria-label={`${selected.team || 'Selected innings'} bowling scorecard`}>
+                    <colgroup><col className="scorecard-player-col" /><col className="scorecard-overs-col" /><col className="scorecard-maidens-col" /><col className="scorecard-runs-col" /><col className="scorecard-wickets-col" /><col className="scorecard-rate-col" /></colgroup>
+                    <thead><tr><th scope="col">Bowler</th><th scope="col" className="text-right" aria-label="Overs">O</th><th scope="col" className="text-right" aria-label="Maidens">M</th><th scope="col" className="text-right" aria-label="Runs conceded">R</th><th scope="col" className="text-right" aria-label="Wickets">W</th><th scope="col" className="text-right" aria-label="Economy">Econ</th></tr></thead>
                     <tbody>
                       {selected.bowling.map((player) => (
                         <tr key={player.player_id || player.player_name}>
-                          <td>
-                            <span className="flex items-center gap-2">
+                          <td className="scorecard-player-cell">
+                            <span className="scorecard-player-identity flex items-center gap-2">
                               <PlayerPortrait name={player.player_name} imageUrl={player.image_url} size="xs" />
-                              {player.player_id ? <Link className="font-semibold text-gray-100 hover:text-brand-300" to={`/players/${player.player_id}`}>{player.player_name}</Link> : player.player_name}
+                              <span className="scorecard-player-name">{player.player_id ? <Link className="font-semibold text-gray-100 hover:text-brand-300" to={`/players/${player.player_id}`}>{player.player_name}</Link> : player.player_name}</span>
                             </span>
                           </td>
                           <td className="text-right font-mono">{player.overs ?? '—'}</td>
                           <td className="text-right font-mono">{player.maidens ?? '—'}</td>
                           <td className="text-right font-mono">{player.runs ?? '—'}</td>
                           <td className="text-right font-mono font-bold text-white">{player.wickets ?? '—'}</td>
-                          <td className="text-right font-mono text-brand-300">{player.economy?.toFixed(2) || '—'}</td>
+                          <td className="text-right font-mono text-brand-300">{player.economy?.toFixed(2) ?? '—'}</td>
                         </tr>
                       ))}
                     </tbody>

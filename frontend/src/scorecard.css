@@ -1,0 +1,78 @@
+/* Keep the complete scorecard readable inside the phone viewport. Desktop
+   retains the separate dismissal column and full-sized portraits. */
+.scorecard-table-wrap { max-width: 100%; overflow-x: auto; }
+.scorecard-dismissal-mobile { display: none; }
+.scorecard-player-name { min-width: 0; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
+  .crease-theme .scorecard-panel .panel-header { padding: 14px 12px; }
+  .crease-theme .scorecard-innings-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    overflow: visible;
+  }
+  .crease-theme .scorecard-innings-tabs .tab {
+    flex: 1 1 130px;
+    justify-content: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 6px;
+    font-size: 10px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .crease-theme .scorecard-panel .innings-scoreline > div { min-width: 0; padding-inline: 12px; }
+  .crease-theme .scorecard-panel .innings-scoreline strong { white-space: normal; font-size: 14px; }
+  .crease-theme .scorecard-table-wrap { overflow: visible; }
+  .crease-theme .scorecard-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    font-variant-numeric: tabular-nums;
+  }
+  .crease-theme .scorecard-table .scorecard-dismissal-desktop { display: none; }
+  .crease-theme .scorecard-batting-table .scorecard-player-col { width: 46%; }
+  .crease-theme .scorecard-batting-table .scorecard-runs-col,
+  .crease-theme .scorecard-batting-table .scorecard-balls-col { width: 9%; }
+  .crease-theme .scorecard-batting-table .scorecard-boundary-col { width: 8%; }
+  .crease-theme .scorecard-batting-table .scorecard-rate-col { width: 20%; }
+  .crease-theme .scorecard-bowling-table .scorecard-player-col { width: 44%; }
+  .crease-theme .scorecard-bowling-table .scorecard-overs-col { width: 12%; }
+  .crease-theme .scorecard-bowling-table .scorecard-maidens-col { width: 8%; }
+  .crease-theme .scorecard-bowling-table .scorecard-runs-col { width: 10%; }
+  .crease-theme .scorecard-bowling-table .scorecard-wickets-col { width: 8%; }
+  .crease-theme .scorecard-bowling-table .scorecard-rate-col { width: 18%; }
+  .crease-theme .scorecard-table th {
+    padding: 9px 3px;
+    font-size: 8px;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .crease-theme .scorecard-table td {
+    padding: 12px 3px;
+    vertical-align: top;
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+  .crease-theme .scorecard-table th:first-child,
+  .crease-theme .scorecard-table td:first-child { padding-left: 10px; }
+  .crease-theme .scorecard-table th:last-child,
+  .crease-theme .scorecard-table td:last-child { padding-right: 10px; }
+  .crease-theme .scorecard-table .scorecard-player-cell { white-space: normal; }
+  .crease-theme .scorecard-player-identity { display: block; }
+  .crease-theme .scorecard-player-identity .player-portrait { display: none; }
+  .crease-theme .scorecard-player-name,
+  .crease-theme .scorecard-player-name a { overflow-wrap: anywhere; }
+  .crease-theme .scorecard-dismissal-mobile {
+    display: block;
+    margin-top: 4px;
+    color: var(--crease-faint);
+    font-size: 9px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+}

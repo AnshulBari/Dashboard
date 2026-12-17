@@ -1,8 +1,8 @@
-import { FormEvent, useState } from 'react'
+import { FormEvent, useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   BarChart3, LayoutDashboard, MapPin,
-  Database, Radio, Search, Shield, Swords, Trophy, Users,
+  Database, Home, MoreHorizontal, Radio, Search, Shield, Swords, Trophy, Users, X,
 } from 'lucide-react'
 import { competitionApi } from '@/lib/api'
 import { useCatalogUpdates } from '@/hooks/useQueries'
@@ -30,14 +30,35 @@ export default function Layout() {
   useCatalogUpdates()
   const [query, setQuery] = useState('')
   const [searchPending, setSearchPending] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
+  const moreButton = useRef<HTMLButtonElement>(null)
+  const closeMoreButton = useRef<HTMLButtonElement>(null)
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
   const location = useLocation()
+  const isLanding = location.pathname === '/'
+  const moreActive = ['/teams', '/matchups', '/venues', '/rankings', '/coverage', '/competitions']
+    .some(path => location.pathname.startsWith(path))
   const currentFormat = searchParams.get('format') || 'International'
   const routeLabel = location.pathname === '/'
     ? 'Overview'
     : location.pathname === '/coverage' ? 'Data coverage'
     : navItems.find((item) => item.to !== '/' && location.pathname.startsWith(item.to))?.label || 'Intelligence'
+
+  useEffect(() => { setMoreOpen(false) }, [location.pathname, location.search])
+
+  useEffect(() => {
+    if (!moreOpen) return
+    closeMoreButton.current?.focus()
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMoreOpen(false)
+        moreButton.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', dismiss)
+    return () => document.removeEventListener('keydown', dismiss)
+  }, [moreOpen])
 
   const setFormat = (format: string) => {
     const params = new URLSearchParams(searchParams)
@@ -72,7 +93,7 @@ export default function Layout() {
   }
 
   return (
-    <div className="app-shell crease-theme">
+    <div className={`app-shell crease-theme${isLanding ? '' : ' mobile-detail-page'}`}>
       <div className="stadium-backdrop" aria-hidden="true" />
       <header className="app-header">
         <div className="topbar">
@@ -145,6 +166,47 @@ export default function Layout() {
           <Outlet context={{ format: currentFormat }} />
         </div>
       </main>
+
+      {!isLanding && (
+        <div className="mobile-page-navigation">
+          {moreOpen && (
+            <>
+              <button className="mobile-more-backdrop" aria-label="Close more navigation" onClick={() => { setMoreOpen(false); moreButton.current?.focus() }} />
+              <section id="mobile-more-menu" className="mobile-more-menu" aria-label="More navigation options">
+                <div className="mobile-more-heading">
+                  <h2>Explore Crease</h2>
+                  <button ref={closeMoreButton} type="button" aria-label="Close more navigation" onClick={() => { setMoreOpen(false); moreButton.current?.focus() }}><X size={18} /></button>
+                </div>
+                <nav aria-label="More destinations" className="mobile-more-links">
+                  {navItems.filter(item => ['/teams', '/matchups', '/venues', '/rankings'].includes(item.to)).map(item => (
+                    <NavLink key={item.to} to={item.to} onClick={() => setMoreOpen(false)} className={({ isActive }) => isActive ? 'active' : ''}>
+                      <item.icon size={18} />{item.label}
+                    </NavLink>
+                  ))}
+                  <NavLink to="/coverage" onClick={() => setMoreOpen(false)}><Database size={18} />Data coverage</NavLink>
+                </nav>
+                <p className="mobile-more-label">Match format</p>
+                <div className="mobile-more-formats">
+                  {FORMATS.map(format => (
+                    <button key={format.value} onClick={() => { setFormat(format.value); setMoreOpen(false) }} aria-pressed={currentFormat === format.value}>
+                      {format.label}
+                    </button>
+                  ))}
+                </div>
+              </section>
+            </>
+          )}
+          <nav className="mobile-bottom-nav" aria-label="Mobile primary navigation">
+            <NavLink to="/" end><Home /><span>Home</span></NavLink>
+            <NavLink to="/live"><Radio /><span>Live</span></NavLink>
+            <NavLink to="/matches"><Trophy /><span>Matches</span></NavLink>
+            <NavLink to="/players"><Users /><span>Players</span></NavLink>
+            <button ref={moreButton} type="button" className={moreOpen || moreActive ? 'active' : ''} aria-expanded={moreOpen} aria-controls="mobile-more-menu" onClick={() => setMoreOpen(open => !open)}>
+              <MoreHorizontal /><span>More</span>
+            </button>
+          </nav>
+        </div>
+      )}
     </div>
   )
 }
