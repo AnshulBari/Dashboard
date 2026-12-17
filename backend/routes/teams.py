@@ -6,11 +6,12 @@ Endpoints for team intelligence data.
 """
 
 from fastapi import APIRouter, Query, HTTPException, Depends
-from datetime import date, timedelta
+from datetime import date
 from typing import Optional
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 
+from backend.services.player_statistics import window_bounds
 from backend.utils.database import get_db
 from backend.utils.validation import (
     TEAM_SORT_COLUMNS,
@@ -52,14 +53,11 @@ async def list_teams(
         team_where += f" AND {member_filter}"
         params.update(member_params)
 
-    total = db.execute(
-        text(f"SELECT COUNT(*) FROM teams t WHERE {team_where}"), params
-    ).scalar() or 0
-
     if recent_only is True:
         _, recent_format_filter, recent_params = format_scope_clause("m.format", format)
         params.update(recent_params)
-        params["recent_cutoff"] = (date.today() - timedelta(days=548)).isoformat()
+        window = window_bounds(date.today())
+        params.update(recent_cutoff=window["start"], today=window["end"])
         match_member_filter = ""
         if full_members_only is True:
             match_members, match_member_params = full_member_clause(
@@ -68,25 +66,28 @@ async def list_teams(
             match_member_filter = f" AND {match_members}"
             params.update(match_member_params)
 
-        rows = db.execute(
-            text(f"""
+        query = f"""
                 WITH eligible_matches AS (
                     SELECT m.id, m.team_a_id, m.team_b_id, m.winner_id, m.result_type
                     FROM matches m
                     JOIN teams ta ON ta.id = m.team_a_id
                     JOIN teams tb ON tb.id = m.team_b_id
                     WHERE {recent_format_filter}
-                      AND m.match_date >= :recent_cutoff{match_member_filter}
+                      AND m.match_date >= :recent_cutoff AND m.match_date <= :today
+                      AND COALESCE(m.is_live, false) = false
+                      AND m.result_type IN ('win', 'tie', 'draw', 'no_result', 'abandoned')
+                      AND (m.result_type != 'win' OR m.winner_id IS NOT NULL)
+                      {match_member_filter}
                 ), team_matches AS (
                     SELECT id, team_a_id AS team_id, winner_id, result_type FROM eligible_matches
                     UNION ALL
                     SELECT id, team_b_id AS team_id, winner_id, result_type FROM eligible_matches
                 ), tp AS (
                     SELECT team_id, COUNT(*) AS matches,
-                           SUM(CASE WHEN winner_id = team_id THEN 1 ELSE 0 END) AS wins,
+                           SUM(CASE WHEN winner_id = team_id AND result_type = 'win' THEN 1 ELSE 0 END) AS wins,
                            SUM(CASE WHEN winner_id IS NOT NULL AND winner_id != team_id
                                      AND result_type = 'win' THEN 1 ELSE 0 END) AS losses,
-                           ROUND(100.0 * SUM(CASE WHEN winner_id = team_id THEN 1 ELSE 0 END)
+                           ROUND(100.0 * SUM(CASE WHEN winner_id = team_id AND result_type = 'win' THEN 1 ELSE 0 END)
                                  / NULLIF(COUNT(*), 0), 2) AS win_rate
                     FROM team_matches GROUP BY team_id
                 )
@@ -97,13 +98,15 @@ async def list_teams(
                        NULL AS avg_first_innings_score, NULL AS avg_second_innings_score,
                        NULL AS avg_economy, NULL AS chasing_win_pct, NULL AS defending_win_pct
                 FROM teams t
-                LEFT JOIN tp ON t.id = tp.team_id
+                JOIN tp ON t.id = tp.team_id
                 WHERE {team_where}
-                ORDER BY tp.win_rate DESC, tp.matches DESC, t.canonical_name
+        """
+        total = db.execute(text(f"SELECT COUNT(*) FROM ({query}) ranked"), params).scalar() or 0
+        recent_sort = "tp.win_rate" if sort_column == "tp.overall_strength_score" else sort_column
+        rows = db.execute(text(query + f"""
+                ORDER BY {recent_sort} {order} NULLS LAST, tp.matches DESC, t.canonical_name
                 LIMIT :limit OFFSET :offset
-            """),
-            {**params, "limit": limit, "offset": offset},
-        ).fetchall()
+        """), {**params, "limit": limit, "offset": offset}).fetchall()
 
         teams = []
         for row in rows:
@@ -112,8 +115,12 @@ async def list_teams(
             teams.append(item)
         return {
             "teams": teams, "total": total, "limit": limit,
-            "offset": offset, "format": target_format,
+            "offset": offset, "format": target_format, "window": window,
         }
+
+    total = db.execute(
+        text(f"SELECT COUNT(*) FROM teams t WHERE {team_where}"), params
+    ).scalar() or 0
 
     rows = db.execute(
         text(f"""

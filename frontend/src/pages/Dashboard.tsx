@@ -195,7 +195,9 @@ export default function Dashboard() {
     return player.impact_score != null
   })
   const matchList = matches.data?.matches || []
-  const teamList = teams.data?.teams || []
+  const teamList = (teams.data?.teams || []).filter(team =>
+    team.win_rate != null && Number.isFinite(team.win_rate) && (team.matches || 0) > 0
+  )
   const venueList = (venues.data?.venues || []).filter((venue) => (venue.total_matches || 0) > 0)
   const providerMatches = (live.data?.data || []).filter(isFullMemberMatch)
   const liveMatches = providerMatches.filter((match) => match.status?.toLowerCase() === 'live')
@@ -274,18 +276,20 @@ export default function Dashboard() {
               <Link to="/teams" className="section-link">See all</Link>
             </div>
             <div className="p-3">
-              {teams.isLoading ? <SkeletonCard /> : teamList.slice(0, 4).map((team, index) => (
+              {teams.isLoading ? <SkeletonCard /> : teams.isError ? (
+                <ErrorCard message="Recent team results are unavailable." onRetry={() => teams.refetch()} />
+              ) : teamList.length ? teamList.slice(0, 4).map((team, index) => (
                 <Link to={`/teams/${team.id}`} key={team.id} className="strength-row group">
                   <span>{String(index + 1).padStart(2, '0')}</span>
                   <div className="min-w-0 flex-1">
                     <div className="mb-1.5 flex items-center justify-between gap-2">
                       <p className="truncate text-[10px] font-semibold text-gray-200 group-hover:text-brand-300">{team.name}</p>
-                      <strong>{team.win_rate?.toFixed(0) || '—'}%</strong>
+                      <strong title="Win rate from completed matches in the last 18 months">{team.win_rate == null ? '—' : `${team.win_rate.toFixed(0)}%`}</strong>
                     </div>
-                    <div className="strength-track"><i style={{ width: `${Math.min(team.win_rate || 0, 100)}%` }} /></div>
+                    <div className="strength-track"><i style={{ width: `${Math.max(0, Math.min(team.win_rate ?? 0, 100))}%` }} /></div>
                   </div>
                 </Link>
-              ))}
+              )) : <EmptyState title="No recent team results" message="No completed matches are available for this format in the last 18 months." />}
             </div>
           </section>
         </aside>

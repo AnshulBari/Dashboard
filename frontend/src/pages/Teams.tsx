@@ -64,7 +64,7 @@ export default function Teams() {
                 </div>
                 <div>
                   <p className="text-[10px] text-gray-500 uppercase tracking-wider">Win%</p>
-                  <p className="text-xs font-semibold text-gray-300">{team.win_rate?.toFixed(0) || '—'}%</p>
+                  <p className="text-xs font-semibold text-gray-300">{team.win_rate == null ? '—' : `${team.win_rate.toFixed(0)}%`}</p>
                 </div>
               </div>
               {team.win_rate != null && (
