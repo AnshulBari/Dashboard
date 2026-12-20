@@ -11,7 +11,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Any
 
-from backend.cwc_snapshot import REFERENCE
+from backend.cwc_snapshot import PLAYER_ALIASES, PLAYER_EDITION_ALIASES, REFERENCE
 
 CWC_NAME = "ICC Cricket World Cup"
 
@@ -27,6 +27,14 @@ def cwc_edition(competition_name: str | None, season_name: str | None) -> dict[s
     if str(competition_name or "").casefold() != CWC_NAME.casefold():
         return None
     return load_cwc_reference()["editions"].get(str(season_name or ""))
+
+
+def reference_player_aliases(name: str, *, include_ambiguous: bool = False) -> tuple[str, ...]:
+    """Resolve reference initials without guessing identities from surnames."""
+    aliases = tuple(PLAYER_ALIASES.get(name, [name]))
+    if include_ambiguous:
+        aliases += tuple(PLAYER_EDITION_ALIASES.get(name, []))
+    return aliases
 
 
 def expand_rows(kind: str, rows: list[list[Any]]) -> list[dict[str, Any]]:

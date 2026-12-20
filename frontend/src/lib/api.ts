@@ -894,6 +894,8 @@ export interface TournamentPlayerStats {
   full_name: string | null
   image_url: string | null
   country: string | null
+  team_id: string | null
+  team_name: string | null
   matches: number
   innings: number
   runs?: number

@@ -34,10 +34,13 @@ def test_reference_imports_in_isolated_runtime_without_data_folder(tmp_path):
     shutil.copy2(ROOT / 'backend/cwc_snapshot.py', package)
     shutil.copy2(ROOT / 'backend/services/cwc_reference.py', services)
     code = '''
-from backend.services.cwc_reference import cwc_edition, expand_rows
+from backend.services.cwc_reference import cwc_edition, expand_rows, reference_player_aliases
 edition = cwc_edition('ICC Cricket World Cup', '2023')
 assert edition['statistical_matches'] == 48
 assert expand_rows('batting', edition['batting'])[0]['runs'] == 765
+assert 'Joe Root' in reference_player_aliases('JE Root')
+assert 'Rohit Sharma' not in reference_player_aliases('RG Sharma')
+assert 'Rohit Sharma' in reference_player_aliases('RG Sharma', include_ambiguous=True)
 print('bundled reference loaded')
 '''
     env = {**os.environ, 'PYTHONPATH': str(tmp_path)}

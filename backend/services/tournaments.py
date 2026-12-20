@@ -16,6 +16,7 @@ from backend.services.cwc_reference import (
     cwc_edition,
     expand_rows,
     overs_to_balls,
+    reference_player_aliases,
     score_value,
 )
 
@@ -227,31 +228,126 @@ def _official_team_rows(db: Session, edition: dict[str, Any]) -> list[dict[str, 
     return result
 
 
+def _season_player_teams(db: Session, season_id: str) -> dict[str, dict[str, Any]]:
+    """Resolve the team represented in this edition, never a current franchise.
+
+    Batting and bowling appearances are deduplicated by match. An explicit
+    competition/season affiliation is a fallback only when a scorecard is absent.
+    """
+    params = {"season_id": season_id}
+    rows = db.execute(text("""
+        WITH appearances AS (
+            SELECT b.player_id, b.batting_team_id AS team_id, m.id AS match_id, m.match_date
+            FROM match_batting_summary b JOIN matches m ON m.id = b.match_id
+            JOIN innings i ON i.id = b.innings_id
+            WHERE m.season_id = :season_id
+              AND i.innings_number <= CASE WHEN m.format = 'Test' THEN 4 ELSE 2 END
+            UNION
+            SELECT b.player_id, b.bowling_team_id, m.id, m.match_date
+            FROM match_bowling_summary b JOIN matches m ON m.id = b.match_id
+            JOIN innings i ON i.id = b.innings_id
+            WHERE m.season_id = :season_id
+              AND i.innings_number <= CASE WHEN m.format = 'Test' THEN 4 ELSE 2 END
+        ), activity AS (
+            SELECT player_id, team_id, COUNT(DISTINCT match_id) AS matches,
+                   MAX(match_date) AS last_match_date
+            FROM appearances GROUP BY player_id, team_id
+        ), ranked AS (
+            SELECT *, ROW_NUMBER() OVER (PARTITION BY player_id
+                ORDER BY matches DESC, last_match_date DESC, team_id) AS position
+            FROM activity
+        )
+        SELECT p.id AS player_id, p.canonical_name AS name, p.full_name,
+               t.id AS team_id, t.canonical_name AS team_name, t.country
+        FROM ranked r JOIN players p ON p.id = r.player_id JOIN teams t ON t.id = r.team_id
+        WHERE r.position = 1
+    """), params).fetchall()
+    result = {}
+    for record in rows:
+        row = dict(record._mapping)
+        player_id = str(row.pop("player_id"))
+        row["team_id"] = str(row["team_id"])
+        row["evidence"] = "scorecard"
+        result[player_id] = row
+    fallback = db.execute(text("""
+        SELECT p.id AS player_id, p.canonical_name AS name, p.full_name,
+               t.id AS team_id, t.canonical_name AS team_name, t.country
+        FROM player_team_affiliations a
+        JOIN seasons s ON s.id = :season_id AND a.competition_id = s.competition_id
+        JOIN players p ON p.id = a.player_id JOIN teams t ON t.id = a.team_id
+        WHERE a.season = s.name OR a.season = CAST(s.id AS TEXT)
+        ORDER BY p.id, t.canonical_name
+    """), params).fetchall()
+    # Conflicting affiliations are unknown; do not pick an arbitrary franchise.
+    candidates = {}
+    for record in fallback:
+        row = dict(record._mapping)
+        player_id = str(row.pop("player_id"))
+        row["team_id"] = str(row["team_id"])
+        row["evidence"] = "edition_affiliation"
+        candidates.setdefault(player_id, {})[row["team_id"]] = row
+    for player_id, options in candidates.items():
+        if player_id not in result and len(options) == 1:
+            result[player_id] = next(iter(options.values()))
+    return result
+
+
+def _apply_season_team(row: dict[str, Any], season_teams: dict[str, dict[str, Any]]) -> None:
+    team = season_teams.get(str(row["id"]))
+    row["team_id"] = team["team_id"] if team else None
+    row["team_name"] = team["team_name"] if team else None
+    row["country"] = team.get("country") if team else None
+
+
 def _official_player_rows(
     db: Session, edition: dict[str, Any], kind: str,
+    season_teams: dict[str, dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]] | None:
     source = edition.get(kind)
     if not source:
         return None
     result = []
+    context = season_teams or {}
     for item in expand_rows(kind, source):
-        player = db.execute(text("""
-            SELECT p.id, p.canonical_name AS name, p.full_name,
-                   COALESCE(NULLIF(p.country, ''), t.canonical_name) AS country
+        aliases = sorted({name.casefold() for name in reference_player_aliases(item["player"])})
+        params = {f"alias_{index}": name for index, name in enumerate(aliases)}
+        markers = ", ".join(f":{key}" for key in params)
+        candidate_names = {name.casefold() for name in reference_player_aliases(
+            item["player"], include_ambiguous=True,
+        )}
+        # Shared full names (for example Rohit Sharma) need evidence that this
+        # identity actually represented a team in the selected edition.
+        edition_ids = {
+            f"edition_player_{index}": player_id
+            for index, (player_id, team) in enumerate(context.items())
+            if any(str(team.get(field) or "").casefold() in candidate_names
+                   for field in ("name", "full_name"))
+        }
+        edition_clause = ""
+        if edition_ids:
+            edition_clause = "OR p.id IN (" + ", ".join(f":{key}" for key in edition_ids) + ")"
+            params.update(edition_ids)
+        players = db.execute(text(f"""
+            SELECT p.id, p.canonical_name AS name, p.full_name, p.country
             FROM players p
-            LEFT JOIN teams t ON t.id = p.team_id
-            WHERE p.id IN (
-                SELECT player_id FROM player_name_mappings
-                WHERE lower(name_variant) = lower(:name)
-            ) OR lower(p.canonical_name) = lower(:name)
-            ORDER BY CASE WHEN lower(p.canonical_name) = lower(:name) THEN 1 ELSE 0 END,
-                     CASE WHEN p.full_name IS NOT NULL AND p.full_name <> '' THEN 1 ELSE 0 END DESC
-            LIMIT 1
-        """), {"name": item["player"]}).fetchone()
-        if not player:
+            WHERE LOWER(p.canonical_name) IN ({markers})
+               OR LOWER(COALESCE(p.full_name, '')) IN ({markers})
+               OR p.id IN (SELECT player_id FROM player_name_mappings
+                           WHERE LOWER(name_variant) IN ({markers}))
+               {edition_clause}
+        """), params).fetchall()
+        if not players:
             continue
+        # A register-backed full name with scorecards in this edition wins over
+        # a historical duplicate whose initial-based record belongs to the IPL.
+        player = max(players, key=lambda r: (
+            context.get(str(r.id), {}).get("evidence") == "scorecard",
+            str(r.id) in context,
+            bool(r.full_name), str(r.name).casefold() != item["player"].casefold(), str(r.id),
+        ))
         row = dict(player._mapping)
         row["id"] = str(row["id"])
+        _apply_season_team(row, context)
         row["matches"] = int(item["matches"])
         row["innings"] = int(item["innings"])
         if kind == "batting":
@@ -355,28 +451,24 @@ def tournament_dashboard(db: Session, competition_id: str, season_id: str | None
 
     top_batters = db.execute(text("""
         SELECT p.id, p.canonical_name AS name, p.full_name,
-               COALESCE(NULLIF(p.country, ''), t.canonical_name) AS country,
                s.matches, s.batting_innings AS innings, s.not_outs, s.runs,
                s.balls_faced, s.fours, s.sixes, s.highest_score,
                s.fifties, s.hundreds,
                ROUND(1.0 * s.runs / NULLIF(s.batting_innings - s.not_outs, 0), 2) AS average,
                ROUND(100.0 * s.runs / NULLIF(s.balls_faced, 0), 2) AS strike_rate
         FROM season_player_stats s JOIN players p ON p.id = s.player_id
-        LEFT JOIN teams t ON t.id = p.team_id
         WHERE s.season_id = :season_id AND s.batting_innings > 0
         ORDER BY s.runs DESC, average DESC LIMIT 10
     """), params).fetchall()
 
     top_bowlers = db.execute(text("""
         SELECT p.id, p.canonical_name AS name, p.full_name,
-               COALESCE(NULLIF(p.country, ''), t.canonical_name) AS country,
                s.matches, s.bowling_innings AS innings, s.wickets,
                s.balls_bowled, s.runs_conceded, s.maidens,
                s.best_wickets, s.best_runs,
                ROUND(1.0 * s.runs_conceded / NULLIF(s.wickets, 0), 2) AS average,
                ROUND(6.0 * s.runs_conceded / NULLIF(s.balls_bowled, 0), 2) AS economy
         FROM season_player_stats s JOIN players p ON p.id = s.player_id
-        LEFT JOIN teams t ON t.id = p.team_id
         WHERE s.season_id = :season_id AND s.bowling_innings > 0
         ORDER BY s.wickets DESC, average ASC LIMIT 10
     """), params).fetchall()
@@ -434,6 +526,7 @@ def tournament_dashboard(db: Session, competition_id: str, season_id: str | None
 
     overview_data = dict(overview._mapping) if overview else {}
     team_rows = [{**dict(row._mapping), "id": str(row.id)} for row in teams]
+    season_teams = _season_player_teams(db, sid)
     batter_rows = player_rows(top_batters)
     bowler_rows = player_rows(top_bowlers)
     reference = cwc_edition(competition_data.get("name"), selected.get("name"))
@@ -453,8 +546,11 @@ def tournament_dashboard(db: Session, competition_id: str, season_id: str | None
                 if row["highest_total"] is not None
             )
         team_rows = _official_team_rows(db, reference) or team_rows
-        batter_rows = _official_player_rows(db, reference, "batting") or batter_rows
-        bowler_rows = _official_player_rows(db, reference, "bowling") or bowler_rows
+        batter_rows = _official_player_rows(db, reference, "batting", season_teams) or batter_rows
+        bowler_rows = _official_player_rows(db, reference, "bowling", season_teams) or bowler_rows
+
+    for player in batter_rows + bowler_rows:
+        _apply_season_team(player, season_teams)
 
     return {
         "competition": competition_data,

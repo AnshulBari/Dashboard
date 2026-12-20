@@ -1,11 +1,56 @@
 """Bundle the reviewed World Cup reference for serverless deployment."""
 
+import csv
 import json
 from pathlib import Path
 import pprint
+import re
+import unicodedata
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def reference_aliases(reference):
+    """Bundle register-backed aliases, separating names shared by other people."""
+    register = ROOT / 'data/reference/cricsheet-register'
+    names_by_id = {}
+    ids_by_name = {}
+
+    def key(name):
+        value = ''.join(c for c in unicodedata.normalize('NFKD', name) if not unicodedata.combining(c))
+        return re.sub(r'[^a-z0-9]+', ' ', value.casefold()).strip()
+
+    def add(identifier, name):
+        if name:
+            names_by_id.setdefault(identifier, set()).add(name)
+            ids_by_name.setdefault(key(name), set()).add(identifier)
+
+    with (register / 'people.csv').open(encoding='utf-8-sig', newline='') as handle:
+        for row in csv.DictReader(handle):
+            add(row['identifier'], row['name'])
+            add(row['identifier'], row['unique_name'])
+    with (register / 'names.csv').open(encoding='utf-8-sig', newline='') as handle:
+        for row in csv.DictReader(handle):
+            add(row['identifier'], row['name'])
+    aliases = {}
+    edition_aliases = {}
+    for edition in reference['editions'].values():
+        for kind in ('batting', 'bowling'):
+            for row in edition.get(kind, []):
+                name = row[0]
+                identifiers = ids_by_name.get(key(name), set())
+                if len(identifiers) == 1:
+                    identifier = next(iter(identifiers))
+                    aliases[name] = sorted(alias for alias in names_by_id[identifier]
+                                           if ids_by_name[key(alias)] == {identifier})
+                    shared = sorted(alias for alias in names_by_id[identifier]
+                                    if ids_by_name[key(alias)] != {identifier})
+                    if shared:
+                        edition_aliases[name] = shared
+                else:
+                    aliases[name] = [name]
+    return aliases, edition_aliases
 
 
 def main():
@@ -19,7 +64,13 @@ data/reference/cwc_official_stats.json. Production excludes local data folders.
 """
 
 '''
-    target.write_text(header + 'REFERENCE = ' + pprint.pformat(reference, width=100, sort_dicts=False) + '\n', encoding='utf-8')
+    payload = header + 'REFERENCE = ' + pprint.pformat(reference, width=100, sort_dicts=False)
+    aliases, edition_aliases = reference_aliases(reference)
+    payload += '\n\n# Unambiguous identity aliases from the official Cricsheet register.\n'
+    payload += 'PLAYER_ALIASES = ' + pprint.pformat(aliases, width=100, sort_dicts=True) + '\n'
+    payload += '\n# Shared names are candidates only with scorecard/affiliation evidence in the selected edition.\n'
+    payload += 'PLAYER_EDITION_ALIASES = ' + pprint.pformat(edition_aliases, width=100, sort_dicts=True) + '\n'
+    target.write_text(payload, encoding='utf-8')
     print(f'Bundled {len(reference["editions"])} World Cup editions in {target.name}')
 
 

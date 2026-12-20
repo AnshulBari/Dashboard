@@ -60,7 +60,7 @@ function PlayerLeader({ player, index, bowling = false }: {
       <PlayerPortrait name={player.name} fullName={player.full_name} imageUrl={player.image_url} size="sm" />
       <span className="min-w-0 flex-1">
         <strong className="block truncate text-xs text-gray-100 group-hover:text-brand-300">{player.full_name || player.name}</strong>
-        <small className="mt-0.5 block truncate text-[9px] text-gray-500">{player.country || secondary}</small>
+        <small className="mt-0.5 block truncate text-[9px] text-gray-500">{player.team_name || 'Team not recorded'}</small>
       </span>
       <span className="text-right">
         <strong className="block font-display text-xs text-white">{primary}</strong>
