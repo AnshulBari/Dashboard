@@ -30,12 +30,10 @@ from data_pipeline.pipeline.impact import compute_impact_scores_from_aggregates
 
 
 def test_player_image_resolver_uses_register_identity_and_rejects_unknown_names():
-    assert get_player_image_url("JE Root") == (
-        "https://a.espncdn.com/i/headshots/cricket/players/full/303669.png"
-    )
-    assert get_player_image_url("Joe Root") == (
-        "https://a.espncdn.com/i/headshots/cricket/players/full/303669.png"
-    )
+    source = get_player_image_url("JE Root")
+    assert source.startswith("/assets/players/optimized/")
+    assert source.endswith("-80.webp")
+    assert get_player_image_url("Joe Root") == source
     assert get_player_image_url("Definitely Not A Registered Cricketer") is None
 
 

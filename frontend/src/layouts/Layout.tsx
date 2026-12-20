@@ -127,6 +127,9 @@ export default function Layout() {
       <main className="app-main">
         <div className="content-frame">
           <Outlet context={{ format: currentFormat }} />
+          <footer className="hidden pt-6 text-right text-[10px] text-gray-500 lg:block">
+            <a href="/photo-credits.html" className="underline underline-offset-2 hover:text-brand-300">Photo credits</a>
+          </footer>
         </div>
       </main>
 
@@ -146,6 +149,7 @@ export default function Layout() {
                     </NavLink>
                   ))}
                   <NavLink to="/coverage" onClick={() => setMoreOpen(false)}><Database size={18} />Data coverage</NavLink>
+                  <a href="/photo-credits.html" onClick={() => setMoreOpen(false)}><Users size={18} />Photo credits</a>
                 </nav>
                 <p className="mobile-more-label">Match format</p>
                 <div className="mobile-more-formats">

@@ -1,0 +1,5126 @@
+{
+  "generated_at": "2026-12-20T08:50:25.371477+00:00",
+  "players": {
+    "348154": {
+      "asset": "commons-348154-c1a9f1d62a91",
+      "names": [
+        "Zafar Gohar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2_11_Zafar_Gohar.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "8291": {
+      "asset": "commons-8291-be0d721a6546",
+      "names": [
+        "CL White"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Cameron_White.jpg",
+      "author": "YellowMonkey/Blnguyen",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "4864": {
+      "asset": "commons-4864-cb4ad7a9250c",
+      "names": [
+        "DT Christian"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Daniel_Christian.jpg",
+      "author": "Naparazzi",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "47666": {
+      "asset": "commons-47666-0dcc5aecd7f6",
+      "names": [
+        "LL Tsotsobe"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Tsotsobe.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "47693": {
+      "asset": "commons-47693-9a02778145d9",
+      "names": [
+        "JJ van der Wath"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:VDWath.JPG",
+      "author": "Steelback at English Wikipedia",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "36192": {
+      "asset": "commons-36192-32894bcc8a9e",
+      "names": [
+        "AR Adams"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Andre_Adams.jpg",
+      "author": "Gwynne Mack. Uploader was Kroome111 at en.wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "5583": {
+      "asset": "commons-5583-460bc2c84a01",
+      "names": [
+        "DJ Harris"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Daniel_Harris.jpg",
+      "author": "YellowMonkey",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "12461": {
+      "asset": "commons-12461-1ddce627a0e2",
+      "names": [
+        "JW Dernbach"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Dernbach.png",
+      "author": "Sueisfine",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "14236": {
+      "asset": "commons-14236-266706be70c4",
+      "names": [
+        "MJ Hoggard"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Matthew_Hoggard_bowl.jpg",
+      "author": "Blnguyen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6161": {
+      "asset": "commons-6161-8de11de6c48d",
+      "names": [
+        "M Klinger"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Michael_Klinger.jpg",
+      "author": "YellowMonkey",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "32540": {
+      "asset": "commons-32540-4d5be0565974",
+      "names": [
+        "CA Pujara",
+        "Cheteshwar Pujara"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:CHETESHWAR_PUJARA_(16007168057).jpg",
+      "author": "NAPARAZZI",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6513": {
+      "asset": "commons-6513-07531d209362",
+      "names": [
+        "DR Martyn"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Damien_martyn.jpg",
+      "author": "Taken with Nikon D100 by Wayne McLean archive copy at the Wayback Machine ( jgritz)",
+      "license": "CC BY-SA 2.5",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "34105": {
+      "asset": "commons-34105-c9758a3a23d2",
+      "names": [
+        "J Srinath"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Javagal_Srinath_(Feb,_2023).jpg",
+      "author": "Narendra Modi",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "42272": {
+      "asset": "commons-42272-692f1b7a1712",
+      "names": [
+        "Naved-ul-Hasan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Rana_Naved_Ul_Hassan.jpg",
+      "author": "Doha Stadium Plus Qatar",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "42605": {
+      "asset": "commons-42605-a719443047c9",
+      "names": [
+        "Saeed Anwar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Saeed_Anwar_(Jan,_2023).jpg",
+      "author": "HK 360",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "39950": {
+      "asset": "commons-39950-246f0f9ebe5c",
+      "names": [
+        "Abid Ali"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Abid_Ali.jpg",
+      "author": "Pakistan Cricket",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "5390": {
+      "asset": "commons-5390-aa7814cb2f16",
+      "names": [
+        "AC Gilchrist"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Adam_Gilchrist_of_Australia_(cropped).jpg",
+      "author": "Luton Anderson",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6553": {
+      "asset": "commons-6553-ed6584118621",
+      "names": [
+        "AB McDonald"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Andrew_McDonald_2010.jpg",
+      "author": "Helenabella",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "36294": {
+      "asset": "commons-36294-83cbcd0ce82b",
+      "names": [
+        "MD Bell"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Matthew_Bell_(crop).jpg",
+      "author": "Andrew Lynch",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "17944": {
+      "asset": "commons-17944-4f625f51ff3d",
+      "names": [
+        "SI Mahmood"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sajid_Mahmood_2007.jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "7702": {
+      "asset": "commons-7702-931e50735da8",
+      "names": [
+        "A Symonds"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Andrew_Symonds_flickr1.jpg",
+      "author": "WYD ebenedict.org Sydney",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "7388": {
+      "asset": "commons-7388-c354462a5dea",
+      "names": [
+        "CJL Rogers"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Chris_Rogers.jpg",
+      "author": "Stephen Turner at the English Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "5766": {
+      "asset": "commons-5766-41a8a51f8e20",
+      "names": [
+        "DJ Hussey"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:David_Hussey_2.jpg",
+      "author": "YellowMonkey/Blnguyen",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "4508": {
+      "asset": "commons-4508-12eced6e0eed",
+      "names": [
+        "DE Bollinger"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Doug_Bollinger.jpg",
+      "author": "paddynapper",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "20286": {
+      "asset": "commons-20286-763826cd6110",
+      "names": [
+        "VS Solanki"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Vikram_Solanki.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "7529": {
+      "asset": "commons-7529-25a9cc79177f",
+      "names": [
+        "NJ Reardon"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Brisbane_Heat_vs_Melbourne_Stars_T20_19.jpg",
+      "author": "Haley Jackson",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "40582": {
+      "asset": "commons-40582-110602943f4a",
+      "names": [
+        "Imran Farhat"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Imran_farhat_(cropped).jpg",
+      "author": "Unknown author",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "37004": {
+      "asset": "commons-37004-5d633a92f048",
+      "names": [
+        "JEC Franklin"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Franklin_and_Joe_Burns.jpg",
+      "author": "Ben Sutherland",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "41028": {
+      "asset": "commons-41028-846988598320",
+      "names": [
+        "Kamran Akmal"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Kamran_akmal.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "48124": {
+      "asset": "commons-48124-1460aee84f38",
+      "names": [
+        "MS Atapattu"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sri_Lanka_Cricket_Practice_Session_-_Coach_Marvan_Atapattu_giving_slip_catching_practice.jpg",
+      "author": "Nazly Ahmed from Colombo, Sri Lanka",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "20372": {
+      "asset": "commons-20372-0f0b1551c129",
+      "names": [
+        "AJ Stewart"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:AlecStewart.jpg",
+      "author": "Nick Richards",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6938": {
+      "asset": "commons-6938-068eb3c7a446",
+      "names": [
+        "AA Noffke"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ashley_Noffke_2010.jpg",
+      "author": "Helenabella",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1099225": {
+      "asset": "commons-1099225-a6b106bb6fe8",
+      "names": [
+        "F Hand"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Fionn_Hand_2022.jpg",
+      "author": "Storm machine",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "9310": {
+      "asset": "commons-9310-8796ed5e3308",
+      "names": [
+        "TT Bresnan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Tim_Bresnan_jogging_to_the_boundary_(cropped).jpg",
+      "author": "Tim_Bresnan_jogging_to_the_boundary.jpg: Ben Sutherland derivative work: Nev1",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6844": {
+      "asset": "commons-6844-dcc77a7f313f",
+      "names": [
+        "BE McGain"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Bryce_McGain.jpg",
+      "author": "The-Pope",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "9327": {
+      "asset": "commons-9327-4ae1b4fc0935",
+      "names": [
+        "MA Butcher"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Cricket,_Oval,_26th_April_2007_006_(cropped).jpg",
+      "author": "William Samuel",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "5392": {
+      "asset": "commons-5392-cc3918bbab57",
+      "names": [
+        "JN Gillespie"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Jason_Gillespie_Portrait.jpg",
+      "author": "The original uploader was Allansteel at English Wikipedia.",
+      "license": "CC BY-SA 2.5",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "10656": {
+      "asset": "commons-10656-7703ec62f3ed",
+      "names": [
+        "MA Carberry"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mcarberry.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "44689": {
+      "asset": "commons-44689-3c73c842ac42",
+      "names": [
+        "Z de Bruyn"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Zander_de_Bruyn_Prepares.jpg",
+      "author": "BenTimmo",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "500268": {
+      "asset": "commons-500268-aa089affe645",
+      "names": [
+        "AJ Turner"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:ASHTON_TURNER_(15520068750).jpg",
+      "author": "NAPARAZZI",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "7547": {
+      "asset": "commons-7547-9455d886e032",
+      "names": [
+        "BJ Rohrer"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ben_Rohrer.jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "8002": {
+      "asset": "commons-8002-1e7633c314cb",
+      "names": [
+        "DJ Thornely"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Dominic_Thornley.jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "25964": {
+      "asset": "commons-25964-5be4f15d1b9c",
+      "names": [
+        "SP Gauchan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Shakti_Gauchan.jpg",
+      "author": "Krish Dulal",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "213674": {
+      "asset": "commons-213674-fa41f616b0fd",
+      "names": [
+        "TD Astle"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Todd_Astle_2010_(cropped).jpg",
+      "author": "Photographer: David Hollander",
+      "license": "CC BY 3.0 nz",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/nz/deed.en",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "9254": {
+      "asset": "commons-9254-c74f190767a4",
+      "names": [
+        "DR Brown"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Dougie_Brown.jpg",
+      "author": "Stephen Turner at the English-language Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "55761": {
+      "asset": "commons-55761-70c75c1e4fdd",
+      "names": [
+        "HH Streak"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Heath_Streak_,_Bangladesh_cricket_team_2015-04-24_(PID-0059788)_(cropped).jpg",
+      "author": "Press Information Department",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "47623": {
+      "asset": "commons-47623-4c5466e51b9b",
+      "names": [
+        "IJL Trott"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Jonathan_Trott1.jpg",
+      "author": "PaddyBriggs",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "7069": {
+      "asset": "commons-7069-1c0cbf5a87dc",
+      "names": [
+        "SNJ O'Keefe"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Stephen_O%27Keefe.jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "14054": {
+      "asset": "commons-14054-fd9c299e7221",
+      "names": [
+        "SJ Harmison"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Steve_Harmison.jpg",
+      "author": "Blnguyen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "39038": {
+      "asset": "commons-39038-6189d00e6a0a",
+      "names": [
+        "Adnan Akmal"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Adnan_akmal_cropped.jpg",
+      "author": "Charaka Ranasinghe derivative work: Bigforrap (talk)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "55414": {
+      "asset": "commons-55414-fd1a06e10a34",
+      "names": [
+        "SM Ervine"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:DominicCork.jpg",
+      "author": "HampshireCricketFan",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "4185": {
+      "asset": "commons-4185-1f425980d6bf",
+      "names": [
+        "NW Bracken"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Nathan_Bracken.jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "44091": {
+      "asset": "commons-44091-8ab9957c5333",
+      "names": [
+        "N Boje"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:NickyBoje.JPG",
+      "author": "Steelback at English Wikipedia",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "27225": {
+      "asset": "commons-27225-ce37c62b068c",
+      "names": [
+        "SB Bangar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sanjay_Bangar_(Indian_Cricket_team_training_SCG_2015).jpg",
+      "author": "NAPARAZZI",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6981": {
+      "asset": "commons-6981-8d8a2a922403",
+      "names": [
+        "DP Nannes"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Dirk_nannes.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6038": {
+      "asset": "commons-6038-e3e0be47102b",
+      "names": [
+        "DT Johnston"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ireland_vs_Pakistan2_cropped.jpg",
+      "author": "Ireland_vs_Pakistan2.jpg: p_a_h from United Kingdom derivative work: Nev1 (talk)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6126": {
+      "asset": "commons-6126-53d1daaeed89",
+      "names": [
+        "MS Kasprowicz"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Michael_Kasprowicz.jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "42683": {
+      "asset": "commons-42683-15329d9bae5b",
+      "names": [
+        "Salman Butt"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Salman_Butt_(2019)_1.jpg",
+      "author": "AapNewsPK",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "43524": {
+      "asset": "commons-43524-632524797608",
+      "names": [
+        "Umar Gul"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Umer_Gul.jpg",
+      "author": "the junes",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "38264": {
+      "asset": "commons-38264-e7723041e180",
+      "names": [
+        "AJ Redmond"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Aaron_Redmond_batting,_cropped.jpg",
+      "author": "Richard Woods from ADELAIDE, AUSTRALIA",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "36950": {
+      "asset": "commons-36950-07371b331a60",
+      "names": [
+        "BJ Diamanti"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Brendon_Diamanti_bowling.jpg",
+      "author": "YellowMonkey/Blnguyen",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "10712": {
+      "asset": "commons-10712-4debdfb64992",
+      "names": [
+        "G Chapple"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Glen_Chapple_2009.jpg",
+      "author": "University of Salford Press Office",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "32965": {
+      "asset": "commons-32965-55a65887d71c",
+      "names": [
+        "MM Patel"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Munaf_Patel_2.jpg",
+      "author": "Blnguyen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "4582": {
+      "asset": "commons-4582-1c850b03dc07",
+      "names": [
+        "SR Clark"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Stuart_Clark.JPG",
+      "author": "PaddyBriggs",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "36597": {
+      "asset": "commons-36597-c1314edd054a",
+      "names": [
+        "CL Cairns"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Chris_Cairns_from_side.jpg",
+      "author": "Keith Page",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "21650": {
+      "asset": "commons-21650-4a1537bb4e41",
+      "names": [
+        "CT Tremlett"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Chris_Tremlett,_2009_Friends_Provident_Trophy_final,_Lord%27s.jpg",
+      "author": "AssociateAffiliate",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "38620": {
+      "asset": "commons-38620-c90cd980fac8",
+      "names": [
+        "DR Tuffey"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Daryl_Tuffey_(1).jpg",
+      "author": "NAPARAZZI",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "4292": {
+      "asset": "commons-4292-2dcb6d8f8bd1",
+      "names": [
+        "TR Birt"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Tasmanian_Cricketer_Travis_Birt_-_NSW_v_Tasmania,_Hurstville_Oval._Saturday_29_November_2008..jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "47569": {
+      "asset": "commons-47569-2c7d4ec6be89",
+      "names": [
+        "AC Thomas"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Alfonso_Thomas_1.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "37232": {
+      "asset": "commons-37232-987d611dce0b",
+      "names": [
+        "CZ Harris"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Chris_Harris_(Cricketer).jpg",
+      "author": "Knjulian",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "32102": {
+      "asset": "commons-32102-1025e643883d",
+      "names": [
+        "NV Ojha"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:NAMAN_OJHA_(16192960225).jpg",
+      "author": "NAPARAZZI",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "10772": {
+      "asset": "commons-10772-243dd1d438f9",
+      "names": [
+        "PD Collingwood"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Paul_Collingwood.jpg",
+      "author": "Blnguyen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "29646": {
+      "asset": "commons-29646-7ad838d87a17",
+      "names": [
+        "W Jaffer"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Waseem_Jaffer.jpg",
+      "author": "Doha Stadium Plus Qatar",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "334340": {
+      "asset": "commons-334340-1149d32abff8",
+      "names": [
+        "IG Holland"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2_12_Ian_Holland.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "16388": {
+      "asset": "commons-16388-fc0825c00568",
+      "names": [
+        "AGR Loudon"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Alex_Loudon_at_Lord%27s_Cricket_Ground.jpg",
+      "author": "Cricket1314",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6950": {
+      "asset": "commons-6950-c72d2d84f088",
+      "names": [
+        "BP Nash"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Brendan_Nash.jpg",
+      "author": "Adocentyn",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "4818": {
+      "asset": "commons-4818-67f526aba33f",
+      "names": [
+        "MJ Cosgrove"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mark_Cosgrove_2012_T20_Bash_League_Sydney_Thunder.jpg",
+      "author": "Briankelly1512",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "51258": {
+      "asset": "commons-51258-0c198e920cb1",
+      "names": [
+        "OAC Banks"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Omari_Banks.jpeg",
+      "author": "AMC03",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "8119": {
+      "asset": "commons-8119-90036924d466",
+      "names": [
+        "AC Voges"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Adam_Voges.jpg",
+      "author": "The-Pope",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "4498": {
+      "asset": "commons-4498-d9c10696423c",
+      "names": [
+        "AC Blizzard"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Aiden_Blizzard.jpg",
+      "author": "Naparazzi",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "55952": {
+      "asset": "commons-55952-e0c93ed0844f",
+      "names": [
+        "Khaled Mahmud"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Khaled_Mahmud_Sujon_(2).jpg",
+      "author": "Nurunnaby Chowdhury (Hasive)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "20040": {
+      "asset": "commons-20040-65baa13402a8",
+      "names": [
+        "MJ Saggers"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Martin_Saggers.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "16406": {
+      "asset": "commons-16406-76f477fdde71",
+      "names": [
+        "MJ Lumb"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Michael_Lumb_cricketer.jpg",
+      "author": "Ytfc23",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "10633": {
+      "asset": "commons-10633-054f9dd0fe95",
+      "names": [
+        "AR Caddick"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Andrew_Caddick_in_Somerset_County_Cricket_Club_Colours.jpg",
+      "author": "Gullyinternet",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "25056": {
+      "asset": "commons-25056-64a2fbfdef74",
+      "names": [
+        "A Vala"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Assad_Vala.png",
+      "author": "LondonWriting",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "440523": {
+      "asset": "commons-440523-38e64ea3145a",
+      "names": [
+        "BM Wheeler"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:England_vs._New_Zealand_2015_(11).jpg",
+      "author": "Ben Sutherland from Crystal Palace, London, UK",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "50438": {
+      "asset": "commons-50438-aa88472f7a27",
+      "names": [
+        "S Randiv"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Suraj_Randiv.jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "30750": {
+      "asset": "commons-30750-95eb38ac2d67",
+      "names": [
+        "VVS Laxman"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:VVS_Laxman99.jpg",
+      "author": "Kalyan Chakravarthy",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "4531": {
+      "asset": "commons-4531-8e02a8003ca6",
+      "names": [
+        "EJM Cowan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ed_Cowan.jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6943": {
+      "asset": "commons-6943-a904556f4a14",
+      "names": [
+        "MJ North"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Marcus_North.jpg",
+      "author": "zoonabar",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "30732": {
+      "asset": "commons-30732-36c35c9a39c1",
+      "names": [
+        "P Kumar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Praveen_Kumar.jpg",
+      "author": "Blnguyen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "52681": {
+      "asset": "commons-52681-c93ac64bf6d7",
+      "names": [
+        "RL Powell"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ricardo_Lloyd_Powell.jpg",
+      "author": "Ricardo Lloud Powell",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "8845": {
+      "asset": "commons-8845-f9d77e4819ff",
+      "names": [
+        "TR Ambrose"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ambrose,_Tim.JPG",
+      "author": "newandrew",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "55427": {
+      "asset": "commons-55427-aab2386b7946",
+      "names": [
+        "A Flower"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Andy_Flower.png",
+      "author": "Kroome111",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "48469": {
+      "asset": "commons-48469-ac6d2e4bd5de",
+      "names": [
+        "HDPK Dharmasena"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Kumar_Dharmasena.jpg",
+      "author": "JaumeBG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "52199": {
+      "asset": "commons-52199-ae983554c0b4",
+      "names": [
+        "RD Jacobs"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ridley-jacobs.jpg",
+      "author": "cricket 365",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "8192": {
+      "asset": "commons-8192-50070d9ccc66",
+      "names": [
+        "SR Waugh"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:SRWaugh.png",
+      "author": "John P Darcy",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "47015": {
+      "asset": "commons-47015-079cb37f6dbb",
+      "names": [
+        "JA Rudolph"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Jacques_Rudolph_crop.jpg",
+      "author": "Mdcollins1984",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "24825": {
+      "asset": "commons-24825-5e14d88855ea",
+      "names": [
+        "RJ van Vuuren"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Rudie,_Marlice_%26_Zacheo_van_Vuuren.jpg",
+      "author": "Cwormley at English Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "215058": {
+      "asset": "commons-215058-ad7af2542a6f",
+      "names": [
+        "SD Parry"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Stephen_Parry_bowling,_2012.JPG",
+      "author": "Nev1",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "307184": {
+      "asset": "commons-307184-8bfe3e489ce3",
+      "names": [
+        "H Fennell"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Victory_Ceremony_at_the_2023_ICC_Men%27s_T20_World_Cup_Americas_Qualifier_by_BugWarp_17_(cropped).jpg",
+      "author": "BugWarp",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "5236": {
+      "asset": "commons-5236-aac9e8e6c601",
+      "names": [
+        "CJ Ferguson"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Callum_Ferguson.jpg",
+      "author": "Naparazzi",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "5597": {
+      "asset": "commons-5597-45992b79bbfc",
+      "names": [
+        "IJ Harvey"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:IanHarvey.JPG",
+      "author": "Steelback at English Wikipedia",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "12877": {
+      "asset": "commons-12877-2f308b7db187",
+      "names": [
+        "JS Foster"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Foster_2011.jpg",
+      "author": "Kroome111",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "44149": {
+      "asset": "commons-44149-d230865c6b09",
+      "names": [
+        "J Botha"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Johan_Botha.jpg",
+      "author": "YellowMonkey/Blnguyen",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "23523": {
+      "asset": "commons-23523-c6352ef02a87",
+      "names": [
+        "MH Yardy"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Michael_Yardy_2010,_cropped_(2).jpg",
+      "author": "Michael_Yardy_2010.jpg: Paul from United Kingdom derivative work: Nev1 (talk)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "47270": {
+      "asset": "commons-47270-cefe081715c4",
+      "names": [
+        "GC Smith"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Graeme_Smith_portrait.jpg",
+      "author": "GraemeSmith.jpg: TonyPatterson derivative work: Bigforrap (talk)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "45955": {
+      "asset": "commons-45955-b14704edd23b",
+      "names": [
+        "HG Kuhn"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Heino_Kuhn_2018.jpg",
+      "author": "Blue Square Thing",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "41316": {
+      "asset": "commons-41316-788f84eb0c9b",
+      "names": [
+        "Mushtaq Ahmed"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mushtaq_Ahmed_(2019).jpg",
+      "author": "The Asian Awards, Uploaded by Owais Al Qarni",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1175496": {
+      "asset": "commons-1175496-8b8e30afa407",
+      "names": [
+        "Nithish Kumar Reddy"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Nitish_Kumar_Reddy_BGT_2024_(cropped)_2.jpg",
+      "author": "WikiWanderer261",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "42423": {
+      "asset": "commons-42423-2434ed5aa81d",
+      "names": [
+        "Rashid Latif"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Rashid_Latif_(1).jpg",
+      "author": "BBC News اردو",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "46934": {
+      "asset": "commons-46934-1333cfcf1327",
+      "names": [
+        "AN Petersen"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Alviro_Petersen.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "55894": {
+      "asset": "commons-55894-7df80d682f56",
+      "names": [
+        "Farhad Reza"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Farhad_Reza_(cropped).jpg",
+      "author": "Press Information Department",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "20431": {
+      "asset": "commons-20431-f9413751c0eb",
+      "names": [
+        "GP Swann"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Graeme_Swann,_2009.jpg",
+      "author": "PaddyBriggs",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6441": {
+      "asset": "commons-6441-217a990ff82d",
+      "names": [
+        "SCG MacGill"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:STUART_MACGILL.jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "46774": {
+      "asset": "commons-46774-8be2fdb45b43",
+      "names": [
+        "SM Pollock"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Shaun_Pollock.JPG",
+      "author": "The original uploader was Jguk at English Wikipedia.",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "23583": {
+      "asset": "commons-23583-1942eaa4634f",
+      "names": [
+        "A Ferguson"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:ARG_vs_CAY_at_the_2023_ICC_Men%27s_T20_World_Cup_Americas_Qualifier_by_BugWarp_148.jpg",
+      "author": "BugWarp",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "13368": {
+      "asset": "commons-13368-a7922b9f4c41",
+      "names": [
+        "AF Giles"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ashley_Giles.jpg",
+      "author": "Blnguyen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "13411": {
+      "asset": "commons-13411-5fcb948d3d16",
+      "names": [
+        "D Gough"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Darren_Gough_portrait.jpg",
+      "author": "en:User:Stephen Turner",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "52912": {
+      "asset": "commons-52912-97116589451d",
+      "names": [
+        "R Rampaul"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ravi_Rampaul.jpg",
+      "author": "The Madras",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "5674": {
+      "asset": "commons-5674-08fa9fbdf78b",
+      "names": [
+        "BJ Hodge"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Brad_Hodge_2008.jpg",
+      "author": "NAPARAZZI",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6256": {
+      "asset": "commons-6256-236cdd3d7e26",
+      "names": [
+        "JL Langer"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Justin_Langer_Portrait.jpg",
+      "author": "One Salient Oversight at English Wikipedia",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "32966": {
+      "asset": "commons-32966-8317492b1006",
+      "names": [
+        "PP Chawla"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Piyush_Chawla.jpg",
+      "author": "Blnguyen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "11848": {
+      "asset": "commons-11848-67b70ea03604",
+      "names": [
+        "RKJ Dawson"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:RichardDawson_crop.jpg",
+      "author": "Stephen Turner at the English Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "360911": {
+      "asset": "commons-360911-6903a3f619b9",
+      "names": [
+        "VR Aaron"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Varun_Aaron.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "46569": {
+      "asset": "commons-46569-3507cb6bb61d",
+      "names": [
+        "A Nel"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Andre_Nel_Bfdefence.jpg",
+      "author": "The original uploader was Hamedog at English Wikipedia.",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "9117": {
+      "asset": "commons-9117-8c1b2df8d419",
+      "names": [
+        "ID Blackwell"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ian_Blackwell.jpg",
+      "author": "Mdcollins1984",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "23460": {
+      "asset": "commons-23460-28046e70c489",
+      "names": [
+        "LJ Wright"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Luke_Wright_in_2008.JPG",
+      "author": "Chiefette05 at English Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "35582": {
+      "asset": "commons-35582-38c40ca8ea14",
+      "names": [
+        "RV Uthappa"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Robin_Uthappa_2.jpg",
+      "author": "Blnguyen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "990039": {
+      "asset": "commons-990039-520c37af2098",
+      "names": [
+        "Shoriful Islam"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Shoriful_Islam,_2024_(cropped).jpg",
+      "author": "Press Information Department",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "12856": {
+      "asset": "commons-12856-dc8d0f32a2bd",
+      "names": [
+        "A Flintoff"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Andrew_Flintoff.jpg",
+      "author": "Blnguyen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "15901": {
+      "asset": "commons-15901-2b95139ab4d7",
+      "names": [
+        "RJ Kirtley"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_kirtley.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "5616": {
+      "asset": "commons-5616-a915b11e5c58",
+      "names": [
+        "ML Hayden"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Matthew_Hayden_Image.jpg",
+      "author": "Indian yogi and author Sadhguru, on Youtube",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "48112": {
+      "asset": "commons-48112-3ee18bce47c6",
+      "names": [
+        "M Zondeki"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Monde_Zondeki.jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "37091": {
+      "asset": "commons-37091-f0ffed80b399",
+      "names": [
+        "PG Fulton"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Fulton_and_Broom.jpg",
+      "author": "YellowMonkey/Blnguyen",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "4541": {
+      "asset": "commons-4541-5c5e5309b204",
+      "names": [
+        "LA Carseldine"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Lee_Carseldine.jpg",
+      "author": "Ltjsc77",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "37111": {
+      "asset": "commons-37111-36116638b150",
+      "names": [
+        "MR Gillespie"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mark_Gillespie.jpg",
+      "author": "The original uploader was Jevansen at English Wikipedia.",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "29655": {
+      "asset": "commons-29655-8f45c0b02a52",
+      "names": [
+        "SB Jakati"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Shadab_Jakati_in_2016_(01).jpg",
+      "author": "Ady786776",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "5112": {
+      "asset": "commons-5112-11252ac4832f",
+      "names": [
+        "BR Dorey"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Brett_Dorey.png",
+      "author": "JPD",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "51481": {
+      "asset": "commons-51481-a04831176831",
+      "names": [
+        "CD Collymore"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Corey_Collymore.jpg",
+      "author": "Richard Avis",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "51782": {
+      "asset": "commons-51782-0e8063486f03",
+      "names": [
+        "FH Edwards"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Fidel_Edwards_(1).jpg",
+      "author": "NAPARAZZI",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "45568": {
+      "asset": "commons-45568-dc9835b7354d",
+      "names": [
+        "PL Harris"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Pm_cricket_shots09_5810_closeup.jpg",
+      "author": "self",
+      "license": "CC BY-SA 2.5",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "46393": {
+      "asset": "commons-46393-a0eb487eb4e4",
+      "names": [
+        "R McLaren"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:RYAN_MCLAREN_(15519878577).jpg",
+      "author": "NAPARAZZI",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "39024": {
+      "asset": "commons-39024-77c489858f2b",
+      "names": [
+        "Azhar Mahmood"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Azhar_Mahmood.jpg",
+      "author": "Kolkata Knight Riders - Official",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "32685": {
+      "asset": "commons-32685-0b2e15bd46a3",
+      "names": [
+        "IK Pathan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Irfan_Pathan72.jpg",
+      "author": "Bollywood Hungama",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6462": {
+      "asset": "commons-6462-efc0606bea26",
+      "names": [
+        "JP Maher"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Jimmy_Maher.jpg",
+      "author": "lhourahane profile",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "35731": {
+      "asset": "commons-35731-428d91bd6436",
+      "names": [
+        "R Vinay Kumar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Vinay_Kumar_(cricketer).jpg",
+      "author": "Kolkata Knight Riders - Official",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "390484": {
+      "asset": "commons-390484-30c91813081a",
+      "names": [
+        "JD Unadkat"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2_09_Jaydev_Unadkat_1.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "37248": {
+      "asset": "commons-37248-526551605bce",
+      "names": [
+        "GJ Hopkins"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Gareth_hopkins_a.jpg",
+      "author": "Charaka Ranasinghe",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "5702": {
+      "asset": "commons-5702-66c1cebb69d6",
+      "names": [
+        "JR Hopes"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:James_Hopes.jpg",
+      "author": "YellowMonkey/Blnguyen",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "51659": {
+      "asset": "commons-51659-347c52b592c1",
+      "names": [
+        "N Deonarine"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:NARSINGH_DEONARINE.jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "46750": {
+      "asset": "commons-46750-1778f9954444",
+      "names": [
+        "RJ Peterson"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Robin_Peterson.jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1342166": {
+      "asset": "commons-1342166-4032434351eb",
+      "names": [
+        "P Sharma"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Cricketer_Pushkar.jpg",
+      "author": "SAKSHI0989",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "24139": {
+      "asset": "commons-24139-dbf92808e855",
+      "names": [
+        "Tabarak Dar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:DarACCTorphy2008.jpg",
+      "author": "Dar1976",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "5593": {
+      "asset": "commons-5593-3604648b6bd8",
+      "names": [
+        "NM Hauritz"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Nathan_Hauritz_3.jpg",
+      "author": "YellowMonkey/Blnguyen",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "15876": {
+      "asset": "commons-15876-a6dda8bdba03",
+      "names": [
+        "RWT Key"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Robert_Key_playing_cricket_8x12.jpg",
+      "author": "Paul Burgess",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "15403": {
+      "asset": "commons-15403-0416f34ca270",
+      "names": [
+        "RC Irani"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ronnie_Irani.jpg",
+      "author": "The original uploader was Kroome111 at English Wikipedia.",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "5941": {
+      "asset": "commons-5941-aa49cd871975",
+      "names": [
+        "BW Hilfenhaus"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ben_Hilfenhaus_2009.jpg",
+      "author": "Chris Brown",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "36627": {
+      "asset": "commons-36627-13d4c494bed7",
+      "names": [
+        "CD Cumming"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Craig_Cumming.jpg",
+      "author": "YellowMonkey/Blnguyen",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "37712": {
+      "asset": "commons-37712-193bae254447",
+      "names": [
+        "CD McMillan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Craig_McMillan_Photo2.jpg",
+      "author": "Jeevrcet",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "55954": {
+      "asset": "commons-55954-50d69f5c25f7",
+      "names": [
+        "Khaled Mashud"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Khaled_Mashud_Pilot.jpg",
+      "author": "Creator:NahidHossain This work was made by Nahid Hossain and released under the license(s) stated below. Please feel free to use it for any purpose as long as you credit Nahid Hossain as author and follow the terms of the chosen license. If you use this work outside of the Wikimedia projects, I would very much like to get a note from you. Thanks!",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "8166": {
+      "asset": "commons-8166-40440da60749",
+      "names": [
+        "SK Warne"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Shane_Warne_February_2015.jpg",
+      "author": "Tourism Victoria from Australia",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1231590": {
+      "asset": "commons-1231590-69c59b150afb",
+      "names": [
+        "JM Coles"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2_45_James_Coles_mugshot.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "42699": {
+      "asset": "commons-42699-f4b632ff47f9",
+      "names": [
+        "Saeed Ajmal"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Farid_with_Saeed_(cropped).jpg",
+      "author": "BeingFaridKhan",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "44089": {
+      "asset": "commons-44089-74fdccdef1db",
+      "names": [
+        "GH Bodi"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:GulamBodi.jpg",
+      "author": "Gulamisgod",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "8476": {
+      "asset": "commons-8476-3ea47aae5d7e",
+      "names": [
+        "Kabir Ali"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Kabir_Ali_Worcestershire.jpg",
+      "author": "Pshoesmith",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "43650": {
+      "asset": "commons-43650-b39d45318e55",
+      "names": [
+        "Mohammad Yousuf"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mohammad_yousuf.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "16362": {
+      "asset": "commons-16362-482bda3ef158",
+      "names": [
+        "MB Loye"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Loye.JPG",
+      "author": "AMBerry",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "11718": {
+      "asset": "commons-11718-09ca06c108d1",
+      "names": [
+        "NRD Compton"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Nick_compton_training.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6060": {
+      "asset": "commons-6060-5eb30e2d9158",
+      "names": [
+        "PA Jaques"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Phil_Jaques.jpg",
+      "author": "YellowMonkey",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "18632": {
+      "asset": "commons-18632-88ece7fed02b",
+      "names": [
+        "SR Patel"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Samit_Patel.jpg",
+      "author": "Oliver Brown",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "34139": {
+      "asset": "commons-34139-d49a2b9b2257",
+      "names": [
+        "TP Sudhindra"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:T_Sudhindra.jpg",
+      "author": "Tapoorva5",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "35565": {
+      "asset": "commons-35565-4ec8bc1daab9",
+      "names": [
+        "MK Tiwary"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Manoj_Tiwary_2.jpg",
+      "author": "Blnguyen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "21585": {
+      "asset": "commons-21585-5e0438647f90",
+      "names": [
+        "ME Trescothick"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Marcus_trescothick.jpg",
+      "author": "Ngb at English Wikipedia",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "31001": {
+      "asset": "commons-31001-513b4ad61e85",
+      "names": [
+        "M Manhas"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mithun_manhas.jpg",
+      "author": "Akshayparmar.gu",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "25428": {
+      "asset": "commons-25428-c6ff86ca94c9",
+      "names": [
+        "RR Watson"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ryan_watson_india_odi.jpg",
+      "author": "Boothy m at English Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "26782": {
+      "asset": "commons-26782-e358e0f80461",
+      "names": [
+        "SA Asnodkar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Swapnil_Asnodkar_2009.jpg",
+      "author": "Chris Brown",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "44716": {
+      "asset": "commons-44716-07e2ca92cfdd",
+      "names": [
+        "AA Donald"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Allan_Donald.jpg",
+      "author": "Robwildlife2",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "45224": {
+      "asset": "commons-45224-a3ebd78cc4f7",
+      "names": [
+        "HH Gibbs"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Herschelle_Gibbs.jpg",
+      "author": "YellowMonkey/Blnguyen",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "324260": {
+      "asset": "commons-324260-32dbca974242",
+      "names": [
+        "SJ Erwee"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Saral_Erwee_2022.jpg",
+      "author": "Storm machine",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "42655": {
+      "asset": "commons-42655-95baf16df853",
+      "names": [
+        "Shoaib Akhtar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Shoaib_Akhtar_cropped.jpg",
+      "author": "Geoff_lawson_&_Shoaib_Akhtar.jpg: Imran IQBAL from Sialkot, Pakistan derivative work: Bigforrap (talk)",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "229954": {
+      "asset": "commons-229954-f737c738c338",
+      "names": [
+        "MD Stoneman"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2017.11.24.14.33.30-Day_1,_1st_Test_AUS_v_ENG_(38458707304)_(cropped).jpg",
+      "author": "www.davidmolloyphotography.com from Sydney, Australia",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "35390": {
+      "asset": "commons-35390-68208e1414f2",
+      "names": [
+        "SS Tiwary"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:India_Vs_New_zealand_One_day_International,_10_December_2010_(6160465490).jpg",
+      "author": "Chubby Chandru",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "362201": {
+      "asset": "commons-362201-fc28297527bc",
+      "names": [
+        "L Gregory"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Lewis_gregory.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "51436": {
+      "asset": "commons-51436-93ebd5813e94",
+      "names": [
+        "TL Best"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Tinobest.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "35263": {
+      "asset": "commons-35263-d1d03e73d504",
+      "names": [
+        "V Sehwag"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Virender_Sehwag_in_2008.jpg",
+      "author": "Flying Cloud",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "233713": {
+      "asset": "commons-233713-3e86485c8031",
+      "names": [
+        "N Wagner"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2_37_Neil_Wagner.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "21537": {
+      "asset": "commons-21537-4e3bec7e4912",
+      "names": [
+        "GP Thorpe"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Graham_Thorpe.JPG",
+      "author": "Jguk at the English-language Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "22182": {
+      "asset": "commons-22182-7cbe9188ff73",
+      "names": [
+        "MP Vaughan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Michael_Vaughan600.jpg",
+      "author": "PaddyBriggs",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "211854": {
+      "asset": "commons-211854-9279c7442d62",
+      "names": [
+        "RJ Quiney"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Rob_Quiney.jpg",
+      "author": "Naparazzi",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "34274": {
+      "asset": "commons-34274-f4b7fb40186c",
+      "names": [
+        "S Sreesanth"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sreesanth_1.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "39091": {
+      "asset": "commons-39091-4c9572e04df3",
+      "names": [
+        "Abdur Rehman"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Abdur_Rehman.jpg",
+      "author": "Charaka Ranasinghe",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "37696": {
+      "asset": "commons-37696-aaab813cdba4",
+      "names": [
+        "HJH Marshall"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Hamish_Marshall_LQ_2019.jpg",
+      "author": "New Zealand Government, Office of the Governor-General",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "5939": {
+      "asset": "commons-5939-f4a26bb917ad",
+      "names": [
+        "MEK Hussey"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mike_Hussey_3.jpg",
+      "author": "YellowMonkey/Blnguyen",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "32130": {
+      "asset": "commons-32130-2ef0287d5f0b",
+      "names": [
+        "PP Ojha"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Pragyan_Ojha.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "42628": {
+      "asset": "commons-42628-cc46f76eb89b",
+      "names": [
+        "Saqlain Mushtaq"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Saqlain_Mushtaq.jpg",
+      "author": "BBC News اردو",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "20387": {
+      "asset": "commons-20387-ad202f9ba17d",
+      "names": [
+        "AJ Strauss"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Andrew_Strauss.JPG",
+      "author": "PaddyBriggs",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "15501": {
+      "asset": "commons-15501-de1c84599819",
+      "names": [
+        "GO Jones"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Geraint_Jones.jpg",
+      "author": "Blnguyen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "26802": {
+      "asset": "commons-26802-fd4bb7506671",
+      "names": [
+        "HK Badani"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Hemang_Badani.jpg",
+      "author": "CRICKETNEXT",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "44111": {
+      "asset": "commons-44111-404ec98c0a7d",
+      "names": [
+        "MV Boucher"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Markboucher.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "20187": {
+      "asset": "commons-20187-5ef14468110f",
+      "names": [
+        "RJ Sidebottom"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ryan_Sidebottom.jpg",
+      "author": "Nic Redhead",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "5681": {
+      "asset": "commons-5681-b6fd2b3f090f",
+      "names": [
+        "GB Hogg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:BradleyHogg_(cropped).jpg",
+      "author": "BradleyHogg.jpg: Deon Maritz from Cape Town, South Africa derivative work: IgnorantArmies",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6285": {
+      "asset": "commons-6285-dd1461d4732a",
+      "names": [
+        "DS Lehmann"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:DARREN_LEHMANN_(11705311686).jpg",
+      "author": "NAPARAZZI",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "486679": {
+      "asset": "commons-486679-ed1315021eef",
+      "names": [
+        "D Olivier"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Duanne_Olivier_2019.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "52969": {
+      "asset": "commons-52969-7052906255c2",
+      "names": [
+        "RR Sarwan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ramnaresh_Sarwan.jpg",
+      "author": "BIFF Cricket TV",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "7133": {
+      "asset": "commons-7133-cd57aa215ae6",
+      "names": [
+        "RT Ponting"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ricky_Ponting_2015.jpg",
+      "author": "Tourism Victoria",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "40570": {
+      "asset": "commons-40570-8acc205c77c5",
+      "names": [
+        "Inzamam-ul-Haq"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Inzamam-ul-Haq.jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "46592": {
+      "asset": "commons-46592-05fa3be1c08b",
+      "names": [
+        "M Ntini"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Makhaya_Ntini_4.jpg",
+      "author": "YellowMonkey/Blnguyen",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "18655": {
+      "asset": "commons-18655-3e0b8607b06e",
+      "names": [
+        "MS Panesar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Monty_Panesar.jpg",
+      "author": "Rob Mack. Uploader was Kroome111 at en.wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "45949": {
+      "asset": "commons-45949-7b810e712f4a",
+      "names": [
+        "RK Kleinveldt"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Rory_Kleinveldt.png",
+      "author": "Kyle Andrews",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "29725": {
+      "asset": "commons-29725-49203ad4fe54",
+      "names": [
+        "SB Joshi"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sunil_Joshi_in_2013.jpg",
+      "author": "Doha Stadium Plus Qatar from Doha, Qatar",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "22380": {
+      "asset": "commons-22380-836f478c1bfd",
+      "names": [
+        "AG Wharf"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Alex_Wharf_umpiring_2019.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "22144": {
+      "asset": "commons-22144-b97bd9a6fd4e",
+      "names": [
+        "SD Udal"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:England_CCI_(Udal_cropped).jpg",
+      "author": "Nick Morrison",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "28763": {
+      "asset": "commons-28763-8425cf5ab77c",
+      "names": [
+        "G Gambhir"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Gautam_Gambhir_3.jpg",
+      "author": "Blnguyen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "18389": {
+      "asset": "commons-18389-16d8916dc9c6",
+      "names": [
+        "G Onions"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Onions_at_Edgbaston,_2009_(1)_(cropped).jpg",
+      "author": "Nic Redhead from Birmingham, UK",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1161044": {
+      "asset": "commons-1161044-e5ba04df5163",
+      "names": [
+        "Shamim Hossain"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Shamim_cricketer.jpg",
+      "author": "DelwarHossain",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "40250": {
+      "asset": "commons-40250-a2643ac4f05b",
+      "names": [
+        "Fawad Alam"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Fawad_alam.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "431909": {
+      "asset": "commons-431909-6a35389bb36c",
+      "names": [
+        "J Blackwood"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Jermaine_Blackwood_batting_at_Perth_Stadium,_First_Test_Australia_versus_West_Indies,_2_December_2022_09.jpg",
+      "author": "Calistemon",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "18023": {
+      "asset": "commons-18023-c37aaf4265e0",
+      "names": [
+        "PA Nixon"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Paulnixon.jpg",
+      "author": "SGGH at English Wikipedia",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "437005": {
+      "asset": "commons-437005-f3798f547d7c",
+      "names": [
+        "B Bhandari"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%B5%E0%A4%BF%E0%A4%A8%E0%A5%8B%E0%A4%A6_%E0%A4%AD%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%BE%E0%A4%B0%E0%A5%80_1.jpg",
+      "author": "Punya",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "464626": {
+      "asset": "commons-464626-21a92e33e146",
+      "names": [
+        "C Overton"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Craig_Overton.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "18675": {
+      "asset": "commons-18675-0938aeace47b",
+      "names": [
+        "MJ Prior"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Matt_prior.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "55973": {
+      "asset": "commons-55973-c5a9d8078a6e",
+      "names": [
+        "Mohammad Rafique"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mohammad_Rafique_(cricketer),_Cake_Cutting_At_Bangladesh_Cricket_Test_Anniversary_Event_2025-06-26_(PID-0001207)_(cropped).jpg",
+      "author": "Press Information Department",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "24705": {
+      "asset": "commons-24705-402ae233605a",
+      "names": [
+        "TM Odoyo"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Pushkar_Sharma_receiving_a_medal_from_Thomas_Odoyo.jpg",
+      "author": "Akanshadream",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "36326": {
+      "asset": "commons-36326-514b4e37b625",
+      "names": [
+        "SE Bond"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Shane_Bond,_Dunedin,_NZ,_2009_2.jpg",
+      "author": "Benchill",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "376169": {
+      "asset": "commons-376169-dd053ac9a12a",
+      "names": [
+        "MG Neser"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:4_06_Michael_Neser.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "48835": {
+      "asset": "commons-48835-5c8a5e5bc2cc",
+      "names": [
+        "CRD Fernando"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Dilhara_Fernando.jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "519082": {
+      "asset": "commons-519082-a3ce319079a2",
+      "names": [
+        "DP Sibley"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Dom_Sibley_in_June_2019_(cropped).jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "47846": {
+      "asset": "commons-47846-c5652f2267fc",
+      "names": [
+        "VB van Jaarsveld"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Vaughan_van_Jaarsfeld_fielding.jpg",
+      "author": "YellowMonkey/Blnguyen",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "32498": {
+      "asset": "commons-32498-049a6f4614a5",
+      "names": [
+        "YK Pathan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Yusuf_Pathan.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "30176": {
+      "asset": "commons-30176-5524baf883ad",
+      "names": [
+        "A Kumble"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Anil_Kumble.jpg",
+      "author": "shrivsa from Bangalore, India",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "55906": {
+      "asset": "commons-55906-9309b8ed4489",
+      "names": [
+        "Habibul Bashar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Habibul_Bashar_(1)_(cropped).jpg",
+      "author": "Nurunnaby Chowdhury (Hasive)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "55935": {
+      "asset": "commons-55935-a9c581fed4da",
+      "names": [
+        "Javed Omar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Javed_Omar.jpg",
+      "author": "U.S. Embassy Dhaka",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6128": {
+      "asset": "commons-6128-210567ced3d0",
+      "names": [
+        "SM Katich"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Katich2.jpg",
+      "author": "Theannaconda at English Wikipedia",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "56219": {
+      "asset": "commons-56219-be82e2c499ac",
+      "names": [
+        "Al Sahariar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:MD_Al_Sahariar_Rokon.jpg",
+      "author": "Reemas Kin",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "26184": {
+      "asset": "commons-26184-05a4a3b1ba95",
+      "names": [
+        "AB Agarkar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ajit_Agarkar.jpg",
+      "author": "Bollywood Hungama",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "40043": {
+      "asset": "commons-40043-ef3835d3e403",
+      "names": [
+        "Danish Kaneria"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Danish_Kaneria.jpg",
+      "author": "The original uploader was Kroome111 at English Wikipedia.",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "230559": {
+      "asset": "commons-230559-71c10e2afa7a",
+      "names": [
+        "KA Pollard"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Kieron_pollard_training.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "28792": {
+      "asset": "commons-28792-36fef5a7b4af",
+      "names": [
+        "RS Gavaskar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Rohan_Gavaskar.jpg",
+      "author": "News18 SportsNext",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "26806": {
+      "asset": "commons-26806-ed773f2d52d3",
+      "names": [
+        "S Badrinath"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Subramaniam_Badrinath.JPG",
+      "author": "Giridhar Mahadevan",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "44394": {
+      "asset": "commons-44394-4fca42792dea",
+      "names": [
+        "GK Berg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:1_08_Gareth_Berg.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "364148": {
+      "asset": "commons-364148-6831d598960d",
+      "names": [
+        "KS Leverock"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:BER_vs_PAN_at_the_2023_ICC_Men%27s_T20_World_Cup_Americas_Qualifier_by_BugWarp_129.jpg",
+      "author": "BugWarp",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "47903": {
+      "asset": "commons-47903-12ae93c522dc",
+      "names": [
+        "CM Willoughby"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Charl_willoughby.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "46148": {
+      "asset": "commons-46148-8fbc488e7ee0",
+      "names": [
+        "RE Levi"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Richard_levi.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "47660": {
+      "asset": "commons-47660-d50de9ded2ed",
+      "names": [
+        "RN ten Doeschate"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ryan_ten_doeschate.jpg",
+      "author": "Kroome111",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "56283": {
+      "asset": "commons-56283-2e66ba7b9b07",
+      "names": [
+        "Abdur Razzak"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Adbur_Razzak_bowling_2010.jpg",
+      "author": "Nev1",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "5472": {
+      "asset": "commons-5472-835b18a88e7a",
+      "names": [
+        "B Geeves"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Brett_Geeves.jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6903": {
+      "asset": "commons-6903-cc0143bd177f",
+      "names": [
+        "CJ McKay"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Clint_McKay.jpg",
+      "author": "Naparazzi",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "46543": {
+      "asset": "commons-46543-103b007971f6",
+      "names": [
+        "WL Madsen"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Murphy_Keeping.JPG",
+      "author": "Parklands cobbler",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "230558": {
+      "asset": "commons-230558-d54c89594de5",
+      "names": [
+        "SP Narine"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sunil_Narine.jpg",
+      "author": "Kolkata Knight Riders - Official",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "46788": {
+      "asset": "commons-46788-9e777c08aa1b",
+      "names": [
+        "AG Prince"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ashwell_Prince.jpg",
+      "author": "paddynapper",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "55675": {
+      "asset": "commons-55675-1507e9177c7b",
+      "names": [
+        "HK Olonga"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Henry_Olonga.jpg",
+      "author": "South Australia Police",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "14325": {
+      "asset": "commons-14325-7ef2ff7a7b69",
+      "names": [
+        "N Hussain"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Nasser_Hussain.JPG",
+      "author": "SmokeDog~commonswiki",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "446808": {
+      "asset": "commons-446808-7413de37994b",
+      "names": [
+        "PS Airee"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Nepali_National_Cricket_team.JPG",
+      "author": "Krish Dulal",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1175489": {
+      "asset": "commons-1175489-d9f6a6663dcf",
+      "names": [
+        "Sameer Rizvi"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sameer_rizvi_With_Rashid_Zirak.jpg",
+      "author": "Akshayparmar.gu",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "45396": {
+      "asset": "commons-45396-0ab5831cc18e",
+      "names": [
+        "AJ Hall"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Andrew_Hall_Northants.JPG",
+      "author": "Pshoesmith",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "6480": {
+      "asset": "commons-6480-99514ef941c1",
+      "names": [
+        "GA Manou"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Graham_Manou_batting.jpg",
+      "author": "YellowMonkey",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "38108": {
+      "asset": "commons-38108-93e8290003c0",
+      "names": [
+        "IE O'Brien"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Iain_O%27Brien,_Dunedin,_NZ,_2009_3.jpg",
+      "author": "Benchill",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "30288": {
+      "asset": "commons-30288-1f93e95f6063",
+      "names": [
+        "KV Sharma"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Karn_Sharma_2015.jpg",
+      "author": "NAPARAZZI",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "459257": {
+      "asset": "commons-459257-2cd42f9a381d",
+      "names": [
+        "TS Mills"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Tom_Craddock_(left)_and_Tymal_Mills_(right)_(cropped).jpg",
+      "author": "Shammay14",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "389605": {
+      "asset": "commons-389605-fa3b2eb42f50",
+      "names": [
+        "A Ashish Reddy"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ashish_Reddy_at_Jio_Cinema_Studio.jpg",
+      "author": "Msnlalithprem",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "17991": {
+      "asset": "commons-17991-4d11e014ee88",
+      "names": [
+        "GR Napier"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Graham_Napier.jpg",
+      "author": "chelmsfordblue",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "45789": {
+      "asset": "commons-45789-fb175c905f4e",
+      "names": [
+        "JH Kallis"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Jacques_Kallis_6.jpg",
+      "author": "Kolkata Knight Riders - Official",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "30049": {
+      "asset": "commons-30049-cd5201ebeb9e",
+      "names": [
+        "M Kartik"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Murali_kartik_bowling.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "43654": {
+      "asset": "commons-43654-bc9ce09c1d33",
+      "names": [
+        "Yasir Arafat"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:YasirArafat(cricketer).JPG",
+      "author": "Richard Avis",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1027781": {
+      "asset": "commons-1027781-e5603f7c11ff",
+      "names": [
+        "MJ Potts"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:1_04_Matthew_Potts.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1045883": {
+      "asset": "commons-1045883-052ceadf0795",
+      "names": [
+        "C Madande"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2023_African_Games_01_cricket_162_(cropped).jpg",
+      "author": "Amuzujoe",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "777537": {
+      "asset": "commons-777537-8f5c7d29e73f",
+      "names": [
+        "KC Cariappa"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:K._C._Cariappa.jpg",
+      "author": "Kolkata Knight Riders - Official",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "41306": {
+      "asset": "commons-41306-ba542bdd13b3",
+      "names": [
+        "Moin Khan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Moin_khan_(cropped).jpg",
+      "author": "Unknown author",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "56221": {
+      "asset": "commons-56221-841defbd81a5",
+      "names": [
+        "Akram Khan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A6%86%E0%A6%95%E0%A6%B0%E0%A6%BE%E0%A6%AE_%E0%A6%96%E0%A6%BE%E0%A6%A8.jpg",
+      "author": "Nurunnaby Chowdhury (Hasive)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "55988": {
+      "asset": "commons-55988-6caa5fb5531f",
+      "names": [
+        "Mohammad Ashraful"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mohammad_Ashraful_(3).jpg",
+      "author": "Nurunnaby Chowdhury (Hasive)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "437757": {
+      "asset": "commons-437757-6c58c79f8828",
+      "names": [
+        "NB Budayair"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Nepalese_Cricketers_01.JPG",
+      "author": "Krish Dulal",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "334337": {
+      "asset": "commons-334337-edfa1683fbd4",
+      "names": [
+        "PSP Handscomb"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Peter_Handscomb.jpg",
+      "author": "Naparazzi",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "20073": {
+      "asset": "commons-20073-694d3243d262",
+      "names": [
+        "CP Schofield"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Whitgift_School_-_CB40_-_Surrey_v_Hants_-_May_2011_-_Candid_Portrait_of_Chris_Schofield_(5756504486).jpg",
+      "author": "Gareth Williams from Redhill, England",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1069820": {
+      "asset": "commons-1069820-ee9f5d225e0c",
+      "names": [
+        "B Shikongo"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2023_African_Games_01_cricket_74.jpg",
+      "author": "Amuzujoe",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "460756": {
+      "asset": "commons-460756-01c0e0087df3",
+      "names": [
+        "AZ Lees"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2_45_Alex_Lees_(cropped).jpg",
+      "author": "Dave Morton",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "31107": {
+      "asset": "commons-31107-9bd75852e610",
+      "names": [
+        "A Mishra"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Amit_Mishra.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "55429": {
+      "asset": "commons-55429-81e60bf24a79",
+      "names": [
+        "GW Flower"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Grant_Flower.jpg",
+      "author": "Gwynne Mack. Uploader was Kroome111 at en.wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1393951": {
+      "asset": "commons-1393951-d2782c8ff727",
+      "names": [
+        "S Konstas"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sam_Konstas_fielding_BGT_2024_(cropped).jpg",
+      "author": "WikiWanderer261",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "398439": {
+      "asset": "commons-398439-01d4ec3923c1",
+      "names": [
+        "KK Nair"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Karun_nair_With_Rashid_Zirak.jpg",
+      "author": "User:Vishu@2008",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "39836": {
+      "asset": "commons-39836-041da801afd4",
+      "names": [
+        "Abdul Razzaq"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Razzaq.jpg",
+      "author": "Charaka Ranasinghe",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "43265": {
+      "asset": "commons-43265-57735899b658",
+      "names": [
+        "Sohail Tanvir"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sohail_Tanvir_with_a_native_eagle_in_the_UAE.jpg",
+      "author": "Sophmaroc",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "37000": {
+      "asset": "commons-37000-f7f17a349668",
+      "names": [
+        "SP Fleming"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Stephen_Fleming_captain.jpg",
+      "author": "Oliver Brown",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "43656": {
+      "asset": "commons-43656-7b1185d50a87",
+      "names": [
+        "Yasir Hameed"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Yasir_Hameed_(cropped).jpg",
+      "author": "Nesh3 (talk)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "446812": {
+      "asset": "commons-446812-7413de37994b",
+      "names": [
+        "B Karki"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Nepali_National_Cricket_team.JPG",
+      "author": "Krish Dulal",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "348135": {
+      "asset": "commons-348135-5d090a092b87",
+      "names": [
+        "N Dutta"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:NikhilDutta.jpg",
+      "author": "Apnagm",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "917159": {
+      "asset": "commons-917159-672dd931c193",
+      "names": [
+        "M Prasidh Krishna"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Prasidh_Krishna.jpg",
+      "author": "JaumeBG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "378282": {
+      "asset": "commons-378282-9645f47fc89f",
+      "names": [
+        "TP Allen"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Timroy.jpg",
+      "author": "AssociateAffiliate",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "21598": {
+      "asset": "commons-21598-197acede1a2e",
+      "names": [
+        "JO Troughton"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Troughton.JPG",
+      "author": "Steelback at English Wikipedia",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "308798": {
+      "asset": "commons-308798-b8c93121cdc8",
+      "names": [
+        "DJM Short"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2018.02.03.20.04.13-AUSvNZL_T20_NZL_innings,_SCG_(25557959457).jpg",
+      "author": "www.davidmolloyphotography.com from Sydney, Australia",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "36993": {
+      "asset": "commons-36993-f80a108790ef",
+      "names": [
+        "AM Ellis"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Andrew_Ellis_2001.jpg",
+      "author": "Photographer unknown",
+      "license": "CC BY 3.0 nz",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/nz/deed.en",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "364788": {
+      "asset": "commons-364788-6fa2eae82401",
+      "names": [
+        "BT Foakes",
+        "Ben Foakes"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ben_Foakes_Cricketer.jpg",
+      "author": "Kroome111",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "51469": {
+      "asset": "commons-51469-9fea1a83d2f6",
+      "names": [
+        "S Chanderpaul"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:BrianLaraUkexpatCropped.jpg",
+      "author": "Ukexpat",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "41411": {
+      "asset": "commons-41411-ad85ce499b12",
+      "names": [
+        "Mohammad Asif"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mohammad_Asif.jpg",
+      "author": "Ngb at English Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "290632": {
+      "asset": "commons-290632-17df3d275bd3",
+      "names": [
+        "S Aravind"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Arvind_S_Sreenath.jpg",
+      "author": "Suhani B",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "19346": {
+      "asset": "commons-19346-7d84b1f5a19a",
+      "names": [
+        "CMW Read"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Chris_Read_bat.jpg",
+      "author": "Blnguyen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "52337": {
+      "asset": "commons-52337-8a4b3b44caaa",
+      "names": [
+        "BC Lara"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Lord%27s_Bicentenary_Anniversary_Match_-_Brian_Lara_(cropped).jpg",
+      "author": "p_a_h",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "49209": {
+      "asset": "commons-49209-0d609996961b",
+      "names": [
+        "ST Jayasuriya"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sanath_jayasuriya_portrait.jpg",
+      "author": "User:Chamal_N",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "31034": {
+      "asset": "commons-31034-b1cc4bfebc20",
+      "names": [
+        "D Mongia"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Dinesh_Mongia_(Dec_2021)_01.jpg",
+      "author": "Argus News",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "532856": {
+      "asset": "commons-532856-dbc68647eef7",
+      "names": [
+        "M Vohra"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:MananVohra_Magic_book_of_record.jpg",
+      "author": "Magic Book of Record",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "46208": {
+      "asset": "commons-46208-14e08f34e872",
+      "names": [
+        "ND McKenzie"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Neil_McKenzie.jpg",
+      "author": "YellowMonkey/Blnguyen",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "28779": {
+      "asset": "commons-28779-cb974f4b1582",
+      "names": [
+        "SC Ganguly"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sourav_Ganguly_closeup.jpg",
+      "author": "Bollywood Hungama",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1193548": {
+      "asset": "commons-1193548-5458908a1073",
+      "names": [
+        "TJG Pringle"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Tim_Pringle.jpg",
+      "author": "JaumeBG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "46248": {
+      "asset": "commons-46248-438d23433522",
+      "names": [
+        "JA Morkel"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Albie_Morkel_2.jpg",
+      "author": "YellowMonkey/Blnguyen",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "38924": {
+      "asset": "commons-38924-8b0372b7ae9b",
+      "names": [
+        "BJ Watling"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:BJ_Watling_as_non-striker,_Hamilton_test_2010_20100328_1.jpg",
+      "author": "DXR",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "19323": {
+      "asset": "commons-19323-0fbc4cb0437e",
+      "names": [
+        "MR Ramprakash"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mark_Ramprakash_2.jpg",
+      "author": "Onewhohelps at English Wikipedia",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1048739": {
+      "asset": "commons-1048739-f2a5f59e3f28",
+      "names": [
+        "R Sai Kishore"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sai_Kishore.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1132219": {
+      "asset": "commons-1132219-2469d2e1ef39",
+      "names": [
+        "Sanvir Singh"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sanvir_Singh.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1150772": {
+      "asset": "commons-1150772-3775a6ff51bb",
+      "names": [
+        "TW Hartley"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:3_12_Tom_Hartley_(cropped).jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "470772": {
+      "asset": "commons-470772-30c5ba310257",
+      "names": [
+        "ARI Umeed"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:3_17_Andy_Umeed.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "52808": {
+      "asset": "commons-52808-ae6af34f8a57",
+      "names": [
+        "FL Reifer"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Floyd_Reifer.jpg",
+      "author": "CRICKETNEXT",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1098186": {
+      "asset": "commons-1098186-a9c32fd94400",
+      "names": [
+        "G Stewart"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Grant_Stewart_TW_18.jpg",
+      "author": "Blue Square Thing",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "32242": {
+      "asset": "commons-32242-be0b296ea6ff",
+      "names": [
+        "PA Patel"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:ParthivPatel.jpg",
+      "author": "Bollywood Hungama",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "228349": {
+      "asset": "commons-228349-920457fb7089",
+      "names": [
+        "Marshall Ayub"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Marshall_Ayub.jpg",
+      "author": "Havetobd",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "15913": {
+      "asset": "commons-15913-f1b1378eacf7",
+      "names": [
+        "NV Knight"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Nick_Knight_Taunton.jpg",
+      "author": "SGGH at English Wikipedia",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "446807": {
+      "asset": "commons-446807-841a41a45769",
+      "names": [
+        "SP Khakurel"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Subash_Khakurel.jpg",
+      "author": "Krish Dulal",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1083851": {
+      "asset": "commons-1083851-d460cc347d7d",
+      "names": [
+        "SS Prabhudessai"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Suyash_Prabhudessai.jpg",
+      "author": "Saaksha TV",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "310519": {
+      "asset": "commons-310519-bec9c544f9f0",
+      "names": [
+        "SG Borthwick"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:1_66_Scott_Borthwick.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "251721": {
+      "asset": "commons-251721-0b8a00b30749",
+      "names": [
+        "A Lyth",
+        "Adam Lyth"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Adam_lyth.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1188641": {
+      "asset": "commons-1188641-391ec79ddf6e",
+      "names": [
+        "Khizer Ahmed"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:ICC_Mens_T20_World_Cup_Qualifiers_Guernsey_2019.jpg",
+      "author": "Khizer22",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "19296": {
+      "asset": "commons-19296-27f72027e375",
+      "names": [
+        "KP Pietersen"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Kevin_Pietersen.jpg",
+      "author": "Blnguyen",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "461632": {
+      "asset": "commons-461632-e7bcbd4a3cae",
+      "names": [
+        "RJW Topley"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Reece_Topley.png",
+      "author": "Kyle Andrews",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "370535": {
+      "asset": "commons-370535-81c9a52a1f8c",
+      "names": [
+        "TS Roland-Jones"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2_07_Toby_Roland-Jones.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1193546": {
+      "asset": "commons-1193546-fe8a23f3c1cc",
+      "names": [
+        "A Ashok"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Adithya_Ashok.jpg",
+      "author": "JaumeBG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "50804": {
+      "asset": "commons-50804-d739f5f7d1d1",
+      "names": [
+        "WPUJC Vaas"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Chaminda_Vaas.jpg",
+      "author": "Sampath s at the English Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "268739": {
+      "asset": "commons-268739-9d2015bb8909",
+      "names": [
+        "BAW Mendis"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mendis_bowling.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "25967": {
+      "asset": "commons-25967-fb1b1fdd5d91",
+      "names": [
+        "P Khadka"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Paras_Khadka_NP.JPG",
+      "author": "Krish Dulal",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1036191": {
+      "asset": "commons-1036191-0ff4a94a000f",
+      "names": [
+        "BFW de Leede"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:1_02_Bas_de_Leede.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "794707": {
+      "asset": "commons-794707-3a4f9603e1a2",
+      "names": [
+        "DS Airee"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Dsairee.jpg",
+      "author": "Dipendra Singh Airee",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "317293": {
+      "asset": "commons-317293-6bebce1d1b5b",
+      "names": [
+        "MS Gony"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mpsgoni.jpg",
+      "author": "SJ Jagadeesh",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1246528": {
+      "asset": "commons-1246528-3d113ebb666f",
+      "names": [
+        "Umran Malik"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Umran_Malik_in_GGM.jpg",
+      "author": "Gorav Sharma",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "851403": {
+      "asset": "commons-851403-2697444df457",
+      "names": [
+        "VR Iyer"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Venkatesh_Iyer.png",
+      "author": "Kolkata Knight Riders",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "362565": {
+      "asset": "commons-362565-b79bba65adf5",
+      "names": [
+        "CAJ Meschede"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:CAJ_Meschede.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "641423": {
+      "asset": "commons-641423-25477bd00fa8",
+      "names": [
+        "DW Lawrence"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Daniel_Lawrence.jpg",
+      "author": "Kroome111",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "232285": {
+      "asset": "commons-232285-bc9400dc3fb2",
+      "names": [
+        "PJ Forrest"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Peter_Forrest.jpg",
+      "author": "YellowMonkey",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1179855": {
+      "asset": "commons-1179855-34ac076d385f",
+      "names": [
+        "Pratis GC"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Pratish-gc.jpg",
+      "author": "Hamrokhelkud",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1193528": {
+      "asset": "commons-1193528-642f2b4f58ef",
+      "names": [
+        "RA Mariu"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Rhys_Mariu_LQ_2019.jpg",
+      "author": "New Zealand Government, Office of the Governor-General",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "660889": {
+      "asset": "commons-660889-2d19689a9f71",
+      "names": [
+        "MS Crane"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2018.01.05.14.02.58-Mason_Crane_debut-0001_(38876759834)_(cropped).jpg",
+      "author": "www.davidmolloyphotography.com from Sydney, Australia",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "379774": {
+      "asset": "commons-379774-285fdeebde4e",
+      "names": [
+        "CN Ackermann"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Colin_Ackermann.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "230368": {
+      "asset": "commons-230368-4515371a8918",
+      "names": [
+        "JM Holland"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Jon_Holland_2010.jpg",
+      "author": "Helenabella",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "268845": {
+      "asset": "commons-268845-e7283e329de3",
+      "names": [
+        "PLS Gamage"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Lahiru_Gamage,_Pakistan_vs_Sri_Lanka,_1st_ODI,_2017.jpg",
+      "author": "Pakistan Cricket Board",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "398506": {
+      "asset": "commons-398506-501cc1d2e574",
+      "names": [
+        "Mandeep Singh"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mandeep_Singh_2019.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "332398": {
+      "asset": "commons-332398-08d47214a428",
+      "names": [
+        "AK Mandal"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Anil_Mandal.JPG",
+      "author": "Krish Dulal",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "958691": {
+      "asset": "commons-958691-a4a82d4c71e8",
+      "names": [
+        "KNA Bandara"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ashen_Bandara.jpg",
+      "author": "Yohan Mahima Perera",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "452044": {
+      "asset": "commons-452044-9e579d1e089d",
+      "names": [
+        "GH Vihari"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Hanuma_Vihari.png",
+      "author": "Cricket OTT",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1148776": {
+      "asset": "commons-1148776-60efce1cfa4f",
+      "names": [
+        "Arjun Tendulkar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sachin_Tendulkar_family_(cropped).jpg",
+      "author": "Bollywood Hungama",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "446499": {
+      "asset": "commons-446499-4398b7fdae10",
+      "names": [
+        "UBT Chand"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Unmukt_Chand.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "574638": {
+      "asset": "commons-574638-b97d5a5bdd9e",
+      "names": [
+        "MB Kruger"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2023_African_Games_01_cricket_96.jpg",
+      "author": "Amuzujoe",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "439288": {
+      "asset": "commons-439288-bb42ebc3da14",
+      "names": [
+        "JM Mennie"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Joe_Mennie.jpg",
+      "author": "Naparazzi",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "471342": {
+      "asset": "commons-471342-8a56756cc1ff",
+      "names": [
+        "KH Pandya"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Krunal_Pandya_and_Hardik_Pandya_(cropped)_1.jpg",
+      "author": "Bollywood Hungama",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "432960": {
+      "asset": "commons-432960-15d61c9de0d2",
+      "names": [
+        "SR Harmer"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Simon_Harmer.jpg",
+      "author": "Kroome111",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "297634": {
+      "asset": "commons-297634-3afeb186616a",
+      "names": [
+        "SC Meaker"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Stuart_Meaker.jpg",
+      "author": "Ytfc23",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "233648": {
+      "asset": "commons-233648-3b67cec43a46",
+      "names": [
+        "AJ Doolan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:ALEX_DOOLAN_(11705002394)_(cropped).jpg",
+      "author": "NAPARAZZI",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "302582": {
+      "asset": "commons-302582-d5ed28c3d7da",
+      "names": [
+        "A Mukund"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Abhinav_Mukund.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1161489": {
+      "asset": "commons-1161489-024446ebc42b",
+      "names": [
+        "Rasikh Salam"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:IG_20231222_080959.jpg",
+      "author": "Wani Moomin",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1141934": {
+      "asset": "commons-1141934-8be08e3aa133",
+      "names": [
+        "Kushal Malla"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Kushal-malla-4.jpg",
+      "author": "Hamro Khelkud",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1360563": {
+      "asset": "commons-1360563-c877996d6b3b",
+      "names": [
+        "MA Abbas"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Muhammad_Abbas.jpg",
+      "author": "JaumeBG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "230855": {
+      "asset": "commons-230855-ebb8fe20c00d",
+      "names": [
+        "C Kieswetter"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Craig_kieswetter_keeping.JPG",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "233400": {
+      "asset": "commons-233400-b1e032e1ebcf",
+      "names": [
+        "G Malla"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Gyanendra_Malla.JPG",
+      "author": "Krish Dulal",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "340854": {
+      "asset": "commons-340854-646fc634b41c",
+      "names": [
+        "Harpreet Singh"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Harpreet_Singh_Bhatia.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1072488": {
+      "asset": "commons-1072488-f647fa64e589",
+      "names": [
+        "RK Paudel"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Rohit-Paudel-Pic.jpg",
+      "author": "Cricnepal",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "353669": {
+      "asset": "commons-353669-b83e64b00121",
+      "names": [
+        "R Ninan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ryan_Ninan.jpg",
+      "author": "Rohaanalex",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1418371": {
+      "asset": "commons-1418371-253deccf8d62",
+      "names": [
+        "OJ Peake"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:260329_D4_Ollie_Peake_01.jpg",
+      "author": "DustyNail",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "669365": {
+      "asset": "commons-669365-e5b62c5b2091",
+      "names": [
+        "PD Salt"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2_02_Phil_Salt.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1093091": {
+      "asset": "commons-1093091-8a0522fc4d97",
+      "names": [
+        "MA Jones"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:3_34_Michael_Jones.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "319744": {
+      "asset": "commons-319744-e21b20ef80a9",
+      "names": [
+        "X Thalaivan Sargunam"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Casual_look_of_Thalaivan_2014-02-10_00-07.jpg",
+      "author": "User:Thalawiki",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "348056": {
+      "asset": "commons-348056-716046b6095f",
+      "names": [
+        "KR Mayers"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Kyle_Mayers_batting_at_Perth_Stadium,_First_Test_Australia_versus_West_Indies,_2_December_2022_11.jpg",
+      "author": "Calistemon",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1274487": {
+      "asset": "commons-1274487-fd9b976f63a0",
+      "names": [
+        "ZB Lion-Cachet"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2_13_Zach_Lion-Cachet.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "341593": {
+      "asset": "commons-341593-7152315e555d",
+      "names": [
+        "D Bishoo"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Devendra_Bishoo.jpg",
+      "author": "The Madras",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "232284": {
+      "asset": "commons-232284-f20c3abee94b",
+      "names": [
+        "LA Pomersbach"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Luke_Pomersbach_2010.jpg",
+      "author": "Helenabella",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "314650": {
+      "asset": "commons-314650-3dd1ce067231",
+      "names": [
+        "NE Bonner"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Nkrumah_Bonner_batting_at_Perth_Stadium,_First_Test_Australia_versus_West_Indies,_2_December_2022_02.jpg",
+      "author": "Calistemon",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1076722": {
+      "asset": "commons-1076722-b6e7bb59a1c2",
+      "names": [
+        "W Sutherland"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Will_Sutherland_2023_BBL_(cropped).png",
+      "author": "@evermorestation on Twitter",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "573170": {
+      "asset": "commons-573170-dc47c80b27ab",
+      "names": [
+        "L Wood"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2_16_Luke_Wood_sequence_(cropped).jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1175428": {
+      "asset": "commons-1175428-fc08e15ac8d3",
+      "names": [
+        "A Kamboj"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Anshul_Kamboj.jpg",
+      "author": "JaumeBG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "237095": {
+      "asset": "commons-237095-baf35bf296f1",
+      "names": [
+        "M Vijay"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Murali_Vijay.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "281974": {
+      "asset": "commons-281974-913cd0b87067",
+      "names": [
+        "TA Copeland"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Trent_Copeland.jpg",
+      "author": "YellowMonkey",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "43543": {
+      "asset": "commons-43543-dfc4e0610446",
+      "names": [
+        "Waqar Younis"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Waqar_younis.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1332081": {
+      "asset": "commons-1332081-297f4f17fbbc",
+      "names": [
+        "Vishil Patel"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2023_African_Games_01_cricket_30.jpg",
+      "author": "Amuzujoe",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "927619": {
+      "asset": "commons-927619-f38ddbbd7001",
+      "names": [
+        "Khaled Ahmed"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Khaled_Ahmed_(cropped).jpg",
+      "author": "Press Information Department",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "393279": {
+      "asset": "commons-393279-9aa467fc8b55",
+      "names": [
+        "M de Lange"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:MARCHANT_DE_LANGE_(15706712732).jpg",
+      "author": "NAPARAZZI",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1070168": {
+      "asset": "commons-1070168-cf638099124d",
+      "names": [
+        "PP Shaw"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Prithvi_shaw.png",
+      "author": "CRICKETNEXT",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "854909": {
+      "asset": "commons-854909-337e19859bfc",
+      "names": [
+        "BM Tickner"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:1_03_Blair_Tickner.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "857979": {
+      "asset": "commons-857979-ea705749b1f4",
+      "names": [
+        "GLS Scrimshaw"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:1_04_George_Scrimshaw.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "562281": {
+      "asset": "commons-562281-011681a9331c",
+      "names": [
+        "AHT Donald"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:1_19_Aneurin_Donald.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "459752": {
+      "asset": "commons-459752-7b7f02061a68",
+      "names": [
+        "SS McKechnie"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:England%27s_twelfth_man_vs._West_Indies_at_Lords_in_2012.jpg",
+      "author": "Agysop",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "279810": {
+      "asset": "commons-279810-b5107b692a79",
+      "names": [
+        "WP Saha"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Wriddhiman_Saha.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "333782": {
+      "asset": "commons-333782-d555cc240b52",
+      "names": [
+        "T van der Gugten"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:4_08_Timm_van_der_Gugten.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "547766": {
+      "asset": "commons-547766-1b066bfb2803",
+      "names": [
+        "JA Duffy"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Jacob_Duffy.jpg",
+      "author": "JaumeBG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "307189": {
+      "asset": "commons-307189-1ea3a0284145",
+      "names": [
+        "RA Sealy"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ramon_Sealy_2023.jpg",
+      "author": "BugWarp",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "370846": {
+      "asset": "commons-370846-b0d15bc8a33b",
+      "names": [
+        "Shahzaib Hasan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Shahzaib_hasan_100.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1107669": {
+      "asset": "commons-1107669-85218e8416e0",
+      "names": [
+        "Sukhdeep Singh"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sukhdeep_Singh_AG_2023.jpg",
+      "author": "Amuzujoe",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "434813": {
+      "asset": "commons-434813-d70493037cd2",
+      "names": [
+        "MS Harris"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:1_37_Test_stars_Marcus_Harris_(cropped)_(cropped).jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "533042": {
+      "asset": "commons-533042-19857c7b97e4",
+      "names": [
+        "B Stanlake"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2018.02.03.19.47.57-Billy_Stanlake_(40429028151).jpg",
+      "author": "www.davidmolloyphotography.com from Sydney, Australia",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "414048": {
+      "asset": "commons-414048-d000fa9fdf2b",
+      "names": [
+        "LA Musiani"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:BER_vs_ARG_at_the_2023_ICC_Men%27s_T20_World_Cup_Americas_Qualifier_by_BugWarp_0125_(cropped).jpg",
+      "author": "BugWarp",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "623695": {
+      "asset": "commons-623695-3a53e79aaa23",
+      "names": [
+        "C Karunaratne"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Chamika_Karunaratne.jpg",
+      "author": "Point of Pavithra",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "378496": {
+      "asset": "commons-378496-5ce7912a9cf7",
+      "names": [
+        "Parvez Rasool"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:PR_20231223_195458.jpg",
+      "author": "Wani Moomin",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1217623": {
+      "asset": "commons-1217623-9061680b5a08",
+      "names": [
+        "R Mupfudza"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2023_African_Games_01_cricket_03.jpg",
+      "author": "Amuzujoe",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1096092": {
+      "asset": "commons-1096092-0f66527d9c7d",
+      "names": [
+        "JL Smith"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:3_48_Jamie_Smith.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "228430": {
+      "asset": "commons-228430-63f20f3e6804",
+      "names": [
+        "AN Ahmed"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Abu_Nechim.jpg",
+      "author": "GANIGHY",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "240734": {
+      "asset": "commons-240734-60b8b580e415",
+      "names": [
+        "MB Parmar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mohnishparmar.jpg",
+      "author": "Dhawal85",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "629059": {
+      "asset": "commons-629059-b4a1fd14fcfc",
+      "names": [
+        "Yasir Ali Chowdhury"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Yasir_Ali_(Bangladeshi_cricketer)_(cropped).jpg",
+      "author": "Press Information Department",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "267455": {
+      "asset": "commons-267455-052ceadf0795",
+      "names": [
+        "RR Patel"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2023_African_Games_01_cricket_162_(cropped).jpg",
+      "author": "Amuzujoe",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "230371": {
+      "asset": "commons-230371-20948dbba2cf",
+      "names": [
+        "BCJ Cutting"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Brisbane_Heat_vs_Melbourne_Stars_T20_15.jpg",
+      "author": "Haley Jackson",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "473191": {
+      "asset": "commons-473191-e48374705221",
+      "names": [
+        "RJ Gleeson"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Richard_Gleeson.jpg",
+      "author": "Charltonkyle",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "422342": {
+      "asset": "commons-422342-f3a5d57951d3",
+      "names": [
+        "SD Lad"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Siddhesh_Lad.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1350792": {
+      "asset": "commons-1350792-89eb9559c7ef",
+      "names": [
+        "Suyash Sharma"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Suyash_Sharma.png",
+      "author": "Kolkata Knight Riders",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "807535": {
+      "asset": "commons-807535-186087f9dc5c",
+      "names": [
+        "BTJ Wheal"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:1_19_Brad_Wheal.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "244639": {
+      "asset": "commons-244639-3c1b9c74398e",
+      "names": [
+        "HF Gurney"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:3_03_Harry_Gurney.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "344580": {
+      "asset": "commons-344580-ee713261c52d",
+      "names": [
+        "S Gopal"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Rajasthan_Royals_player_Shreyas_Gopal_in_a_post-match_presentation_during_2019_Indian_Premier_League.png",
+      "author": "CRICKETNEXT",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "378457": {
+      "asset": "commons-378457-20ea23a429da",
+      "names": [
+        "ME Sanuth"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sanuth_Ebrahim_Oman.jpg",
+      "author": "Thahakolpad",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "230555": {
+      "asset": "commons-230555-e0933288032e",
+      "names": [
+        "SSJ Brooks",
+        "Shamarh Brooks"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Shamarh_Brooks_batting_at_Perth_Stadium,_First_Test_Australia_versus_West_Indies,_2_December_2022_10.jpg",
+      "author": "Calistemon",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1124282": {
+      "asset": "commons-1124282-19bf034ec8ed",
+      "names": [
+        "JR Philippe"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:20261203_Philippe_(cropped).jpg",
+      "author": "QWisps",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1211825": {
+      "asset": "commons-1211825-87fea261a584",
+      "names": [
+        "W O'Rourke"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2_14_Will_O%27Rourke_mugshot.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "953793": {
+      "asset": "commons-953793-de03a323e472",
+      "names": [
+        "CAH Stevenson"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Cameron%2BStevenson%2BBash%2BLeague%2BMelbourne%2BRenegades.jpg",
+      "author": "Mayney77",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "232287": {
+      "asset": "commons-232287-5a45b742e2cd",
+      "names": [
+        "PR George"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Peter_George_bowling.jpg",
+      "author": "YellowMonkey",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "494581": {
+      "asset": "commons-494581-a95dcb188d51",
+      "names": [
+        "RRS Cornwall"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Rahkeem_Cornwall_collects_first-ever_CPL_century_(cropped).png",
+      "author": "Barbados Today",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "333904": {
+      "asset": "commons-333904-f10ff7bb4f0d",
+      "names": [
+        "AP Tare"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Aditya_Tare.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "681681": {
+      "asset": "commons-681681-946471771127",
+      "names": [
+        "J Liyanage"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Janith_Liyanage_batting_debut.jpg",
+      "author": "Neb",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "794713": {
+      "asset": "commons-794713-12bc59907396",
+      "names": [
+        "K Bhurtel"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Kushal-bhurtel.jpg",
+      "author": "Kushal Bhurtel",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "333780": {
+      "asset": "commons-333780-eca82952e7b0",
+      "names": [
+        "NJ Maddinson"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Nic_Maddinson.jpg",
+      "author": "Naparazzi",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "596010": {
+      "asset": "commons-596010-af43f29c708f",
+      "names": [
+        "G Coetzee"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_2_-_Gerald_Coetzee.jpg",
+      "author": "EGilham",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "524093": {
+      "asset": "commons-524093-db8802520dc9",
+      "names": [
+        "A Karn"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Avinash_Karn_Cricketer.jpg",
+      "author": "बिप्लब आनन्द",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "527776": {
+      "asset": "commons-527776-7d4a3f25de9b",
+      "names": [
+        "OE Robinson",
+        "Ollie Robinson"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ollie_Robinson,_2023_(cropped).jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "802575": {
+      "asset": "commons-802575-3ea25658957d",
+      "names": [
+        "T Natarajan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:T_Natarajan.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "470633": {
+      "asset": "commons-470633-57c326c0bd15",
+      "names": [
+        "T Kohler-Cadmore"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Tom_Kohler-Cadmore.jpg",
+      "author": "Charltonkyle",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "822553": {
+      "asset": "commons-822553-c2c25ae30610",
+      "names": [
+        "TU Deshpande"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Tushar_Deshpande.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "787073": {
+      "asset": "commons-787073-040204a28c7f",
+      "names": [
+        "CJ Green"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Cricketer_Chris_Green_Oran_Park_26_October_2025.jpg",
+      "author": "Servite et contribuere",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "447261": {
+      "asset": "commons-447261-84104316fdae",
+      "names": [
+        "DL Chahar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Deepak_Chahar.jpg",
+      "author": "G. D. GOENKA SCHOOL, AGRA",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "961407": {
+      "asset": "commons-961407-90aa67f17ae3",
+      "names": [
+        "HT Tector"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Harry_Tector_2022.jpg",
+      "author": "Storm machine",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "932635": {
+      "asset": "commons-932635-0f537e4d55b7",
+      "names": [
+        "Nayeem Hasan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Nayeem_Hasan_05.jpg",
+      "author": "IqbalHossain",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "499594": {
+      "asset": "commons-499594-63627e7f534c",
+      "names": [
+        "CAK Rajitha"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:1_11_Rajitha_mugshot.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "596417": {
+      "asset": "commons-596417-4c2ab46bf40e",
+      "names": [
+        "BA Carse"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:1_24_Brydon_Carse.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "696143": {
+      "asset": "commons-696143-4b620a41f418",
+      "names": [
+        "S Snater"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2_09_Shane_Snater.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "826901": {
+      "asset": "commons-826901-f2773b6e2521",
+      "names": [
+        "DR Sams"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Daniel_Sams_Batting.jpg",
+      "author": "Neb",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "524095": {
+      "asset": "commons-524095-37ebf33fcfbb",
+      "names": [
+        "Sagar Pun"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sagar_Pun.jpg",
+      "author": "Nirmal Dulal",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "595783": {
+      "asset": "commons-595783-d830a2de0d36",
+      "names": [
+        "AY Patel"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:1_33_Ajaz_Patel.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "510530": {
+      "asset": "commons-510530-56f1c4df9003",
+      "names": [
+        "J Overton"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Jamie_Overton.jpg",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "448243": {
+      "asset": "commons-448243-9fe972f785f8",
+      "names": [
+        "Rumman Raees"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Rumman-Raees,_Pakistan_vs_Sri_Lanka,_1st_ODI,_2017.jpg",
+      "author": "Pakistan Cricket Board",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "719719": {
+      "asset": "commons-719719-d99120616349",
+      "names": [
+        "M Shahrukh Khan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Shahrukh_Khan.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "697059": {
+      "asset": "commons-697059-86bb1e16047f",
+      "names": [
+        "Zakir Hasan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Zakir_Hasan_(cricketer,_born_1998)_(cropped).jpg",
+      "author": "Press Information Department",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "659081": {
+      "asset": "commons-659081-31a43e931da4",
+      "names": [
+        "MRJ Watt"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:1_68_Mark_Watt.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "653695": {
+      "asset": "commons-653695-298e8de96257",
+      "names": [
+        "MW Parkinson"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:4_26_Jordan_Thompson_Matt_Parkinson_(cropped).jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "423510": {
+      "asset": "commons-423510-2a5586476f52",
+      "names": [
+        "Salman Nazar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Cricketer0001.jpg",
+      "author": "CricketCanada1",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "528067": {
+      "asset": "commons-528067-1e9758b15c81",
+      "names": [
+        "M Ashwin"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:M_Ashwin.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "446507": {
+      "asset": "commons-446507-4828b02add4b",
+      "names": [
+        "SA Yadav"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Suryakumar_Yadav_(1).jpg",
+      "author": "Kolkata Knight Riders - Official",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1143809": {
+      "asset": "commons-1143809-c0a453b3da87",
+      "names": [
+        "HT Crocombe"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2_02_Henry_Crocombe.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1129635": {
+      "asset": "commons-1129635-192ec43bec04",
+      "names": [
+        "MJ Fisher"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Matt_Fisher.jpg",
+      "author": "JaumeBG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "272364": {
+      "asset": "commons-272364-683c1befc78b",
+      "names": [
+        "PJ Hughes"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Phillip_Hughes.JPG",
+      "author": "Whatisthefrequencykenneth",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1177729": {
+      "asset": "commons-1177729-2839a98ba9d0",
+      "names": [
+        "R Goodwin"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Richard_Goodwin_(15285953257).jpg",
+      "author": "NAPARAZZI",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "630174": {
+      "asset": "commons-630174-663b14f0cde8",
+      "names": [
+        "DMW Rawlins"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Victory_Ceremony_at_the_2023_ICC_Men%27s_T20_World_Cup_Americas_Qualifier_by_BugWarp_83_(cropped).jpg",
+      "author": "BugWarp",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "373439": {
+      "asset": "commons-373439-3d963b75bae7",
+      "names": [
+        "Abul Hasan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Abul_Hasan.jpg",
+      "author": "Abdulkayum97",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "233409": {
+      "asset": "commons-233409-4835496b55b1",
+      "names": [
+        "A Bhattarai"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Amrit_Bhattarai.JPG",
+      "author": "Krish Dulal",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1159147": {
+      "asset": "commons-1159147-353ac4d7d4eb",
+      "names": [
+        "S Kimura"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:HC-Shogo-Kimura.jpg",
+      "author": "Cake6 (talk)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "1212481": {
+      "asset": "commons-1212481-0a4a0bafb750",
+      "names": [
+        "Mohammad Aadil Alam"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mohammad_Aadil_Alam.jpg",
+      "author": "Madhesh Province Cricket",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "267479": {
+      "asset": "commons-267479-9740f8dcd85d",
+      "names": [
+        "S van Zyl"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Stiaan_van_Zyl_(51223939959).jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "646847": {
+      "asset": "commons-646847-f0ae319ada58",
+      "names": [
+        "DM Bess"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Dominic_Bess.jpg",
+      "author": "Ytfc23",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "680279": {
+      "asset": "commons-680279-f30ffeeb14ca",
+      "names": [
+        "JK Mukhiya"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Jitendra_mukhiya_NP.jpg",
+      "author": "Krish Dulal",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "775015": {
+      "asset": "commons-775015-e6758d99cbcd",
+      "names": [
+        "R Rohan"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:PhotoshootinOman.jpg",
+      "author": "Cricketlinks",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "596436": {
+      "asset": "commons-596436-ef9300f915f1",
+      "names": [
+        "MJ Ackerman"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_1_-_Marques_Ackerman-3.jpg",
+      "author": "EGilham",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "432783": {
+      "asset": "commons-432783-aa2ae2b81f19",
+      "names": [
+        "Sachin Baby"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Sachin_baby.jpg",
+      "author": "Adityadnair15",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "747031": {
+      "asset": "commons-747031-c5c8458bd62a",
+      "names": [
+        "James Bracey"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:3_31_Bracey_fifty.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "632172": {
+      "asset": "commons-632172-db4aed905a03",
+      "names": [
+        "H Hameed"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:3_57_Haseeb_Hameed_(cropped).jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "license_url": "",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "536936": {
+      "asset": "commons-536936-b57da2726113",
+      "names": [
+        "Liton Das"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Liton_Das_(3).jpg",
+      "author": "Nurunnaby Chowdhury (Hasive)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "959771": {
+      "asset": "commons-959771-926ad98ec747",
+      "names": [
+        "NG Smith"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Nathan_Smith_(New_Zealand).jpg",
+      "author": "JaumeBG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Cropped, resized and converted to WebP"
+    },
+    "670025": {
+      "asset": "commons-670025-779f9e896218",
+      "names": [
+        "SO Hetmyer"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Shimron_Hetmyer.jpg",
+      "author": "CRICKETNEXT",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Cropped, resized and converted to WebP"
+    }
+  },
+  "failures": {}
+}

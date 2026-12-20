@@ -1,8 +1,9 @@
-"""Resolve player portraits through the official Cricsheet identity register.
+"""Serve verified local portraits and resolve stable source identities offline.
 
 The application stores Cricsheet player names but the historical database predates
 the ``cricsheet_id`` column.  The register's name variants let us recover a stable
-ESPNcricinfo identifier without fuzzy matching or guessing identities.
+ESPNcricinfo identifier without fuzzy matching or guessing identities. Runtime
+photo URLs use a bundled manifest and never require the excluded CSV datasets.
 """
 
 from __future__ import annotations
@@ -109,6 +110,16 @@ def get_player_image_url(
     full_name: str | None = None,
     player_id: str | None = None,
 ) -> str | None:
-    """Return an ESPN player headshot URL for a register-backed identity."""
-    image_id = get_player_image_id(name, full_name, player_id)
-    return f"{ESPN_HEADSHOT_BASE}/{image_id}.png" if image_id else None
+    """Return a verified local WebP or a neutral avatar for a catalog identity.
+
+    This explicit Python import survives deployment without the local CSV and
+    data folders. Photo availability was checked offline, not on a page view.
+    """
+    from backend.player_portraits_snapshot import NAME_PORTRAITS, PLAYER_PORTRAITS
+
+    if player_id and (source := PLAYER_PORTRAITS.get(str(player_id))):
+        return source
+    for candidate in (full_name, name):
+        if source := NAME_PORTRAITS.get(_normalize_name(candidate)):
+            return source
+    return None

@@ -38,6 +38,8 @@ data/cricket_intelligence.pre-*.db
 Thumbs.db
 
 # Build artifacts
+frontend/public/assets/players/optimized/
+frontend/public/photo-credits.html
 dist/
 build/
 .out/

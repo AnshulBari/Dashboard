@@ -1,0 +1,245 @@
+{
+  "players": {
+    "1452455": {
+      "asset": "publisher-1452455-8721d1cb252b",
+      "names": [
+        "A Mhatre"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/1431163/ayush-mhatre",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c826116/player.jpg",
+      "face_id": "826116",
+      "fingerprint": "03c2c22187872dd3e217ee46a6d3dfb09d86a6721057a21240703b3114370d45"
+    },
+    "1151288": {
+      "asset": "publisher-1151288-77b6cd803ba6",
+      "names": [
+        "B Sai Sudharsan"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/13866/sai-sudharsan",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c717782/player.jpg",
+      "face_id": "717782",
+      "fingerprint": "6e84a1e34680f275484939d673ee371131f36a7ef13d57cb62ba592bcda7285a"
+    },
+    "1108375": {
+      "asset": "publisher-1108375-5fab8e29d3a7",
+      "names": [
+        "CV Varun"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/12926/varun-chakaravarthy",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c846040/player.jpg",
+      "face_id": "846040",
+      "fingerprint": "9ecd2e904b422c5a0902c26fd4231cb4bfdac9013d7a7c706cf334b20f7ce92e"
+    },
+    "362541": {
+      "asset": "publisher-362541-44feab6912fd",
+      "names": [
+        "DAJ Bracewell"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/7622/player",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c154915/player.jpg",
+      "face_id": "154915",
+      "fingerprint": "a948525af8df136ddd97be4048132303969efbde447157f1ca55d52786c33389"
+    },
+    "390481": {
+      "asset": "publisher-390481-74fbb233e750",
+      "names": [
+        "HV Patel"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/8175/harshal-patel",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c594314/player.jpg",
+      "face_id": "594314",
+      "fingerprint": "a1e0891800c073c0ed73f766b80fd1518042950ccd08b3ecc66419805f22719f"
+    },
+    "721867": {
+      "asset": "publisher-721867-cc19f80ad419",
+      "names": [
+        "JM Sharma"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/10214/jitesh-sharma",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c226474/player.jpg",
+      "face_id": "226474",
+      "fingerprint": "5f674587e61c3ab6d22da26aa211a3f6dcf2d4a3a0f24efec83c8b2cff8fd741"
+    },
+    "1159843": {
+      "asset": "publisher-1159843-c19a637ca435",
+      "names": [
+        "K Kartikeya"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/14190/kumar-kartikeya",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c327479/player.jpg",
+      "face_id": "327479",
+      "fingerprint": "a20348bdfffc3870c85e8175c8a120fd20f566a7723af252849d359e1b8962c9"
+    },
+    "371814": {
+      "asset": "publisher-371814-21f9c13c9364",
+      "names": [
+        "KK Cooper"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/1611/kevon-cooper",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c157864/player.jpg",
+      "face_id": "157864",
+      "fingerprint": "7f8ed48577b2bc3f56d136b34660b0185e6052f4d5edc19abf4afc3ee915627f"
+    },
+    "1194795": {
+      "asset": "publisher-1194795-a7a992f2b57a",
+      "names": [
+        "M Pathirana"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/16458/matheesha-pathirana",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c847143/player.jpg",
+      "face_id": "847143",
+      "fingerprint": "5388227fcd2a788eff16fe5a017044f1bd54184d3ddd17d5c775f9213783edc4"
+    },
+    "1048813": {
+      "asset": "publisher-1048813-51640ec730ce",
+      "names": [
+        "N Jagadeesan"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/11675/n-jagadeesan",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c731466/player.jpg",
+      "face_id": "731466",
+      "fingerprint": "e3f9a4772843a0bbdb09d2b613cddb8ed719ede14960642ad38876b5bd16f672"
+    },
+    "342619": {
+      "asset": "publisher-342619-55ae8b3ea25b",
+      "names": [
+        "PBB Rajapaksa"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/7869/bhanuka-rajapaksa",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c244846/player.jpg",
+      "face_id": "244846",
+      "fingerprint": "006015e927f8a6ec3f49da36718a8e04127e2a55387167210fe9842dc6d901bf"
+    },
+    "290727": {
+      "asset": "publisher-290727-a2dc2aacdfe5",
+      "names": [
+        "R Dhawan"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/8616/rishi-dhawan",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c151723/player.jpg",
+      "face_id": "151723",
+      "fingerprint": "f0f6ca0ef9ccb74e2d4517593c528ba47dc3a8b9401ad58b376a67851d631b82"
+    },
+    "1064812": {
+      "asset": "publisher-1064812-ad64fee68d21",
+      "names": [
+        "RD Chahar"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/12087/rahul-chahar",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c226225/player.jpg",
+      "face_id": "226225",
+      "fingerprint": "c090e3da537cf6075fea3d15bc805dbe29918a168f94e2b9be351252ca6777e8"
+    },
+    "395057": {
+      "asset": "publisher-395057-bb4ea51adda0",
+      "names": [
+        "SHA Rance"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/7628/player",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c156102/player.jpg",
+      "face_id": "156102",
+      "fingerprint": "da2aa38cbda78267e7af0c8f2a8d86a69d659b43e18a57bcc078918d565375a2"
+    },
+    "707113": {
+      "asset": "publisher-707113-770dae1699b8",
+      "names": [
+        "TC Bruce"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/10701/player",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c845541/player.jpg",
+      "face_id": "845541",
+      "fingerprint": "6e9c899c3ce857aec229d4d68eab5cc5c6706fdd6b0c6f7f59611d8b9d96b326"
+    },
+    "277911": {
+      "asset": "publisher-277911-b701430469cd",
+      "names": [
+        "GH Worker"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/7631/player",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c154936/player.jpg",
+      "face_id": "154936",
+      "fingerprint": "ba0d1c61b8c804a0f32e246dfdf9d224d3475a56afa8c659f1bdcac69414efd1"
+    },
+    "700167": {
+      "asset": "publisher-700167-e26dbc61c5a9",
+      "names": [
+        "NA Saini",
+        "Navdeep Saini"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/9715/navdeep-saini",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c226400/player.jpg",
+      "face_id": "226400",
+      "fingerprint": "00803d82c0d99b15784debdb7e7e7f33c8a00f72c86d03eb78349a1624c0a547"
+    },
+    "604527": {
+      "asset": "publisher-604527-35589f76b2a0",
+      "names": [
+        "N Rana"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/9204/nitish-rana",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c171047/player.jpg",
+      "face_id": "171047",
+      "fingerprint": "49752ebcd69a8833bcbb12e726bf3808f471211363b24efab72f67fd3a2703aa"
+    },
+    "355266": {
+      "asset": "publisher-355266-891f95247182",
+      "names": [
+        "Craig Cachopa"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/10064/player",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c154556/player.jpg",
+      "face_id": "154556",
+      "fingerprint": "4738a5104aa0fc616ed0c5e6e1e000350c07ff5c6dbb94fbad886276ec695b03"
+    },
+    "1129328": {
+      "asset": "publisher-1129328-8208ab9c20ee",
+      "names": [
+        "AT Nidamanuru"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/13336/player",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c352469/player.jpg",
+      "face_id": "352469",
+      "fingerprint": "3573f99db27553bb94369deb91aa6c7edb55849cb53d8dc0c89cac9d88acf186"
+    },
+    "38373": {
+      "asset": "publisher-38373-c62e00848b6c",
+      "names": [
+        "JD Ryder"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/583/player",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c151453/player.jpg",
+      "face_id": "151453",
+      "fingerprint": "19fad6ec71253c81d3e2bee3e5b6474310ec70db11ebbfd4e9910e3f7142afe2"
+    },
+    "475281": {
+      "asset": "publisher-475281-1b94aff7d300",
+      "names": [
+        "SN Thakur"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/8683/shardul-thakur",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c352487/player.jpg",
+      "face_id": "352487",
+      "fingerprint": "5be553bd300e14d332adbb38a84d5d884ba02242aa4287178e16da7e1d851fce"
+    },
+    "1079434": {
+      "asset": "publisher-1079434-43173270221b",
+      "names": [
+        "R Parag"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/12305/riyan-parag",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c156160/player.jpg",
+      "face_id": "156160",
+      "fingerprint": "8f9b3dab868f02681bc15dc8ae009d49409f1373e94ae9f0cd90b1ddc4ca58ec"
+    },
+    "1161024": {
+      "asset": "publisher-1161024-7ddb2c99eb73",
+      "names": [
+        "P Simran Singh"
+      ],
+      "source": "https://www.cricbuzz.com/profiles/14254/prabhsimran-singh",
+      "image_source": "https://static.cricbuzz.com/a/img/v1/416x416/i1/c226515/player.jpg",
+      "face_id": "226515",
+      "fingerprint": "4739c4eacfe1ff45cf5ab6f969c6b4d0ffec564f1c1a0de610b1814f544ab627"
+    }
+  }
+}
