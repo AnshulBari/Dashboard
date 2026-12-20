@@ -466,6 +466,8 @@ export interface PlayerDetail {
   full_name: string | null
   image_url: string | null
   role: string | null
+  role_label?: string | null
+  profile_source_url?: string | null
   country: string | null
   team_name: string | null
   batting_style: string | null

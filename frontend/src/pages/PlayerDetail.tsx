@@ -77,7 +77,7 @@ export default function PlayerDetail() {
               <h1>{data.full_name || data.name}</h1>
               {data.full_name && data.full_name !== data.name && <p className="profile-known-as">Known as {data.name}</p>}
               <div className="profile-tags">
-                <span>{data.role || 'Player'}</span>
+                <span>{data.role_label || 'Player'}</span>
                 {data.team_name && <span>{data.team_name}</span>}
                 {data.country && <span>{data.country}</span>}
                 <span className="active">{activeFormat}</span>
@@ -177,12 +177,18 @@ export default function PlayerDetail() {
               <ShieldCheck className="h-4 w-4 text-brand-400" />
             </div>
             <dl className="profile-facts">
-              <div><dt>Batting style</dt><dd>{data.batting_style || 'Not recorded'}</dd></div>
-              <div><dt>Bowling style</dt><dd>{data.bowling_style || 'Not recorded'}</dd></div>
-              <div><dt>Role</dt><dd>{data.role || 'Not recorded'}</dd></div>
+              <div><dt>Batting style</dt><dd>{data.batting_style || 'Not available'}</dd></div>
+              <div><dt>Bowling style</dt><dd>{data.bowling_style || 'Not available'}</dd></div>
+              <div><dt>Role</dt><dd>{data.role_label || 'Player'}</dd></div>
               <div><dt>Current team</dt><dd>{data.team_name || 'Not recorded'}</dd></div>
               <div><dt>Data format</dt><dd className="text-brand-300">{activeFormat}</dd></div>
             </dl>
+            {data.profile_source_url && (
+              <p className="border-t border-white/[.07] px-5 py-3 text-[10px] text-gray-400">
+                Player details from{' '}
+                <a href={data.profile_source_url} target="_blank" rel="noopener noreferrer" className="text-brand-300 underline underline-offset-2">ICC</a>
+              </p>
+            )}
           </section>
 
           {hasBowling && data.bowling && (

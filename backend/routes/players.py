@@ -15,6 +15,7 @@ from sqlalchemy import text
 
 from backend.services.player_statistics import player_population, window_bounds
 from backend.services.player_impact import score_population
+from backend.services.player_profiles import role_label
 from backend.utils.database import get_db
 from backend.utils.player_images import get_player_image_url
 from backend.utils.stat_invariants import safe_not_outs_sql, sanitize_stat_record
@@ -309,7 +310,7 @@ async def get_player(player_id: str, format: Optional[str] = Query(None), db: Se
             )
             SELECT
                 p.id, p.canonical_name AS name, p.full_name, p.role, p.country,
-                p.batting_style, p.bowling_style, p.bowling_type,
+                p.batting_style, p.bowling_style, p.bowling_type, p.icc_id,
                 t.canonical_name AS team_name,
                 pbs.matches, pbs.innings, pbs.runs, pbs.batting_average, pbs.strike_rate,
                 pbs.highest_score, pbs.fours, pbs.sixes, pbs.fifties, pbs.hundreds,
@@ -331,6 +332,11 @@ async def get_player(player_id: str, format: Optional[str] = Query(None), db: Se
     d = _row_to_dict(row)
     d["id"] = str(d["id"])
     d["format"] = target_format
+    d["role_label"] = role_label(d.get("role"))
+    d["profile_source_url"] = (
+        f"https://www.icc-cricket.com/rankings/{d['icc_id']}/player"
+        if str(d.get("icc_id") or "").isdigit() else None
+    )
     impact_row = next((r for r in player_population(db, target_format) if r["id"] == player_id), None)
     d["impact_score"] = impact_row["impact_score"] if impact_row else None
     d["impact_context"] = "career"

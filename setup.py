@@ -123,6 +123,7 @@ def _create_sqlite_schema(conn):
         country TEXT,
         team_id TEXT REFERENCES teams(id),
         role TEXT,
+        icc_id TEXT,
         batting_style TEXT,
         bowling_style TEXT,
         bowling_type TEXT,

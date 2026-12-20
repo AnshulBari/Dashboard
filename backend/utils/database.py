@@ -10,7 +10,7 @@ Uses environment variables:
 """
 
 import os
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, inspect
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 from sqlalchemy.pool import NullPool
 
@@ -65,6 +65,13 @@ def init_db():
     from backend.models import entities  # noqa: F401
 
     Base.metadata.create_all(bind=engine)
+    if IS_SQLITE:
+        # Older local catalogs predate the model's ICC identity column. Keep
+        # them readable when published profile metadata is imported.
+        columns = {column["name"] for column in inspect(engine).get_columns("players")}
+        if "icc_id" not in columns:
+            with engine.begin() as connection:
+                connection.exec_driver_sql("ALTER TABLE players ADD COLUMN icc_id VARCHAR(50)")
 
 
 def close_db():
