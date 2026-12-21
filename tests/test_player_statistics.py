@@ -1,6 +1,5 @@
 """Real SQLite checks for rolling player totals and impact population scopes."""
 
-import asyncio
 from datetime import date
 from uuid import uuid4, uuid5, NAMESPACE_DNS
 
@@ -111,7 +110,7 @@ def api_list(db, **changes):
               "offset": 0, "full_members_only": True, "recent_only": True,
               "competition": None, "season": None, "db": db}
     params.update(changes)
-    return asyncio.run(list_players(**params))
+    return list_players(**params)
 
 
 @pytest.mark.parametrize("today,start", [
@@ -251,3 +250,47 @@ def test_career_and_recent_scores_have_distinct_scopes(db):
     assert recent["impact_context"] == "recent"
     assert career["impact_context"] == "career"
     assert career["impact_details"]["formats"][0]["recent_form_scope"] == "last_18_months"
+
+
+def test_compact_list_preserves_statistics_order_and_metadata(db):
+    for index in range(5):
+        pid = player(db, f"Compact {index}")
+        for _ in range(4):
+            bat(db, pid, runs=20 + index * 10)
+    full = api_list(db, limit=3, offset=1)
+    compact = api_list(db, limit=3, offset=1, compact=True)
+    assert {k: v for k, v in compact.items() if k != "players"} == {
+        k: v for k, v in full.items() if k != "players"
+    }
+    for original, card in zip(full["players"], compact["players"], strict=True):
+        assert {k: v for k, v in card.items() if k != "impact_details"} == {
+            k: v for k, v in original.items() if k != "impact_details"
+        }
+        assert card["impact_details"]["description"] == original["impact_details"]["description"]
+        assert "formats" not in card["impact_details"]
+        assert "formats" in original["impact_details"]
+    # A compact card request must not remove the explanation from future full reads.
+    assert api_list(db, limit=3, offset=1) == full
+
+
+def test_profile_selection_keeps_cohort_scores_and_isolates_cached_explanations(db):
+    for index in range(4):
+        pid = player(db, f"Selection {index}")
+        for _ in range(3):
+            bat(db, pid, runs=20 + index * 10)
+    rows = statistics.player_population(db, "ODI", recent_only=True, today=TODAY)
+    target = next(row for row in rows if row["name"] == "Selection 1")
+    selected, = statistics.player_population(db, "ODI", recent_only=True,
+        player_id=target["id"], today=TODAY)
+    assert selected == target
+    selected["impact_details"]["formats"].clear()
+    selected_again, = statistics.player_population(db, "ODI", recent_only=True,
+        player_id=target["id"], today=TODAY)
+    assert selected_again == target
+    compact = statistics.player_population(db, "ODI", recent_only=True,
+        compact=True, today=TODAY)
+    assert compact == [statistics.compact_player_record(row) for row in rows]
+    compact[0]["window"]["label"] = "mutated client value"
+    assert statistics.player_population(db, "ODI", recent_only=True, today=TODAY) == rows
+    assert statistics.player_population(db, "ODI", recent_only=True,
+        player_id="not-in-catalog", today=TODAY) == []

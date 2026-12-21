@@ -12,6 +12,7 @@ Design principles:
 """
 
 from contextlib import asynccontextmanager
+from anyio.to_thread import current_default_thread_limiter
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
@@ -34,6 +35,11 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Manage application lifecycle — startup and shutdown."""
+    if os.getenv("VERCEL"):
+        # Sync SQLAlchemy handlers run in AnyIO workers. Bound per-instance
+        # concurrency instead of letting the default 40 workers each open a
+        # Supabase connection; NullPool still releases idle connections.
+        current_default_thread_limiter().total_tokens = 8
     # Local SQLite is self-bootstrapping. Production PostgreSQL schema changes
     # remain an explicit deployment/migration responsibility.
     if engine.dialect.name == "sqlite":
@@ -129,7 +135,7 @@ async def root():
 
 
 @app.get("/api/health")
-async def health_check():
+def health_check():
     """Health check with lightweight database connectivity test."""
     try:
         with engine.connect() as conn:

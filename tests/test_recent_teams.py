@@ -1,6 +1,5 @@
 """Recent team rankings must contain completed, window-scoped evidence only."""
 
-import asyncio
 from datetime import date
 from uuid import uuid4
 
@@ -57,7 +56,7 @@ def rankings(db, **changes):
               "limit": 50, "offset": 0, "full_members_only": True,
               "recent_only": True, "db": db}
     params.update(changes)
-    return asyncio.run(teams.list_teams(**params))
+    return teams.list_teams(**params)
 
 
 def seed_results(db):

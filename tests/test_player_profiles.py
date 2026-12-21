@@ -1,6 +1,5 @@
 """Biography imports must not confuse namesakes or manufacture technique."""
 
-import asyncio
 import json
 from pathlib import Path
 import runpy
@@ -161,9 +160,9 @@ def test_profile_endpoint_exposes_technique_readable_role_and_source(db, monkeyp
         (id, canonical_name, role, batting_style, bowling_style, icc_id)
         VALUES (:id,'Hardik Pandya','allrounder','Right-hand bat','Right-arm medium fast','63751')
     """), {"id": pid})
-    monkeypatch.setattr(players, "player_population", lambda *_args: [])
+    monkeypatch.setattr(players, "player_population", lambda *_args, **_kwargs: [])
     monkeypatch.setattr(players, "get_player_image_url", lambda *_args: None)
-    data = asyncio.run(players.get_player(pid, None, db))
+    data = players.get_player(pid, None, db)
     assert data["batting_style"] == "Right-hand bat"
     assert data["bowling_style"] == "Right-arm medium fast"
     assert data["role_label"] == "All-rounder"

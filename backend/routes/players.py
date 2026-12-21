@@ -4,6 +4,9 @@ Player API Routes
 
 Endpoints for player intelligence data.
 Serves career aggregates and date-bounded completed-scorecard statistics.
+
+Handlers use regular ``def`` so FastAPI runs synchronous database work in its
+worker pool rather than blocking the event loop for concurrent requests.
 """
 
 from datetime import date
@@ -13,7 +16,7 @@ from typing import Optional
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 
-from backend.services.player_statistics import player_population, window_bounds
+from backend.services.player_statistics import compact_player_record, player_population, window_bounds
 from backend.services.player_impact import score_population
 from backend.services.player_profiles import role_label
 from backend.utils.database import get_db
@@ -36,6 +39,17 @@ def _row_to_dict(row) -> dict:
 
 
 SAFE_NOT_OUTS_SQL = safe_not_outs_sql()
+
+
+def _compact_player_list(result: dict, compact: bool) -> dict:
+    """Omit verbose score explanations from cards; profiles retain the full model.
+
+    Keep every statistic and list metadata unchanged. Copy each record so this
+    presentation option cannot mutate the shared population cache.
+    """
+    if compact is not True:
+        return result
+    return {**result, "players": [compact_player_record(player) for player in result["players"]]}
 
 
 def _season_impact_scores(rows: list[dict]) -> None:
@@ -213,7 +227,7 @@ def _player_display_team(db: Session, player_id: str, scope: str, fallback: str 
 
 
 @router.get("/")
-async def list_players(
+def list_players(
     format: Optional[str] = Query(None, description="Filter by format (T20I, ODI, Test)"),
     role: Optional[str] = Query(None, description="Filter by role"),
     country: Optional[str] = Query(None, description="Filter by country"),
@@ -231,6 +245,7 @@ async def list_players(
     recent_only: bool = Query(False, description="Calculate all statistics and impact from the rolling 18-month window"),
     competition: Optional[str] = Query(None, description="Competition name or ID"),
     season: Optional[str] = Query(None, description="Season name, ID, or latest"),
+    compact: bool = Query(False, description="Omit detailed impact model breakdowns from list cards"),
     db: Session = Depends(get_db),
 ):
     """
@@ -239,13 +254,14 @@ async def list_players(
     Returns player summary including Impact Score and batting/bowling stats.
     """
     if isinstance(competition, str) and competition.strip():
-        return _competition_season_players(
+        return _compact_player_list(_competition_season_players(
             db, competition, season if isinstance(season, str) else None,
             sort_by, sort_order, limit, offset,
-        )
+        ), compact)
 
     target_format, _, _ = format_scope_clause("format", format)
-    players = player_population(db, target_format, recent_only is True, full_members_only is True)
+    options = {"compact": True} if compact is True else {}
+    players = player_population(db, target_format, recent_only is True, full_members_only is True, **options)
     if isinstance(role, str) and role:
         players = [p for p in players if p.get("role") == role]
     if isinstance(country, str) and country:
@@ -269,13 +285,13 @@ async def list_players(
     selected = players[offset:offset + limit]
     for p in selected:
         p["image_url"] = get_player_image_url(p.get("name"), p.get("full_name"), p["id"])
-    return {"players": selected, "total": total, "format": target_format, "limit": limit, "offset": offset,
+    return _compact_player_list({"players": selected, "total": total, "format": target_format, "limit": limit, "offset": offset,
             "impact_context": "recent" if recent_only is True else "career",
-            "window": window_bounds() if recent_only is True else None}
+            "window": window_bounds() if recent_only is True else None}, compact)
 
 
 @router.get("/{player_id}")
-async def get_player(player_id: str, format: Optional[str] = Query(None), db: Session = Depends(get_db)):
+def get_player(player_id: str, format: Optional[str] = Query(None), db: Session = Depends(get_db)):
     """
     Get detailed player information.
     """
@@ -337,7 +353,7 @@ async def get_player(player_id: str, format: Optional[str] = Query(None), db: Se
         f"https://www.icc-cricket.com/rankings/{d['icc_id']}/player"
         if str(d.get("icc_id") or "").isdigit() else None
     )
-    impact_row = next((r for r in player_population(db, target_format) if r["id"] == player_id), None)
+    impact_row = next(iter(player_population(db, target_format, player_id=player_id)), None)
     d["impact_score"] = impact_row["impact_score"] if impact_row else None
     d["impact_context"] = "career"
     d["impact_details"] = impact_row["impact_details"] if impact_row else {"description": "Insufficient catalog evidence to calculate career impact."}
@@ -369,11 +385,11 @@ async def get_player(player_id: str, format: Optional[str] = Query(None), db: Se
 
 
 @router.get("/{player_id}/impact")
-async def get_player_impact(player_id: str, format: Optional[str] = Query(None), db: Session = Depends(get_db)):
+def get_player_impact(player_id: str, format: Optional[str] = Query(None), db: Session = Depends(get_db)):
     """Explain the same career Impact Score served by the profile and list."""
     validate_uuid(player_id, "player_id")
     target_format, _, _ = format_scope_clause("format", format)
-    row = next((r for r in player_population(db, target_format) if r["id"] == player_id), None)
+    row = next(iter(player_population(db, target_format, player_id=player_id)), None)
     if not row:
         raise HTTPException(status_code=404, detail="Impact data not found")
     return {"player_id": player_id, "format": target_format,
@@ -382,7 +398,7 @@ async def get_player_impact(player_id: str, format: Optional[str] = Query(None),
 
 
 @router.get("/{player_id}/batting")
-async def get_player_batting(
+def get_player_batting(
     player_id: str,
     format: Optional[str] = Query(None),
     period: Optional[str] = Query(None),
@@ -430,7 +446,7 @@ async def get_player_batting(
 
 
 @router.get("/{player_id}/bowling")
-async def get_player_bowling(
+def get_player_bowling(
     player_id: str,
     format: Optional[str] = Query(None),
     period: Optional[str] = Query(None),
@@ -474,7 +490,7 @@ async def get_player_bowling(
 
 
 @router.get("/{player_id}/matchups")
-async def get_player_matchups(
+def get_player_matchups(
     player_id: str,
     type: str = Query("batting", description="Matchup type: batting or bowling"),
     format: Optional[str] = Query(None),
@@ -542,7 +558,7 @@ async def get_player_matchups(
 
 
 @router.get("/{player_id}/affiliations")
-async def get_player_affiliations(player_id: str, db: Session = Depends(get_db)):
+def get_player_affiliations(player_id: str, db: Session = Depends(get_db)):
     """Get team affiliations for a player across formats and competitions."""
     validate_uuid(player_id, "player_id")
 

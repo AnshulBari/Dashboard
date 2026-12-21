@@ -54,7 +54,7 @@ def _discipline_rating(row: dict, discipline: str) -> float | None:
 
 
 @router.get("/platform")
-async def get_platform_rankings(
+def get_platform_rankings(
     format: str = Query("International"),
     category: str = Query("batting", description="batting, bowling, allrounder"),
     limit: int = Query(25, ge=1, le=100),
@@ -116,7 +116,7 @@ async def get_platform_rankings(
 
 
 @router.get("/icc")
-async def get_icc_rankings(
+def get_icc_rankings(
     format: str = Query("Test", description="Test, ODI, T20I"),
     category: str = Query("batting", description="batting, bowling, allrounders, teams"),
     refresh: bool = Query(False, description="Force refresh from provider"),
@@ -161,7 +161,7 @@ async def get_icc_rankings(
 
 
 @router.get("/")
-async def get_rankings(
+def get_rankings(
     format: str = Query("International"),
     category: str = Query("batting", description="batting, bowling, allrounder"),
     limit: int = Query(25, ge=1, le=100),
@@ -180,12 +180,13 @@ async def get_rankings(
         )
     if source == "icc":
         # Redirect to ICC endpoint
-        return await get_icc_rankings(
+        return get_icc_rankings(
             format=format,
             category=category,
+            refresh=False,
         )
     else:
-        return await get_platform_rankings(
+        return get_platform_rankings(
             format=format,
             category=category,
             limit=limit,

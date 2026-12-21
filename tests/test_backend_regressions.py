@@ -1,6 +1,5 @@
 """Focused offline regressions for backend correctness fixes."""
 
-import asyncio
 from datetime import date
 
 import pandas as pd
@@ -574,10 +573,10 @@ def test_player_sorting_uses_public_career_wickets_alias(monkeypatch):
         {"id": "bowling-star", "name": "Bowling Star", "career_wickets": 100, "impact_score": 60},
     ]
     monkeypatch.setattr(players, "player_population", lambda *_args, **_kwargs: population)
-    result = asyncio.run(players.list_players(
+    result = players.list_players(
         format="T20", role=None, country=None, sort_by="career_wickets",
         sort_order="desc", limit=10, offset=0, db=_RecordingDB(),
-    ))
+    )
     assert [row["id"] for row in result["players"]] == ["bowling-star", "batting-star", "unknown"]
     assert result["total"] == 3
 
@@ -597,10 +596,10 @@ def test_player_search_includes_registered_source_aliases(monkeypatch):
             return _Result(rows=[("kohli",)])
 
     db = AliasDB()
-    result = asyncio.run(players.list_players(
+    result = players.list_players(
         format=None, role=None, country=None, search="V Kohli",
         sort_by="impact_score", sort_order="desc", limit=10, offset=0, db=db,
-    ))
+    )
     # "V Kohli" does not occur in the canonical name; the registered source
     # alias must select the correct identity rather than dropping the result.
     assert [row["id"] for row in result["players"]] == ["kohli"]
@@ -623,11 +622,11 @@ def test_recent_full_member_leaderboard_uses_windowed_stats(monkeypatch):
 
     monkeypatch.setattr(players, "player_population", recent_population)
     db = _RecordingDB()
-    result = asyncio.run(players.list_players(
+    result = players.list_players(
         format=None, role=None, country=None, search=None,
         sort_by="career_runs", sort_order="desc", limit=10, offset=0,
         full_members_only=True, recent_only=True, db=db,
-    ))
+    )
     assert calls == [(db, "International", True, True)]
     assert [row["id"] for row in result["players"]] == ["first", "second"]
     assert result["players"][0]["career_runs"] == 700
@@ -719,22 +718,22 @@ def test_core_list_filters_and_totals_work_on_sqlite():
     ))
     db.commit()
 
-    teams = asyncio.run(list_teams(
+    teams = list_teams(
         format="T20", sort_by="wins", sort_order="desc", limit=1, offset=0, db=db,
-    ))
+    )
     assert teams["total"] == 2
     assert teams["teams"][0]["name"] == "India"
 
-    venues = asyncio.run(list_venues(
+    venues = list_venues(
         format="T20", country="India", limit=10, offset=0, db=db,
-    ))
+    )
     assert venues["total"] == 1
     assert venues["venues"][0]["name"] == "Test Ground"
 
-    matches = asyncio.run(list_matches(
+    matches = list_matches(
         format="T20", competition=None, season=None, team=str(india.id),
         venue="Test Ground", limit=10, offset=0, db=db,
-    ))
+    )
     assert matches["total"] == 1
     assert matches["matches"][0]["result"] == "India won by 5 runs"
     db.close()

@@ -77,7 +77,7 @@ def player_career(conn, player_id: str) -> dict:
         if match_format not in {"Test", "ODI", "T20I", "T20"}:
             continue
         player = next((
-            row for row in player_population(conn, match_format)
+            row for row in player_population(conn, match_format, player_id=str(player_id))
             if str(row["id"]) == str(player_id)
         ), None)
         if player is not None:

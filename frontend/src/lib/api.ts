@@ -197,7 +197,9 @@ export const playerApi = {
     competition?: string
     season?: string
   }) => {
-    const query = new URLSearchParams()
+    // Lists need the score and its explanation, not every intermediate impact
+    // calculation. Full methodology remains available on the player profile.
+    const query = new URLSearchParams({ compact: 'true' })
     if (params?.format) query.set('format', params.format)
     if (params?.role) query.set('role', params.role)
     if (params?.country) query.set('country', params.country)

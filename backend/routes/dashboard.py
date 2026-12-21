@@ -34,7 +34,7 @@ def _row_to_dict(row) -> dict:
 
 
 @router.get("/summary")
-async def dashboard_summary(
+def dashboard_summary(
     format: Optional[str] = Query(None, description="Filter by format"),
     db: Session = Depends(get_db),
 ):

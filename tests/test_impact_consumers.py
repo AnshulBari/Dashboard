@@ -1,6 +1,5 @@
 """Public consumers must retain recent/career context and discipline semantics."""
 
-import asyncio
 
 import pytest
 
@@ -28,9 +27,9 @@ def test_platform_batting_uses_batting_evidence_not_a_bowlers_overall_impact(mon
         _player("debut", 99, 99, None, bat_innings=1),
     ]
     monkeypatch.setattr(rankings, "player_population", lambda *_args, **_kwargs: players)
-    result = asyncio.run(rankings.get_platform_rankings(
+    result = rankings.get_platform_rankings(
         format="ODI", category="batting", limit=10, db=object(),
-    ))
+    )
     assert [row["id"] for row in result["rankings"]] == ["batting-star", "bowling-star"]
     assert result["rankings"][0]["rating"] == 85
     assert result["rankings"][1]["impact_score"] == 95
@@ -45,6 +44,24 @@ def test_platform_category_rating_normalizes_only_observed_discipline_weights():
     ]}}
     assert rankings._discipline_rating(row, "batting") == pytest.approx(73.333333)
     assert rankings._discipline_rating(row, "bowling") == 70
+
+
+def test_legacy_icc_route_does_not_force_refresh_with_a_query_default(monkeypatch):
+    calls = []
+
+    class Service:
+        def get_player_rankings(self, **kwargs):
+            calls.append(kwargs)
+            return {"rankings": [], "cached": True}
+
+        def is_available(self):
+            return True
+
+    monkeypatch.setattr(rankings, "_rankings_service", Service())
+    result = rankings.get_rankings(format="ODI", category="batting", limit=25,
+                                   source="icc", db=object())
+    assert result["cached"] is True
+    assert calls == [{"format": "ODI", "category": "batting", "force_refresh": False}]
 
 
 class _DashboardResult:
@@ -73,7 +90,7 @@ def test_dashboard_summary_requests_recent_full_member_scores(monkeypatch):
         ]
 
     monkeypatch.setattr(dashboard, "player_population", population)
-    result = asyncio.run(dashboard.dashboard_summary(format="ODI", db=_DashboardDB()))
+    result = dashboard.dashboard_summary(format="ODI", db=_DashboardDB())
     assert calls == [("ODI", {"recent_only": True, "full_members_only": True})]
     assert [row["id"] for row in result["top_players"]] == ["best", "old-order"]
 
@@ -85,7 +102,8 @@ def test_career_analytics_uses_new_scores_for_each_observed_format(monkeypatch):
         assert "player_form" not in sql
         return [{"format": "ODI", "runs": 1000}] if "player_batting_stats" in sql else []
 
-    def population(_conn, scope):
+    def population(_conn, scope, *, player_id):
+        assert player_id == "batter"
         calls.append(scope)
         return [{"id": "batter", "impact_score": 81, "impact_context": "career"}]
 

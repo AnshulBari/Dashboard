@@ -25,7 +25,7 @@ def _row_to_dict(row) -> dict:
 
 
 @router.get("/")
-async def list_matchups(
+def list_matchups(
     format: Optional[str] = Query(None),
     limit: int = Query(20, ge=1, le=100),
     db: Session = Depends(get_db),
@@ -71,7 +71,7 @@ async def list_matchups(
 
 
 @router.get("/{batter_id}/{bowler_id}")
-async def get_matchup(
+def get_matchup(
     batter_id: str,
     bowler_id: str,
     format: Optional[str] = Query(None),

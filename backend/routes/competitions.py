@@ -24,7 +24,7 @@ def _row_to_dict(row) -> dict:
 
 
 @router.get("/search")
-async def search_competition_editions(
+def search_competition_editions(
     q: str = Query(..., min_length=2, max_length=100),
     limit: int = Query(5, ge=1, le=10),
     db: Session = Depends(get_db),
@@ -35,7 +35,7 @@ async def search_competition_editions(
 
 
 @router.get("/")
-async def list_competitions(
+def list_competitions(
     format: Optional[str] = Query(None),
     limit: int = Query(50, ge=1, le=100),
     db: Session = Depends(get_db),
@@ -69,7 +69,7 @@ async def list_competitions(
 
 
 @router.get("/{competition_id}")
-async def get_competition(competition_id: str, db: Session = Depends(get_db)):
+def get_competition(competition_id: str, db: Session = Depends(get_db)):
     """Get detailed competition information."""
     validate_uuid(competition_id, "competition_id")
     row = db.execute(
@@ -112,7 +112,7 @@ async def get_competition(competition_id: str, db: Session = Depends(get_db)):
 
 
 @router.get("/{competition_id}/seasons")
-async def list_seasons(competition_id: str, db: Session = Depends(get_db)):
+def list_seasons(competition_id: str, db: Session = Depends(get_db)):
     """List seasons for a competition."""
     validate_uuid(competition_id, "competition_id")
     exists = db.execute(
@@ -141,7 +141,7 @@ async def list_seasons(competition_id: str, db: Session = Depends(get_db)):
 
 
 @router.get("/{competition_id}/dashboard")
-async def get_competition_dashboard(
+def get_competition_dashboard(
     competition_id: str,
     season_id: Optional[str] = Query(None),
     db: Session = Depends(get_db),

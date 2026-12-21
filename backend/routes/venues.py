@@ -23,7 +23,7 @@ def _row_to_dict(row) -> dict:
 
 
 @router.get("/")
-async def list_venues(
+def list_venues(
     format: Optional[str] = Query(None),
     country: Optional[str] = Query(None),
     limit: int = Query(50, ge=1, le=200),
@@ -132,7 +132,7 @@ async def list_venues(
 
 
 @router.get("/{venue_id}/analytics")
-async def get_venue_analytics(
+def get_venue_analytics(
     venue_id: str,
     format: Optional[str] = Query(None),
     db: Session = Depends(get_db),

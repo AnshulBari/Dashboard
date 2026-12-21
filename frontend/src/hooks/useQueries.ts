@@ -5,7 +5,7 @@ import {
   competitionApi, matchupApi, rankingApi, liveApi, catalogApi,
   queryKeys 
 } from '@/lib/api'
-import { refreshHistoricalCatalog } from '@/lib/catalogCache'
+import { getCatalogRevision, refreshHistoricalCatalog } from '@/lib/catalogCache'
 
 export function useCatalogStatus() {
   return useQuery({
@@ -29,6 +29,9 @@ export function useCatalogUpdates() {
   useEffect(() => {
     if (!revision || revision === observedRevision.current) return
     observedRevision.current = revision
+    // Requests already use the saved session revision. Reopening Crease with
+    // the same source revision must not cancel and repeat the initial fetches.
+    if (revision === getCatalogRevision()) return
     // Inactive queries are marked stale too, and refetch when opened. Do this
     // once per revision, including the first status response, not every poll.
     void refreshHistoricalCatalog(queryClient, revision)
@@ -97,7 +100,7 @@ export function usePlayerBowling(id: string, format?: string) {
 
 export function usePlayerMatchups(id: string, type: 'batting' | 'bowling' = 'batting', format?: string) {
   return useQuery({
-    queryKey: queryKeys.player.matchups(id, type),
+    queryKey: [...queryKeys.player.matchups(id, type), format],
     queryFn: () => playerApi.getMatchups(id, type, format),
     enabled: !!id,
     staleTime: 5 * 60 * 1000,
@@ -124,7 +127,7 @@ export function usePlayerCareer(id: string) {
 
 export function usePlayerByYear(id: string, format: string, batting = true) {
   return useQuery({
-    queryKey: queryKeys.player.byYear(id, format),
+    queryKey: [...queryKeys.player.byYear(id, format), batting],
     queryFn: () => playerApi.getByYear(id, format, batting),
     enabled: !!id && !!format,
     staleTime: 5 * 60 * 1000,
@@ -133,7 +136,7 @@ export function usePlayerByYear(id: string, format: string, batting = true) {
 
 export function usePlayerByCompetition(id: string, format: string, batting = true) {
   return useQuery({
-    queryKey: queryKeys.player.byCompetition(id, format),
+    queryKey: [...queryKeys.player.byCompetition(id, format), batting],
     queryFn: () => playerApi.getByCompetition(id, format, batting),
     enabled: !!id && !!format,
     staleTime: 5 * 60 * 1000,
@@ -142,7 +145,7 @@ export function usePlayerByCompetition(id: string, format: string, batting = tru
 
 export function usePlayerVsOpponent(id: string, format: string, batting = true) {
   return useQuery({
-    queryKey: queryKeys.player.vsOpponent(id, format),
+    queryKey: [...queryKeys.player.vsOpponent(id, format), batting],
     queryFn: () => playerApi.getVsOpponent(id, format, batting),
     enabled: !!id && !!format,
     staleTime: 5 * 60 * 1000,
@@ -151,7 +154,7 @@ export function usePlayerVsOpponent(id: string, format: string, batting = true) 
 
 export function usePlayerHistory(id: string, format: string, limit = 20) {
   return useQuery({
-    queryKey: queryKeys.player.history(id, format),
+    queryKey: [...queryKeys.player.history(id, format), limit],
     queryFn: () => playerApi.getHistory(id, format, limit),
     enabled: !!id && !!format,
     staleTime: 5 * 60 * 1000,
@@ -208,7 +211,7 @@ export function useTeamByFormat(id: string) {
 
 export function useTeamHistory(id: string, format: string, limit = 20) {
   return useQuery({
-    queryKey: queryKeys.team.history(id, format),
+    queryKey: [...queryKeys.team.history(id, format), limit],
     queryFn: () => teamApi.getHistory(id, format, limit),
     enabled: !!id && !!format,
     staleTime: 5 * 60 * 1000,
@@ -333,7 +336,7 @@ export function useMatchupList(params?: { format?: string; limit?: number }) {
 
 export function usePlatformRankings(format: string, category: string, limit = 25) {
   return useQuery({
-    queryKey: queryKeys.ranking.platform(format, category),
+    queryKey: [...queryKeys.ranking.platform(format, category), limit],
     queryFn: () => rankingApi.getPlatform(format, category, limit),
     staleTime: 60 * 60 * 1000, // 1 hour - rankings don't change often
   })
@@ -344,6 +347,7 @@ export function useIccRankings(format: string, category: string) {
     queryKey: queryKeys.ranking.icc(format, category),
     queryFn: () => rankingApi.getIcc(format, category),
     staleTime: 6 * 60 * 60 * 1000,
+    gcTime: 6 * 60 * 60 * 1000,
   })
 }
 

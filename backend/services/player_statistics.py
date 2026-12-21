@@ -37,6 +37,15 @@ def clear_population_cache() -> None:
         _CACHE.clear()
 
 
+def compact_player_record(player: dict) -> dict:
+    """Copy a card's public stats while leaving large model breakdowns cached."""
+    details = player.get("impact_details")
+    if not isinstance(details, dict):
+        return dict(player)
+    fields = ("model_version", "context", "description", "sample_innings", "coverage")
+    return {**player, "impact_details": {key: details[key] for key in fields if key in details}}
+
+
 def _format_rows(db, scope: str, recent_only: bool, today: date) -> list[dict]:
     _, predicate, params = format_scope_clause("m.format", scope)
     _, career_predicate, career_params = format_scope_clause("format", scope)
@@ -182,7 +191,8 @@ def _combine(rows: list[dict], context: str, window: dict) -> list[dict]:
 
 
 def player_population(db, scope: str, recent_only: bool = False, full_members_only: bool = False,
-                      *, today: date | None = None, use_cache: bool = True) -> list[dict]:
+                      *, today: date | None = None, use_cache: bool = True,
+                      player_id: str | None = None, compact: bool = False) -> list[dict]:
     today = today or date.today()
     # Connection and ORM Session both expose an engine, but never share cached
     # values between test databases or production engines.
@@ -192,7 +202,16 @@ def player_population(db, scope: str, recent_only: bool = False, full_members_on
     with _LOCK:
         saved = _CACHE.get(key) if use_cache else None
         if saved and now - saved[0] < CACHE_SECONDS:
-            return copy.deepcopy([r for r in saved[1] if not full_members_only or r.get("team_name") in FULL_MEMBER_TEAMS])
+            # Profiles only consume one row. Select before copying nested model
+            # explanations rather than duplicating thousands of unrelated rows.
+            selected = [r for r in saved[1]
+                        if (player_id is None or r["id"] == player_id)
+                        and (not full_members_only or r.get("team_name") in FULL_MEMBER_TEAMS)]
+            # List cards do not need detailed per-format model arrays. Project
+            # them out before copying the cohort, not after serializing a page.
+            if compact:
+                selected = [compact_player_record(r) for r in selected]
+            return copy.deepcopy(selected)
     rows = _format_rows(db, scope, recent_only, today)
     context = "recent" if recent_only else "career"
     # Full Members and associate cohorts are benchmarked separately, before any
@@ -211,4 +230,6 @@ def player_population(db, scope: str, recent_only: bool = False, full_members_on
             if len(_CACHE) > 24:
                 _CACHE.clear()
             _CACHE[key] = (now, copy.deepcopy(result))
-    return [r for r in result if not full_members_only or r.get("team_name") in FULL_MEMBER_TEAMS]
+    return [compact_player_record(r) if compact else r for r in result
+            if (player_id is None or r["id"] == player_id)
+            and (not full_members_only or r.get("team_name") in FULL_MEMBER_TEAMS)]

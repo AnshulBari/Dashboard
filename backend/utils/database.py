@@ -26,7 +26,9 @@ if DATABASE_URL.startswith("postgresql://"):
 
 IS_SQLITE = DATABASE_URL.startswith("sqlite")
 if IS_SQLITE:
-    pool_options = {}
+    # FastAPI executes blocking database handlers in worker threads. A request
+    # still owns one Session, but dependency cleanup may use another worker.
+    pool_options = {"connect_args": {"check_same_thread": False}}
 elif os.getenv("VERCEL"):
     # Each serverless instance has its own engine. Release idle connections
     # back to Supabase's session pool instead of retaining them per instance.

@@ -32,7 +32,7 @@ def _row_to_dict(row) -> dict:
 
 
 @router.get("/")
-async def list_teams(
+def list_teams(
     format: Optional[str] = Query(None),
     sort_by: str = Query("overall_strength", description="Sort field"),
     sort_order: str = Query("desc", description="Sort order (asc/desc)"),
@@ -165,7 +165,7 @@ async def list_teams(
 
 
 @router.get("/{team_id}")
-async def get_team(team_id: str, format: Optional[str] = Query(None), db: Session = Depends(get_db)):
+def get_team(team_id: str, format: Optional[str] = Query(None), db: Session = Depends(get_db)):
     """Get detailed team information and analytics."""
     validate_uuid(team_id, "team_id")
     target_format, performance_filter, params = format_scope_clause("format", format)
@@ -201,7 +201,7 @@ async def get_team(team_id: str, format: Optional[str] = Query(None), db: Sessio
 
 
 @router.get("/{team_id}/analytics")
-async def get_team_analytics(
+def get_team_analytics(
     team_id: str,
     format: Optional[str] = Query(None),
     period: Optional[str] = Query(None),

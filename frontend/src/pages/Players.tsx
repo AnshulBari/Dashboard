@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { memo, useEffect, useState } from 'react'
 import { Link, useOutletContext, useSearchParams } from 'react-router-dom'
 import { Users, Search } from 'lucide-react'
 import { usePlayerList } from '@/hooks/useQueries'
@@ -6,6 +6,7 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import ErrorCard from '@/components/ui/ErrorCard'
 import EmptyState from '@/components/ui/EmptyState'
 import PlayerPortrait from '@/components/ui/PlayerPortrait'
+import type { PlayerRow } from '@/lib/api'
 interface PageContext { format: string }
 
 export default function Players() {
@@ -104,55 +105,68 @@ export default function Players() {
       ) : players.isError ? (
         <ErrorCard message="Failed to load players" onRetry={() => players.refetch()} />
       ) : filtered.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-          {filtered.map((player) => (
-            <Link
-              key={player.id}
-              to={`/players/${player.id}${format === 'International' ? '' : `?format=${format}`}`}
-              className="card-solid p-4 hover:bg-white/[0.04] transition-all duration-200 group"
-            >
-              <div className="flex items-start justify-between mb-2">
-                <div className="flex items-center gap-3">
-                  <PlayerPortrait name={player.name} fullName={player.full_name} imageUrl={player.image_url} size="sm" />
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-gray-200 truncate group-hover:text-emerald-400 transition-colors">
-                      {player.full_name || player.name}
-                    </p>
-                    <p className="text-[11px] text-gray-500 truncate">
-                      {player.team_name || player.country || '—'}
-                    </p>
-                  </div>
-                </div>
-                {player.impact_score != null && (
-                  <span title={`${impactLabel}: ${player.impact_score.toFixed(1)} / 100${player.impact_details?.description ? `. ${player.impact_details.description}` : ''}`} aria-label={`${impactLabel}: ${player.impact_score.toFixed(1)} out of 100`} className={`inline-flex items-center justify-center w-9 h-9 rounded-full text-xs font-bold ${
-                    player.impact_score >= 70 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' :
-                    player.impact_score >= 50 ? 'bg-blue-500/15 text-blue-400 border border-blue-500/30' :
-                    'bg-amber-500/15 text-amber-400 border border-amber-500/30'
-                  }`}>
-                    {player.impact_score.toFixed(0)}
-                  </span>
-                )}
-              </div>
-              <div className="grid grid-cols-3 gap-2 mt-3">
-                <div>
-                  <p className="text-[10px] text-gray-500 uppercase tracking-wider">Avg</p>
-                  <p className="text-xs font-semibold text-gray-300">{player.batting_average?.toFixed(1) ?? '—'}</p>
-                </div>
-                <div>
-                  <p className="text-[10px] text-gray-500 uppercase tracking-wider">SR</p>
-                  <p className="text-xs font-semibold text-gray-300">{player.strike_rate?.toFixed(1) ?? '—'}</p>
-                </div>
-                <div>
-                  <p className="text-[10px] text-gray-500 uppercase tracking-wider">{recentStats ? '18m runs' : 'Career runs'}</p>
-                  <p className="text-xs font-semibold text-gray-300">{player.career_runs?.toLocaleString() ?? '—'}</p>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <PlayerGrid players={filtered} format={format} recentStats={recentStats} impactLabel={impactLabel} />
       ) : (
         <EmptyState title="No players found" message="Try adjusting your search or format filter." />
       )}
     </div>
   )
 }
+
+// Keep keystrokes in the search field from rerendering every player portrait
+// and statistics card before the debounced query changes.
+const PlayerGrid = memo(function PlayerGrid({ players, format, recentStats, impactLabel }: {
+  players: PlayerRow[]
+  format: string
+  recentStats: boolean
+  impactLabel: string
+}) {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+      {players.map((player) => (
+        <Link
+          key={player.id}
+          to={`/players/${player.id}${format === 'International' ? '' : `?format=${format}`}`}
+          className="card-solid p-4 hover:bg-white/[0.04] transition-all duration-200 group"
+        >
+          <div className="flex items-start justify-between mb-2">
+            <div className="flex items-center gap-3">
+              <PlayerPortrait name={player.name} fullName={player.full_name} imageUrl={player.image_url} size="sm" />
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-gray-200 truncate group-hover:text-emerald-400 transition-colors">
+                  {player.full_name || player.name}
+                </p>
+                <p className="text-[11px] text-gray-500 truncate">
+                  {player.team_name || player.country || '—'}
+                </p>
+              </div>
+            </div>
+            {player.impact_score != null && (
+              <span title={`${impactLabel}: ${player.impact_score.toFixed(1)} / 100${player.impact_details?.description ? `. ${player.impact_details.description}` : ''}`} aria-label={`${impactLabel}: ${player.impact_score.toFixed(1)} out of 100`} className={`inline-flex items-center justify-center w-9 h-9 rounded-full text-xs font-bold ${
+                player.impact_score >= 70 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' :
+                player.impact_score >= 50 ? 'bg-blue-500/15 text-blue-400 border border-blue-500/30' :
+                'bg-amber-500/15 text-amber-400 border border-amber-500/30'
+              }`}>
+                {player.impact_score.toFixed(0)}
+              </span>
+            )}
+          </div>
+          <div className="grid grid-cols-3 gap-2 mt-3">
+            <div>
+              <p className="text-[10px] text-gray-500 uppercase tracking-wider">Avg</p>
+              <p className="text-xs font-semibold text-gray-300">{player.batting_average?.toFixed(1) ?? '—'}</p>
+            </div>
+            <div>
+              <p className="text-[10px] text-gray-500 uppercase tracking-wider">SR</p>
+              <p className="text-xs font-semibold text-gray-300">{player.strike_rate?.toFixed(1) ?? '—'}</p>
+            </div>
+            <div>
+              <p className="text-[10px] text-gray-500 uppercase tracking-wider">{recentStats ? '18m runs' : 'Career runs'}</p>
+              <p className="text-xs font-semibold text-gray-300">{player.career_runs?.toLocaleString() ?? '—'}</p>
+            </div>
+          </div>
+        </Link>
+      ))}
+    </div>
+  )
+})

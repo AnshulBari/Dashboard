@@ -62,7 +62,7 @@ def _attach_innings_scores(db: Session, matches: list[dict]) -> None:
 
 
 @router.get("/")
-async def list_matches(
+def list_matches(
     format: Optional[str] = Query(None),
     competition: Optional[str] = Query(None),
     season: Optional[str] = Query(None),
@@ -199,7 +199,7 @@ async def list_matches(
 
 
 @router.get("/{match_id}")
-async def get_match(match_id: str, db: Session = Depends(get_db)):
+def get_match(match_id: str, db: Session = Depends(get_db)):
     """Get detailed match information."""
     validate_uuid(match_id, "match_id")
     row = db.execute(
