@@ -42,7 +42,7 @@ export default function Matchups() {
         </div>
 
         {isLoading ? (
-          <SkeletonTable rows={10} />
+          <SkeletonTable rows={10} columns={10} />
         ) : isError ? (
           <div className="p-4">
             <ErrorCard message="Failed to load matchups" onRetry={() => refetch()} />

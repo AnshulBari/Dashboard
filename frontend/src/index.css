@@ -429,12 +429,36 @@
   .impact-score-low { @apply impact-score border-amber-400/30 bg-amber-400/10 text-amber-300; }
 
   /* Feedback states */
-  .skeleton { @apply animate-pulse rounded-xl bg-white/[.07]; }
+  .skeleton {
+    @apply relative overflow-hidden rounded-xl bg-white/[.07];
+    isolation: isolate;
+    pointer-events: none;
+  }
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(228, 244, 234, .14), transparent);
+    transform: translateX(-100%);
+    pointer-events: none;
+  }
   .skeleton-text { @apply skeleton h-4; }
   .skeleton-title { @apply skeleton h-6 w-3/4; }
   .skeleton-stat { @apply skeleton h-8 w-16; }
   .empty-state, .error-state { @apply flex flex-col items-center justify-center px-4 py-12 text-center; }
   .hero-gradient { @apply relative; }
+}
+
+@keyframes skeleton-shimmer {
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton::after { animation: skeleton-shimmer 1.8s linear infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after { animation: none; opacity: 0; }
 }
 
 /* Angular broadcast-console language

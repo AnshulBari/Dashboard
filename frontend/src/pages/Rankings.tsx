@@ -121,7 +121,7 @@ export default function Rankings() {
       </div>
 
       {query.isLoading ? (
-        <SkeletonTable rows={15} />
+        <SkeletonTable rows={15} columns={isTeams ? 6 : 5} />
       ) : query.isError ? (
         <ErrorCard message="Could not load the official ICC rankings" onRetry={() => query.refetch()} />
       ) : rankings.length === 0 ? (

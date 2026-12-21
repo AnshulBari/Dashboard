@@ -26,7 +26,7 @@ export default function Venues() {
       {venues.isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {Array.from({ length: 12 }).map((_, i) => (
-            <div key={i} className="card-solid p-4 space-y-3"><Skeleton className="h-5 w-3/4" /><Skeleton className="h-4 w-1/2" /></div>
+            <div key={i} className="card-solid p-4 space-y-3"><div className="flex gap-3"><div className="flex-1 space-y-2"><Skeleton className="h-4 w-3/4" /><Skeleton className="h-3 w-1/2" /></div><Skeleton className="h-8 w-12 shrink-0" /></div><div className="grid grid-cols-2 gap-3 pt-2"><Skeleton className="h-8 w-3/4" /><Skeleton className="h-8 w-3/4" /></div></div>
           ))}
         </div>
       ) : venues.isError ? (

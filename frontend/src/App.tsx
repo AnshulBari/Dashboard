@@ -2,6 +2,7 @@ import { lazy, Suspense, useLayoutEffect, type ReactNode } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Layout from './layouts/Layout'
 import Dashboard from './pages/Dashboard'
+import { Skeleton, SkeletonCard } from './components/ui/Skeleton'
 
 // Lazy load pages that aren't the primary focus of this phase
 const Players = lazy(() => import('./pages/Players'))
@@ -20,11 +21,10 @@ const Coverage = lazy(() => import('./pages/Coverage'))
 
 function PageLoader() {
   return (
-    <div className="card-glass flex min-h-[320px] items-center justify-center">
-      <div className="flex flex-col items-center gap-3 text-gray-500">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500/20 border-t-brand-400" />
-        <span className="text-[9px] font-bold uppercase tracking-[.18em]">Loading intelligence</span>
-      </div>
+    <div className="space-y-5" role="status">
+      <span className="sr-only">Loading page…</span>
+      <div className="space-y-3"><Skeleton className="h-8 w-48" /><Skeleton className="h-4 w-64 max-w-full" /></div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><SkeletonCard /><SkeletonCard /><SkeletonCard /></div>
     </div>
   )
 }

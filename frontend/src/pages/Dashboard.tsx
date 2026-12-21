@@ -249,7 +249,7 @@ export default function Dashboard() {
             </div>
             <div className="performer-list">
               {players.isLoading ? (
-                Array.from({ length: 6 }).map((_, index) => (
+                Array.from({ length: 7 }).map((_, index) => (
                   <div className="flex gap-3 px-4 py-3" key={index}>
                     <Skeleton className="h-10 w-10 rounded-full" />
                     <div className="flex-1 space-y-2"><Skeleton className="h-3 w-3/4" /><Skeleton className="h-2 w-1/2" /></div>
@@ -338,7 +338,7 @@ export default function Dashboard() {
             </div>
             <div className="result-grid">
               {matches.isLoading ? (
-                Array.from({ length: 3 }).map((_, index) => <SkeletonCard key={index} />)
+                Array.from({ length: 6 }).map((_, index) => <SkeletonMatch key={index} />)
               ) : matches.isError ? (
                 <ErrorCard message="Recent matches are unavailable." onRetry={() => matches.refetch()} />
               ) : matchList.length ? (

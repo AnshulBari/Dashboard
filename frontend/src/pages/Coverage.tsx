@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Database } from 'lucide-react'
 import { fetchJson } from '@/lib/api'
 import ErrorCard from '@/components/ui/ErrorCard'
+import { Skeleton, SkeletonTable } from '@/components/ui/Skeleton'
 
 interface Counts { catalog_matches: number; scorecards_available: number; source_matches: number; source_missing: number }
 interface Report {
@@ -21,7 +22,7 @@ export default function Coverage() {
   const report = query.data
   return <div className="space-y-5">
     <div className="page-header"><div><h1 className="page-title flex items-center gap-2"><Database className="h-5 w-5" />Data coverage</h1><p className="page-subtitle">What the catalog contains, what the source provides, and what remains incomplete.</p></div></div>
-    {query.isError ? <ErrorCard message="Coverage report unavailable" onRetry={() => query.refetch()} /> : !report ? <div className="card-solid p-5">Loading coverage…</div> : <>
+    {query.isError ? <ErrorCard message="Coverage report unavailable" onRetry={() => query.refetch()} /> : !report ? <div className="space-y-5" role="status"><span className="sr-only">Loading coverage report…</span><div className="card-solid p-5 space-y-3"><Skeleton className="h-6 w-56 max-w-full" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-4/5" /></div><div aria-hidden="true"><SkeletonTable rows={4} columns={6} /></div></div> : <>
       <section className="card-solid p-5 space-y-3">
         <h2 className="section-title">{report.total_matches.toLocaleString()} catalog matches</h2>
         <p className="text-sm text-gray-400">Compared with {report.source_matches.toLocaleString()} published source matches in the audited scope: {report.scope}.</p>
