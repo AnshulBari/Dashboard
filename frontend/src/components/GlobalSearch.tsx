@@ -20,23 +20,6 @@ export default function GlobalSearch({ format }: { format: string }) {
   const expanded = open && term.length >= 2
 
   useEffect(() => {
-    const focusSearch = (event: globalThis.KeyboardEvent) => {
-      const editable = event.target instanceof HTMLElement && Boolean(event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))
-      if (editable || event.defaultPrevented || event.isComposing || event.repeat || event.altKey) return
-      const shortcut = event.key === '/' && !event.ctrlKey && !event.metaKey
-        || event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey) && !event.shiftKey
-      // Reading pages can hide the header on phones. Do not intercept browser
-      // shortcuts when its search input is not actually visible.
-      if (!shortcut || !input.current?.getClientRects().length) return
-      event.preventDefault()
-      input.current.focus()
-      input.current.select()
-    }
-    document.addEventListener('keydown', focusSearch)
-    return () => document.removeEventListener('keydown', focusSearch)
-  }, [])
-
-  useEffect(() => {
     const timeout = window.setTimeout(() => setDebounced(term), 220)
     return () => window.clearTimeout(timeout)
   }, [term])
@@ -128,13 +111,13 @@ export default function GlobalSearch({ format }: { format: string }) {
     <form ref={form} className="global-search search-autocomplete" onSubmit={submit} role="search"
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setOpen(false) }}>
       <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-      <input ref={input} value={query} maxLength={100} autoComplete="off" spellCheck={false} aria-keyshortcuts="/ Control+k Meta+k"
+      <input ref={input} value={query} maxLength={100} autoComplete="off" spellCheck={false}
         placeholder="Players or tournaments..." aria-label="Search players or tournaments"
         role="combobox" aria-autocomplete="list" aria-expanded={expanded} aria-controls={listId}
         aria-activedescendant={expanded && active >= 0 && results[active] ? `${listId}-${active}` : undefined}
         onChange={event => { submission.current += 1; setSubmitting(false); setQuery(event.target.value); setOpen(true) }}
         onFocus={() => setOpen(true)} onClick={() => setOpen(true)} onKeyDown={onKeyDown} />
-      {submitting ? <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" aria-label="Searching" /> : <kbd title="Focus search with / or Ctrl/⌘ K">/</kbd>}
+      {submitting ? <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" aria-label="Searching" /> : <kbd>Enter</kbd>}
       {expanded && (
         <div className="search-suggestions">
           <p className="search-suggestions-label">Players & tournaments</p>

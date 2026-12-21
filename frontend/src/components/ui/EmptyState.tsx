@@ -16,10 +16,10 @@ export default function EmptyState({
   className = '' 
 }: EmptyStateProps) {
   return (
-    <div className={`card-solid empty-state ${className}`} role="status">
+    <div className={`empty-state ${className}`}>
       {icon || <Inbox className="h-10 w-10 text-gray-600 mb-3" />}
       <h3 className="text-sm font-semibold text-gray-300 mb-1">{title}</h3>
-      <p className="text-sm text-gray-400 max-w-md">{message}</p>
+      <p className="text-xs text-gray-500 max-w-xs">{message}</p>
       {action && <div className="mt-4">{action}</div>}
     </div>
   )

@@ -6,7 +6,6 @@ import {
 } from 'lucide-react'
 import GlobalSearch from '@/components/GlobalSearch'
 import { useCatalogUpdates } from '@/hooks/useQueries'
-import { formatParams, hasFormatFilter, pageFormat, type CricketFormat } from '@/lib/formats'
 
 const navItems = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
@@ -19,6 +18,14 @@ const navItems = [
   { to: '/rankings', label: 'Rankings', icon: BarChart3 },
 ]
 
+const FORMATS = [
+  { value: 'International', label: 'INTL' },
+  { value: 'T20I', label: 'T20I' },
+  { value: 'ODI', label: 'ODI' },
+  { value: 'Test', label: 'TEST' },
+  { value: 'T20', label: 'T20' },
+]
+
 export default function Layout() {
   useCatalogUpdates()
   const [moreOpen, setMoreOpen] = useState(false)
@@ -29,13 +36,11 @@ export default function Layout() {
   const isLanding = location.pathname === '/'
   const moreActive = ['/teams', '/matchups', '/venues', '/rankings', '/coverage', '/competitions']
     .some(path => location.pathname.startsWith(path))
-  const currentFormat = pageFormat(location.pathname, searchParams.get('format'))
-  const formatFilter = hasFormatFilter(location.pathname)
-
-  useEffect(() => {
-    const canonical = formatParams(searchParams, currentFormat)
-    if (canonical.toString() !== searchParams.toString()) setSearchParams(canonical, { replace: true })
-  }, [currentFormat, searchParams, setSearchParams])
+  const currentFormat = searchParams.get('format') || 'International'
+  const routeLabel = location.pathname === '/'
+    ? 'Overview'
+    : location.pathname === '/coverage' ? 'Data coverage'
+    : navItems.find((item) => item.to !== '/' && location.pathname.startsWith(item.to))?.label || 'Intelligence'
 
   useEffect(() => { setMoreOpen(false) }, [location.pathname, location.search])
 
@@ -52,11 +57,17 @@ export default function Layout() {
     return () => document.removeEventListener('keydown', dismiss)
   }, [moreOpen])
 
-  const setFormat = (format: CricketFormat) => setSearchParams(formatParams(searchParams, format))
+  const setFormat = (format: string) => {
+    const params = new URLSearchParams(searchParams)
+    if (format === 'International') params.delete('format')
+    else params.set('format', format)
+    setSearchParams(params)
+  }
 
 
   return (
-    <div className={`app-shell crease-theme${isLanding ? ' landing-page' : ' mobile-detail-page'}`}>
+    <div className={`app-shell crease-theme${isLanding ? '' : ' mobile-detail-page'}`}>
+      <div className="stadium-backdrop" aria-hidden="true" />
       <header className="app-header">
         <div className="topbar">
           <NavLink to="/" className="brand-lockup" aria-label="Crease home">
@@ -78,7 +89,6 @@ export default function Layout() {
                 to={item.to}
                 end={item.to === '/'}
                 title={item.label}
-                aria-label={item.label}
                 className={({ isActive }) => `nav-pill ${isActive ? 'nav-pill-active' : ''}`}
               >
                 <item.icon />
@@ -90,18 +100,35 @@ export default function Layout() {
 
         </div>
 
+        <div className="context-bar">
+          <div className="context-route">
+            <span className="signal-dot" />
+            <span>{routeLabel}</span>
+          </div>
+          <div className="format-switch" aria-label="Match format filter">
+            {FORMATS.map((format) => (
+              <button
+                key={format.value}
+                onClick={() => setFormat(format.value)}
+                className={currentFormat === format.value ? 'active' : ''}
+                title={format.value === 'International' ? 'International: T20I + ODI + Test' : format.value}
+              >
+                {format.label}
+              </button>
+            ))}
+          </div>
+          <NavLink to="/coverage" className="coverage-link" aria-label="Data coverage and updates">
+            <Database className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Coverage & updates</span>
+          </NavLink>
+        </div>
       </header>
 
       <main className="app-main">
         <div className="content-frame">
-          <Outlet context={{ format: currentFormat, setFormat, formatFilter }} />
-          <footer className="site-footer">
-            <p><strong>Cricket, clearly.</strong> Form, matchups and conditions across Full Member internationals, plus IPL.</p>
-            <nav aria-label="About Crease">
-              <NavLink to="/coverage">Coverage & data freshness</NavLink>
-              <NavLink to="/methodology">Impact & momentum explained</NavLink>
-              <a href="/photo-credits.html">Photo credits</a>
-            </nav>
+          <Outlet context={{ format: currentFormat }} />
+          <footer className="hidden pt-6 text-right text-[10px] text-gray-500 lg:block">
+            <a href="/photo-credits.html" className="underline underline-offset-2 hover:text-brand-300">Photo credits</a>
           </footer>
         </div>
       </main>
@@ -124,7 +151,14 @@ export default function Layout() {
                   <NavLink to="/coverage" onClick={() => setMoreOpen(false)}><Database size={18} />Data coverage</NavLink>
                   <a href="/photo-credits.html" onClick={() => setMoreOpen(false)}><Users size={18} />Photo credits</a>
                 </nav>
-                <NavLink to="/methodology" onClick={() => setMoreOpen(false)} className="btn-ghost">How the metrics work</NavLink>
+                <p className="mobile-more-label">Match format</p>
+                <div className="mobile-more-formats">
+                  {FORMATS.map(format => (
+                    <button key={format.value} onClick={() => { setFormat(format.value); setMoreOpen(false) }} aria-pressed={currentFormat === format.value}>
+                      {format.label}
+                    </button>
+                  ))}
+                </div>
               </section>
             </>
           )}

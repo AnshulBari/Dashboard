@@ -7,19 +7,7 @@ const DISPLAY: Record<PortraitSize, { widths: number[]; sizes: string; width: nu
   sm: { widths: [40, 80], sizes: '40px', width: 40 },
   md: { widths: [48, 96], sizes: '48px', width: 48 },
   hero: { widths: [80, 112, 160, 224], sizes: '(min-width: 640px) 112px, 80px', width: 112 },
-  spotlight: {
-    widths: [112, 208, 416],
-    sizes: '(max-width: 767px) 104px, (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) 104px, 208px',
-    width: 208,
-  },
-}
-
-export function playerInitials(value?: string | null): string {
-  const name = value?.trim() || ''
-  if (!name || name === 'Unknown player') return '?'
-  const words = name.split(/\s+/)
-  if (words.length > 1) return words.slice(0, 2).map(word => Array.from(word)[0]).join('').toUpperCase()
-  return Array.from(name).slice(0, 2).join('').toUpperCase()
+  spotlight: { widths: [144, 208, 288, 416], sizes: '(min-width: 640px) 208px, 144px', width: 208 },
 }
 
 export function portraitImageProps(source: string, size: PortraitSize) {

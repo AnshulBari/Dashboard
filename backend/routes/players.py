@@ -21,7 +21,6 @@ from backend.services.player_impact import score_population
 from backend.services.player_profiles import role_label
 from backend.utils.database import get_db
 from backend.utils.player_images import get_player_image_url
-from backend.utils.player_names import attach_player_full_name, player_display_name
 from backend.utils.stat_invariants import safe_not_outs_sql, sanitize_stat_record
 from backend.utils.validation import (
     format_scope_clause,
@@ -65,7 +64,7 @@ def _season_impact_scores(rows: list[dict]) -> None:
 
 def _competition_season_players(
     db: Session, competition: str, season: str | None, sort_by: str,
-    sort_order: str, limit: int, offset: int, search: str | None = None,
+    sort_order: str, limit: int, offset: int,
 ) -> dict:
     competition_value = "Indian Premier League" if competition.strip().casefold() == "ipl" else competition.strip()
     params = {"competition": competition_value, "today": date.today().isoformat()}
@@ -129,12 +128,8 @@ def _competition_season_players(
     """), {"season_id": str(selected.id)}).fetchall()
     players = [sanitize_stat_record(dict(row._mapping)) for row in rows]
     for player in players:
-        attach_player_full_name(player)
         player["id"] = str(player["id"])
     _season_impact_scores(players)
-    # Score the complete edition before searching, so filtering cannot change
-    # a player's season impact. Filter before sorting/pagination, not afterwards.
-    players = _filter_player_search(db, players, search)
 
     sort_keys = {
         "impact_score": "impact_score", "name": "name", "runs": "career_runs",
@@ -167,17 +162,6 @@ def _competition_season_players(
             "name": season_data.pop("competition_name"),
         }, "season": season_data,
     }
-
-
-def _filter_player_search(db: Session, players: list[dict], search: str | None) -> list[dict]:
-    term = search.strip().casefold() if isinstance(search, str) else ""
-    if not term:
-        return players
-    alias_ids = {str(row[0]) for row in db.execute(text(
-        "SELECT DISTINCT player_id FROM player_name_mappings WHERE LOWER(name_variant) LIKE :search"
-    ), {"search": f"%{term}%"}).fetchall()}
-    return [player for player in players if term in (player.get("name") or "").casefold()
-            or term in (player.get("full_name") or "").casefold() or player["id"] in alias_ids]
 
 
 def _player_display_team(db: Session, player_id: str, scope: str, fallback: str | None) -> str | None:
@@ -272,7 +256,7 @@ def list_players(
     if isinstance(competition, str) and competition.strip():
         return _compact_player_list(_competition_season_players(
             db, competition, season if isinstance(season, str) else None,
-            sort_by, sort_order, limit, offset, search=search if isinstance(search, str) else None,
+            sort_by, sort_order, limit, offset,
         ), compact)
 
     target_format, _, _ = format_scope_clause("format", format)
@@ -282,7 +266,13 @@ def list_players(
         players = [p for p in players if p.get("role") == role]
     if isinstance(country, str) and country:
         players = [p for p in players if p.get("country") == country]
-    players = _filter_player_search(db, players, search)
+    search_term = search.strip().casefold() if isinstance(search, str) else ""
+    if search_term:
+        alias_ids = {str(row[0]) for row in db.execute(text(
+            "SELECT DISTINCT player_id FROM player_name_mappings WHERE LOWER(name_variant) LIKE :search"
+        ), {"search": f"%{search_term}%"}).fetchall()}
+        players = [p for p in players if search_term in (p.get("name") or "").casefold()
+                   or search_term in (p.get("full_name") or "").casefold() or p["id"] in alias_ids]
     keys = {"runs": "career_runs", "wickets": "career_wickets", "name": "name", "impact_score": "impact_score",
             "career_runs": "career_runs", "career_wickets": "career_wickets", "batting_average": "batting_average", "strike_rate": "strike_rate"}
     sort_key = keys.get(sort_by, "impact_score")
@@ -368,7 +358,6 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
     d["impact_context"] = "career"
     d["impact_details"] = impact_row["impact_details"] if impact_row else {"description": "Insufficient catalog evidence to calculate career impact."}
     d["team_name"] = _player_display_team(db, player_id, target_format, d.get("team_name"))
-    attach_player_full_name(d)
     d["image_url"] = get_player_image_url(d.get("name"), d.get("full_name"), d.get("id"))
 
     # Get bowling stats if applicable
@@ -522,7 +511,7 @@ def get_player_matchups(
             text(f"""
                 SELECT
                     bbm.bowler_id AS opponent_id,
-                    COALESCE(NULLIF(TRIM(p.full_name), ''), p.canonical_name) AS opponent_name,
+                    p.canonical_name AS opponent_name,
                     SUM(bbm.total_balls) AS total_balls, SUM(bbm.total_runs) AS total_runs,
                     SUM(bbm.total_wickets) AS total_wickets,
                     ROUND(100.0 * SUM(bbm.total_runs) / NULLIF(SUM(bbm.total_balls), 0), 2) AS strike_rate,
@@ -532,7 +521,7 @@ def get_player_matchups(
                 FROM batter_bowler_matchups bbm
                 JOIN players p ON bbm.bowler_id = p.id
                 WHERE bbm.batter_id = :pid AND {matchup_filter}
-                GROUP BY bbm.bowler_id, p.canonical_name, p.full_name
+                GROUP BY bbm.bowler_id, p.canonical_name
                 ORDER BY total_runs DESC
                 LIMIT 20
             """),
@@ -543,7 +532,7 @@ def get_player_matchups(
             text(f"""
                 SELECT
                     bbm.batter_id AS opponent_id,
-                    COALESCE(NULLIF(TRIM(p.full_name), ''), p.canonical_name) AS opponent_name,
+                    p.canonical_name AS opponent_name,
                     SUM(bbm.total_balls) AS total_balls, SUM(bbm.total_runs) AS total_runs,
                     SUM(bbm.total_wickets) AS total_wickets,
                     ROUND(100.0 * SUM(bbm.total_runs) / NULLIF(SUM(bbm.total_balls), 0), 2) AS strike_rate,
@@ -553,7 +542,7 @@ def get_player_matchups(
                 FROM batter_bowler_matchups bbm
                 JOIN players p ON bbm.batter_id = p.id
                 WHERE bbm.bowler_id = :pid AND {matchup_filter}
-                GROUP BY bbm.batter_id, p.canonical_name, p.full_name
+                GROUP BY bbm.batter_id, p.canonical_name
                 ORDER BY total_wickets DESC
                 LIMIT 20
             """),
@@ -564,8 +553,7 @@ def get_player_matchups(
         "player_id": player_id,
         "type": type,
         "format": target_format,
-        "matchups": [{**{k: str(v) if k == "opponent_id" else v for k, v in _row_to_dict(r).items()},
-                       "opponent_name": player_display_name(r.opponent_id, r.opponent_name)} for r in rows],
+        "matchups": [{k: str(v) if k == "opponent_id" else v for k, v in _row_to_dict(r).items()} for r in rows],
     }
 
 

@@ -4,7 +4,6 @@ import { useVenueAnalytics } from '@/hooks/useQueries'
 import { SkeletonCard, Skeleton } from '@/components/ui/Skeleton'
 import ErrorCard from '@/components/ui/ErrorCard'
 import EmptyState from '@/components/ui/EmptyState'
-import FormatFilter from '@/components/FormatFilter'
 
 export default function VenueDetail() {
   const { id } = useParams()
@@ -55,13 +54,12 @@ export default function VenueDetail() {
 
       {/* Venue Header */}
       <div className="card p-5">
-        <div className="mb-4"><FormatFilter /></div>
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-full bg-brand-500/15 border border-brand-500/30 flex items-center justify-center">
             <MapPin className="h-6 w-6 text-brand-400" />
           </div>
           <div>
-            <h1 className="page-title">{venue.name || 'Unknown Venue'}</h1>
+            <h1 className="text-2xl font-bold text-gray-100">{venue.name || 'Unknown Venue'}</h1>
             <p className="text-sm text-gray-500">
               {venue.city || 'Unknown'}{venue.country ? `, ${venue.country}` : ''}
             </p>

@@ -5,7 +5,6 @@ import { SkeletonCard, Skeleton } from '@/components/ui/Skeleton'
 import ErrorCard from '@/components/ui/ErrorCard'
 import EmptyState from '@/components/ui/EmptyState'
 import CountryFlag from '@/components/ui/CountryFlag'
-import FormatFilter from '@/components/FormatFilter'
 
 export default function TeamDetail() {
   const { id } = useParams()
@@ -59,12 +58,11 @@ export default function TeamDetail() {
 
       {/* Team Header */}
       <div className="card p-5">
-        <div className="mb-4"><FormatFilter /></div>
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-center gap-3">
             <CountryFlag team={team.name} size="lg" />
             <div>
-              <h1 className="page-title">{team.name}</h1>
+              <h1 className="text-2xl font-bold text-gray-100">{team.name}</h1>
               <p className="text-sm text-gray-500">
                 {team.country || '—'} · {team.short_name || ''}
               </p>

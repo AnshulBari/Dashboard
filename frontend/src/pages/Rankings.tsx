@@ -5,13 +5,9 @@ import { useIccRankings } from '@/hooks/useQueries'
 import CountryFlag from '@/components/ui/CountryFlag'
 import { SkeletonTable } from '@/components/ui/Skeleton'
 import ErrorCard from '@/components/ui/ErrorCard'
-import EmptyState from '@/components/ui/EmptyState'
-import PageHeader from '@/components/PageHeader'
-import type { CricketFormat } from '@/lib/formats'
 
 interface PageContext {
   format: string
-  setFormat: (format: CricketFormat) => void
 }
 
 const FORMATS = ['Test', 'ODI', 'T20I'] as const
@@ -21,6 +17,12 @@ const CATEGORIES = [
   { value: 'allrounder', label: 'All-rounder' },
   { value: 'teams', label: 'Teams' },
 ] as const
+
+function formatFromGlobal(value: string): typeof FORMATS[number] {
+  if (value === 'Test' || value === 'ODI' || value === 'T20I') return value
+  if (value === 'T20') return 'T20I'
+  return 'Test'
+}
 
 function displayDate(value?: string | null) {
   if (!value) return 'latest published table'
@@ -34,20 +36,25 @@ function displayDate(value?: string | null) {
 
 function Movement({ change }: { change?: number | null }) {
   if (!change) {
-    return <span className="inline-flex items-center gap-1 text-xs text-gray-400"><Minus size={12} /> —</span>
+    return <span className="inline-flex items-center gap-1 text-[10px] text-gray-500"><Minus size={11} /> —</span>
   }
   const UpOrDown = change > 0 ? ArrowUp : ArrowDown
   return (
-    <span className={`inline-flex items-center gap-0.5 text-xs font-semibold ${change > 0 ? 'text-brand-400' : 'text-red-300'}`}>
+    <span className={`inline-flex items-center gap-0.5 text-[10px] font-semibold ${change > 0 ? 'text-emerald-600' : 'text-red-500'}`}>
       <UpOrDown size={11} />{Math.abs(change)}
     </span>
   )
 }
 
 export default function Rankings() {
-  const { format: rankFormat, setFormat } = useOutletContext<PageContext>()
+  const { format: globalFormat } = useOutletContext<PageContext>()
+  const [rankFormat, setRankFormat] = useState<typeof FORMATS[number]>(() => formatFromGlobal(globalFormat))
   const [category, setCategory] = useState<typeof CATEGORIES[number]['value']>('batting')
   const [visibleCount, setVisibleCount] = useState(25)
+
+  useEffect(() => {
+    setRankFormat(formatFromGlobal(globalFormat))
+  }, [globalFormat])
 
   useEffect(() => {
     setVisibleCount(25)
@@ -63,21 +70,27 @@ export default function Rankings() {
 
   return (
     <div>
-      <PageHeader title="ICC rankings" filter={false}
-        subtitle="Men’s format-specific team and player ratings, published by the ICC."
-        controls={<div className="text-xs text-gray-400">
+      <div className="page-header items-end">
+        <div>
+          <p className="eyebrow mb-2">Official world tables</p>
+          <h1 className="page-title">ICC rankings</h1>
+          <p className="page-subtitle">
+            Men&apos;s format-specific team and player ratings, published by the ICC.
+          </p>
+        </div>
+        <div className="text-right text-xs text-gray-500">
           <p className="font-semibold text-gray-300">Updated {displayDate(query.data?.ranking_date)}</p>
           <p className="mt-1">Player tables refresh each Wednesday</p>
-        </div>} />
+        </div>
+      </div>
 
-      <div className="card-solid mb-5 flex flex-wrap items-center justify-between gap-3 p-3">
-        <div className="ranking-controls flex p-1" role="group" aria-label="Rankings format">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="ranking-controls flex p-1">
           {FORMATS.map(format => (
             <button
               key={format}
               type="button"
-              onClick={() => setFormat(format)}
-              aria-pressed={rankFormat === format}
+              onClick={() => setRankFormat(format)}
               className={`min-w-[76px] px-4 py-2 text-xs font-bold uppercase tracking-[.12em] transition-colors ${
                 rankFormat === format
                   ? 'ranking-control-active'
@@ -89,13 +102,12 @@ export default function Rankings() {
           ))}
         </div>
 
-        <div className="ranking-controls flex flex-wrap p-1" role="group" aria-label="Rankings category">
+        <div className="ranking-controls flex flex-wrap p-1">
           {CATEGORIES.map(item => (
             <button
               key={item.value}
               type="button"
               onClick={() => setCategory(item.value)}
-              aria-pressed={category === item.value}
               className={`px-4 py-2 text-xs font-semibold transition-colors ${
                 category === item.value
                   ? 'ranking-control-active'
@@ -109,13 +121,14 @@ export default function Rankings() {
       </div>
 
       {query.isLoading ? (
-        <SkeletonTable rows={15} columns={5} />
+        <SkeletonTable rows={15} />
       ) : query.isError ? (
         <ErrorCard message="Could not load the official ICC rankings" onRetry={() => query.refetch()} />
       ) : rankings.length === 0 ? (
-        <EmptyState title="ICC table temporarily unavailable"
-          message="Try again shortly. Crease also uses its last verified snapshot when one is available."
-          action={<button type="button" className="btn-secondary" onClick={() => query.refetch()}>Try again</button>} />
+        <div className="card p-10 text-center">
+          <p className="font-semibold text-gray-200">The ICC table is temporarily unavailable.</p>
+          <p className="mt-2 text-sm text-gray-500">Try again shortly; Crease will also use its last verified snapshot.</p>
+        </div>
       ) : (
         <div className="card overflow-hidden">
           <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
@@ -135,12 +148,12 @@ export default function Rankings() {
             </a>
           </div>
 
-          <div className="overflow-x-auto ranking-table-wrap" tabIndex={0} role="region" aria-label="ICC rankings table, scroll horizontally for all columns">
-            <table className="table ranking-table">
+          <div className="overflow-x-auto">
+            <table className="table">
               <thead>
                 <tr>
-                  <th className="w-24 ranking-rank-cell">Rank</th>
-                  <th className="ranking-name-cell">{isTeams ? 'Team' : 'Player'}</th>
+                  <th className="w-24">Rank</th>
+                  <th>{isTeams ? 'Team' : 'Player'}</th>
                   {!isTeams && <th>Country</th>}
                   <th className="text-right">Rating</th>
                   {isTeams ? (
@@ -156,10 +169,10 @@ export default function Rankings() {
               <tbody>
                 {visibleRankings.map((row, index) => {
                   const team = row.team_name || row.country || row.team || 'Unknown'
-                  const name = isTeams ? row.team_name || row.name || 'Unknown team' : row.name || 'Unknown player'
+                  const name = row.team_name || row.name || 'Unknown'
                   return (
                     <tr key={`${row.source_id || row.player_id || row.team_id || name}-${index}`}>
-                      <td className="ranking-rank-cell">
+                      <td>
                         <div className="flex items-center gap-3">
                           <span className={`min-w-5 text-sm font-bold ${(row.rank || 0) <= 3 ? 'text-brand-500' : 'text-gray-500'}`}>
                             {row.rank}
@@ -167,7 +180,7 @@ export default function Rankings() {
                           <Movement change={row.change} />
                         </div>
                       </td>
-                      <td className="ranking-name-cell">
+                      <td>
                         <div className="flex items-center gap-3">
                           <CountryFlag team={team} size="sm" />
                           <span className="font-semibold text-gray-200">{name}</span>

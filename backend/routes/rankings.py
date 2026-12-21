@@ -93,7 +93,6 @@ def get_platform_rankings(
         if rating is None:
             continue
         row = dict(source)
-        row["name"] = row.get("full_name") or row.get("name")
         row.update({
             "id": str(row["id"]), "rating": round(float(rating), 2),
             "team": row.get("team_name") or row.get("country"),

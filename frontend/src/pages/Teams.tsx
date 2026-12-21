@@ -1,7 +1,6 @@
 import { Link, useOutletContext } from 'react-router-dom'
+import { Shield } from 'lucide-react'
 import { useTeamList } from '@/hooks/useQueries'
-import PageHeader from '@/components/PageHeader'
-import { hasTeamStatistics } from '@/lib/catalogPresentation'
 import { Skeleton } from '@/components/ui/Skeleton'
 import ErrorCard from '@/components/ui/ErrorCard'
 import EmptyState from '@/components/ui/EmptyState'
@@ -17,52 +16,56 @@ export default function Teams() {
     limit: 100,
     full_members_only: isInternational,
   })
-  const teamList = (teams.data?.teams || []).filter(hasTeamStatistics)
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Teams" subtitle={isInternational ? 'Full Member teams with recorded catalog statistics in the selected format.' : 'Franchise teams with recorded catalog IPL statistics across available editions.'}
-        controls={<p className="text-sm text-gray-400">{teams.isLoading ? '—' : teamList.length} teams · Available career matches</p>} />
-      <p className="text-xs text-gray-400">Win rate is wins divided by catalog matches. Draws, ties and no-results remain in the match total. Teams without recorded statistics are omitted.</p>
+      <div className="page-header">
+        <h1 className="page-title flex items-center gap-2">
+          <Shield className="h-5 w-5 text-emerald-400" />
+          Teams
+        </h1>
+        <p className="page-subtitle">
+          {teams.data?.teams?.length || '—'} teams · {isInternational ? `ICC Full Members · ${format === 'International' ? 'T20I + ODI + Test' : format}` : 'Franchise T20'}
+        </p>
+      </div>
 
       {teams.isLoading ? (
-        <div className="catalog-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {Array.from({ length: 12 }).map((_, i) => (
-            <div key={i} className="card-solid p-4 min-h-[172px] space-y-4"><div className="flex gap-3"><Skeleton className="h-10 w-10 rounded-full shrink-0" /><div className="flex-1 space-y-2"><Skeleton className="h-5 w-3/4" /><Skeleton className="h-4 w-1/2" /></div></div><div className="grid grid-cols-4 gap-2"><Skeleton className="h-10" /><Skeleton className="h-10" /><Skeleton className="h-10" /><Skeleton className="h-10" /></div></div>
+            <div key={i} className="card-solid p-4 space-y-3"><Skeleton className="h-5 w-3/4" /><Skeleton className="h-4 w-1/2" /></div>
           ))}
         </div>
       ) : teams.isError ? (
         <ErrorCard message="Failed to load teams" onRetry={() => teams.refetch()} />
-      ) : teamList.length > 0 ? (
-        <div className="catalog-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {teamList.map((team, idx) => (
+      ) : (teams.data?.teams || []).length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          {(teams.data?.teams || []).map((team, idx) => (
             <Link
               key={team.id}
-              to={`/teams/${team.id}${format === 'International' ? '' : `?format=${format}`}`}
-              className="catalog-card card-solid p-4 min-h-[172px] hover:bg-white/[0.04] transition-all duration-200 group"
+              to={`/teams/${team.id}`}
+              className="card-solid p-4 hover:bg-white/[0.04] transition-all duration-200 group"
             >
               <div className="flex items-center gap-3 mb-3">
-                <span className="text-xs font-semibold text-gray-400 w-4 shrink-0">{idx + 1}</span>
+                <span className="text-[10px] font-bold text-gray-600 w-4">{idx + 1}</span>
                 <CountryFlag team={team.name} />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-gray-200 break-words group-hover:text-emerald-400 transition-colors">{team.name}</p>
-                  <p className="text-xs text-gray-400">{team.short_name || team.country || '—'}</p>
+                  <p className="text-sm font-medium text-gray-200 truncate group-hover:text-emerald-400 transition-colors">{team.name}</p>
+                  <p className="text-[11px] text-gray-500">{team.short_name || team.country || '—'}</p>
                 </div>
               </div>
-              <div className="grid grid-cols-4 gap-2 mt-3 tabular-nums">
+              <div className="grid grid-cols-3 gap-2 mt-3">
                 <div>
-                  <p className="text-xs text-gray-400">Played</p>
-                  <p className="text-sm font-semibold text-gray-300">{team.matches?.toLocaleString() ?? '—'}</p>
+                  <p className="text-[10px] text-gray-500 uppercase tracking-wider">P</p>
+                  <p className="text-xs font-semibold text-gray-300">{team.matches || 0}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400">Won</p>
-                  <p className="text-sm font-semibold text-emerald-400">{team.wins?.toLocaleString() ?? '—'}</p>
+                  <p className="text-[10px] text-gray-500 uppercase tracking-wider">W</p>
+                  <p className="text-xs font-semibold text-emerald-400">{team.wins || 0}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400">Lost</p>
-                  <p className="text-sm font-semibold text-gray-300">{team.losses?.toLocaleString() ?? '—'}</p>
+                  <p className="text-[10px] text-gray-500 uppercase tracking-wider">Win%</p>
+                  <p className="text-xs font-semibold text-gray-300">{team.win_rate == null ? '—' : `${team.win_rate.toFixed(0)}%`}</p>
                 </div>
-                <div><p className="text-xs text-gray-400">Win rate</p><p className="text-sm font-semibold text-gray-300">{team.win_rate == null ? '—' : `${team.win_rate.toFixed(0)}%`}</p></div>
               </div>
               {team.win_rate != null && (
                 <div className="mt-3 h-1.5 bg-white/5 rounded-full overflow-hidden">
@@ -73,7 +76,7 @@ export default function Teams() {
           ))}
         </div>
       ) : (
-        <EmptyState title="No team statistics for this format" message="Choose another format to see teams with recorded matches." />
+        <EmptyState title="No teams found" message="Try adjusting your format filter." />
       )}
     </div>
   )

@@ -14,7 +14,6 @@ import CountryFlag from '@/components/ui/CountryFlag'
 import PlayerPortrait from '@/components/ui/PlayerPortrait'
 import CricketPulseWidget from '@/components/CricketPulseWidget'
 import CatalogFreshness from '@/components/CatalogFreshness'
-import FormatFilter from '@/components/FormatFilter'
 import { USE_CRICKET_PULSE } from '@/lib/liveScores'
 import type { LiveMatch, MatchRow, PlayerRow, VenueRow } from '@/lib/api'
 
@@ -213,14 +212,11 @@ export default function Dashboard() {
   const windowLabel = statsWindow ? `${statsWindow.start} to ${statsWindow.end}` : null
   return (
     <div className="dashboard-stage">
-      <header className="overview-intro">
-        <div><h1>Cricket, clearly.</h1><p>Form, matchups and conditions across Full Member internationals, plus IPL.</p></div>
-        <FormatFilter />
-      </header>
+      <h1 className="sr-only">Crease cricket overview</h1>
 
       <div className={`dashboard-grid${showWidget ? ' dashboard-grid-live-widget' : ''}`}>
         <aside className="dashboard-left space-y-4">
-          <section className="card-solid overflow-hidden dashboard-performers">
+          <section className="card-solid overflow-hidden">
             <div className="panel-header block">
               <div className="mb-3 flex items-center justify-between">
                 <div>
@@ -250,7 +246,6 @@ export default function Dashboard() {
                   </button>
                 ))}
               </div>
-              <p className="metric-note">Impact blends scoring and wicket-taking contribution, efficiency and recent form on a 0–100 scale. <Link to="/methodology#impact">How it works</Link></p>
             </div>
             <div className="performer-list">
               {players.isLoading ? (
@@ -272,14 +267,14 @@ export default function Dashboard() {
             </div>
           </section>
 
-          <section className="card-solid overflow-hidden dashboard-strength">
+          <section className="card-solid overflow-hidden">
             <div className="panel-header">
               <div>
+                <p className="panel-kicker">Full Member momentum</p>
                 <h2 className="mt-1 font-display text-sm font-semibold text-white">Recent team strength</h2>
               </div>
               <Link to="/teams" className="section-link">See all</Link>
             </div>
-            <p className="metric-note px-4">Wins ÷ completed catalog matches in the last 18 months. Draws, ties and no-results count as matches.</p>
             <div className="p-3">
               {teams.isLoading ? <SkeletonCard /> : teams.isError ? (
                 <ErrorCard message="Recent team results are unavailable." onRetry={() => teams.refetch()} />
@@ -308,23 +303,22 @@ export default function Dashboard() {
             <div className="spotlight-content">
               <div className="spotlight-copy">
                 <p className="panel-kicker">Featured performer</p>
-                {players.isLoading ? <div className="space-y-3" aria-label="Loading featured player"><Skeleton className="h-12 w-full" /><Skeleton className="h-5 w-24" /></div>
-                  : <><h2>{featuredPlayer?.full_name || featuredPlayer?.name || 'No eligible player'}</h2>
-                    <p>{featuredPlayer?.team_name || featuredPlayer?.country || 'Try another format or metric.'}</p></>}
+                <h2>{featuredPlayer?.full_name || featuredPlayer?.name || 'Crease Intelligence'}</h2>
+                <p>{featuredPlayer?.team_name || featuredPlayer?.country || 'Historical performance model'}</p>
                 {featuredPlayer && (
                   <Link to={profileHref(featuredPlayer.id, format)} className="btn-primary mt-5 gap-2">
                     Open player intelligence <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 )}
               </div>
-              {players.isLoading ? <div className="spotlight-monogram" aria-hidden="true"><Skeleton className="h-full w-full rounded-full" /></div> : featuredPlayer ? <PlayerPortrait
+              <PlayerPortrait
                 name={featuredPlayer?.name || 'Crease Intelligence'}
                 fullName={featuredPlayer?.full_name}
                 imageUrl={featuredPlayer?.image_url}
                 size="spotlight"
                 className="spotlight-monogram"
                 showStatus
-              /> : null}
+              />
             </div>
             <div className="spotlight-stats">
               <div title={featuredPlayer?.impact_details?.description}><strong>{featuredPlayer?.impact_score?.toFixed(1) ?? '—'}</strong><span>{isIpl ? 'Season impact' : '18-month impact'}</span></div>
@@ -334,9 +328,10 @@ export default function Dashboard() {
             </div>
           </section>
 
-          <section className="card-solid overflow-hidden dashboard-results">
+          <section className="card-solid overflow-hidden">
             <div className="panel-header">
               <div>
+                <p className="panel-kicker">Latest outcomes</p>
                 <h2 className="mt-1 font-display text-sm font-semibold text-white">Recent match center</h2>
               </div>
               <Link to="/matches" className="section-link flex items-center gap-1">All matches <ChevronRight className="h-3 w-3" /></Link>
@@ -357,7 +352,7 @@ export default function Dashboard() {
 
         <aside className="dashboard-right space-y-4">
           <div className="dashboard-right-scroll space-y-4" tabIndex={0} role="region" aria-label="Live scores and scoring conditions">
-          <section className="card-solid overflow-hidden dashboard-live">
+          <section className="card-solid overflow-hidden">
             <div className="panel-header">
               <div>
                 <p className="panel-kicker">{showWidget ? 'Scores & fixtures' : liveMatches.length ? 'In play now' : 'Next on the calendar'}</p>
@@ -380,14 +375,14 @@ export default function Dashboard() {
             </div>
           </section>
 
-          <section className="card-solid overflow-hidden dashboard-conditions">
+          <section className="card-solid overflow-hidden">
             <div className="panel-header">
               <div>
+                <p className="panel-kicker">{fullMembersOnly ? 'Latest full-member venues' : 'Latest T20 venues'}</p>
                 <h2 className="mt-1 font-display text-sm font-semibold text-white">Scoring conditions</h2>
               </div>
               <Link to="/venues" className="section-link">See all</Link>
             </div>
-            <p className="metric-note px-4">Average team totals by innings in available {format === 'International' ? 'international' : format} catalog matches. These describe recorded conditions, not a forecast.</p>
             <div className="p-3">
               {venues.isLoading ? <SkeletonCard /> : venueList.slice(0, 3).map((venue) => (
                 <VenueConditions venue={venue} key={venue.id} />
