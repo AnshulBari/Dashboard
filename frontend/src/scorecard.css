@@ -19,7 +19,7 @@
     min-width: 0;
     min-height: 44px;
     padding: 8px 6px;
-    font-size: 10px;
+    font-size: 12px;
     white-space: normal;
     overflow-wrap: anywhere;
   }
@@ -46,14 +46,14 @@
   .crease-theme .scorecard-bowling-table .scorecard-rate-col { width: 18%; }
   .crease-theme .scorecard-table th {
     padding: 9px 3px;
-    font-size: 8px;
+    font-size: 12px;
     letter-spacing: .02em;
     white-space: nowrap;
   }
   .crease-theme .scorecard-table td {
     padding: 12px 3px;
     vertical-align: top;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.4;
     letter-spacing: -.02em;
     white-space: nowrap;
@@ -71,7 +71,7 @@
     display: block;
     margin-top: 4px;
     color: var(--crease-faint);
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.45;
     overflow-wrap: anywhere;
   }

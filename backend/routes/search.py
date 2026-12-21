@@ -17,6 +17,7 @@ from backend.services.tournaments import (
 )
 from backend.utils.database import get_db
 from backend.utils.player_images import get_player_image_url
+from backend.utils.player_names import player_display_name
 from backend.utils.validation import FULL_MEMBER_TEAMS, validate_format_scope
 
 
@@ -107,7 +108,7 @@ def _players(db: Session, query: str, scope: str) -> list[dict]:
                 "wicketkeeper": "Wicketkeeper"}.get(item.get("role"), "Player")
         subtitle = f"{item['national_team']} · {role}" if item.get("national_team") else role
         result.append({
-            "id": player_id, "kind": "player", "label": item.get("full_name") or item["name"],
+            "id": player_id, "kind": "player", "label": player_display_name(player_id, item["name"], item.get("full_name")),
             "subtitle": subtitle, "href": f"/players/{player_id}{suffix}",
             "image_url": get_player_image_url(item["name"], item.get("full_name"), player_id),
         })

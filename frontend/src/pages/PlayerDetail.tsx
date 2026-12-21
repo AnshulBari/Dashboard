@@ -7,6 +7,7 @@ import { usePlayer } from '@/hooks/useQueries'
 import ErrorCard from '@/components/ui/ErrorCard'
 import { Skeleton } from '@/components/ui/Skeleton'
 import PlayerPortrait from '@/components/ui/PlayerPortrait'
+import FormatFilter from '@/components/FormatFilter'
 
 interface PageContext { format: string }
 
@@ -69,6 +70,7 @@ export default function PlayerDetail() {
       </Link>
 
       <section className="player-profile-hero">
+        <div className="profile-format-row"><FormatFilter /></div>
         <div className="profile-hero-grid">
           <div className="profile-identity">
             <PlayerPortrait name={data.name} fullName={data.full_name} imageUrl={data.image_url} size="hero" className="profile-avatar" showStatus />

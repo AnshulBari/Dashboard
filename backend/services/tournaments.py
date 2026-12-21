@@ -11,6 +11,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from backend.utils.player_images import get_player_image_url
+from backend.utils.player_names import attach_player_full_name
 from backend.services.cwc_reference import (
     bowling_figures,
     cwc_edition,
@@ -369,6 +370,7 @@ def _official_player_rows(
             })
             row["average"] = round(row["runs_conceded"] / row["wickets"], 2) if row["wickets"] else None
             row["economy"] = round(6.0 * row["runs_conceded"] / row["balls_bowled"], 2) if row["balls_bowled"] else None
+        attach_player_full_name(row)
         row["image_url"] = get_player_image_url(row.get("name"), row.get("full_name"), row["id"])
         result.append(row)
     return result
@@ -506,6 +508,7 @@ def tournament_dashboard(db: Session, competition_id: str, season_id: str | None
         for row in source:
             item = dict(row._mapping)
             item["id"] = str(item["id"])
+            attach_player_full_name(item)
             item["image_url"] = get_player_image_url(item.get("name"), item.get("full_name"), item["id"])
             result.append(item)
         return result

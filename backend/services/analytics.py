@@ -22,6 +22,7 @@ from sqlalchemy import text
 from sqlalchemy.engine import Engine
 from backend.utils.stat_invariants import sanitize_stat_record
 from backend.services.player_statistics import player_population
+from backend.utils.player_names import player_display_name
 
 logger = logging.getLogger(__name__)
 
@@ -537,12 +538,12 @@ def match_detail(conn, match_id: str) -> dict:
     batting = _query(
         conn,
         """SELECT mbs.innings_id, i.innings_number,
-                  p.id AS player_id, p.canonical_name as player_name,
+                  p.id AS player_id, p.canonical_name as player_name, p.full_name AS player_full_name,
                   bt.canonical_name as team,
                   mbs.runs, mbs.balls, mbs.fours, mbs.sixes,
                   mbs.strike_rate, mbs.is_not_out, mbs.dismissal_type,
-                  dp.canonical_name AS dismissal_bowler,
-                  fp.canonical_name AS dismissal_fielder,
+                  dp.id AS dismissal_bowler_id, dp.canonical_name AS dismissal_bowler, dp.full_name AS dismissal_bowler_full_name,
+                  fp.id AS dismissal_fielder_id, fp.canonical_name AS dismissal_fielder, fp.full_name AS dismissal_fielder_full_name,
                   COALESCE(mbs.batting_position, 999) AS batting_position
            FROM match_batting_summary mbs
            JOIN innings i ON mbs.innings_id = i.id
@@ -558,7 +559,7 @@ def match_detail(conn, match_id: str) -> dict:
     bowling = _query(
         conn,
         """SELECT mbs.innings_id, i.innings_number,
-                  p.id AS player_id, p.canonical_name as player_name,
+                  p.id AS player_id, p.canonical_name as player_name, p.full_name AS player_full_name,
                   bw.canonical_name as team,
                   mbs.overs, mbs.balls_bowled, mbs.maidens, mbs.runs_conceded,
                   mbs.wickets, mbs.economy, mbs.wides, mbs.noballs,
@@ -576,8 +577,8 @@ def match_detail(conn, match_id: str) -> dict:
         if row.get("is_not_out"):
             return "not out"
         kind = str(row.get("dismissal_type") or "out").replace("_", " ").lower()
-        bowler = row.get("dismissal_bowler")
-        fielder = row.get("dismissal_fielder")
+        bowler = player_display_name(row.get("dismissal_bowler_id"), row.get("dismissal_bowler"), row.get("dismissal_bowler_full_name"))
+        fielder = player_display_name(row.get("dismissal_fielder_id"), row.get("dismissal_fielder"), row.get("dismissal_fielder_full_name"))
         if kind == "caught":
             return " ".join(part for part in (f"c {fielder}" if fielder else "c", f"b {bowler}" if bowler else None) if part)
         if kind in {"caught and bowled", "caught & bowled"}:
@@ -596,7 +597,7 @@ def match_detail(conn, match_id: str) -> dict:
     for row in batting:
         batting_by_innings.setdefault(row["innings_number"], []).append({
             "player_id": str(row["player_id"]) if row.get("player_id") else None,
-            "player_name": row["player_name"],
+            "player_name": player_display_name(row.get("player_id"), row["player_name"], row.get("player_full_name")),
             "runs": row["runs"],
             "balls": row["balls"],
             "fours": row["fours"],
@@ -609,7 +610,7 @@ def match_detail(conn, match_id: str) -> dict:
     for row in bowling:
         bowling_by_innings.setdefault(row["innings_number"], []).append({
             "player_id": str(row["player_id"]) if row.get("player_id") else None,
-            "player_name": row["player_name"],
+            "player_name": player_display_name(row.get("player_id"), row["player_name"], row.get("player_full_name")),
             "overs": row["overs"],
             "balls_bowled": row["balls_bowled"],
             "maidens": row["maidens"],

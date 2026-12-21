@@ -34,15 +34,23 @@ export function SkeletonMatch() {
   )
 }
 
-export function SkeletonTable({ rows = 5 }: { rows?: number }) {
+export function SkeletonTable({ rows = 5, columns = 5, nameColumns = 1, framed = true }: {
+  rows?: number
+  columns?: number
+  nameColumns?: number
+  framed?: boolean
+}) {
+  const template = Array.from({ length: columns }, (_, column) =>
+    column < nameColumns ? 'minmax(0, 2fr)' : 'minmax(0, 1fr)',
+  ).join(' ')
   return (
-    <div className="card p-4 space-y-3">
-      {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className="flex gap-4">
-          <Skeleton className="h-4 w-1/4" />
-          <Skeleton className="h-4 w-1/6" />
-          <Skeleton className="h-4 w-1/6" />
-          <Skeleton className="h-4 w-1/6" />
+    <div className={`skeleton-table w-full overflow-hidden ${framed ? 'card' : ''}`} role="status" aria-label="Loading table">
+      {Array.from({ length: rows + 1 }).map((_, row) => (
+        <div key={row} aria-hidden="true" className="skeleton-table-row grid w-full items-center gap-4 border-b border-white/[.06] px-4"
+          style={{ gridTemplateColumns: template, minHeight: row === 0 ? 48 : 64 }}>
+          {Array.from({ length: columns }).map((_, column) => (
+            <Skeleton key={column} className={row === 0 ? 'h-3 w-full' : 'h-4 w-full'} />
+          ))}
         </div>
       ))}
     </div>

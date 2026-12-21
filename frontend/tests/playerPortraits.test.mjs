@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { DEFAULT_PLAYER_PORTRAIT, portraitImageProps } from '../src/lib/playerPortraits.ts'
+import { DEFAULT_PLAYER_PORTRAIT, playerInitials, portraitImageProps } from '../src/lib/playerPortraits.ts'
 
 const source = '/assets/players/optimized/v1/espn-303669-aabbccddeeff-80.webp'
 
@@ -30,10 +30,18 @@ test('profile photos adapt at the same mobile breakpoint as the layout', () => {
   assert.deepEqual(props.srcSet.split(', ').map(value => Number(value.split(' ')[1].slice(0, -1))), [80, 112, 160, 224])
 })
 
-test('the spotlight uses a 144px mobile image and a 208px desktop image with 2x support', () => {
+test('the spotlight reserves its 104px phone crop and requests existing 112px or 208px derivatives', () => {
   const props = portraitImageProps(source, 'spotlight')
-  assert.equal(props.sizes, '(min-width: 640px) 208px, 144px')
-  assert.deepEqual(props.srcSet.split(', ').map(value => Number(value.split(' ')[1].slice(0, -1))), [144, 208, 288, 416])
+  assert.equal(props.sizes, '(max-width: 767px) 104px, (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) 104px, 208px')
+  assert.deepEqual(props.srcSet.split(', ').map(value => Number(value.split(' ')[1].slice(0, -1))), [112, 208, 416])
+})
+
+test('missing player photos use readable initials, including Unicode names and unknown records', () => {
+  assert.equal(playerInitials('  Virat   Kohli  '), 'VK')
+  assert.equal(playerInitials('Shakib'), 'SH')
+  assert.equal(playerInitials('Émile Durand'), 'ÉD')
+  assert.equal(playerInitials(null), '?')
+  assert.equal(playerInitials('Unknown player'), '?')
 })
 
 test('the shared vector fallback does not create per-player image transformations', () => {

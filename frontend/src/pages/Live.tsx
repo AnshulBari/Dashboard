@@ -1,10 +1,12 @@
 import { Radio } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { useLiveMatches } from '@/hooks/useQueries'
 import { SkeletonMatch } from '@/components/ui/Skeleton'
 import EmptyState from '@/components/ui/EmptyState'
 import FormatBadge from '@/components/ui/FormatBadge'
 import CountryFlag from '@/components/ui/CountryFlag'
 import CricketPulseWidget from '@/components/CricketPulseWidget'
+import PageHeader from '@/components/PageHeader'
 import { USE_CRICKET_PULSE } from '@/lib/liveScores'
 import type { LiveMatch } from '@/lib/api'
 
@@ -48,20 +50,20 @@ function LiveMatchCard({ match }: { match: LiveMatch }) {
           {isLive && <span className="live-dot" />}{statusLabel(match.status)}
         </span>
       </div>
-      <p className="mb-3 truncate text-[10px] text-gray-500">
+      <p className="mb-3 text-xs text-gray-400">
         {match.competition || match.venue || 'International cricket'}
       </p>
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-4">
-          <span className="flex min-w-0 items-center gap-2"><CountryFlag team={match.team_a} size="sm" /><span className="truncate text-sm font-semibold text-gray-100">{match.team_a || 'TBA'}</span></span>
+          <span className="flex min-w-0 items-center gap-2"><CountryFlag team={match.team_a} size="sm" /><span className="text-sm font-semibold text-gray-100">{match.team_a || 'TBA'}</span></span>
           {isLive && <p className="shrink-0 font-mono text-xs font-bold text-emerald-400">{match.score_team_a || '—'}</p>}
         </div>
         <div className="flex items-center justify-between gap-4">
-          <span className="flex min-w-0 items-center gap-2"><CountryFlag team={match.team_b} size="sm" /><span className="truncate text-sm font-semibold text-gray-100">{match.team_b || 'TBA'}</span></span>
+          <span className="flex min-w-0 items-center gap-2"><CountryFlag team={match.team_b} size="sm" /><span className="text-sm font-semibold text-gray-100">{match.team_b || 'TBA'}</span></span>
           {isLive && <p className="shrink-0 font-mono text-xs font-bold text-emerald-400">{match.score_team_b || '—'}</p>}
         </div>
       </div>
-      <p className="mt-4 border-t border-white/[.06] pt-3 text-[10px] text-gray-400">
+      <p className="mt-4 border-t border-white/[.06] pt-3 text-xs text-gray-400">
         {isLive
           ? (match.result || match.venue || 'Match update pending')
           : `${fixtureTime(match.start_time)}${match.venue ? ` · ${match.venue}` : ''}`}
@@ -83,17 +85,9 @@ export default function Live() {
 
   return (
     <div className="space-y-6">
-      <div className="page-header">
-        <h1 className="page-title flex items-center gap-2">
-          <Radio className="h-5 w-5 text-emerald-400" />
-          Live Center
-        </h1>
-        <p className="page-subtitle">
-          {showWidget
-            ? 'Live scores and fixtures across the provider’s available competitions.'
-            : 'Live Full Member scores, followed by the next scheduled international fixtures'}
-        </p>
-      </div>
+      <PageHeader title="Live center" filter={false} subtitle={showWidget
+        ? 'Live scores and fixtures across the provider’s available competitions.'
+        : 'Live Full Member scores, followed by the next scheduled international fixtures.'} />
 
       {/* Status banner */}
       {!showWidget && !live.isLoading && (
@@ -108,9 +102,18 @@ export default function Live() {
 
       {/* Live matches */}
       {showWidget ? (
-        <section className="card-solid p-4 sm:p-5" aria-label="Live cricket scores and fixtures">
-          <CricketPulseWidget />
-        </section>
+        <div className="live-feed-layout">
+          <section className="card-solid live-feed-panel p-4 sm:p-5" aria-label="Live cricket scores and fixtures">
+            <CricketPulseWidget />
+          </section>
+          <aside className="card-solid live-feed-context p-5 space-y-4">
+            <h2 className="section-title">In play and up next</h2>
+            <p className="text-sm text-gray-400">The live feed includes the provider’s available international and domestic competitions. When play stops, it may show upcoming fixtures and recent results.</p>
+            <p className="text-sm text-gray-400">Crease checks the feed every 65 seconds while you’re viewing it. The provider controls when individual scores update.</p>
+            <p className="text-sm text-gray-400">For innings, batting and bowling breakdowns from the historical catalog, open a completed match.</p>
+            <Link className="btn-primary inline-flex" to="/matches">Explore match scorecards</Link>
+          </aside>
+        </div>
       ) : live.isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {Array.from({ length: 3 }).map((_, i) => <SkeletonMatch key={i} />)}
@@ -128,8 +131,8 @@ export default function Live() {
       )}
 
       {/* Data source footer */}
-      {!showWidget && <div className="text-center py-4">
-        <p className="text-[10px] text-gray-600">
+      {!showWidget && <div className="card-solid p-4">
+        <p className="text-xs text-gray-400">
           Live scores and fixture schedule: CricketData.org
         </p>
       </div>}

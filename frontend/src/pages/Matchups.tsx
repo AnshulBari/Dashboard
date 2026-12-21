@@ -5,6 +5,7 @@ import { SkeletonTable } from '@/components/ui/Skeleton'
 import ErrorCard from '@/components/ui/ErrorCard'
 import EmptyState from '@/components/ui/EmptyState'
 import PlayerPortrait from '@/components/ui/PlayerPortrait'
+import PageHeader from '@/components/PageHeader'
 
 interface PageContext {
   format: string
@@ -21,12 +22,7 @@ export default function Matchups() {
 
   return (
     <div>
-      <div className="page-header">
-        <h1 className="page-title">Matchups</h1>
-        <p className="page-subtitle">
-          Batter vs bowler analytics · {format === 'International' ? 'T20I + ODI + Test' : format}
-        </p>
-      </div>
+      <PageHeader title="Matchups" subtitle={`Batter vs bowler analytics · ${format === 'International' ? 'T20I + ODI + Test' : format}`} />
 
       <div className="card">
         <div className="px-4 py-3 border-b border-surface-200/50">
@@ -36,13 +32,13 @@ export default function Matchups() {
               Head-to-Head Matchups
             </h2>
           </div>
-          <p className="text-[10px] text-gray-500 mt-0.5">
-            Minimum 10 balls for statistical significance · Ranked by total runs scored
+          <p className="text-xs text-gray-400 mt-1">
+            At least 10 recorded balls per pairing · Ranked by runs scored. SR is runs per 100 balls; average is runs per dismissal.
           </p>
         </div>
 
         {isLoading ? (
-          <SkeletonTable rows={10} />
+          <SkeletonTable rows={10} columns={10} nameColumns={2} framed={false} />
         ) : isError ? (
           <div className="p-4">
             <ErrorCard message="Failed to load matchups" onRetry={() => refetch()} />
@@ -56,8 +52,8 @@ export default function Matchups() {
             />
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="table">
+          <div className="overflow-x-auto matchup-table-wrap" tabIndex={0} role="region" aria-label="Batter and bowler matchups, scroll horizontally for all columns">
+            <table className="table matchup-table">
               <thead>
                 <tr>
                   <th>Batter</th>

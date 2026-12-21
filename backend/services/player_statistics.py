@@ -16,6 +16,7 @@ from threading import RLock
 from sqlalchemy import text
 
 from backend.services.player_impact import score_population
+from backend.utils.player_names import attach_player_full_name
 from backend.utils.validation import FULL_MEMBER_TEAMS, format_scope_clause
 
 _CACHE: dict = {}
@@ -162,7 +163,7 @@ def _combine(rows: list[dict], context: str, window: dict) -> list[dict]:
     count_keys = ("matches", "batting_innings", "bowling_innings", "runs", "balls_faced", "not_outs", "wickets", "balls_bowled", "runs_conceded")
     for formats in groups.values():
         latest = max(formats, key=lambda r: str(r.get("last_match_date") or ""))
-        item = {key: latest.get(key) for key in ("id", "name", "full_name", "role", "country", "team_name")}
+        item = attach_player_full_name({key: latest.get(key) for key in ("id", "name", "full_name", "role", "country", "team_name")})
         for key in count_keys:
             item[key] = max(0, sum(int(r.get(key) or 0) for r in formats))
         item["last_match_date"] = max((str(r["last_match_date"]) for r in formats if r.get("last_match_date")), default=None)
