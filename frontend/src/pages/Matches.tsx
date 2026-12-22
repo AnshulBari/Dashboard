@@ -7,10 +7,11 @@ import EmptyState from '@/components/ui/EmptyState'
 import FormatBadge from '@/components/ui/FormatBadge'
 import CountryFlag from '@/components/ui/CountryFlag'
 import CricketPulseWidget from '@/components/CricketPulseWidget'
+import PageFormatFilter from '@/components/ui/PageFormatFilter'
 import { USE_CRICKET_PULSE } from '@/lib/liveScores'
 import type { LiveMatch, MatchRow } from '@/lib/api'
 
-interface PageContext { format: string }
+interface PageContext { format: string; setFormat: (format: string) => void }
 
 const FULL_MEMBER_TEAMS = new Set([
   'afghanistan', 'australia', 'bangladesh', 'england', 'india', 'ireland',
@@ -108,7 +109,7 @@ function LiveMatchCard({ match }: { match: LiveMatch }) {
 }
 
 export default function Matches() {
-  const { format } = useOutletContext<PageContext>()
+  const { format, setFormat } = useOutletContext<PageContext>()
   const matches = useMatchList({
     format,
     limit: 50,
@@ -141,6 +142,8 @@ export default function Matches() {
         </p>
       </div>
 
+
+      <PageFormatFilter format={format} onChange={setFormat} />
 
       {(showWidget || live.isLoading || liveMatches.length > 0) && (
         <section className="space-y-3">

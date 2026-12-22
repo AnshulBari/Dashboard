@@ -30,9 +30,10 @@ export default function Layout() {
   const isLanding = location.pathname === '/'
   const isPlayerProfile = /^\/players\/[^/]+\/?$/.test(location.pathname)
   const isLivePage = sectionPath === '/live'
-  const mobileFullHeaderPage = ['/matches', '/live'].includes(sectionPath)
-  // Player profiles use the format tag beneath the player's name. Directories
-  // and other statistics pages retain the compact mobile format bar.
+  const singleRowHeaderPage = ['/players', '/matches', '/live'].includes(sectionPath)
+  const mobileFullHeaderPage = singleRowHeaderPage
+  // Profiles use their format tag; Players and Matches filter below the title.
+  // Other statistics pages retain the compact mobile format bar.
   const mobileFormatPage = !isPlayerProfile && !mobileFullHeaderPage && (
     /^\/(players|teams|venues)(\/[^/]+)?\/?$/.test(location.pathname)
     || sectionPath === '/matchups'
@@ -69,7 +70,7 @@ export default function Layout() {
 
 
   return (
-    <div className={`app-shell crease-theme${isLanding ? '' : ' mobile-detail-page'}${mobileFormatPage ? ' mobile-format-page' : ''}${mobileFullHeaderPage ? ' mobile-full-header-page' : ''}${isLivePage ? ' live-page' : ''}${isPlayerProfile ? ' player-profile-page' : ''}`}>
+    <div className={`app-shell crease-theme${isLanding ? '' : ' mobile-detail-page'}${mobileFormatPage ? ' mobile-format-page' : ''}${mobileFullHeaderPage ? ' mobile-full-header-page single-row-header-page' : ''}${isLivePage ? ' live-page' : ''}${isPlayerProfile ? ' player-profile-page' : ''}`}>
       <div className="stadium-backdrop" aria-hidden="true" />
       <header className="app-header">
         <div className="topbar">

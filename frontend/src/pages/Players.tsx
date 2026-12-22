@@ -6,11 +6,12 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import ErrorCard from '@/components/ui/ErrorCard'
 import EmptyState from '@/components/ui/EmptyState'
 import PlayerPortrait from '@/components/ui/PlayerPortrait'
+import PageFormatFilter from '@/components/ui/PageFormatFilter'
 import type { PlayerRow } from '@/lib/api'
-interface PageContext { format: string }
+interface PageContext { format: string; setFormat: (format: string) => void }
 
 export default function Players() {
-  const { format } = useOutletContext<PageContext>()
+  const { format, setFormat } = useOutletContext<PageContext>()
   const [searchParams] = useSearchParams()
   const [search, setSearch] = useState(searchParams.get('search') || '')
   const [debouncedSearch, setDebouncedSearch] = useState(search)
@@ -60,6 +61,8 @@ export default function Players() {
           {players.data?.total?.toLocaleString() || '—'} players · {format === 'International' ? 'T20I + ODI + Test' : format}
         </p>
       </div>
+
+      <PageFormatFilter format={format} onChange={setFormat} />
 
       {/* Search + Sort */}
       <div className="flex flex-col sm:flex-row gap-3">
