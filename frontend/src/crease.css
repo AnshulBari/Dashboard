@@ -831,11 +831,16 @@ body {
   .crease-theme .cricket-pulse-refresh,
   .crease-theme .cricket-pulse-toolbar a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 
-  /* All phone pages share a bottom dock. The landing header retains search
-     and format filters; reading pages hide it to leave room for the content. */
+  /* Keep the bottom dock on phones. Format-driven pages retain just the upper
+     filter strip, without the logo/search/navigation row taking reading space. */
   .crease-theme .desktop-nav { display: none !important; }
   .crease-theme.mobile-detail-page .app-header { display: none; }
   .crease-theme.mobile-detail-page .app-main { min-height: 100vh; }
+  .crease-theme.mobile-detail-page.mobile-format-page .app-header { display: block; }
+  .crease-theme.mobile-detail-page.mobile-format-page .topbar { display: none; }
+  .crease-theme.mobile-detail-page.mobile-format-page .context-bar { min-height: 54px; height: auto; border-top: 0; padding-block: 4px; }
+  .crease-theme.mobile-detail-page.mobile-format-page .format-switch button { min-height: 44px; font-size: 12px; }
+  .crease-theme.mobile-detail-page.mobile-format-page .app-main { min-height: calc(100svh - 66px); }
   .crease-theme .content-frame {
     padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }

@@ -34,9 +34,14 @@ export default function Layout() {
   const [searchParams, setSearchParams] = useSearchParams()
   const location = useLocation()
   const isLanding = location.pathname === '/'
+  // Reading pages hide the large mobile header, but profiles and directories
+  // still need their format controls. Fixed scorecards and tournament editions
+  // have their own scope; rankings already provide local format tabs.
+  const mobileFormatPage = /^\/(players|teams|venues)(\/[^/]+)?\/?$/.test(location.pathname)
+    || ['/matches', '/matchups'].includes(location.pathname.replace(/\/$/, ''))
   const moreActive = ['/teams', '/matchups', '/venues', '/rankings', '/coverage', '/competitions']
     .some(path => location.pathname.startsWith(path))
-  const currentFormat = searchParams.get('format') || 'International'
+  const currentFormat = FORMATS.find(format => format.value.toLowerCase() === searchParams.get('format')?.toLowerCase())?.value || 'International'
   const routeLabel = location.pathname === '/'
     ? 'Overview'
     : location.pathname === '/coverage' ? 'Data coverage'
@@ -66,7 +71,7 @@ export default function Layout() {
 
 
   return (
-    <div className={`app-shell crease-theme${isLanding ? '' : ' mobile-detail-page'}`}>
+    <div className={`app-shell crease-theme${isLanding ? '' : ' mobile-detail-page'}${mobileFormatPage ? ' mobile-format-page' : ''}`}>
       <div className="stadium-backdrop" aria-hidden="true" />
       <header className="app-header">
         <div className="topbar">
@@ -105,11 +110,13 @@ export default function Layout() {
             <span className="signal-dot" />
             <span>{routeLabel}</span>
           </div>
-          <div className="format-switch" aria-label="Match format filter">
+          <div className="format-switch" role="group" aria-label="Match format filter">
             {FORMATS.map((format) => (
               <button
                 key={format.value}
+                type="button"
                 onClick={() => setFormat(format.value)}
+                aria-pressed={currentFormat === format.value}
                 className={currentFormat === format.value ? 'active' : ''}
                 title={format.value === 'International' ? 'International: T20I + ODI + Test' : format.value}
               >
