@@ -645,6 +645,7 @@ body {
 .crease-theme .profile-tags span { border-color: var(--crease-line); background: rgba(18, 25, 21, 0.53); color: var(--crease-muted); }
 .crease-theme .profile-tags span.active { border-color: var(--crease-line); background: rgba(69, 157, 109, .2); color: var(--crease-green-dark); }
 .crease-theme.player-profile-page .context-bar { display: none; }
+.crease-theme.live-page .context-bar { display: none; }
 .crease-theme .profile-tags { grid-column: 2; align-items: center; gap: 4px; row-gap: 12px; min-height: 44px; margin-top: 0; padding-block: 10px; }
 .crease-theme .profile-tags > span {
   display: inline-flex;
@@ -864,6 +865,7 @@ body {
   .crease-theme .context-route, .crease-theme .coverage-link { display: none; }
   .crease-theme .context-bar { justify-content: center; height: 38px; gap: 0; }
   .crease-theme .format-switch { min-width: 0; max-width: 100%; }
+  .crease-theme .format-switch button { font-size: 10px; }
   .crease-theme .stadium-backdrop { background-position: 58% center; }
   .crease-theme .spotlight-card { min-height: 350px; }
   .crease-theme .spotlight-content {
@@ -893,8 +895,12 @@ body {
   .crease-theme.mobile-detail-page.mobile-format-page .mobile-format-home { display: inline-flex; flex: 0 0 44px; width: 44px; height: 44px; align-items: center; justify-content: center; }
   .crease-theme .mobile-format-home img { display: block; width: 32px; height: 32px; border-radius: 8px; object-fit: contain; }
   .crease-theme.mobile-detail-page.mobile-format-page .format-switch { margin-left: auto; gap: 2px; }
-  .crease-theme.mobile-detail-page.mobile-format-page .format-switch button { flex: 0 0 44px; width: 44px; min-width: 44px; min-height: 44px; padding-inline: 4px; font-size: 12px; }
+  .crease-theme.mobile-detail-page.mobile-format-page .format-switch button { flex: 0 0 44px; width: 44px; min-width: 44px; min-height: 44px; padding-inline: 4px; font-size: 10px; }
   .crease-theme.mobile-detail-page.mobile-format-page .app-main { min-height: calc(100svh - 66px); }
+  .crease-theme.mobile-detail-page.mobile-full-header-page .app-header { display: block; }
+  .crease-theme.mobile-detail-page.mobile-full-header-page .topbar { display: flex; }
+  .crease-theme.mobile-detail-page.mobile-full-header-page .app-main { min-height: calc(100svh - 118px); }
+  .crease-theme.mobile-detail-page.live-page .app-main { min-height: calc(100svh - 80px); }
   .crease-theme.mobile-detail-page.player-profile-page .app-header { display: block; }
   .crease-theme.mobile-detail-page.player-profile-page .app-main { min-height: calc(100svh - 80px); }
   /* Compact profile proportions on phones, with one shared tag scale. The

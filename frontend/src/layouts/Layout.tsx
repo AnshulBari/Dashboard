@@ -26,13 +26,16 @@ export default function Layout() {
   const closeMoreButton = useRef<HTMLButtonElement>(null)
   const [searchParams, setSearchParams] = useSearchParams()
   const location = useLocation()
+  const sectionPath = location.pathname.replace(/\/$/, '') || '/'
   const isLanding = location.pathname === '/'
   const isPlayerProfile = /^\/players\/[^/]+\/?$/.test(location.pathname)
+  const isLivePage = sectionPath === '/live'
+  const mobileFullHeaderPage = ['/matches', '/live'].includes(sectionPath)
   // Player profiles use the format tag beneath the player's name. Directories
   // and other statistics pages retain the compact mobile format bar.
-  const mobileFormatPage = !isPlayerProfile && (
+  const mobileFormatPage = !isPlayerProfile && !mobileFullHeaderPage && (
     /^\/(players|teams|venues)(\/[^/]+)?\/?$/.test(location.pathname)
-    || ['/matches', '/matchups'].includes(location.pathname.replace(/\/$/, ''))
+    || sectionPath === '/matchups'
   )
   const moreActive = ['/teams', '/matchups', '/venues', '/rankings', '/coverage', '/competitions']
     .some(path => location.pathname.startsWith(path))
@@ -66,7 +69,7 @@ export default function Layout() {
 
 
   return (
-    <div className={`app-shell crease-theme${isLanding ? '' : ' mobile-detail-page'}${mobileFormatPage ? ' mobile-format-page' : ''}${isPlayerProfile ? ' player-profile-page' : ''}`}>
+    <div className={`app-shell crease-theme${isLanding ? '' : ' mobile-detail-page'}${mobileFormatPage ? ' mobile-format-page' : ''}${mobileFullHeaderPage ? ' mobile-full-header-page' : ''}${isLivePage ? ' live-page' : ''}${isPlayerProfile ? ' player-profile-page' : ''}`}>
       <div className="stadium-backdrop" aria-hidden="true" />
       <header className="app-header">
         <div className="topbar">
@@ -156,7 +159,7 @@ export default function Layout() {
                   <NavLink to="/coverage" onClick={() => setMoreOpen(false)}><Database size={18} />Data coverage</NavLink>
                   <a href="/photo-credits.html" onClick={() => setMoreOpen(false)}><Users size={18} />Photo credits</a>
                 </nav>
-                {!isPlayerProfile && (
+                {!isPlayerProfile && !isLivePage && (
                   <>
                     <p className="mobile-more-label">Match format</p>
                     <div className="mobile-more-formats">
