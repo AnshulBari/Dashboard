@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import GlobalSearch from '@/components/GlobalSearch'
 import { useCatalogUpdates } from '@/hooks/useQueries'
+import { MATCH_FORMATS as FORMATS } from '@/lib/matchFormats'
 
 const navItems = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
@@ -18,14 +19,6 @@ const navItems = [
   { to: '/rankings', label: 'Rankings', icon: BarChart3 },
 ]
 
-const FORMATS = [
-  { value: 'International', label: 'INTL' },
-  { value: 'T20I', label: 'T20I' },
-  { value: 'ODI', label: 'ODI' },
-  { value: 'Test', label: 'TEST' },
-  { value: 'T20', label: 'T20' },
-]
-
 export default function Layout() {
   useCatalogUpdates()
   const [moreOpen, setMoreOpen] = useState(false)
@@ -34,11 +27,13 @@ export default function Layout() {
   const [searchParams, setSearchParams] = useSearchParams()
   const location = useLocation()
   const isLanding = location.pathname === '/'
-  // Reading pages hide the large mobile header, but profiles and directories
-  // still need their format controls. Fixed scorecards and tournament editions
-  // have their own scope; rankings already provide local format tabs.
-  const mobileFormatPage = /^\/(players|teams|venues)(\/[^/]+)?\/?$/.test(location.pathname)
+  const isPlayerProfile = /^\/players\/[^/]+\/?$/.test(location.pathname)
+  // Player profiles use the format tag beneath the player's name. Directories
+  // and other statistics pages retain the compact mobile format bar.
+  const mobileFormatPage = !isPlayerProfile && (
+    /^\/(players|teams|venues)(\/[^/]+)?\/?$/.test(location.pathname)
     || ['/matches', '/matchups'].includes(location.pathname.replace(/\/$/, ''))
+  )
   const moreActive = ['/teams', '/matchups', '/venues', '/rankings', '/coverage', '/competitions']
     .some(path => location.pathname.startsWith(path))
   const currentFormat = FORMATS.find(format => format.value.toLowerCase() === searchParams.get('format')?.toLowerCase())?.value || 'International'
@@ -71,7 +66,7 @@ export default function Layout() {
 
 
   return (
-    <div className={`app-shell crease-theme${isLanding ? '' : ' mobile-detail-page'}${mobileFormatPage ? ' mobile-format-page' : ''}`}>
+    <div className={`app-shell crease-theme${isLanding ? '' : ' mobile-detail-page'}${mobileFormatPage ? ' mobile-format-page' : ''}${isPlayerProfile ? ' player-profile-page' : ''}`}>
       <div className="stadium-backdrop" aria-hidden="true" />
       <header className="app-header">
         <div className="topbar">
@@ -136,7 +131,7 @@ export default function Layout() {
 
       <main className="app-main">
         <div className="content-frame">
-          <Outlet context={{ format: currentFormat }} />
+          <Outlet context={{ format: currentFormat, setFormat }} />
           <footer className="hidden pt-6 text-right text-[10px] text-gray-500 lg:block">
             <a href="/photo-credits.html" className="underline underline-offset-2 hover:text-brand-300">Photo credits</a>
           </footer>
@@ -161,14 +156,18 @@ export default function Layout() {
                   <NavLink to="/coverage" onClick={() => setMoreOpen(false)}><Database size={18} />Data coverage</NavLink>
                   <a href="/photo-credits.html" onClick={() => setMoreOpen(false)}><Users size={18} />Photo credits</a>
                 </nav>
-                <p className="mobile-more-label">Match format</p>
-                <div className="mobile-more-formats">
-                  {FORMATS.map(format => (
-                    <button key={format.value} onClick={() => { setFormat(format.value); setMoreOpen(false) }} aria-pressed={currentFormat === format.value}>
-                      {format.label}
-                    </button>
-                  ))}
-                </div>
+                {!isPlayerProfile && (
+                  <>
+                    <p className="mobile-more-label">Match format</p>
+                    <div className="mobile-more-formats">
+                      {FORMATS.map(format => (
+                        <button key={format.value} onClick={() => { setFormat(format.value); setMoreOpen(false) }} aria-pressed={currentFormat === format.value}>
+                          {format.label}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
               </section>
             </>
           )}

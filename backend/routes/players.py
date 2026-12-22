@@ -175,16 +175,13 @@ def _player_display_team(db: Session, player_id: str, scope: str, fallback: str 
         row = db.execute(
             text("""
                 WITH appearances AS (
-                    SELECT i.batting_team_id AS team_id, d.match_id
-                    FROM deliveries d
-                    JOIN innings i ON i.id = d.innings_id
-                    WHERE d.striker_id = :pid OR d.non_striker_id = :pid
-                       OR d.dismissed_player_id = :pid
+                    SELECT s.batting_team_id AS team_id, s.match_id
+                    FROM match_batting_summary s
+                    WHERE s.player_id = :pid
                     UNION
-                    SELECT i.bowling_team_id AS team_id, d.match_id
-                    FROM deliveries d
-                    JOIN innings i ON i.id = d.innings_id
-                    WHERE d.bowler_id = :pid OR d.fielder_id = :pid
+                    SELECT s.bowling_team_id AS team_id, s.match_id
+                    FROM match_bowling_summary s
+                    WHERE s.player_id = :pid
                 ),
                 activity AS (
                     SELECT a.team_id, COUNT(DISTINCT a.match_id) AS match_count,

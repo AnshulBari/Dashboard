@@ -634,7 +634,7 @@ def test_recent_full_member_leaderboard_uses_windowed_stats(monkeypatch):
     assert result["window"]["start"] < result["window"]["end"]
 
 
-def test_player_profile_uses_national_team_and_latest_active_franchise():
+def test_player_profile_uses_national_team_and_latest_franchise_without_deliveries():
     from backend.routes.players import _player_display_team
     from setup import _create_sqlite_schema
 
@@ -645,36 +645,54 @@ def test_player_profile_uses_national_team_and_latest_active_franchise():
     )
     raw = engine.raw_connection()
     _create_sqlite_schema(raw)
+    raw.close()
+    Base.metadata.create_all(engine)
+    raw = engine.raw_connection()
     raw.executescript("""
+        DROP TABLE deliveries;
         INSERT INTO teams (id, canonical_name, short_name, country) VALUES
           ('india', 'India', 'IND', 'India'),
           ('csk', 'Chennai Super Kings', 'CSK', 'India'),
           ('rps', 'Rising Pune Supergiants', 'RPS', 'India');
-        INSERT INTO players (id, canonical_name, team_id, is_active)
-          VALUES ('dhoni', 'MS Dhoni', 'rps', 1);
+        INSERT INTO players (id, canonical_name, team_id, is_active) VALUES
+          ('dhoni', 'MS Dhoni', 'rps', 1),
+          ('bowler', 'Bowling Only', 'rps', 1);
         INSERT INTO player_team_affiliations (id, player_id, team_id, format, is_current) VALUES
           ('a1', 'dhoni', 'india', 'T20I', 1),
           ('a2', 'dhoni', 'india', 'Test', 1),
           ('a3', 'dhoni', 'csk', 'T20', 1),
-          ('a4', 'dhoni', 'rps', 'T20', 1);
+          ('a4', 'dhoni', 'rps', 'T20', 1),
+          ('a5', 'bowler', 'csk', 'T20', 1),
+          ('a6', 'bowler', 'rps', 'T20', 1);
         INSERT INTO matches (id, external_id, match_date, format) VALUES
           ('old', 'old', '2017-05-01', 'T20'),
           ('new', 'new', '2024-05-01', 'T20');
         INSERT INTO innings (id, match_id, innings_number, batting_team_id, bowling_team_id) VALUES
           ('i1', 'old', 1, 'rps', 'csk'),
-          ('i2', 'new', 1, 'csk', 'rps');
-        INSERT INTO deliveries
-          (id, innings_id, match_id, over_number, ball_in_over, striker_id) VALUES
-          ('d1', 'i1', 'old', 0, 1, 'dhoni'),
-          ('d2', 'i2', 'new', 0, 1, 'dhoni');
+          ('i2', 'new', 1, 'csk', 'rps'),
+          ('i3', 'old', 2, 'csk', 'rps'),
+          ('i4', 'new', 2, 'rps', 'csk');
+        INSERT INTO match_batting_summary
+          (id, innings_id, match_id, player_id, batting_team_id, runs, balls) VALUES
+          ('b1', 'i1', 'old', 'dhoni', 'rps', 30, 20),
+          ('b2', 'i2', 'new', 'dhoni', 'csk', 40, 25);
+        INSERT INTO match_bowling_summary
+          (id, innings_id, match_id, player_id, bowling_team_id, balls_bowled) VALUES
+          ('w1', 'i3', 'old', 'bowler', 'rps', 24),
+          ('w2', 'i4', 'new', 'bowler', 'csk', 24);
     """)
     raw.commit()
     raw.close()
     db = sessionmaker(bind=engine)()
 
+    assert not inspect(engine).has_table("deliveries")
     assert _player_display_team(db, "dhoni", "International", "Rising Pune Supergiants") == "India"
     assert _player_display_team(db, "dhoni", "T20", "Rising Pune Supergiants") == "Chennai Super Kings"
+    # A player who only bowled must be attributed from the bowling scorecard.
+    assert _player_display_team(db, "bowler", "T20", "Rising Pune Supergiants") == "Chennai Super Kings"
+    assert _player_display_team(db, "unaffiliated", "T20", "Fallback team") == "Fallback team"
     db.close()
+    engine.dispose()
 
 
 def test_core_list_filters_and_totals_work_on_sqlite():

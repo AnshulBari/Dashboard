@@ -1,14 +1,16 @@
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import {
-  Activity, ArrowLeft, Award, CircleDot, Gauge, ShieldCheck,
+  Activity, ArrowLeft, Award, ChevronDown, CircleDot, Gauge, ShieldCheck,
   Sparkles, Target, TrendingUp, Zap,
 } from 'lucide-react'
 import { usePlayer } from '@/hooks/useQueries'
 import ErrorCard from '@/components/ui/ErrorCard'
 import { Skeleton } from '@/components/ui/Skeleton'
 import PlayerPortrait from '@/components/ui/PlayerPortrait'
+import type { PlayerDetail as PlayerData } from '@/lib/api'
+import { MATCH_FORMATS } from '@/lib/matchFormats'
 
-interface PageContext { format: string }
+interface PageContext { format: string; setFormat: (format: string) => void }
 
 function display(value: number | null | undefined, digits = 0) {
   if (value == null) return '—'
@@ -24,91 +26,97 @@ function StatTile({ label, value, accent = false }: { label: string; value: stri
   )
 }
 
-export default function PlayerDetail() {
-  const { id = '' } = useParams()
-  const { format } = useOutletContext<PageContext>()
-  const requestedFormat = format
-  const player = usePlayer(id, requestedFormat)
-
-  if (player.isLoading) {
-    return (
-      <div className="space-y-4">
-        <Skeleton className="h-8 w-36" />
-        <Skeleton className="h-[320px] w-full rounded-[24px]" />
-        <div className="grid gap-4 lg:grid-cols-2">
-          <Skeleton className="h-72 rounded-[20px]" />
-          <Skeleton className="h-72 rounded-[20px]" />
-        </div>
-      </div>
-    )
-  }
-
-  if (player.isError || !player.data) {
-    return (
-      <div className="card-solid">
-        <ErrorCard
-          title="Player profile unavailable"
-          message="The player record could not be loaded."
-          onRetry={() => player.refetch()}
-        />
-      </div>
-    )
-  }
-
-  const data = player.data
-  const activeFormat = data.format || requestedFormat || 'International'
-  const hasBatting = data.matches != null || data.runs != null || data.innings != null
-  const hasBowling = Boolean(data.bowling && (
-    data.bowling.matches != null || data.bowling.wickets != null || data.bowling.overs != null
-  ))
-
+function ProfileHero({ data, format, setFormat, loading }: {
+  data?: PlayerData
+  format: string
+  setFormat: (format: string) => void
+  loading: boolean
+}) {
   return (
-    <div className="space-y-4">
-      <Link to={`/players${requestedFormat ? `?format=${requestedFormat}` : ''}`} className="btn-ghost -ml-2 w-fit gap-2">
-        <ArrowLeft className="h-3.5 w-3.5" /> Back to players
-      </Link>
-
       <section className="player-profile-hero">
         <div className="profile-hero-grid">
           <div className="profile-identity">
-            <PlayerPortrait name={data.name} fullName={data.full_name} imageUrl={data.image_url} size="hero" className="profile-avatar" showStatus />
-            <div className="min-w-0">
+            {data ? <PlayerPortrait name={data.name} fullName={data.full_name} imageUrl={data.image_url} size="hero" className="profile-avatar" showStatus /> : <Skeleton className="profile-avatar" />}
+            <div className="min-w-0 flex-1">
               <p className="panel-kicker flex items-center gap-2"><CircleDot className="h-3 w-3" /> Player intelligence</p>
-              <h1>{data.full_name || data.name}</h1>
-              {data.full_name && data.full_name !== data.name && <p className="profile-known-as">Known as {data.name}</p>}
+              {data ? <h1>{data.full_name || data.name}</h1> : loading ? <Skeleton className="mt-3 h-10 w-full max-w-72" /> : <h1>Player profile</h1>}
+              {data?.full_name && data.full_name !== data.name && <p className="profile-known-as">Known as {data.name}</p>}
               <div className="profile-tags">
-                <span>{data.role_label || 'Player'}</span>
-                {data.team_name && <span>{data.team_name}</span>}
-                {data.country && <span>{data.country}</span>}
-                <span className="active">{activeFormat}</span>
+                {data && <span>{data.role_label || 'Player'}</span>}
+                {data?.team_name && <span>{data.team_name}</span>}
+                {data?.country && <span>{data.country}</span>}
+                <label className="profile-format-control">
+                  <strong aria-hidden="true">{format}</strong>
+                  <ChevronDown size={14} aria-hidden="true" />
+                  <select aria-label="Player statistics format" value={format} onChange={event => setFormat(event.target.value)}>
+                    {MATCH_FORMATS.map(option => <option key={option.value} value={option.value}>{option.value}</option>)}
+                  </select>
+                </label>
               </div>
             </div>
           </div>
 
           <div className="profile-ratings">
             <div className="rating-ring rating-ring-primary">
-              <strong>{display(data.impact_score, 1)}</strong>
+              <strong>{loading ? <span className="skeleton block h-6 w-10" aria-hidden="true" /> : display(data?.impact_score, 1)}</strong>
               <span>Career impact</span>
             </div>
             <div className="rating-ring">
-              <strong>{display(data.batting_average, 1)}</strong>
+              <strong>{loading ? <span className="skeleton block h-6 w-10" aria-hidden="true" /> : display(data?.batting_average, 1)}</strong>
               <span>Average</span>
             </div>
             <div className="rating-ring">
-              <strong>{display(data.strike_rate, 1)}</strong>
+              <strong>{loading ? <span className="skeleton block h-6 w-10" aria-hidden="true" /> : display(data?.strike_rate, 1)}</strong>
               <span>Strike rate</span>
             </div>
           </div>
         </div>
 
         <div className="profile-hero-stats">
-          <div><span>Matches</span><strong>{display(data.matches)}</strong></div>
-          <div><span>Innings</span><strong>{display(data.innings)}</strong></div>
-          <div><span>Career runs</span><strong>{display(data.runs)}</strong></div>
-          <div><span>Highest score</span><strong>{display(data.highest_score)}</strong></div>
+          {[
+            { label: 'Matches', value: data?.matches },
+            { label: 'Innings', value: data?.innings },
+            { label: 'Career runs', value: data?.runs },
+            { label: 'Highest score', value: data?.highest_score },
+          ].map(stat => <div key={stat.label}><span>{stat.label}</span><strong>{loading ? <span className="skeleton block h-6 w-16" aria-hidden="true" /> : display(stat.value)}</strong></div>)}
         </div>
       </section>
+  )
+}
 
+export default function PlayerDetail() {
+  const { id = '' } = useParams()
+  const { format, setFormat } = useOutletContext<PageContext>()
+  const player = usePlayer(id, format)
+
+  return (
+    <div className="space-y-4">
+      <Link to={`/players${format !== 'International' ? `?format=${format}` : ''}`} className="btn-ghost -ml-2 w-fit gap-2">
+        <ArrowLeft className="h-3.5 w-3.5" /> Back to players
+      </Link>
+      <ProfileHero data={player.data} format={format} setFormat={setFormat} loading={player.isLoading} />
+      {player.isLoading ? (
+        <div className="grid gap-4 lg:grid-cols-2" role="status" aria-label={`Loading ${format} statistics`}>
+          <Skeleton className="h-72 rounded-[20px]" />
+          <Skeleton className="h-72 rounded-[20px]" />
+        </div>
+      ) : player.isError || !player.data ? (
+        <div className="card-solid">
+          <ErrorCard title="Player profile unavailable" message="The player record could not be loaded. Choose another format or try again." onRetry={() => player.refetch()} />
+        </div>
+      ) : <PlayerStatistics data={player.data} activeFormat={format} />}
+    </div>
+  )
+}
+
+function PlayerStatistics({ data, activeFormat }: { data: PlayerData; activeFormat: string }) {
+  const hasBatting = data.matches != null || data.runs != null || data.innings != null
+  const hasBowling = Boolean(data.bowling && (
+    data.bowling.matches != null || data.bowling.wickets != null || data.bowling.overs != null
+  ))
+
+  return (
+    <>
       <p className="text-xs text-gray-400">These totals reflect available catalog matches and may not represent a complete career. <Link to="/coverage" className="text-brand-400 underline">Check data coverage</Link></p>
       <div className="profile-layout">
         <div className="space-y-4 lg:col-span-2">
@@ -221,6 +229,6 @@ export default function PlayerDetail() {
           </section>
         </aside>
       </div>
-    </div>
+    </>
   )
 }
