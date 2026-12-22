@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import {
   Activity, ArrowLeft, Award, ChevronDown, CircleDot, Gauge, ShieldCheck,
@@ -17,6 +18,10 @@ function display(value: number | null | undefined, digits = 0) {
   return digits ? value.toFixed(digits) : value.toLocaleString()
 }
 
+function displayOvers(balls?: number | null, overs?: number | null) {
+  return balls == null ? display(overs, 1) : `${Math.floor(balls / 6).toLocaleString()}.${balls % 6}`
+}
+
 function StatTile({ label, value, accent = false }: { label: string; value: string | number; accent?: boolean }) {
   return (
     <div className={`profile-stat ${accent ? 'profile-stat-accent' : ''}`}>
@@ -26,33 +31,55 @@ function StatTile({ label, value, accent = false }: { label: string; value: stri
   )
 }
 
-function ProfileHero({ data, format, setFormat, loading }: {
+function bowlingFirst(data?: PlayerData) {
+  if (data?.primary_skill) return data.primary_skill === 'bowling'
+  const role = `${data?.role || ''} ${data?.role_label || ''}`.toLowerCase().replace(/[-_]/g, ' ')
+  return /\bbowler\b|\bbowling all\s*rounder\b/.test(role)
+}
+
+function ProfileHero({ data, identity = data, format, setFormat, loading }: {
   data?: PlayerData
+  identity?: PlayerData
   format: string
   setFormat: (format: string) => void
   loading: boolean
 }) {
+  const preferBowling = bowlingFirst(identity)
+  const average = preferBowling ? data?.bowling?.bowling_average : data?.batting_average
+  const rate = preferBowling ? data?.bowling?.economy : data?.strike_rate
+  const summary = preferBowling ? [
+    { label: 'Matches', value: data?.bowling?.matches },
+    { label: 'Innings', value: data?.bowling?.innings },
+    { label: 'Career wickets', value: data?.bowling?.wickets },
+    { label: 'Balls bowled', value: data?.bowling?.balls_bowled },
+  ] : [
+    { label: 'Matches', value: data?.matches },
+    { label: 'Innings', value: data?.innings },
+    { label: 'Career runs', value: data?.runs },
+    { label: 'Highest score', value: data?.highest_score },
+  ]
   return (
       <section className="player-profile-hero">
         <div className="profile-hero-grid">
           <div className="profile-identity">
-            {data ? <PlayerPortrait name={data.name} fullName={data.full_name} imageUrl={data.image_url} size="hero" className="profile-avatar" showStatus /> : <Skeleton className="profile-avatar" />}
-            <div className="min-w-0 flex-1">
+            {identity ? <PlayerPortrait name={identity.name} fullName={identity.full_name} imageUrl={identity.image_url} size="hero" className="profile-avatar" showStatus /> : <Skeleton className="profile-avatar" />}
+            <div className="profile-identity-copy min-w-0">
               <p className="panel-kicker flex items-center gap-2"><CircleDot className="h-3 w-3" /> Player intelligence</p>
-              {data ? <h1>{data.full_name || data.name}</h1> : loading ? <Skeleton className="mt-3 h-10 w-full max-w-72" /> : <h1>Player profile</h1>}
-              {data?.full_name && data.full_name !== data.name && <p className="profile-known-as">Known as {data.name}</p>}
-              <div className="profile-tags">
-                {data && <span>{data.role_label || 'Player'}</span>}
-                {data?.team_name && <span>{data.team_name}</span>}
-                {data?.country && <span>{data.country}</span>}
+              {identity ? <h1>{identity.full_name || identity.name}</h1> : loading ? <Skeleton className="mt-3 h-10 w-full max-w-72" /> : <h1>Player profile</h1>}
+              {identity?.full_name && identity.full_name !== identity.name && <p className="profile-known-as">Known as {identity.name}</p>}
+            </div>
+            <div className="profile-tags">
+                {identity && <span className="profile-role-tag" title={identity.role_source === 'catalog' ? 'Role based on batting position across catalog matches' : undefined}>{identity.role_label || 'Player'}</span>}
+                {data?.team_name && <span className="profile-team-tag">{data.team_name}</span>}
+                {data?.country && data.country !== data.team_name && <span>{data.country}</span>}
+                {loading && !data && <Skeleton className="h-6 w-12" />}
                 <label className="profile-format-control">
                   <strong aria-hidden="true">{format}</strong>
-                  <ChevronDown size={14} aria-hidden="true" />
+                  <ChevronDown size={11} aria-hidden="true" />
                   <select aria-label="Player statistics format" value={format} onChange={event => setFormat(event.target.value)}>
                     {MATCH_FORMATS.map(option => <option key={option.value} value={option.value}>{option.value}</option>)}
                   </select>
                 </label>
-              </div>
             </div>
           </div>
 
@@ -62,23 +89,18 @@ function ProfileHero({ data, format, setFormat, loading }: {
               <span>Career impact</span>
             </div>
             <div className="rating-ring">
-              <strong>{loading ? <span className="skeleton block h-6 w-10" aria-hidden="true" /> : display(data?.batting_average, 1)}</strong>
-              <span>Average</span>
+              <strong>{loading ? <span className="skeleton block h-6 w-10" aria-hidden="true" /> : display(average, 1)}</strong>
+              <span>{preferBowling ? 'Bowling avg' : 'Average'}</span>
             </div>
             <div className="rating-ring">
-              <strong>{loading ? <span className="skeleton block h-6 w-10" aria-hidden="true" /> : display(data?.strike_rate, 1)}</strong>
-              <span>Strike rate</span>
+              <strong>{loading ? <span className="skeleton block h-6 w-10" aria-hidden="true" /> : display(rate, 1)}</strong>
+              <span>{preferBowling ? 'Economy' : 'Strike rate'}</span>
             </div>
           </div>
         </div>
 
         <div className="profile-hero-stats">
-          {[
-            { label: 'Matches', value: data?.matches },
-            { label: 'Innings', value: data?.innings },
-            { label: 'Career runs', value: data?.runs },
-            { label: 'Highest score', value: data?.highest_score },
-          ].map(stat => <div key={stat.label}><span>{stat.label}</span><strong>{loading ? <span className="skeleton block h-6 w-16" aria-hidden="true" /> : display(stat.value)}</strong></div>)}
+          {summary.map(stat => <div key={stat.label}><span>{stat.label}</span><strong>{loading ? <span className="skeleton block h-6 w-16" aria-hidden="true" /> : display(stat.value)}</strong></div>)}
         </div>
       </section>
   )
@@ -88,13 +110,16 @@ export default function PlayerDetail() {
   const { id = '' } = useParams()
   const { format, setFormat } = useOutletContext<PageContext>()
   const player = usePlayer(id, format)
+  const previousIdentity = useRef<PlayerData>()
+  useEffect(() => { if (player.data) previousIdentity.current = player.data }, [player.data])
+  const identity = player.data || (previousIdentity.current?.id === id ? previousIdentity.current : undefined)
 
   return (
-    <div className="space-y-4">
+    <div className="player-profile-content space-y-4">
       <Link to={`/players${format !== 'International' ? `?format=${format}` : ''}`} className="btn-ghost -ml-2 w-fit gap-2">
         <ArrowLeft className="h-3.5 w-3.5" /> Back to players
       </Link>
-      <ProfileHero data={player.data} format={format} setFormat={setFormat} loading={player.isLoading} />
+      <ProfileHero data={player.data} identity={identity} format={format} setFormat={setFormat} loading={player.isLoading} />
       {player.isLoading ? (
         <div className="grid gap-4 lg:grid-cols-2" role="status" aria-label={`Loading ${format} statistics`}>
           <Skeleton className="h-72 rounded-[20px]" />
@@ -109,44 +134,65 @@ export default function PlayerDetail() {
   )
 }
 
+function DisciplineStatistics({ data, discipline, format }: { data: PlayerData; discipline: 'batting' | 'bowling'; format: string }) {
+  const batting = discipline === 'batting'
+  const available = batting
+    ? data.matches != null || data.runs != null || data.innings != null
+    : Boolean(data.bowling && (data.bowling.matches != null || data.bowling.wickets != null || data.bowling.overs != null))
+  const percent = (value?: number | null) => value == null ? display(value) : `${value.toFixed(1)}%`
+  const stats = batting ? [
+    { label: 'Runs', value: display(data.runs) },
+    { label: 'Average', value: display(data.batting_average, 2) },
+    { label: 'Strike rate', value: display(data.strike_rate, 2) },
+    { label: 'Balls faced', value: display(data.balls_faced) },
+    { label: 'Not outs', value: display(data.not_outs) },
+    { label: 'Fours', value: display(data.fours) },
+    { label: 'Sixes', value: display(data.sixes) },
+    { label: 'Fifties', value: display(data.fifties) },
+    { label: 'Hundreds', value: display(data.hundreds) },
+    { label: 'Boundary share', value: percent(data.boundary_pct) },
+    { label: 'Dot-ball share', value: percent(data.dot_ball_pct) },
+    { label: 'Best score', value: display(data.highest_score) },
+  ] : [
+    { label: 'Wickets', value: display(data.bowling?.wickets) },
+    { label: 'Overs', value: displayOvers(data.bowling?.balls_bowled, data.bowling?.overs) },
+    { label: 'Average', value: display(data.bowling?.bowling_average, 2) },
+    { label: 'Economy', value: display(data.bowling?.economy, 2) },
+    { label: 'Strike rate', value: display(data.bowling?.strike_rate, 2) },
+    { label: 'Dot-ball share', value: percent(data.bowling?.dot_ball_pct) },
+  ]
+
+  return (
+    <section className="card-solid overflow-hidden" data-profile-discipline={discipline}>
+      <div className="panel-header">
+        <div>
+          <p className="panel-kicker">{batting ? 'Career output' : 'With the ball'}</p>
+          <h2 className="mt-1 font-display text-sm font-semibold text-white">{batting ? 'Batting intelligence' : 'Bowling intelligence'}</h2>
+        </div>
+        {batting ? <TrendingUp className="h-4 w-4 text-brand-400" /> : <Award className="h-4 w-4 text-brand-400" />}
+      </div>
+      {available ? (
+        <div className={`profile-stat-grid${batting ? '' : ' profile-bowling-stat-grid'}`}>
+          {stats.map((stat, index) => <StatTile key={stat.label} label={stat.label} value={stat.value} accent={index === 0} />)}
+        </div>
+      ) : <div className="profile-no-data">No {discipline} summary is available for {format}.</div>}
+    </section>
+  )
+}
+
 function PlayerStatistics({ data, activeFormat }: { data: PlayerData; activeFormat: string }) {
-  const hasBatting = data.matches != null || data.runs != null || data.innings != null
+  const preferBowling = bowlingFirst(data)
   const hasBowling = Boolean(data.bowling && (
     data.bowling.matches != null || data.bowling.wickets != null || data.bowling.overs != null
   ))
 
   return (
     <>
-      <p className="text-xs text-gray-400">These totals reflect available catalog matches and may not represent a complete career. <Link to="/coverage" className="text-brand-400 underline">Check data coverage</Link></p>
+      <p className="profile-coverage-note text-xs text-gray-400">These totals reflect available catalog matches and may not represent a complete career. <Link to="/coverage" className="text-brand-400 underline">Check data coverage</Link></p>
       <div className="profile-layout">
         <div className="space-y-4 lg:col-span-2">
-          <section className="card-solid overflow-hidden">
-            <div className="panel-header">
-              <div>
-                <p className="panel-kicker">Career output</p>
-                <h2 className="mt-1 font-display text-sm font-semibold text-white">Batting intelligence</h2>
-              </div>
-              <TrendingUp className="h-4 w-4 text-brand-400" />
-            </div>
-            {hasBatting ? (
-              <div className="profile-stat-grid">
-                <StatTile label="Runs" value={display(data.runs)} accent />
-                <StatTile label="Average" value={display(data.batting_average, 2)} />
-                <StatTile label="Strike rate" value={display(data.strike_rate, 2)} />
-                <StatTile label="Balls faced" value={display(data.balls_faced)} />
-                <StatTile label="Not outs" value={display(data.not_outs)} />
-                <StatTile label="Fours" value={display(data.fours)} />
-                <StatTile label="Sixes" value={display(data.sixes)} />
-                <StatTile label="Fifties" value={display(data.fifties)} />
-                <StatTile label="Hundreds" value={display(data.hundreds)} />
-                <StatTile label="Boundary share" value={data.boundary_pct == null ? '—' : `${data.boundary_pct.toFixed(1)}%`} />
-                <StatTile label="Dot-ball share" value={data.dot_ball_pct == null ? '—' : `${data.dot_ball_pct.toFixed(1)}%`} />
-                <StatTile label="Best score" value={display(data.highest_score)} />
-              </div>
-            ) : (
-              <div className="profile-no-data">No batting summary is available for {activeFormat}.</div>
-            )}
-          </section>
+          <DisciplineStatistics data={data} discipline={preferBowling ? 'bowling' : 'batting'} format={activeFormat} />
+          {(preferBowling || hasBowling) && <DisciplineStatistics data={data} discipline={preferBowling ? 'batting' : 'bowling'} format={activeFormat} />}
 
           <section className="card-solid overflow-hidden">
             <div className="panel-header">
@@ -187,37 +233,17 @@ function PlayerStatistics({ data, activeFormat }: { data: PlayerData; activeForm
             <dl className="profile-facts">
               <div><dt>Batting style</dt><dd>{data.batting_style || 'Not available'}</dd></div>
               <div><dt>Bowling style</dt><dd>{data.bowling_style || 'Not available'}</dd></div>
-              <div><dt>Role</dt><dd>{data.role_label || 'Player'}</dd></div>
+              <div><dt>Role</dt><dd title={data.role_source === 'catalog' ? 'Based on batting position across catalog matches' : undefined}>{data.role_source_url ? <a href={data.role_source_url} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2">{data.role_label || 'Player'}</a> : data.role_label || 'Player'}</dd></div>
               <div><dt>Current team</dt><dd>{data.team_name || 'Not recorded'}</dd></div>
               <div><dt>Data format</dt><dd className="text-brand-300">{activeFormat}</dd></div>
             </dl>
             {data.profile_source_url && (
               <p className="border-t border-white/[.07] px-5 py-3 text-[10px] text-gray-400">
-                Player details from{' '}
+                Technique details from{' '}
                 <a href={data.profile_source_url} target="_blank" rel="noopener noreferrer" className="text-brand-300 underline underline-offset-2">ICC</a>
               </p>
             )}
           </section>
-
-          {hasBowling && data.bowling && (
-            <section className="card-solid overflow-hidden">
-              <div className="panel-header">
-                <div>
-                  <p className="panel-kicker">With the ball</p>
-                  <h2 className="mt-1 font-display text-sm font-semibold text-white">Bowling intelligence</h2>
-                </div>
-                <Award className="h-4 w-4 text-brand-400" />
-              </div>
-              <div className="bowling-grid">
-                <StatTile label="Wickets" value={display(data.bowling.wickets)} accent />
-                <StatTile label="Overs" value={display(data.bowling.overs, 1)} />
-                <StatTile label="Average" value={display(data.bowling.bowling_average, 2)} />
-                <StatTile label="Economy" value={display(data.bowling.economy, 2)} />
-                <StatTile label="Strike rate" value={display(data.bowling.strike_rate, 2)} />
-                <StatTile label="Dot-ball share" value={data.bowling.dot_ball_pct == null ? '—' : `${data.bowling.dot_ball_pct.toFixed(1)}%`} />
-              </div>
-            </section>
-          )}
 
           <section className="profile-insight">
             <Sparkles />

@@ -12,8 +12,11 @@ from sqlalchemy.orm import Session
 
 from backend.models import entities  # noqa: F401
 from backend.providers.icc_profiles import ICCProfilesProvider
+from backend.player_roles_snapshot import PLAYER_ROLES_SNAPSHOT
 from backend.routes import players
-from backend.services.player_profiles import index_profiles, published_fields, resolve_profile, role_label
+from backend.services.player_profiles import (
+    index_profiles, profile_role_fields, published_fields, resolve_profile, role_label,
+)
 from backend.utils.database import Base
 from setup import _create_sqlite_schema
 
@@ -73,6 +76,8 @@ def test_country_aliases_are_equivalent_without_fuzzy_identity_matching():
 
 @pytest.mark.parametrize("skill,expected", [("All-Rounder", "All-rounder"),
     ("allrounder", "All-rounder"), ("Wicket-Keeper", "Wicketkeeper"),
+    ("Batting Allrounder", "Batting Allrounder"), ("bowling_allrounder", "Bowling Allrounder"),
+    ("Batting All-Rounder", "Batting Allrounder"),
     ("batsman", "Batter"), ("bowler", "Bowler"), (None, None)])
 def test_human_readable_roles(skill, expected):
     assert role_label(skill) == expected
@@ -95,6 +100,18 @@ def test_unpublished_technique_is_never_inferred_from_role_or_statistics():
     result = published_fields(row)
     assert "batting_style" not in result and "bowling_style" not in result
     assert "bowling_type" not in result
+
+
+@pytest.mark.parametrize("skill,detail", [
+    ("Batting Allrounder", "batting_allrounder"),
+    ("Bowling All-Rounder", "bowling_allrounder"),
+])
+def test_reference_retains_subtype_without_breaking_broad_role_filters(skill, detail):
+    row = published()
+    row["skill"] = skill
+    fields = published_fields(row)
+    assert fields["role"] == "allrounder"
+    assert fields["role_detail"] == detail
 
 
 def test_provider_collects_all_pages_and_rejects_duplicate_or_incomplete_catalog(monkeypatch):
@@ -130,6 +147,121 @@ def db():
     engine.dispose()
 
 
+def test_primary_skill_for_specialists_does_not_depend_on_batting_statistics(db):
+    for role, skill, label in (("bowler", "bowling", "Bowler"), ("batsman", "batting", "Batter"),
+                               ("wicketkeeper", "batting", "Wicketkeeper"), (None, None, None)):
+        data = profile_role_fields(db, {"id": str(uuid4()), "role": role})
+        assert data["primary_skill"] == skill
+        assert data["role_label"] == label
+        assert data["role_detail"] is None
+
+
+@pytest.mark.parametrize("icc_id,expected", [("66799", "batting"), ("65859", "bowling"), ("57903", "bowling")])
+def test_reviewed_allrounder_subtypes_take_precedence_without_catalog_positions(db, icc_id, expected):
+    fields = profile_role_fields(db, {"id": str(uuid4()), "role": "allrounder", "icc_id": icc_id})
+    assert fields["primary_skill"] == expected
+    assert fields["role_detail"] == f"{expected}_allrounder"
+    assert fields["role_source"] == "published"
+    assert "cricinfo.com/ci/content/player/" in fields["role_source_url"]
+
+
+def test_explicit_subtype_takes_precedence_over_reviewed_snapshot(db):
+    fields = profile_role_fields(db, {"id": str(uuid4()), "role": "Bowling All-Rounder", "icc_id": "66799"})
+    assert fields["primary_skill"] == "bowling"
+    assert fields["role_label"] == "Bowling Allrounder"
+
+
+def _position_evidence(db, positions, *, role="allrounder", live=False, when="2023-06-01"):
+    pid, team = str(uuid4()), str(uuid4())
+    db.execute(text("INSERT INTO players (id,canonical_name,role) VALUES (:id,'Example Player',:role)"), {"id": pid, "role": role})
+    db.execute(text("INSERT INTO teams (id,canonical_name,short_name) VALUES (:id,:name,'EXM')"), {"id": team, "name": f"Example Team {team}"})
+    for index, position in enumerate(positions):
+        match, innings, summary = (str(uuid4()) for _ in range(3))
+        db.execute(text("""INSERT INTO matches (id,external_id,match_date,format,is_live)
+            VALUES (:id,:id,:when,:format,:live)"""),
+            {"id": match, "when": when, "format": ("Test", "ODI", "T20I", "T20")[index % 4], "live": live})
+        db.execute(text("""INSERT INTO innings (id,match_id,innings_number,batting_team_id,bowling_team_id)
+            VALUES (:id,:match,1,:team,:team)"""), {"id": innings, "match": match, "team": team})
+        db.execute(text("""INSERT INTO match_batting_summary
+            (id,innings_id,match_id,player_id,batting_team_id,batting_position,runs,balls)
+            VALUES (:id,:innings,:match,:player,:team,:position,10,10)"""),
+            {"id": summary, "innings": innings, "match": match, "player": pid, "team": team, "position": position})
+    return pid
+
+
+@pytest.mark.parametrize("positions,skill", [([1, 2, 3, 5, 6], "batting"), ([7, 8, 7, 6, 8], "bowling")])
+def test_generic_allrounders_use_lifetime_positions_with_explicit_catalog_provenance(db, positions, skill):
+    pid = _position_evidence(db, positions)
+    data = profile_role_fields(db, {"id": pid, "role": "allrounder"})
+    assert data["primary_skill"] == skill
+    assert data["role_label"] == f"{skill.title()} Allrounder"
+    assert data["role_source"] == "catalog"
+    assert data["role_source_url"] is None
+
+
+@pytest.mark.parametrize("positions,extra", [([1, 2, 3, 4], {}), ([None, 0, -1, 12, 4, 5, 6], {}),
+                                           ([1] * 5, {"live": True}), ([1] * 5, {"when": "2999-01-01"})])
+def test_insufficient_invalid_or_uncompleted_position_evidence_stays_unknown(db, positions, extra):
+    pid = _position_evidence(db, positions, **extra)
+    data = profile_role_fields(db, {"id": pid, "role": "allrounder"})
+    assert data["role_label"] == "All-rounder"
+    assert data["primary_skill"] is None and data["role_detail"] is None
+
+
+def test_profile_primary_skill_is_the_same_across_every_format(db, monkeypatch):
+    pid = _position_evidence(db, [7, 7, 8, 6, 7])
+    monkeypatch.setattr(players, "player_population", lambda *_args, **_kwargs: [])
+    monkeypatch.setattr(players, "get_player_image_url", lambda *_args: None)
+    results = [players.get_player(pid, format, db) for format in ("International", "Test", "ODI", "T20I", "T20")]
+    assert {row["primary_skill"] for row in results} == {"bowling"}
+    assert {row["role_label"] for row in results} == {"Bowling Allrounder"}
+    assert {row["role"] for row in results} == {"allrounder"}
+
+
+def test_verified_aliases_share_career_evidence_without_counting_duplicate_innings(db):
+    pid = _position_evidence(db, [7, 7, 8, 6, 7])
+    alias = str(uuid4())
+    db.execute(text("UPDATE players SET icc_id='3850' WHERE id=:pid"), {"pid": pid})
+    db.execute(text("INSERT INTO players (id,canonical_name,role,icc_id) VALUES (:id,'Legacy Alias','allrounder','3850')"), {"id": alias})
+    fields = profile_role_fields(db, {"id": alias, "role": "allrounder", "icc_id": "3850"})
+    assert fields["primary_skill"] == "bowling"
+    assert fields["role_source"] == "catalog"
+
+    # Duplicating one innings under an old alias cannot turn two independent
+    # innings into the five innings required to infer a role.
+    sparse = _position_evidence(db, [1, 1])
+    db.execute(text("UPDATE players SET icc_id='999999' WHERE id=:pid"), {"pid": sparse})
+    sparse_alias = str(uuid4())
+    db.execute(text("INSERT INTO players (id,canonical_name,role,icc_id) VALUES (:id,'Sparse Alias','allrounder','999999')"), {"id": sparse_alias})
+    rows = db.execute(text("SELECT innings_id,match_id,batting_team_id,batting_position FROM match_batting_summary WHERE player_id=:pid"), {"pid": sparse}).mappings().all()
+    for row in rows:
+        db.execute(text("""INSERT INTO match_batting_summary (id,innings_id,match_id,player_id,batting_team_id,batting_position)
+            VALUES (:id,:innings_id,:match_id,:player_id,:batting_team_id,:batting_position)"""),
+            {**row, "id": str(uuid4()), "player_id": sparse_alias})
+    fields = profile_role_fields(db, {"id": sparse_alias, "role": "allrounder", "icc_id": "999999"})
+    assert fields["primary_skill"] is None
+
+
+def test_bumrah_profile_remains_bowling_first_even_with_batting_totals(db, monkeypatch):
+    pid = _position_evidence(db, [1, 2, 3, 4, 5], role="bowler")
+    monkeypatch.setattr(players, "player_population", lambda *_args, **_kwargs: [])
+    monkeypatch.setattr(players, "get_player_image_url", lambda *_args: None)
+    data = players.get_player(pid, "International", db)
+    assert data["role_label"] == "Bowler"
+    assert data["primary_skill"] == "bowling"
+
+
+def test_reviewed_subtypes_keep_identity_and_source_provenance():
+    snapshot = PLAYER_ROLES_SNAPSHOT
+    reference = json.loads((ROOT / "data/reference/player_profiles.json").read_text(encoding="utf-8"))
+    identities = {row["icc_id"] for row in reference["players"].values() if row["role"] == "allrounder"}
+    for icc_id, row in snapshot["players"].items():
+        assert icc_id in identities
+        assert row["espn_id"].isdigit()
+        assert row["role_detail"] in {"batting_allrounder", "bowling_allrounder"}
+        assert row["feed_url"].endswith("/" + row["espn_id"])
+
+
 def test_backfill_is_idempotent_preserves_teams_and_skips_renamed_identities(db, monkeypatch, tmp_path):
     namespace = runpy.run_path(str(ROOT / "scripts/backfill_player_profiles.py"))
     monkeypatch.setattr(namespace["tempfile"], "gettempdir", lambda: str(tmp_path))
@@ -138,10 +270,13 @@ def test_backfill_is_idempotent_preserves_teams_and_skips_renamed_identities(db,
     for player_id, name in ((pid, "Hardik Pandya"), (renamed, "Different Player")):
         db.execute(text("INSERT INTO players (id,canonical_name,role,team_id) VALUES (:id,:name,'batsman',:team)"),
                    {"id": player_id, "name": name, "team": team})
+    source = published()
+    source["skill"] = "Batting Allrounder"
     reference = {"players": {
-        pid: {"name": "Hardik Pandya", **published_fields(published())},
+        pid: {"name": "Hardik Pandya", **published_fields(source)},
         renamed: {"name": "Former Name", **published_fields(published())},
     }}
+    assert reference["players"][pid]["role_detail"] == "batting_allrounder"
     first = namespace["apply_reference"](db, reference)
     assert first["updated"] == 1
     previous = json.loads(Path(first["rollback_file"]).read_text())

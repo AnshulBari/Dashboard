@@ -5,7 +5,14 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections import defaultdict
+from datetime import date
+from functools import lru_cache
 from typing import Any
+
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
+from backend.player_roles_snapshot import PLAYER_ROLES_SNAPSHOT
 
 
 ROLE_CODES = {
@@ -13,11 +20,34 @@ ROLE_CODES = {
     "bowler": "bowler", "all rounder": "allrounder", "allrounder": "allrounder",
     "wicket keeper": "wicketkeeper", "wicketkeeper": "wicketkeeper",
     "wicket keeper batter": "wicketkeeper", "wicketkeeper batter": "wicketkeeper",
+    "wicket keeper batsman": "wicketkeeper", "wicketkeeper batsman": "wicketkeeper",
+    "batting allrounder": "allrounder", "batting all rounder": "allrounder",
+    "bowling allrounder": "allrounder", "bowling all rounder": "allrounder",
 }
 ROLE_LABELS = {
     "batsman": "Batter", "bowler": "Bowler",
     "allrounder": "All-rounder", "wicketkeeper": "Wicketkeeper",
 }
+ROLE_DETAILS = {
+    "batting allrounder": "batting_allrounder", "batting all rounder": "batting_allrounder",
+    "bowling allrounder": "bowling_allrounder", "bowling all rounder": "bowling_allrounder",
+}
+DETAIL_LABELS = {"batting_allrounder": "Batting Allrounder", "bowling_allrounder": "Bowling Allrounder"}
+CAREER_ROLE_EVIDENCE_SQL = text("""
+    WITH identities AS (
+        SELECT id FROM players
+        WHERE id = :pid OR (:icc_id <> '' AND icc_id = :icc_id)
+    ), career_positions AS (
+        SELECT DISTINCT s.match_id, s.innings_id, s.batting_position
+        FROM identities p
+        JOIN match_batting_summary s ON s.player_id = p.id
+        JOIN matches m ON m.id = s.match_id
+        WHERE s.batting_position BETWEEN 1 AND 11
+          AND m.match_date <= :today AND COALESCE(m.is_live, false) = false
+    )
+    SELECT COUNT(*) AS innings, AVG(1.0 * batting_position) AS average_position
+    FROM career_positions
+""")
 COUNTRY_ALIASES = {
     "usa": "united states of america", "united states": "united states of america",
     "uae": "united arab emirates", "west indies women": "west indies",
@@ -36,8 +66,56 @@ def country_key(value: Any) -> str:
 
 
 def role_label(value: str | None) -> str | None:
+    if detail := ROLE_DETAILS.get(name_key(value)):
+        return DETAIL_LABELS[detail]
     code = ROLE_CODES.get(name_key(value))
     return ROLE_LABELS.get(code) if code else None
+
+
+@lru_cache(maxsize=1)
+def _published_role_details() -> dict[str, dict]:
+    """Reviewed, identity-bound subtypes; profile requests never call a provider."""
+    return {identifier: row for identifier, row in PLAYER_ROLES_SNAPSHOT["players"].items()
+            if identifier.isdigit() and row.get("role_detail") in DETAIL_LABELS}
+
+
+def profile_role_fields(db: Session, player: dict) -> dict:
+    """Choose a profile's primary skill independently of its selected format.
+
+    Retain the broad stored role for list filters. Published allrounder subtypes
+    take precedence. Otherwise, five or more completed career batting positions
+    supply a conservative presentation fallback: top-six batters are batting
+    allrounders; lower-order batters are bowling allrounders. This uses every
+    catalog format, not current form, runs, wickets or the selected tab. Without
+    that evidence the broad All-rounder label stays unknown rather than guessed.
+    """
+    code = ROLE_CODES.get(name_key(player.get("role")))
+    identifier = str(player.get("icc_id") or "")
+    fields = {
+        "role_label": role_label(player.get("role")),
+        "role_detail": None,
+        "primary_skill": "bowling" if code == "bowler" else "batting" if code in {"batsman", "wicketkeeper"} else None,
+        "role_source": "published" if code and identifier.isdigit() else "catalog_role" if code else None,
+        "role_source_url": f"https://www.icc-cricket.com/rankings/{identifier}/player" if code and identifier.isdigit() else None,
+    }
+    if code != "allrounder":
+        return fields
+
+    detail = ROLE_DETAILS.get(name_key(player.get("role_detail"))) or ROLE_DETAILS.get(name_key(player.get("role")))
+    if not detail and (published := _published_role_details().get(identifier)):
+        detail = published["role_detail"]
+        fields.update(role_source="published", role_source_url=published["source_url"])
+    if not detail:
+        evidence = db.execute(CAREER_ROLE_EVIDENCE_SQL,
+            {"pid": player["id"], "icc_id": identifier if identifier.isdigit() else "",
+             "today": date.today().isoformat()}).mappings().one()
+        if evidence["innings"] >= 5 and evidence["average_position"] is not None:
+            detail = "batting_allrounder" if evidence["average_position"] <= 6 else "bowling_allrounder"
+            fields.update(role_source="catalog", role_source_url=None)
+    if detail:
+        fields.update(role_detail=detail, role_label=DETAIL_LABELS[detail],
+                      primary_skill="bowling" if detail == "bowling_allrounder" else "batting")
+    return fields
 
 
 def index_profiles(rows: list[dict]) -> tuple[dict[str, dict], dict[str, set[str]]]:
@@ -110,4 +188,8 @@ def published_fields(profile: dict) -> dict:
             result["bowling_type"] = "pace"
     if role := ROLE_CODES.get(name_key(profile.get("skill"))):
         result["role"] = role
+        # Preserve provider granularity in reviewed references without changing
+        # the broad role codes used by existing filters and aggregate models.
+        if detail := ROLE_DETAILS.get(name_key(profile.get("skill"))):
+            result["role_detail"] = detail
     return result

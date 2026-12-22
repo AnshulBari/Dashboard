@@ -469,6 +469,10 @@ export interface PlayerDetail {
   image_url: string | null
   role: string | null
   role_label?: string | null
+  primary_skill?: 'batting' | 'bowling' | null
+  role_detail?: 'batting_allrounder' | 'bowling_allrounder' | null
+  role_source?: string | null
+  role_source_url?: string | null
   profile_source_url?: string | null
   country: string | null
   team_name: string | null

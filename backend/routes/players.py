@@ -18,7 +18,7 @@ from sqlalchemy import text
 
 from backend.services.player_statistics import compact_player_record, player_population, window_bounds
 from backend.services.player_impact import score_population
-from backend.services.player_profiles import role_label
+from backend.services.player_profiles import profile_role_fields
 from backend.utils.database import get_db
 from backend.utils.player_images import get_player_image_url
 from backend.utils.stat_invariants import safe_not_outs_sql, sanitize_stat_record
@@ -345,7 +345,7 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
     d = _row_to_dict(row)
     d["id"] = str(d["id"])
     d["format"] = target_format
-    d["role_label"] = role_label(d.get("role"))
+    d.update(profile_role_fields(db, d))
     d["profile_source_url"] = (
         f"https://www.icc-cricket.com/rankings/{d['icc_id']}/player"
         if str(d.get("icc_id") or "").isdigit() else None
