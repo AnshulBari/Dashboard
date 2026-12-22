@@ -160,6 +160,7 @@ body {
 .crease-theme :is(.dashboard-left, .dashboard-center, .dashboard-right) { min-width: 0; }
 .crease-theme .catalog-footer { margin-top: 18px; }
 .mobile-page-navigation { display: none; }
+.mobile-format-home { display: none; }
 
 @media (min-width: 1024px) {
   .crease-theme .dashboard-grid {
@@ -838,8 +839,11 @@ body {
   .crease-theme.mobile-detail-page .app-main { min-height: 100vh; }
   .crease-theme.mobile-detail-page.mobile-format-page .app-header { display: block; }
   .crease-theme.mobile-detail-page.mobile-format-page .topbar { display: none; }
-  .crease-theme.mobile-detail-page.mobile-format-page .context-bar { min-height: 54px; height: auto; border-top: 0; padding-block: 4px; }
-  .crease-theme.mobile-detail-page.mobile-format-page .format-switch button { min-height: 44px; font-size: 12px; }
+  .crease-theme.mobile-detail-page.mobile-format-page .context-bar { min-height: 54px; height: auto; border-top: 0; justify-content: space-between; gap: 6px; padding: 4px 8px; }
+  .crease-theme.mobile-detail-page.mobile-format-page .mobile-format-home { display: inline-flex; flex: 0 0 44px; width: 44px; height: 44px; align-items: center; justify-content: center; }
+  .crease-theme .mobile-format-home img { display: block; width: 32px; height: 32px; border-radius: 8px; object-fit: contain; }
+  .crease-theme.mobile-detail-page.mobile-format-page .format-switch { margin-left: auto; gap: 2px; }
+  .crease-theme.mobile-detail-page.mobile-format-page .format-switch button { flex: 0 0 44px; width: 44px; min-width: 44px; min-height: 44px; padding-inline: 4px; font-size: 12px; }
   .crease-theme.mobile-detail-page.mobile-format-page .app-main { min-height: calc(100svh - 66px); }
   .crease-theme .content-frame {
     padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));

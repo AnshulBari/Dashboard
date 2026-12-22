@@ -106,6 +106,9 @@ export default function Layout() {
         </div>
 
         <div className="context-bar">
+          {mobileFormatPage && <NavLink to="/" className="mobile-format-home" aria-label="Crease home">
+            <img src="/crease-ball.webp" alt="" width="32" height="32" decoding="async" />
+          </NavLink>}
           <div className="context-route">
             <span className="signal-dot" />
             <span>{routeLabel}</span>
