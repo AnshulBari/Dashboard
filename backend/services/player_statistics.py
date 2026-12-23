@@ -11,7 +11,7 @@ import copy
 import time
 from collections import defaultdict
 from datetime import date, timedelta
-from threading import RLock
+from threading import Lock, RLock
 
 from sqlalchemy import text
 
@@ -21,6 +21,8 @@ from backend.utils.validation import FULL_MEMBER_TEAMS, format_scope_clause
 
 _CACHE: dict = {}
 _LOCK = RLock()
+_BUILD_LOCKS: dict = {}
+_CACHE_GENERATION = 0
 CACHE_SECONDS = 60
 
 
@@ -34,8 +36,12 @@ def window_bounds(today: date | None = None) -> dict:
 
 
 def clear_population_cache() -> None:
+    global _CACHE_GENERATION
     with _LOCK:
         _CACHE.clear()
+        # A read started before an import/invalidation must not refill the
+        # cache after it has been cleared with its older snapshot.
+        _CACHE_GENERATION += 1
 
 
 def compact_player_record(player: dict) -> dict:
@@ -68,11 +74,13 @@ def _format_rows(db, scope: str, recent_only: bool, today: date) -> list[dict]:
             AND COALESCE(m.is_live, false) = false
             AND m.result_type IN ('win', 'tie', 'draw', 'no_result', 'abandoned')
         ), bat_cards AS (
-          SELECT s.*, m.format, m.match_date FROM match_batting_summary s
+          SELECT s.player_id, s.match_id, s.batting_team_id, s.runs, s.balls,
+            s.is_not_out, m.format, m.match_date FROM match_batting_summary s
           JOIN eligible m ON m.id = s.match_id JOIN innings i ON i.id = s.innings_id
           WHERE i.innings_number <= CASE WHEN m.format = 'Test' THEN 4 ELSE 2 END
         ), bowl_cards AS (
-          SELECT s.*, m.format, m.match_date FROM match_bowling_summary s
+          SELECT s.player_id, s.match_id, s.bowling_team_id, s.wickets,
+            s.balls_bowled, s.runs_conceded, m.format, m.match_date FROM match_bowling_summary s
           JOIN eligible m ON m.id = s.match_id JOIN innings i ON i.id = s.innings_id
           WHERE i.innings_number <= CASE WHEN m.format = 'Test' THEN 4 ELSE 2 END
             AND s.balls_bowled > 0
@@ -110,9 +118,10 @@ def _format_rows(db, scope: str, recent_only: bool, today: date) -> list[dict]:
     if recent_only:
         main_ctes = """bat AS (SELECT * FROM rb), bowl AS (SELECT * FROM rw)"""
         recent_fields = """
-          rb.recent_batting_innings, rb.recent_runs, rb.recent_balls_faced, rb.recent_not_outs,
-          rw.recent_bowling_innings, rw.recent_wickets, rw.recent_balls_bowled, rw.recent_runs_conceded
+          bat.recent_batting_innings, bat.recent_runs, bat.recent_balls_faced, bat.recent_not_outs,
+          bowl.recent_bowling_innings, bowl.recent_wickets, bowl.recent_balls_bowled, bowl.recent_runs_conceded
         """
+        recent_joins = ""
     else:
         main_ctes = f"""
           bat AS (SELECT player_id, format, SUM(matches) AS matches, SUM(innings) AS batting_innings,
@@ -130,6 +139,10 @@ def _format_rows(db, scope: str, recent_only: bool, today: date) -> list[dict]:
           rb.balls_faced AS recent_balls_faced, rb.not_outs AS recent_not_outs,
           rw.bowling_innings AS recent_bowling_innings, rw.wickets AS recent_wickets,
           rw.balls_bowled AS recent_balls_bowled, rw.runs_conceded AS recent_runs_conceded
+        """
+        recent_joins = """
+          LEFT JOIN rb ON rb.player_id = k.player_id AND rb.format = k.format
+          LEFT JOIN rw ON rw.player_id = k.player_id AND rw.format = k.format
         """
     matches_field = "a.matches" if recent_only else "CASE WHEN COALESCE(bat.matches, 0) > COALESCE(bowl.matches, 0) THEN bat.matches ELSE COALESCE(bowl.matches, 0) END"
     # Retired players may have no appearances in the recent window and their
@@ -163,8 +176,7 @@ def _format_rows(db, scope: str, recent_only: bool, today: date) -> list[dict]:
         FROM keys k JOIN players p ON p.id = k.player_id
         LEFT JOIN bat ON bat.player_id = k.player_id AND bat.format = k.format
         LEFT JOIN bowl ON bowl.player_id = k.player_id AND bowl.format = k.format
-        LEFT JOIN rb ON rb.player_id = k.player_id AND rb.format = k.format
-        LEFT JOIN rw ON rw.player_id = k.player_id AND rw.format = k.format
+        {recent_joins}
         LEFT JOIN activity a ON a.player_id = k.player_id AND a.format = k.format
         LEFT JOIN ranked_team rt ON rt.player_id = k.player_id AND rt.format = k.format AND rt.position = 1
         {national_join}
@@ -215,30 +227,7 @@ def _combine(rows: list[dict], context: str, window: dict) -> list[dict]:
     return combined
 
 
-def player_population(db, scope: str, recent_only: bool = False, full_members_only: bool = False,
-                      *, today: date | None = None, use_cache: bool = True,
-                      player_id: str | None = None, compact: bool = False) -> list[dict]:
-    today = today or date.today()
-    if player_id is not None:
-        player_id = resolve_player_data_id(db, player_id)
-    # Connection and ORM Session both expose an engine, but never share cached
-    # values between test databases or production engines.
-    bind = db.get_bind() if hasattr(db, "get_bind") else db.engine
-    key = (bind, scope, bool(recent_only), today.isoformat())
-    now = time.monotonic()
-    with _LOCK:
-        saved = _CACHE.get(key) if use_cache else None
-        if saved and now - saved[0] < CACHE_SECONDS:
-            # Profiles only consume one row. Select before copying nested model
-            # explanations rather than duplicating thousands of unrelated rows.
-            selected = [r for r in saved[1]
-                        if (player_id is None or r["id"] == player_id)
-                        and (not full_members_only or _is_full_member(r))]
-            # List cards do not need detailed per-format model arrays. Project
-            # them out before copying the cohort, not after serializing a page.
-            if compact:
-                selected = [compact_player_record(r) for r in selected]
-            return copy.deepcopy(selected)
+def _build_population(db, scope: str, recent_only: bool, today: date) -> list[dict]:
     rows = _format_rows(db, scope, recent_only, today)
     context = "recent" if recent_only else "career"
     # Full Members and associate cohorts are benchmarked separately, before any
@@ -251,12 +240,58 @@ def player_population(db, scope: str, recent_only: bool = False, full_members_on
     result = _combine(rows, context, window_bounds(today))
     if recent_only:
         result = [r for r in result if r["matches"] >= 3]
-    if use_cache:
+    return result
+
+
+def _selected_population(result: list[dict], full_members_only: bool,
+                         player_id: str | None, compact: bool) -> list[dict]:
+    selected = [r for r in result if (player_id is None or r["id"] == player_id)
+                and (not full_members_only or _is_full_member(r))]
+    if compact:
+        selected = [compact_player_record(r) for r in selected]
+    # The cache owns its freshly built cohort. Only copy the projected response,
+    # not thousands of unrelated detailed impact explanations for one profile.
+    return copy.deepcopy(selected)
+
+
+def player_population(db, scope: str, recent_only: bool = False, full_members_only: bool = False,
+                      *, today: date | None = None, use_cache: bool = True,
+                      player_id: str | None = None, compact: bool = False) -> list[dict]:
+    today = today or date.today()
+    if player_id is not None:
+        player_id = resolve_player_data_id(db, player_id)
+    if not use_cache:
+        return _selected_population(_build_population(db, scope, recent_only, today),
+                                    full_members_only, player_id, compact)
+    # Only readers of the same engine, scope and date share a build. The global
+    # cache lock is never held across SQL, scoring, or waiting for another read.
+    bind = db.get_bind() if hasattr(db, "get_bind") else db.engine
+    key = (bind, scope, bool(recent_only), today.isoformat())
+    with _LOCK:
+        saved = _CACHE.get(key)
+        if saved and time.monotonic() - saved[0] < CACHE_SECONDS:
+            result = saved[1]
+            build_lock = None
+        else:
+            build_lock = _BUILD_LOCKS.setdefault(key, Lock())
+    if build_lock is None:
+        return _selected_population(result, full_members_only, player_id, compact)
+
+    with build_lock:
         with _LOCK:
-            # A small bounded cache is sufficient for the five format scopes.
-            if len(_CACHE) > 24:
-                _CACHE.clear()
-            _CACHE[key] = (now, copy.deepcopy(result))
-    return [compact_player_record(r) if compact else r for r in result
-            if (player_id is None or r["id"] == player_id)
-            and (not full_members_only or _is_full_member(r))]
+            saved = _CACHE.get(key)
+            if saved and time.monotonic() - saved[0] < CACHE_SECONDS:
+                result = saved[1]
+                generation = None
+            else:
+                generation = _CACHE_GENERATION
+        if generation is not None:
+            result = _build_population(db, scope, recent_only, today)
+            with _LOCK:
+                if generation == _CACHE_GENERATION:
+                    if len(_CACHE) > 24:
+                        _CACHE.clear()
+                    _CACHE[key] = (time.monotonic(), result)
+        # Keep the same per-key lock while readers wait on it. At most the ten
+        # format/context keys per serving engine normally live in this map.
+    return _selected_population(result, full_members_only, player_id, compact)

@@ -37,7 +37,8 @@ def _metadata_exists(db):
 
 @router.get('/status')
 def catalog_status(response: Response, db: Session = Depends(get_db)):
-    response.headers['Cache-Control'] = 'no-store'
+    # This public metadata changes on the 15-minute import schedule. A short
+    # edge lifetime avoids a database round trip on every initial page load.
     latest = db.execute(text(
         "SELECT MAX(match_date) FROM matches WHERE COALESCE(is_live, false) = false "
         "AND match_date <= CURRENT_DATE "

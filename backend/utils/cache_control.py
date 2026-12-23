@@ -36,6 +36,10 @@ LIVE = EdgeCachePolicy(
     stale_if_error=60,
 )
 
+CATALOG_STATUS = EdgeCachePolicy(
+    name="catalog-status", max_age=30, stale_while_revalidate=30, stale_if_error=120,
+)
+
 # Dashboard and rolling/recent data may be ten minutes old, with background
 # refreshes preventing a visitor from blocking on database aggregation.
 RECENT = EdgeCachePolicy(
@@ -89,6 +93,8 @@ def edge_cache_policy(
     query_params: Mapping[str, str],
 ) -> EdgeCachePolicy | None:
     """Return the shared-cache policy for a public GET request."""
+    if path.rstrip('/') == '/api/catalog/status':
+        return CATALOG_STATUS
     if _matches_prefix(path, "/api/search"):
         return RECENT
     if _matches_prefix(path, '/api/catalog/coverage'):

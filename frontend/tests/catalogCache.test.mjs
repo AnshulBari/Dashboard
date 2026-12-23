@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { QueryClient, QueryObserver } from '@tanstack/react-query'
-import { getCatalogRevision, isHistoricalQuery, refreshHistoricalCatalog, setCatalogRevision, withCatalogVersion } from '../src/lib/catalogCache.ts'
+import { createCatalogBootstrap, getCatalogRevision, isHistoricalEndpoint, isHistoricalQuery, refreshHistoricalCatalog, setCatalogRevision, withCatalogVersion } from '../src/lib/catalogCache.ts'
 
 test('new catalog revisions preserve historical filters and give each import a new cache URL', () => {
   const first = new URL(withCatalogVersion('/matches/?format=ODI&recent_only=true&limit=6', '2026-12-16T08:00:00Z'), 'https://crease.test')
@@ -104,4 +104,45 @@ test('an initial old-cache response cannot overwrite a newer imported revision',
     subscriptions.forEach(unsubscribe => unsubscribe())
     queryClient.clear()
   }
+})
+
+test('first-visit historical requests share one status check and start with its revision', async () => {
+  let current = null, requests = 0, finish
+  const bootstrap = createCatalogBootstrap(() => { requests++; return new Promise(resolve => { finish = resolve }) }, {
+    getRevision: () => current, setRevision: value => { current = value }, timeoutMs: 1000,
+  })
+  const status = bootstrap.status()
+  const gates = Array.from({ length: 4 }, () => bootstrap.ready())
+  await new Promise(resolve => setImmediate(resolve))
+  assert.equal(requests, 1)
+  finish({ catalog_revision: 'current' })
+  await Promise.all([...gates, status])
+  assert.equal(current, 'current')
+  await bootstrap.ready()
+  assert.equal(requests, 1)
+})
+
+test('a slow status check fails open, leaving late revision adoption to normal invalidation', async () => {
+  let current = null, finish, requests = 0
+  const bootstrap = createCatalogBootstrap(() => { requests++; return new Promise(resolve => { finish = resolve }) }, {
+    getRevision: () => current, setRevision: value => { current = value }, timeoutMs: 1,
+  })
+  await bootstrap.ready()
+  assert.equal(current, null)
+  const status = bootstrap.status()
+  assert.equal(requests, 1)
+  finish({ catalog_revision: 'late' })
+  assert.deepEqual(await status, { catalog_revision: 'late' })
+  assert.equal(current, null)
+})
+
+test('known versions never wait, failures never block pages, and live/ICC remain independent', async () => {
+  let called = 0
+  const known = createCatalogBootstrap(() => { called++; return new Promise(() => {}) }, { getRevision: () => 'saved' })
+  await known.ready()
+  assert.equal(called, 0)
+  const failed = createCatalogBootstrap(async () => { throw new Error('offline') }, { getRevision: () => null })
+  await failed.ready()
+  assert.equal(isHistoricalEndpoint('/api/players/p1?format=ODI'), true)
+  for (const path of ['/catalog/status', '/live/', '/rankings/icc?format=Test']) assert.equal(isHistoricalEndpoint(path), false)
 })

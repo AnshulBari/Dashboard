@@ -8,7 +8,7 @@
     "dev": "vite",
     "prebuild": "node build-player-portraits.mjs",
     "build": "tsc -b && vite build",
-    "test:catalog": "node --experimental-strip-types --test tests/catalogCache.test.mjs",
+    "test:catalog": "node --experimental-strip-types --test tests/catalogCache.test.mjs tests/publicQueryCache.test.mjs",
     "test:portraits": "node --experimental-strip-types --test tests/playerPortraits.test.mjs",
     "lint": "eslint .",
     "preview": "vite preview"

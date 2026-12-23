@@ -8,7 +8,7 @@
  * CRICKETDATA_API_KEY is never exposed to the frontend.
  */
 
-import { withCatalogVersion } from './catalogCache'
+import { createCatalogBootstrap, isHistoricalEndpoint, withCatalogVersion } from './catalogCache'
 
 const API_BASE = import.meta.env.VITE_API_URL || '/api'
 
@@ -24,24 +24,35 @@ export class ApiError extends Error {
   }
 }
 
+async function requestJson<T>(endpoint: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(`${API_BASE}${endpoint}`, {
+    ...init,
+    headers: { 'Content-Type': 'application/json', ...init?.headers },
+  })
+  if (!response.ok) throw new ApiError(response.status, await response.text() || response.statusText)
+  return response.json()
+}
+
+const catalogBootstrap = createCatalogBootstrap(() => requestJson<CatalogStatus>('/catalog/status'))
+
+function abortable<T>(promise: Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (!signal) return promise
+  if (signal.aborted) return Promise.reject(new DOMException('Aborted', 'AbortError'))
+  return new Promise((resolve, reject) => {
+    const abort = () => reject(new DOMException('Aborted', 'AbortError'))
+    signal.addEventListener('abort', abort, { once: true })
+    void promise.then(resolve, reject).finally(() => signal.removeEventListener('abort', abort))
+  })
+}
+
 export async function fetchJson<T>(endpoint: string, init?: RequestInit): Promise<T> {
+  if ((!init?.method || init.method.toUpperCase() === 'GET') && isHistoricalEndpoint(endpoint)) {
+    await abortable(catalogBootstrap.ready(), init?.signal || undefined)
+  }
   const versionedEndpoint = !init?.method || init.method.toUpperCase() === 'GET'
     ? withCatalogVersion(endpoint)
     : endpoint
-  const response = await fetch(`${API_BASE}${versionedEndpoint}`, {
-    ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      ...init?.headers,
-    },
-  })
-  
-  if (!response.ok) {
-    const errorBody = await response.text()
-    throw new ApiError(response.status, errorBody || response.statusText)
-  }
-  
-  return response.json()
+  return requestJson<T>(versionedEndpoint, init)
 }
 
 // ============================================================
@@ -154,7 +165,7 @@ export interface CatalogStatus {
 }
 
 export const catalogApi = {
-  getStatus: (signal?: AbortSignal) => fetchJson<CatalogStatus>('/catalog/status', { cache: 'no-store', signal }),
+  getStatus: (signal?: AbortSignal) => abortable(catalogBootstrap.status(), signal),
 }
 
 export interface SearchSuggestion {

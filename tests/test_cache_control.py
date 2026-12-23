@@ -1,10 +1,18 @@
 from backend.utils.cache_control import (
+    CATALOG_STATUS,
     HISTORICAL,
     ICC_RANKINGS,
     LIVE,
     RECENT,
     edge_cache_policy,
 )
+
+
+def test_public_catalog_version_check_has_a_short_edge_lifetime() -> None:
+    assert edge_cache_policy('/api/catalog/status', {}) == CATALOG_STATUS
+    assert CATALOG_STATUS.max_age == 30
+    assert CATALOG_STATUS.stale_while_revalidate == 30
+    assert edge_cache_policy('/api/internal/completed-scorecards', {}) is None
 
 
 def test_live_data_uses_short_edge_cache() -> None:

@@ -6,6 +6,10 @@ const HISTORICAL_ROOTS = new Set([
 
 function storedRevision(): string | null {
   try {
+    const saved = localStorage.getItem(REVISION_STORAGE_KEY)
+    if (saved) return saved
+  } catch { /* Private browsing can disable persistent storage. */ }
+  try {
     return sessionStorage.getItem(REVISION_STORAGE_KEY)
   } catch {
     return null
@@ -20,9 +24,48 @@ export function getCatalogRevision(): string | null {
 
 export function setCatalogRevision(value: string): void {
   revision = value
+  try { localStorage.setItem(REVISION_STORAGE_KEY, value) } catch { /* Optional cache. */ }
   try {
     sessionStorage.setItem(REVISION_STORAGE_KEY, value)
   } catch { /* Cache versioning also works when browser storage is disabled. */ }
+}
+
+/** Share the initial version check without holding up live scores or polls. */
+export function createCatalogBootstrap<T extends { catalog_revision?: string | null }>(
+  requestStatus: () => Promise<T>,
+  options: { timeoutMs?: number; getRevision?: () => string | null; setRevision?: (value: string) => void } = {},
+) {
+  const getRevision = options.getRevision || getCatalogRevision
+  const saveRevision = options.setRevision || setCatalogRevision
+  let inFlight: Promise<T> | undefined
+  let gate: Promise<void> | undefined
+  const status = () => {
+    if (!inFlight) {
+      const pending = Promise.resolve().then(requestStatus)
+      inFlight = pending
+      void pending.finally(() => { if (inFlight === pending) inFlight = undefined }).catch(() => {})
+    }
+    return inFlight
+  }
+  const ready = () => {
+    if (getRevision()) return Promise.resolve()
+    if (!gate) gate = new Promise<void>(resolve => {
+      let expired = false
+      const timer = setTimeout(() => { expired = true; resolve() }, options.timeoutMs ?? 1000)
+      void status().then(result => {
+        // A late status response must go through the normal query invalidation
+        // path, so an unversioned response cannot overwrite newer content.
+        if (!expired && !getRevision() && result.catalog_revision) saveRevision(result.catalog_revision)
+      }).catch(() => {}).finally(() => { clearTimeout(timer); resolve() })
+    })
+    return gate
+  }
+  return { status, ready }
+}
+
+export function isHistoricalEndpoint(endpoint: string): boolean {
+  const segments = new URL(endpoint, 'https://crease.invalid').pathname.replace(/^\/api(?=\/|$)/, '').split('/').filter(Boolean)
+  return isHistoricalQuery(segments)
 }
 
 /** Refresh catalog queries without disturbing live scores or official rankings. */
