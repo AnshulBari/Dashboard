@@ -1672,5 +1672,88 @@
     "frontend_production_build": "passed",
     "responsive_ui_checks": "393x852 and 1440x900 passed",
     "legacy_pipeline_suite": "Separate broad legacy run is not green: pre-existing draw/no-result parser fixture failure and other retired pipeline checks. Full run stopped; no all-suite pass claimed."
+  },
+  "production_verification": {
+    "url": "https://crease-iota.vercel.app",
+    "deployment": "dpl_AA4gHpi1mtxVGriXCNQ5gX2fPKWt",
+    "health_http_status": 200,
+    "catalog_revision": "2026-12-23T21:03:37.273856+00:00",
+    "profiles": [
+      {
+        "name": "SR Tendulkar",
+        "runs": 34357,
+        "matches": 664,
+        "wickets": 201,
+        "impact": 88.15,
+        "seconds": 1.318,
+        "cache": "MISS"
+      },
+      {
+        "name": "Virat Kohli",
+        "runs": 28867,
+        "matches": 572,
+        "wickets": 9,
+        "impact": 88.97,
+        "seconds": 1.123,
+        "cache": "MISS"
+      },
+      {
+        "name": "JJ Bumrah",
+        "runs": 482,
+        "matches": 248,
+        "wickets": 523,
+        "impact": 83.55,
+        "seconds": 0.479,
+        "cache": "MISS"
+      },
+      {
+        "name": "AN Kervezee",
+        "runs": 1213,
+        "matches": 49,
+        "wickets": 0,
+        "impact": 35.59,
+        "seconds": 0.365,
+        "cache": "MISS"
+      },
+      {
+        "name": "TB de Bruyn",
+        "runs": 494,
+        "matches": 15,
+        "wickets": 0,
+        "impact": 17.69,
+        "seconds": 0.396,
+        "cache": "MISS"
+      }
+    ],
+    "kohli_test": {
+      "matches": 123,
+      "runs": 9230
+    },
+    "responsive_browser_checks": {
+      "viewports": [
+        "393x852",
+        "1440x900"
+      ],
+      "actual_data": true,
+      "format_switching": "passed",
+      "horizontal_overflow": false,
+      "javascript_errors": 0
+    },
+    "scheduled_refresh": {
+      "active": true,
+      "cron": "7,22,37,52 * * * *",
+      "limit": 40,
+      "verified_source_refresh": {
+        "checked": 1,
+        "records_written": 4,
+        "updated_players": 0,
+        "failed": 0
+      }
+    },
+    "database": {
+      "career_owners": 5350,
+      "format_records": 8458,
+      "original_aggregate_tables_preserved": true
+    }
   }
 }
