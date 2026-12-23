@@ -114,7 +114,7 @@ def build_import(db, plan, cb_folder, icc_folder):
     return players, selections, seen, unresolved
 
 
-def reconcile_held_sources(db, verified_owner_ids):
+def reconcile_held_sources(db, verified_owner_ids, verified_format_keys=None):
     """Initial backfill review only: withdraw overlays that failed final review.
 
     The caller has already backed up both overlay tables. Scheduled refreshes
@@ -126,6 +126,13 @@ def reconcile_held_sources(db, verified_owner_ids):
         for table in ("player_career_records", "career_sync_players"):
             db.execute(text(f"DELETE FROM {table} WHERE player_id IN :ids").bindparams(
                 bindparam("ids", expanding=True)), {"ids": held})
+    if verified_format_keys is not None:
+        # A preliminary candidate may have supplied another person's format.
+        # Final review must not leave that earlier format silently selected.
+        stale = [(str(pid), fmt) for pid, fmt in db.execute(text("SELECT player_id,format FROM player_career_records"))
+                 if (str(pid), fmt) not in verified_format_keys]
+        for pid, fmt in stale:
+            db.execute(text("DELETE FROM player_career_records WHERE player_id=:id AND format=:fmt"), {"id": pid, "fmt": fmt})
     return held
 
 
@@ -180,7 +187,8 @@ def main():
             backup.write_text(json.dumps({table: [dict(r) for r in db.execute(text(f"SELECT * FROM {table}")).mappings()]
                                           for table in ("player_career_records", "career_sync_players")}, default=str), encoding="utf-8")
             if args.reconcile_held:
-                report["withdrawn_unverified_overlays"] = reconcile_held_sources(db, selections)
+                report["withdrawn_unverified_overlays"] = reconcile_held_sources(
+                    db, selections, {(row["player_id"], row["format"]) for row in rows})
             save_snapshots(db, rows)
             save_sync_identities(db, [(pid, value[0], value[1]) for pid, value in selections.items()])
             db.commit()

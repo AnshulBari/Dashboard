@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23T21:03:38.184429+00:00",
+  "checked_at": "2026-12-23T21:07:36.083782+00:00",
   "applied": true,
   "catalog_players": 5765,
   "verified_catalog_identities": 5472,
@@ -1667,7 +1667,7 @@
     "Original catalog aggregates and scorecard ingestion baselines were not overwritten."
   ],
   "validation": {
-    "active_backend_regression_tests_passed": 203,
+    "active_backend_regression_tests_passed": 204,
     "frontend_tests_passed": 20,
     "frontend_production_build": "passed",
     "responsive_ui_checks": "393x852 and 1440x900 passed",
