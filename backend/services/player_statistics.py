@@ -12,16 +12,19 @@ import time
 from collections import defaultdict
 from datetime import date, timedelta
 from threading import Lock, RLock
+from weakref import WeakValueDictionary
 
 from sqlalchemy import text
 
 from backend.services.player_impact import impact_model_version, score_population
 from backend.services.player_identity import resolve_player_data_id
+from backend.services.career_records import career_ctes, complete_sum
+from backend.services.catalog_revision import REQUEST_CATALOG_REVISION
 from backend.utils.validation import FULL_MEMBER_TEAMS, format_scope_clause
 
 _CACHE: dict = {}
 _LOCK = RLock()
-_BUILD_LOCKS: dict = {}
+_BUILD_LOCKS: WeakValueDictionary = WeakValueDictionary()
 _CACHE_GENERATION = 0
 CACHE_SECONDS = 60
 
@@ -55,15 +58,19 @@ def compact_player_record(player: dict) -> dict:
 
 def _is_full_member(player: dict) -> bool:
     """National affiliation determines eligibility, independently of IPL team."""
-    return player.get("team_name") in FULL_MEMBER_TEAMS or player.get("national_team") in FULL_MEMBER_TEAMS
+    return any(player.get(field) in FULL_MEMBER_TEAMS for field in ("team_name", "national_team", "source_country"))
 
 
-def _format_rows(db, scope: str, recent_only: bool, today: date) -> list[dict]:
+def _format_rows(db, scope: str, recent_only: bool, today: date, player_id: str | None = None) -> list[dict]:
     _, predicate, params = format_scope_clause("m.format", scope)
     _, career_predicate, career_params = format_scope_clause("format", scope)
     params.update(career_params)
     params.update(today=today.isoformat(), cutoff=window_bounds(today)["start"],
                   form_cutoff=(today - timedelta(days=90)).isoformat())
+    selected_career = " AND player_id = :selected_player_id" if player_id else ""
+    selected_cards = " AND s.player_id = :selected_player_id" if player_id else ""
+    if player_id:
+        params["selected_player_id"] = player_id
     # Read only regulation innings, completed matches, and actual scorecard
     # batting/bowling appearances. Two Test innings count separately; a DNB
     # lineup does not count as a batting innings or a dismissal.
@@ -77,12 +84,12 @@ def _format_rows(db, scope: str, recent_only: bool, today: date) -> list[dict]:
           SELECT s.player_id, s.match_id, s.batting_team_id, s.runs, s.balls,
             s.is_not_out, m.format, m.match_date FROM match_batting_summary s
           JOIN eligible m ON m.id = s.match_id JOIN innings i ON i.id = s.innings_id
-          WHERE i.innings_number <= CASE WHEN m.format = 'Test' THEN 4 ELSE 2 END
+          WHERE i.innings_number <= CASE WHEN m.format = 'Test' THEN 4 ELSE 2 END {selected_cards}
         ), bowl_cards AS (
           SELECT s.player_id, s.match_id, s.bowling_team_id, s.wickets,
             s.balls_bowled, s.runs_conceded, m.format, m.match_date FROM match_bowling_summary s
           JOIN eligible m ON m.id = s.match_id JOIN innings i ON i.id = s.innings_id
-          WHERE i.innings_number <= CASE WHEN m.format = 'Test' THEN 4 ELSE 2 END
+          WHERE i.innings_number <= CASE WHEN m.format = 'Test' THEN 4 ELSE 2 END {selected_cards}
             AND s.balls_bowled > 0
         ), rb AS (
           SELECT player_id, format, COUNT(*) AS batting_innings, SUM(runs) AS runs,
@@ -122,17 +129,29 @@ def _format_rows(db, scope: str, recent_only: bool, today: date) -> list[dict]:
           bowl.recent_bowling_innings, bowl.recent_wickets, bowl.recent_balls_bowled, bowl.recent_runs_conceded
         """
         recent_joins = ""
+        career_prefix = ""
+        source_fields = "'catalog_window' AS record_scope, NULL AS record_source, NULL AS source_url, NULL AS source_checked_at, NULL AS source_country"
     else:
+        career_prefix = career_ctes(db) + ", "
         main_ctes = f"""
           bat AS (SELECT player_id, format, SUM(matches) AS matches, SUM(innings) AS batting_innings,
-            SUM(runs) AS runs, SUM(balls_faced) AS balls_faced,
-            SUM(CASE WHEN not_outs < 0 THEN 0 WHEN not_outs > innings THEN innings ELSE not_outs END) AS not_outs
-            FROM player_batting_stats WHERE {career_predicate} AND period = 'career'
+            SUM(runs) AS runs, {complete_sum('balls_faced')} AS balls_faced,
+            CASE WHEN COUNT(not_outs) = COUNT(*) THEN
+              SUM(CASE WHEN not_outs < 0 THEN 0 WHEN not_outs > innings THEN innings ELSE not_outs END) END AS not_outs
+            FROM career_batting WHERE {career_predicate} AND period = 'career' {selected_career}
             GROUP BY player_id, format),
           bowl AS (SELECT player_id, format, SUM(matches) AS matches, SUM(innings) AS bowling_innings,
-            SUM(wickets) AS wickets, SUM(balls_bowled) AS balls_bowled, SUM(runs_conceded) AS runs_conceded
-            FROM player_bowling_stats WHERE {career_predicate} AND period = 'career'
-            GROUP BY player_id, format)
+            SUM(wickets) AS wickets, {complete_sum('balls_bowled')} AS balls_bowled,
+            {complete_sum('runs_conceded')} AS runs_conceded
+            FROM career_bowling WHERE {career_predicate} AND period = 'career' {selected_career}
+            GROUP BY player_id, format),
+          career_sources AS (
+            SELECT player_id, format, record_scope, record_source, source_url, source_checked_at,
+                   last_match_date, source_country FROM career_batting WHERE period = 'career' {selected_career}
+            UNION
+            SELECT player_id, format, record_scope, record_source, source_url, source_checked_at,
+                   last_match_date, source_country FROM career_bowling WHERE period = 'career' {selected_career}
+          )
         """
         recent_fields = """
           rb.batting_innings AS recent_batting_innings, rb.runs AS recent_runs,
@@ -143,7 +162,9 @@ def _format_rows(db, scope: str, recent_only: bool, today: date) -> list[dict]:
         recent_joins = """
           LEFT JOIN rb ON rb.player_id = k.player_id AND rb.format = k.format
           LEFT JOIN rw ON rw.player_id = k.player_id AND rw.format = k.format
+          LEFT JOIN career_sources cs ON cs.player_id = k.player_id AND cs.format = k.format
         """
+        source_fields = "cs.record_scope, cs.record_source, cs.source_url, cs.source_checked_at, cs.source_country"
     matches_field = "a.matches" if recent_only else "CASE WHEN COALESCE(bat.matches, 0) > COALESCE(bowl.matches, 0) THEN bat.matches ELSE COALESCE(bowl.matches, 0) END"
     # Retired players may have no appearances in the recent window and their
     # legacy players.team_id may be an IPL franchise. Resolve an international
@@ -162,17 +183,20 @@ def _format_rows(db, scope: str, recent_only: bool, today: date) -> list[dict]:
     """
     national_join = "LEFT JOIN national_teams nt ON nt.player_id = k.player_id AND nt.format = k.format AND nt.position = 1"
     team_field = "COALESCE(t.canonical_name, nt.canonical_name, ct.canonical_name)" if scope != "T20" else "COALESCE(t.canonical_name, ct.canonical_name)"
-    sql = f"""WITH {recent_ctes}, {main_ctes}, keys AS (
+    last_date_field = "a.last_match_date" if recent_only else "COALESCE(cs.last_match_date, a.last_match_date)"
+    sql = f"""WITH {career_prefix}{recent_ctes}, {main_ctes}, keys AS (
           SELECT player_id, format FROM bat UNION SELECT player_id, format FROM bowl
         ) {national_cte}
         SELECT p.id, p.canonical_name AS name, p.full_name, p.role, p.country, k.format,
           {team_field} AS team_name, nt.canonical_name AS national_team,
-          {matches_field} AS matches, a.last_match_date,
+          {matches_field} AS matches, {last_date_field} AS last_match_date,
           COALESCE(bat.batting_innings, 0) AS batting_innings, COALESCE(bat.runs, 0) AS runs,
-          COALESCE(bat.balls_faced, 0) AS balls_faced, COALESCE(bat.not_outs, 0) AS not_outs,
+          CASE WHEN bat.player_id IS NULL THEN 0 ELSE bat.balls_faced END AS balls_faced,
+          CASE WHEN bat.player_id IS NULL THEN 0 ELSE bat.not_outs END AS not_outs,
           COALESCE(bowl.bowling_innings, 0) AS bowling_innings, COALESCE(bowl.wickets, 0) AS wickets,
-          COALESCE(bowl.balls_bowled, 0) AS balls_bowled, COALESCE(bowl.runs_conceded, 0) AS runs_conceded,
-          {recent_fields}
+          CASE WHEN bowl.player_id IS NULL THEN 0 ELSE bowl.balls_bowled END AS balls_bowled,
+          CASE WHEN bowl.player_id IS NULL THEN 0 ELSE bowl.runs_conceded END AS runs_conceded,
+          {recent_fields}, {source_fields}
         FROM keys k JOIN players p ON p.id = k.player_id
         LEFT JOIN bat ON bat.player_id = k.player_id AND bat.format = k.format
         LEFT JOIN bowl ON bowl.player_id = k.player_id AND bowl.format = k.format
@@ -185,9 +209,15 @@ def _format_rows(db, scope: str, recent_only: bool, today: date) -> list[dict]:
     rows = [dict(r._mapping) for r in db.execute(text(sql), params).fetchall()]
     for row in rows:
         row["id"] = str(row["id"])
-        row["national_team"] = row.get("national_team") or row.get("country")
+        row["national_team"] = row.get("source_country") or row.get("national_team") or row.get("country")
+        if row.get("source_country"):
+            row["country"] = row["source_country"]
+            if scope != "T20":
+                row["team_name"] = row["source_country"]
         if scope != "T20" and row.get("team_name") not in FULL_MEMBER_TEAMS and row.get("country") in FULL_MEMBER_TEAMS:
             row["team_name"] = row["country"]
+        if scope != "T20" and not row.get("team_name") and row.get("source_country"):
+            row["team_name"] = row["source_country"]
     return rows
 
 
@@ -199,17 +229,23 @@ def _combine(rows: list[dict], context: str, window: dict) -> list[dict]:
     count_keys = ("matches", "batting_innings", "bowling_innings", "runs", "balls_faced", "not_outs", "wickets", "balls_bowled", "runs_conceded")
     for formats in groups.values():
         latest = max(formats, key=lambda r: str(r.get("last_match_date") or ""))
-        item = {key: latest.get(key) for key in ("id", "name", "full_name", "role", "country", "team_name", "national_team")}
+        item = {key: latest.get(key) for key in ("id", "name", "full_name", "role", "country", "team_name", "national_team", "source_country")}
         for key in count_keys:
-            item[key] = max(0, sum(int(r.get(key) or 0) for r in formats))
+            # Missing source exposure is unknown, not a zero-length innings.
+            # Summing the known formats alone manufactures misleading career
+            # strike rates/economies from complete numerators and partial balls.
+            values = [r.get(key) for r in formats]
+            item[key] = None if any(value is None for value in values) else max(0, sum(int(value) for value in values))
         item["last_match_date"] = max((str(r["last_match_date"]) for r in formats if r.get("last_match_date")), default=None)
-        item["not_outs"] = min(item["not_outs"], item["batting_innings"])
-        dismissals = item["batting_innings"] - item["not_outs"]
-        item["batting_average"] = round(item["runs"] / dismissals, 2) if dismissals else None
-        item["strike_rate"] = round(item["runs"] * 100 / item["balls_faced"], 2) if item["balls_faced"] else None
-        item["economy"] = round(item["runs_conceded"] * 6 / item["balls_bowled"], 2) if item["balls_bowled"] else None
-        item["bowling_average"] = round(item["runs_conceded"] / item["wickets"], 2) if item["wickets"] else None
-        item["bowling_strike_rate"] = round(item["balls_bowled"] / item["wickets"], 2) if item["wickets"] else None
+        if item["not_outs"] is not None and item["batting_innings"] is not None:
+            item["not_outs"] = min(item["not_outs"], item["batting_innings"])
+        dismissals = (item["batting_innings"] - item["not_outs"]
+                      if item["not_outs"] is not None and item["batting_innings"] is not None else None)
+        item["batting_average"] = round(item["runs"] / dismissals, 2) if dismissals and item["runs"] is not None else None
+        item["strike_rate"] = round(item["runs"] * 100 / item["balls_faced"], 2) if item["balls_faced"] and item["runs"] is not None else None
+        item["economy"] = round(item["runs_conceded"] * 6 / item["balls_bowled"], 2) if item["balls_bowled"] and item["runs_conceded"] is not None else None
+        item["bowling_average"] = round(item["runs_conceded"] / item["wickets"], 2) if item["wickets"] and item["runs_conceded"] is not None else None
+        item["bowling_strike_rate"] = round(item["balls_bowled"] / item["wickets"], 2) if item["wickets"] and item["balls_bowled"] is not None else None
         item["career_runs"], item["career_wickets"] = item["runs"], item["wickets"]
         rated = [(r, max(int(r.get("batting_innings") or 0), int(r.get("bowling_innings") or 0))) for r in formats if r.get("impact_score") is not None]
         weight = sum(n for _, n in rated)
@@ -224,14 +260,23 @@ def _combine(rows: list[dict], context: str, window: dict) -> list[dict]:
         if context == "career":
             item["impact_details"]["provisional"] = all(r["impact_details"].get("provisional", True) for r, _ in rated)
             item["impact_details"]["career_weights"] = {"quality": .8, "contribution": .2}
+            verified = [r for r in formats if r.get("record_scope") == "full_career"]
+            sources = [{"format": r["format"], "name": r["record_source"], "url": r["source_url"],
+                        "checked_at": (r["source_checked_at"].isoformat() if hasattr(r.get("source_checked_at"), "isoformat") else str(r["source_checked_at"]).replace(" ", "T")) if r.get("source_checked_at") else None}
+                       for r in verified]
+            item["career_coverage"] = {"scope": "full_career" if len(verified) == len(formats) else "partial_catalog",
+                                       "complete": len(verified) == len(formats), "sources": sources,
+                                       "unverified_formats": [r["format"] for r in formats if r not in verified]}
+            item["impact_details"]["coverage"] = ("Published full-career summaries across all years and opponents."
+                if len(verified) == len(formats) else "Some career formats still use partial catalog aggregates.")
         if context == "recent":
             item["window"] = window
         combined.append(item)
     return combined
 
 
-def _build_population(db, scope: str, recent_only: bool, today: date) -> list[dict]:
-    rows = _format_rows(db, scope, recent_only, today)
+def _build_population(db, scope: str, recent_only: bool, today: date, player_id: str | None = None) -> list[dict]:
+    rows = _format_rows(db, scope, recent_only, today, player_id)
     context = "recent" if recent_only else "career"
     # Full Members and associate cohorts are benchmarked separately, before any
     # caller filters. A search, page size or national-team filter cannot change
@@ -263,13 +308,20 @@ def player_population(db, scope: str, recent_only: bool = False, full_members_on
     today = today or date.today()
     if player_id is not None:
         player_id = resolve_player_data_id(db, player_id)
+    # Career v3 uses fixed format references, so one profile does not need a
+    # global cohort build. Recent/season scores retain their complete cohorts.
+    selected_id = player_id if not recent_only else None
+    def build():
+        return (_build_population(db, scope, recent_only, today, selected_id) if selected_id
+                else _build_population(db, scope, recent_only, today))
     if not use_cache:
-        return _selected_population(_build_population(db, scope, recent_only, today),
+        return _selected_population(build(),
                                     full_members_only, player_id, compact)
     # Only readers of the same engine, scope and date share a build. The global
     # cache lock is never held across SQL, scoring, or waiting for another read.
     bind = db.get_bind() if hasattr(db, "get_bind") else db.engine
-    key = (bind, scope, bool(recent_only), today.isoformat())
+    # A new import must not fill a new CDN URL with a still-warm older cohort.
+    key = (bind, scope, bool(recent_only), today.isoformat(), REQUEST_CATALOG_REVISION.get(), selected_id)
     with _LOCK:
         saved = _CACHE.get(key)
         if saved and time.monotonic() - saved[0] < CACHE_SECONDS:
@@ -289,7 +341,7 @@ def player_population(db, scope: str, recent_only: bool = False, full_members_on
             else:
                 generation = _CACHE_GENERATION
         if generation is not None:
-            result = _build_population(db, scope, recent_only, today)
+            result = build()
             with _LOCK:
                 if generation == _CACHE_GENERATION:
                     if len(_CACHE) > 24:

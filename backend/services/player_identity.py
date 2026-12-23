@@ -6,6 +6,7 @@ from uuid import UUID
 from sqlalchemy import bindparam, text
 
 from backend.player_identity_snapshot import PLAYER_DATA_LINKS
+from backend.services.career_records import records_available
 
 _PLAYER_FIELDS = """
     SELECT p.id, p.canonical_name, p.icc_id,
@@ -13,6 +14,7 @@ _PLAYER_FIELDS = """
              OR EXISTS (SELECT 1 FROM player_bowling_stats s WHERE s.player_id = p.id)
              OR EXISTS (SELECT 1 FROM match_batting_summary s WHERE s.player_id = p.id)
              OR EXISTS (SELECT 1 FROM match_bowling_summary s WHERE s.player_id = p.id)
+             {career_presence}
            THEN 1 ELSE 0 END AS has_data
     FROM players p
 """
@@ -26,7 +28,9 @@ def _published_id(value) -> str:
 def _records(db, column: str, values: set[str]) -> dict[str, dict]:
     if not values:
         return {}
-    statement = text(_PLAYER_FIELDS + f" WHERE p.{column} IN :values").bindparams(
+    career_presence = ("OR EXISTS (SELECT 1 FROM player_career_records s WHERE s.player_id = p.id)"
+                       if records_available(db) else "")
+    statement = text(_PLAYER_FIELDS.format(career_presence=career_presence) + f" WHERE p.{column} IN :values").bindparams(
         bindparam("values", expanding=True))
     rows = db.execute(statement, {"values": sorted(values)}).mappings().all()
     return {str(row["id"]): dict(row) for row in rows}

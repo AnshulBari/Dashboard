@@ -22,6 +22,7 @@ from sqlalchemy import text
 from sqlalchemy.engine import Engine
 from backend.utils.stat_invariants import sanitize_stat_record
 from backend.services.player_statistics import player_population
+from backend.services.career_records import career_ctes
 from backend.services.player_identity import resolve_player_data_id
 
 logger = logging.getLogger(__name__)
@@ -56,20 +57,20 @@ def player_career(conn, player_id: str) -> dict:
     player_id = resolve_player_data_id(conn, player_id)
     batting = _query(
         conn,
-        """SELECT format, matches, innings, not_outs, runs, highest_score,
+        f"""WITH {career_ctes(conn)} SELECT format, matches, innings, not_outs, runs, highest_score,
                   batting_average, strike_rate, balls_faced, fours, sixes,
                   fifties, hundreds
-           FROM player_batting_stats
+           FROM career_batting
            WHERE player_id = :pid AND period = 'career'
            ORDER BY format""",
         {"pid": player_id},
     )
     bowling = _query(
         conn,
-        """SELECT format, matches, innings, overs, wickets, runs_conceded,
+        f"""WITH {career_ctes(conn)} SELECT format, matches, innings, overs, wickets, runs_conceded,
                   bowling_average, economy, strike_rate,
-                  NULL AS best_bowling, NULL AS four_wickets, NULL AS five_wickets
-           FROM player_bowling_stats
+                  best_bowling, four_wickets, five_wickets
+           FROM career_bowling
            WHERE player_id = :pid AND period = 'career'
            ORDER BY format""",
         {"pid": player_id},

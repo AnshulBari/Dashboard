@@ -82,3 +82,23 @@ def test_uncached_reads_stay_uncached_and_different_scopes_build_separately(monk
     statistics.player_population(db, "ODI", recent_only=True)
     statistics.player_population(db, "T20")
     assert calls == [("ODI", False)] * 3 + [("ODI", True), ("T20", False)]
+
+
+def test_new_catalog_revision_cannot_reuse_a_warm_older_cohort(monkeypatch):
+    from backend.services.catalog_revision import REQUEST_CATALOG_REVISION
+    calls = []
+    db = SimpleNamespace(get_bind=lambda: "revision-engine")
+    def build(*_args):
+        calls.append(1)
+        return [{"id": "p", "runs": 100 * len(calls)}]
+    monkeypatch.setattr(statistics, "_build_population", build)
+    token = REQUEST_CATALOG_REVISION.set("2026-12-22T12:00:00+00:00")
+    try:
+        assert statistics.player_population(db, "ODI")[0]["runs"] == 100
+        assert statistics.player_population(db, "ODI")[0]["runs"] == 100
+        REQUEST_CATALOG_REVISION.set("2026-12-23T12:00:00+00:00")
+        assert statistics.player_population(db, "ODI")[0]["runs"] == 200
+        assert statistics.player_population(db, "ODI")[0]["runs"] == 200
+    finally:
+        REQUEST_CATALOG_REVISION.reset(token)
+    assert len(calls) == 2

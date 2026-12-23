@@ -9,6 +9,7 @@ import ErrorCard from '@/components/ui/ErrorCard'
 import { Skeleton } from '@/components/ui/Skeleton'
 import PlayerPortrait from '@/components/ui/PlayerPortrait'
 import type { PlayerDetail as PlayerData } from '@/lib/api'
+import { groupCareerSources } from '@/lib/careerCoverage'
 import { MATCH_FORMATS } from '@/lib/matchFormats'
 
 interface PageContext { format: string; setFormat: (format: string) => void }
@@ -151,7 +152,7 @@ function DisciplineStatistics({ data, discipline, format }: { data: PlayerData; 
     { label: 'Fifties', value: display(data.fifties) },
     { label: 'Hundreds', value: display(data.hundreds) },
     { label: 'Boundary share', value: percent(data.boundary_pct) },
-    { label: 'Dot-ball share', value: percent(data.dot_ball_pct) },
+    ...(data.dot_ball_pct != null ? [{ label: 'Dot-ball share', value: percent(data.dot_ball_pct) }] : []),
     { label: 'Best score', value: display(data.highest_score) },
   ] : [
     { label: 'Wickets', value: display(data.bowling?.wickets) },
@@ -159,7 +160,7 @@ function DisciplineStatistics({ data, discipline, format }: { data: PlayerData; 
     { label: 'Average', value: display(data.bowling?.bowling_average, 2) },
     { label: 'Economy', value: display(data.bowling?.economy, 2) },
     { label: 'Strike rate', value: display(data.bowling?.strike_rate, 2) },
-    { label: 'Dot-ball share', value: percent(data.bowling?.dot_ball_pct) },
+    ...(data.bowling?.dot_ball_pct != null ? [{ label: 'Dot-ball share', value: percent(data.bowling.dot_ball_pct) }] : []),
   ]
 
   return (
@@ -185,16 +186,23 @@ function PlayerStatistics({ data, activeFormat }: { data: PlayerData; activeForm
   const hasBowling = Boolean(data.bowling && (
     data.bowling.matches != null || data.bowling.wickets != null || data.bowling.overs != null
   ))
+  const sources = groupCareerSources(data.career_coverage?.sources)
+  const unverifiedFormats = data.career_coverage?.unverified_formats?.map(value => value === 'T20' ? 'IPL' : value)
+  const hasPhases = [data.powerplay_runs, data.middle_runs, data.death_runs].some(value => value != null)
 
   return (
     <>
-      <p className="profile-coverage-note text-xs text-gray-400">These totals reflect available catalog matches and may not represent a complete career. <Link to="/coverage" className="text-brand-400 underline">Check data coverage</Link></p>
+      <div className="profile-coverage-note text-xs text-gray-400">
+        {data.career_coverage?.complete ? <p>Verified full-career totals across all years and opponents{activeFormat === 'T20' ? ' within IPL' : ''}. Match-by-match and tournament views have separate catalog coverage. Unreported metrics are shown as —.</p>
+          : <p>These totals include partial catalog records{unverifiedFormats?.length ? ` for ${unverifiedFormats.join(', ')}` : ''} while full-career records are verified. <Link to="/coverage" className="text-brand-400 underline">Check data coverage</Link></p>}
+        {sources.length > 0 && <p className="mt-1">Career sources: {sources.map((source, index) => <span key={source.url}>{index > 0 && ' · '}<a className="text-brand-300 underline" href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>{` (${source.formats.join(', ')}`}{source.checkedAt && `; checked ${new Date(source.checkedAt).toLocaleDateString()}`}{')'}</span>)}</p>}
+      </div>
       <div className="profile-layout">
         <div className="space-y-4 lg:col-span-2">
           <DisciplineStatistics data={data} discipline={preferBowling ? 'bowling' : 'batting'} format={activeFormat} />
           {(preferBowling || hasBowling) && <DisciplineStatistics data={data} discipline={preferBowling ? 'batting' : 'bowling'} format={activeFormat} />}
 
-          <section className="card-solid overflow-hidden">
+          {hasPhases && <section className="card-solid overflow-hidden">
             <div className="panel-header">
               <div>
                 <p className="panel-kicker">Tactical split</p>
@@ -218,7 +226,7 @@ function PlayerStatistics({ data, activeFormat }: { data: PlayerData; activeForm
                 </div>
               ))}
             </div>
-          </section>
+          </section>}
         </div>
 
         <aside className="space-y-4">

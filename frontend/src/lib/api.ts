@@ -439,6 +439,13 @@ export interface PlayerStatsWindow {
   label?: string
 }
 
+export interface CareerCoverage {
+  scope: 'full_career' | 'partial_catalog'
+  complete: boolean
+  sources: Array<{ format: string; name: string; url: string; checked_at: string | null }>
+  unverified_formats?: string[]
+}
+
 export interface PlayerRow {
   id: string
   name: string
@@ -450,6 +457,7 @@ export interface PlayerRow {
   impact_score: number | null
   impact_context?: ImpactContext
   impact_details?: ImpactDetails | null
+  career_coverage?: CareerCoverage | null
   matches?: number | null
   batting_innings?: number | null
   bowling_innings?: number | null
@@ -503,6 +511,7 @@ export interface PlayerDetail {
   impact_score: number | null
   impact_context?: ImpactContext
   impact_details?: ImpactDetails | null
+  career_coverage?: CareerCoverage | null
   matches: number | null
   innings: number | null
   runs: number | null

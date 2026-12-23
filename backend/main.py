@@ -27,8 +27,10 @@ load_dotenv()
 
 from backend.routes import players, teams, venues, matches, matchups, rankings, news, live, competitions, analytics, dashboard
 from backend.routes import catalog, scorecard_job, search
+from backend.routes import career_job
 from backend.utils.cache_control import edge_cache_policy
 from backend.utils.database import init_db, close_db, engine
+from backend.services.catalog_revision import REQUEST_CATALOG_REVISION
 
 logger = logging.getLogger(__name__)
 
@@ -77,7 +79,12 @@ app.add_middleware(GZipMiddleware, minimum_size=500)
 @app.middleware("http")
 async def add_edge_cache_headers(request: Request, call_next):
     """Cache public read responses at Vercel's edge by data freshness."""
-    response = await call_next(request)
+    requested_revision = request.query_params.get("catalog_version")
+    token = REQUEST_CATALOG_REVISION.set(requested_revision if requested_revision and len(requested_revision) <= 100 else None)
+    try:
+        response = await call_next(request)
+    finally:
+        REQUEST_CATALOG_REVISION.reset(token)
 
     if request.method != "GET" or response.status_code != 200:
         return response
@@ -110,6 +117,7 @@ app.include_router(competitions.router, prefix="/api/competitions", tags=["Compe
 app.include_router(analytics.router, prefix="/api/analytics", tags=["Analytics"])
 app.include_router(dashboard.router, prefix="/api/dashboard", tags=["Dashboard"])
 app.include_router(scorecard_job.router, prefix="/api/internal")
+app.include_router(career_job.router, prefix="/api/internal")
 app.include_router(catalog.router, prefix="/api/catalog", tags=["Catalog"])
 app.include_router(search.router, prefix="/api/search", tags=["Search"])
 

@@ -184,6 +184,9 @@ def test_compact_history_and_analytics_resolve_source_without_repeating_innings(
 def test_bulk_resolver_does_not_issue_one_query_per_search_match(db):
     pairs = [linked_pair(db, f"Readable {n}", f"Abbrev {n}", str(50000 + n)) for n in range(80)]
     statements = []
+    # Exclude the one-time schema compatibility probe from identity query work.
+    from backend.services.career_records import records_available
+    records_available(db)
     bind = db.get_bind()
     def record(_conn, _cursor, statement, _params, _context, _many):
         statements.append(statement)

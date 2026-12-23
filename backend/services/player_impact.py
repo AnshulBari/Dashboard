@@ -152,8 +152,14 @@ def _score_career_population(rows: list[dict]) -> list[dict]:
     for row in rows:
         fmt = row.get("format")
         values = _stats(row)
-        batting = _career_discipline(values, fmt, True) if fmt in CAREER_BASELINES else None
-        bowling = _career_discipline(values, fmt, False) if fmt in CAREER_BASELINES else None
+        # A published blank does not mean zero. In particular, treating unknown
+        # runs conceded as zero would award an artificial elite bowling score.
+        batting_known = all(row.get(key) is not None for key in
+                            ("batting_innings", "runs", "balls_faced", "not_outs"))
+        bowling_known = all(row.get(key) is not None for key in
+                            ("bowling_innings", "wickets", "balls_bowled", "runs_conceded"))
+        batting = _career_discipline(values, fmt, True) if fmt in CAREER_BASELINES and batting_known else None
+        bowling = _career_discipline(values, fmt, False) if fmt in CAREER_BASELINES and bowling_known else None
         available = [part for part in (batting, bowling) if part is not None]
         primary = max(available, key=lambda part: part["score"]) if available else None
         secondary = next((part for part in available if part is not primary), None)

@@ -133,9 +133,14 @@ official ICC rankings remain separate.
 Model-versioned URLs and browser snapshots prevent a methodology deployment from
 reusing old scores. The 60-second population cache and public CDN policies remain.
 
-Ratings describe **available catalog career aggregates**, which may omit parts
-of older careers. The model does not infer missing performances or measure
-unrecorded fielding, pressure, opposition strength, match-winning causality or
-era effects. Weights/reference points are design choices, not an externally
-validated predictive rating. Recent window statistics and career totals are
-unchanged by this methodology update.
+Ratings use **verified full-career summaries** where available, including all
+recorded years and opponents. Unverified player/formats retain explicitly labelled
+partial catalog totals; they are never added to a full-career summary. Source
+checks, coverage and missing metrics are returned by the API. Career Impact is
+recalculated from the selected format totals; Recent Impact still uses the
+separate observed match window. See [career data](full-career-data.md).
+
+The model does not infer missing performances or measure unrecorded fielding,
+pressure, opposition strength, match-winning causality or era effects.
+Weights/reference points are design choices, not an externally validated
+predictive rating.

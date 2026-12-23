@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import text
 
 from backend.services.player_statistics import compact_player_record, player_population, window_bounds
+from backend.services.career_records import career_ctes, complete_sum
 from backend.services.player_impact import score_population
 from backend.services.player_profiles import profile_role_fields
 from backend.services.player_identity import resolve_player_data_id, resolve_player_data_ids
@@ -39,7 +40,7 @@ def _row_to_dict(row) -> dict:
     return sanitize_stat_record(dict(row._mapping))
 
 
-SAFE_NOT_OUTS_SQL = safe_not_outs_sql()
+SAFE_NOT_OUTS_SQL = f"CASE WHEN COUNT(not_outs) = COUNT(*) THEN ({safe_not_outs_sql()}) END"
 
 
 def _compact_player_list(result: dict, compact: bool) -> dict:
@@ -308,23 +309,23 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
 
     row = db.execute(
         text(f"""
-            WITH pbs AS (
+            WITH {career_ctes(db)}, pbs AS (
                 SELECT player_id,
                     SUM(matches) AS matches, SUM(innings) AS innings, {SAFE_NOT_OUTS_SQL} AS not_outs,
                     SUM(runs) AS runs, MAX(highest_score) AS highest_score,
                     ROUND(1.0 * SUM(runs) / NULLIF(SUM(innings) - ({SAFE_NOT_OUTS_SQL}), 0), 2) AS batting_average,
-                    ROUND(100.0 * SUM(runs) / NULLIF(SUM(balls_faced), 0), 2) AS strike_rate,
-                    SUM(balls_faced) AS balls_faced, SUM(fours) AS fours, SUM(sixes) AS sixes,
-                    SUM(fifties) AS fifties, SUM(hundreds) AS hundreds,
-                    ROUND(100.0 * (SUM(fours) * 4 + SUM(sixes) * 6) / NULLIF(SUM(runs), 0), 2) AS boundary_pct,
-                    ROUND(SUM(dot_ball_pct * balls_faced) / NULLIF(SUM(balls_faced), 0), 2) AS dot_ball_pct,
-                    SUM(powerplay_runs) AS powerplay_runs,
-                    ROUND(SUM(powerplay_strike_rate * powerplay_runs) / NULLIF(SUM(powerplay_runs), 0), 2) AS powerplay_strike_rate,
-                    SUM(middle_runs) AS middle_runs,
-                    ROUND(SUM(middle_strike_rate * middle_runs) / NULLIF(SUM(middle_runs), 0), 2) AS middle_strike_rate,
-                    SUM(death_runs) AS death_runs,
-                    ROUND(SUM(death_strike_rate * death_runs) / NULLIF(SUM(death_runs), 0), 2) AS death_strike_rate
-                FROM player_batting_stats
+                    ROUND(100.0 * SUM(runs) / NULLIF({complete_sum("balls_faced")}, 0), 2) AS strike_rate,
+                    {complete_sum("balls_faced")} AS balls_faced, {complete_sum("fours")} AS fours, {complete_sum("sixes")} AS sixes,
+                    {complete_sum("fifties")} AS fifties, {complete_sum("hundreds")} AS hundreds,
+                    ROUND(100.0 * ({complete_sum("fours")} * 4 + {complete_sum("sixes")} * 6) / NULLIF(SUM(runs), 0), 2) AS boundary_pct,
+                    ROUND(CASE WHEN COUNT(dot_ball_pct) = COUNT(*) THEN SUM(dot_ball_pct * balls_faced) END / NULLIF({complete_sum("balls_faced")}, 0), 2) AS dot_ball_pct,
+                    {complete_sum("powerplay_runs")} AS powerplay_runs,
+                    ROUND(SUM(powerplay_strike_rate * powerplay_runs) / NULLIF({complete_sum("powerplay_runs")}, 0), 2) AS powerplay_strike_rate,
+                    {complete_sum("middle_runs")} AS middle_runs,
+                    ROUND(SUM(middle_strike_rate * middle_runs) / NULLIF({complete_sum("middle_runs")}, 0), 2) AS middle_strike_rate,
+                    {complete_sum("death_runs")} AS death_runs,
+                    ROUND(SUM(death_strike_rate * death_runs) / NULLIF({complete_sum("death_runs")}, 0), 2) AS death_strike_rate
+                FROM career_batting
                 WHERE player_id = :stats_pid AND {batting_filter} AND period = 'career'
                 GROUP BY player_id
             )
@@ -360,22 +361,28 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
     impact_row = next(iter(player_population(db, target_format, player_id=stats_id)), None)
     d["impact_score"] = impact_row["impact_score"] if impact_row else None
     d["impact_context"] = "career"
+    d["career_coverage"] = impact_row.get("career_coverage") if impact_row else {"scope": "partial_catalog", "complete": False, "sources": []}
     d["impact_details"] = impact_row["impact_details"] if impact_row else {"description": "Insufficient catalog evidence to calculate career impact."}
     d["team_name"] = _player_display_team(db, stats_id, target_format, d.get("team_name"))
+    if impact_row and impact_row.get("source_country"):
+        d["country"] = impact_row["source_country"]
+        if target_format != "T20":
+            d["team_name"] = impact_row["source_country"]
     d["image_url"] = get_player_image_url(d.get("name"), d.get("full_name"), d.get("id"))
 
     # Get bowling stats if applicable
     bowling = db.execute(
         text(f"""
+            WITH {career_ctes(db)}
             SELECT SUM(matches) AS matches, SUM(innings) AS innings,
-                   ROUND(SUM(balls_bowled) / 6.0, 1) AS overs,
-                   SUM(balls_bowled) AS balls_bowled, SUM(wickets) AS wickets,
-                   SUM(runs_conceded) AS runs_conceded,
-                   ROUND(1.0 * SUM(runs_conceded) / NULLIF(SUM(wickets), 0), 2) AS bowling_average,
-                   ROUND(1.0 * SUM(balls_bowled) / NULLIF(SUM(wickets), 0), 2) AS strike_rate,
-                   ROUND(6.0 * SUM(runs_conceded) / NULLIF(SUM(balls_bowled), 0), 2) AS economy,
-                   ROUND(SUM(dot_ball_pct * balls_bowled) / NULLIF(SUM(balls_bowled), 0), 2) AS dot_ball_pct
-            FROM player_bowling_stats
+                   (CAST({complete_sum("balls_bowled")} / 6 AS INTEGER) + ({complete_sum("balls_bowled")} % 6) / 10.0) AS overs,
+                   {complete_sum("balls_bowled")} AS balls_bowled, SUM(wickets) AS wickets,
+                   {complete_sum("runs_conceded")} AS runs_conceded,
+                   ROUND(1.0 * {complete_sum("runs_conceded")} / NULLIF(SUM(wickets), 0), 2) AS bowling_average,
+                   ROUND(1.0 * {complete_sum("balls_bowled")} / NULLIF(SUM(wickets), 0), 2) AS strike_rate,
+                   ROUND(6.0 * {complete_sum("runs_conceded")} / NULLIF({complete_sum("balls_bowled")}, 0), 2) AS economy,
+                   ROUND(CASE WHEN COUNT(dot_ball_pct) = COUNT(*) THEN SUM(dot_ball_pct * balls_bowled) END / NULLIF({complete_sum("balls_bowled")}, 0), 2) AS dot_ball_pct
+            FROM career_bowling
             WHERE player_id = :stats_pid AND {bowling_filter} AND period = 'career'
             GROUP BY player_id
         """),
@@ -416,27 +423,28 @@ def get_player_batting(
 
     row = db.execute(
         text(f"""
+            WITH {career_ctes(db)}
             SELECT :pid AS player_id, :scope AS format, :period AS period,
                    SUM(matches) AS matches, SUM(innings) AS innings, {SAFE_NOT_OUTS_SQL} AS not_outs,
                    SUM(runs) AS runs, MAX(highest_score) AS highest_score,
                    ROUND(1.0 * SUM(runs) / NULLIF(SUM(innings) - ({SAFE_NOT_OUTS_SQL}), 0), 2) AS batting_average,
-                   ROUND(100.0 * SUM(runs) / NULLIF(SUM(balls_faced), 0), 2) AS strike_rate,
-                   SUM(balls_faced) AS balls_faced, SUM(fours) AS fours, SUM(sixes) AS sixes,
-                   ROUND(100.0 * (SUM(fours) * 4 + SUM(sixes) * 6) / NULLIF(SUM(runs), 0), 2) AS boundary_pct,
-                   ROUND(SUM(dot_ball_pct * balls_faced) / NULLIF(SUM(balls_faced), 0), 2) AS dot_ball_pct,
-                   SUM(fifties) AS fifties, SUM(hundreds) AS hundreds,
-                   ROUND(AVG(consistency_score), 2) AS consistency_score,
-                   SUM(powerplay_runs) AS powerplay_runs,
-                   ROUND(SUM(powerplay_strike_rate * powerplay_runs) / NULLIF(SUM(powerplay_runs), 0), 2) AS powerplay_strike_rate,
-                   SUM(middle_runs) AS middle_runs,
-                   ROUND(SUM(middle_strike_rate * middle_runs) / NULLIF(SUM(middle_runs), 0), 2) AS middle_strike_rate,
-                   SUM(death_runs) AS death_runs,
-                   ROUND(SUM(death_strike_rate * death_runs) / NULLIF(SUM(death_runs), 0), 2) AS death_strike_rate,
-                   SUM(chasing_runs) AS chasing_runs,
-                   ROUND(SUM(chasing_strike_rate * chasing_runs) / NULLIF(SUM(chasing_runs), 0), 2) AS chasing_strike_rate,
-                   SUM(first_innings_runs) AS first_innings_runs,
-                   ROUND(SUM(first_innings_strike_rate * first_innings_runs) / NULLIF(SUM(first_innings_runs), 0), 2) AS first_innings_strike_rate
-            FROM player_batting_stats
+                   ROUND(100.0 * SUM(runs) / NULLIF({complete_sum("balls_faced")}, 0), 2) AS strike_rate,
+                   {complete_sum("balls_faced")} AS balls_faced, {complete_sum("fours")} AS fours, {complete_sum("sixes")} AS sixes,
+                   ROUND(100.0 * ({complete_sum("fours")} * 4 + {complete_sum("sixes")} * 6) / NULLIF(SUM(runs), 0), 2) AS boundary_pct,
+                   ROUND(CASE WHEN COUNT(dot_ball_pct) = COUNT(*) THEN SUM(dot_ball_pct * balls_faced) END / NULLIF({complete_sum("balls_faced")}, 0), 2) AS dot_ball_pct,
+                   {complete_sum("fifties")} AS fifties, {complete_sum("hundreds")} AS hundreds,
+                   ROUND(CASE WHEN COUNT(consistency_score) = COUNT(*) THEN AVG(consistency_score) END, 2) AS consistency_score,
+                   {complete_sum("powerplay_runs")} AS powerplay_runs,
+                   ROUND(SUM(powerplay_strike_rate * powerplay_runs) / NULLIF({complete_sum("powerplay_runs")}, 0), 2) AS powerplay_strike_rate,
+                   {complete_sum("middle_runs")} AS middle_runs,
+                   ROUND(SUM(middle_strike_rate * middle_runs) / NULLIF({complete_sum("middle_runs")}, 0), 2) AS middle_strike_rate,
+                   {complete_sum("death_runs")} AS death_runs,
+                   ROUND(SUM(death_strike_rate * death_runs) / NULLIF({complete_sum("death_runs")}, 0), 2) AS death_strike_rate,
+                   {complete_sum("chasing_runs")} AS chasing_runs,
+                   ROUND(SUM(chasing_strike_rate * chasing_runs) / NULLIF({complete_sum("chasing_runs")}, 0), 2) AS chasing_strike_rate,
+                   {complete_sum("first_innings_runs")} AS first_innings_runs,
+                   ROUND(SUM(first_innings_strike_rate * first_innings_runs) / NULLIF({complete_sum("first_innings_runs")}, 0), 2) AS first_innings_strike_rate
+            FROM career_batting
             WHERE player_id = :stats_pid AND {batting_filter} AND period = :period
             GROUP BY player_id
         """),
@@ -464,23 +472,24 @@ def get_player_bowling(
 
     row = db.execute(
         text(f"""
+            WITH {career_ctes(db)}
             SELECT :pid AS player_id, :scope AS format, :period AS period,
                    SUM(matches) AS matches, SUM(innings) AS innings,
-                   ROUND(SUM(balls_bowled) / 6.0, 1) AS overs,
-                   SUM(balls_bowled) AS balls_bowled,
-                   SUM(wickets) AS wickets, SUM(runs_conceded) AS runs_conceded,
-                   ROUND(1.0 * SUM(runs_conceded) / NULLIF(SUM(wickets), 0), 2) AS bowling_average,
-                   ROUND(1.0 * SUM(balls_bowled) / NULLIF(SUM(wickets), 0), 2) AS strike_rate,
-                   ROUND(6.0 * SUM(runs_conceded) / NULLIF(SUM(balls_bowled), 0), 2) AS economy,
-                   ROUND(SUM(dot_ball_pct * balls_bowled) / NULLIF(SUM(balls_bowled), 0), 2) AS dot_ball_pct,
-                   ROUND(SUM(boundary_conceded_pct * balls_bowled) / NULLIF(SUM(balls_bowled), 0), 2) AS boundary_conceded_pct,
-                   SUM(powerplay_overs) AS powerplay_overs, SUM(powerplay_wickets) AS powerplay_wickets,
-                   ROUND(AVG(powerplay_economy), 2) AS powerplay_economy,
-                   SUM(middle_overs) AS middle_overs, SUM(middle_wickets) AS middle_wickets,
-                   ROUND(AVG(middle_economy), 2) AS middle_economy,
-                   SUM(death_overs) AS death_overs, SUM(death_wickets) AS death_wickets,
-                   ROUND(AVG(death_economy), 2) AS death_economy
-            FROM player_bowling_stats
+                   (CAST({complete_sum("balls_bowled")} / 6 AS INTEGER) + ({complete_sum("balls_bowled")} % 6) / 10.0) AS overs,
+                   {complete_sum("balls_bowled")} AS balls_bowled,
+                   SUM(wickets) AS wickets, {complete_sum("runs_conceded")} AS runs_conceded,
+                   ROUND(1.0 * {complete_sum("runs_conceded")} / NULLIF(SUM(wickets), 0), 2) AS bowling_average,
+                   ROUND(1.0 * {complete_sum("balls_bowled")} / NULLIF(SUM(wickets), 0), 2) AS strike_rate,
+                   ROUND(6.0 * {complete_sum("runs_conceded")} / NULLIF({complete_sum("balls_bowled")}, 0), 2) AS economy,
+                   ROUND(CASE WHEN COUNT(dot_ball_pct) = COUNT(*) THEN SUM(dot_ball_pct * balls_bowled) END / NULLIF({complete_sum("balls_bowled")}, 0), 2) AS dot_ball_pct,
+                   ROUND(CASE WHEN COUNT(boundary_conceded_pct) = COUNT(*) THEN SUM(boundary_conceded_pct * balls_bowled) END / NULLIF({complete_sum("balls_bowled")}, 0), 2) AS boundary_conceded_pct,
+                   {complete_sum("powerplay_overs")} AS powerplay_overs, {complete_sum("powerplay_wickets")} AS powerplay_wickets,
+                   ROUND(CASE WHEN COUNT(powerplay_economy) = COUNT(*) THEN AVG(powerplay_economy) END, 2) AS powerplay_economy,
+                   {complete_sum("middle_overs")} AS middle_overs, {complete_sum("middle_wickets")} AS middle_wickets,
+                   ROUND(CASE WHEN COUNT(middle_economy) = COUNT(*) THEN AVG(middle_economy) END, 2) AS middle_economy,
+                   {complete_sum("death_overs")} AS death_overs, {complete_sum("death_wickets")} AS death_wickets,
+                   ROUND(CASE WHEN COUNT(death_economy) = COUNT(*) THEN AVG(death_economy) END, 2) AS death_economy
+            FROM career_bowling
             WHERE player_id = :stats_pid AND {bowling_filter} AND period = :period
             GROUP BY player_id
         """),

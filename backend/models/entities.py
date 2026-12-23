@@ -294,6 +294,62 @@ class PlayerBowlingStats(Base):
     )
 
 
+class PlayerCareerRecord(Base):
+    """Verified full-career summaries, independent of restricted match imports."""
+    __tablename__ = "player_career_records"
+
+    player_id = Column(UUID(as_uuid=True), ForeignKey("players.id"), primary_key=True)
+    format = Column(String(20), primary_key=True)
+    scope = Column(String(30), nullable=False)
+    source = Column(String(40), nullable=False)
+    source_player_id = Column(String(50), nullable=False)
+    source_url = Column(Text, nullable=False)
+    source_name = Column(String(300), nullable=False)
+    source_country = Column(String(100))
+    source_checked_at = Column(DateTime(timezone=True), nullable=False)
+    data_updated_at = Column(DateTime(timezone=True), nullable=False)
+    last_match_date = Column(Date)
+    fingerprint = Column(String(64), nullable=False)
+    matches = Column(Integer, nullable=False)
+    batting_innings = Column(Integer, nullable=False)
+    not_outs = Column(Integer, nullable=False)
+    runs = Column(Integer, nullable=False)
+    balls_faced = Column(Integer)
+    highest_score = Column(Integer)
+    fours = Column(Integer)
+    sixes = Column(Integer)
+    fifties = Column(Integer)
+    hundreds = Column(Integer)
+    bowling_innings = Column(Integer, nullable=False)
+    balls_bowled = Column(Integer)
+    runs_conceded = Column(Integer)
+    wickets = Column(Integer, nullable=False)
+    maidens = Column(Integer)
+    best_bowling = Column(String(20))
+    four_wickets = Column(Integer)
+    five_wickets = Column(Integer)
+    missing_fields = Column(JSON, nullable=False, default=list)
+    impact_ready = Column(Boolean, nullable=False, default=True)
+
+
+class CareerSyncPlayer(Base):
+    """Identity-bound, resumable source refresh queue; contains no credentials."""
+    __tablename__ = "career_sync_players"
+
+    player_id = Column(UUID(as_uuid=True), ForeignKey("players.id"), primary_key=True)
+    source_player_id = Column(String(50), nullable=False, index=True)
+    source_name = Column(String(300), nullable=False)
+    source_url = Column(Text, nullable=False)
+    identity_method = Column(String(80), nullable=False)
+    identity_evidence = Column(JSON, nullable=False, default=dict)
+    last_checked_at = Column(DateTime(timezone=True))
+    last_success_at = Column(DateTime(timezone=True))
+    last_match_date = Column(Date)
+    next_check_at = Column(DateTime(timezone=True), nullable=False, index=True)
+    last_error = Column(Text)
+    attempts = Column(Integer, nullable=False, default=0)
+
+
 class PlayerForm(Base):
     """Legacy pipeline output; public impact v2 is calculated from scoped stats."""
     __tablename__ = "player_form"

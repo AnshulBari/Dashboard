@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from backend.utils.database import get_db
 from backend.services.coverage import coverage_report
+from backend.services.career_records import career_revision
 
 
 router = APIRouter()
@@ -20,6 +21,15 @@ def catalog_coverage(db: Session = Depends(get_db)):
 
 def _date(value):
     return value.isoformat() if hasattr(value, 'isoformat') else value
+
+
+def _newest_revision(*values):
+    dates = []
+    for value in values:
+        if value:
+            parsed = value if isinstance(value, datetime) else datetime.fromisoformat(str(value))
+            dates.append(parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed.astimezone(timezone.utc))
+    return max(dates).isoformat() if dates else None
 
 
 def _metadata_exists(db):
@@ -50,14 +60,14 @@ def catalog_status(response: Response, db: Session = Depends(get_db)):
         'last_success_at': None,
         'last_attempt_at': None,
         'last_status': 'not_configured',
-        'catalog_revision': None,
+        'catalog_revision': _newest_revision(career_revision(db)),
         'pending_review': 0,
         'batch_pending': False,
         'next_retry_at': None,
         'coverage': {
             'scope': 'Men\'s internationals between the 12 Test-playing nations, plus IPL',
             'formats': ['T20I', 'ODI', 'Test', 'T20'],
-            'career_totals': 'Totals reflect matches covered by the catalog; historical careers may be incomplete.',
+            'career_totals': 'Profiles use published full-career summaries where verified. Unverified formats are explicitly marked as partial catalog totals.',
             'advanced_analytics': 'Advanced ball-by-ball metrics have separate historical coverage and are not extended by scorecard-only updates.',
         },
         'update_schedule': 'Checks for published scorecards every 15 minutes',
@@ -75,7 +85,7 @@ def catalog_status(response: Response, db: Session = Depends(get_db)):
     )).scalar()
     result.update(
         last_success_at=_date(dates[0]), last_attempt_at=_date(dates[1]),
-        catalog_revision=_date(revision),
+        catalog_revision=_newest_revision(result['catalog_revision'], revision),
     )
     row = db.execute(text(
         f"SELECT last_status, start_after, next_retry_at FROM {prefix}scorecard_job_state "
