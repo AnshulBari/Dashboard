@@ -10,6 +10,7 @@ from typing import Optional
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 
+from backend.services.player_identity import resolve_player_data_ids
 from backend.utils.database import get_db
 from backend.utils.player_images import get_player_image_url
 from backend.utils.stat_invariants import sanitize_stat_record
@@ -81,7 +82,9 @@ def get_matchup(
     validate_uuid(batter_id, "batter_id")
     validate_uuid(bowler_id, "bowler_id")
     target_format, matchup_filter, params = format_scope_clause("bbm.format", format)
-    params.update({"batter_id": batter_id, "bowler_id": bowler_id})
+    sources = resolve_player_data_ids(db, [batter_id, bowler_id])
+    params.update({"batter_id": sources[batter_id], "bowler_id": sources[bowler_id],
+                   "requested_batter": batter_id, "requested_bowler": bowler_id})
 
     row = db.execute(
         text(f"""
@@ -96,8 +99,8 @@ def get_matchup(
                 p1.canonical_name AS batter_name,
                 p2.canonical_name AS bowler_name
             FROM batter_bowler_matchups bbm
-            JOIN players p1 ON bbm.batter_id = p1.id
-            JOIN players p2 ON bbm.bowler_id = p2.id
+            JOIN players p1 ON p1.id = :requested_batter
+            JOIN players p2 ON p2.id = :requested_bowler
             WHERE bbm.batter_id = :batter_id
                 AND bbm.bowler_id = :bowler_id
                 AND {matchup_filter}
@@ -127,8 +130,8 @@ def get_matchup(
         }
 
     d = _row_to_dict(row)
-    d["batter_id"] = str(d["batter_id"])
-    d["bowler_id"] = str(d["bowler_id"])
+    d["batter_id"] = batter_id
+    d["bowler_id"] = bowler_id
     d["format"] = target_format
     d["batter_image_url"] = get_player_image_url(d.get("batter_name"), player_id=d.get("batter_id"))
     d["bowler_image_url"] = get_player_image_url(d.get("bowler_name"), player_id=d.get("bowler_id"))

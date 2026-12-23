@@ -19,6 +19,7 @@ from sqlalchemy import text
 from backend.services.player_statistics import compact_player_record, player_population, window_bounds
 from backend.services.player_impact import score_population
 from backend.services.player_profiles import profile_role_fields
+from backend.services.player_identity import resolve_player_data_id, resolve_player_data_ids
 from backend.utils.database import get_db
 from backend.utils.player_images import get_player_image_url
 from backend.utils.stat_invariants import safe_not_outs_sql, sanitize_stat_record
@@ -266,8 +267,12 @@ def list_players(
     search_term = search.strip().casefold() if isinstance(search, str) else ""
     if search_term:
         alias_ids = {str(row[0]) for row in db.execute(text(
-            "SELECT DISTINCT player_id FROM player_name_mappings WHERE LOWER(name_variant) LIKE :search"
+            """SELECT player_id FROM player_name_mappings WHERE LOWER(name_variant) LIKE :search
+               UNION SELECT id FROM players
+               WHERE LOWER(canonical_name) LIKE :search OR LOWER(COALESCE(full_name, '')) LIKE :search"""
         ), {"search": f"%{search_term}%"}).fetchall()}
+        missing = alias_ids - {player["id"] for player in players}
+        alias_ids.update(resolve_player_data_ids(db, missing).values())
         players = [p for p in players if search_term in (p.get("name") or "").casefold()
                    or search_term in (p.get("full_name") or "").casefold() or p["id"] in alias_ids]
     keys = {"runs": "career_runs", "wickets": "career_wickets", "name": "name", "impact_score": "impact_score",
@@ -298,6 +303,8 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
     _, bowling_filter, bowling_params = format_scope_clause("format", format)
     params.update(bowling_params)
     params["pid"] = player_id
+    stats_id = resolve_player_data_id(db, player_id)
+    params["stats_pid"] = stats_id
 
     row = db.execute(
         text(f"""
@@ -318,7 +325,7 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
                     SUM(death_runs) AS death_runs,
                     ROUND(SUM(death_strike_rate * death_runs) / NULLIF(SUM(death_runs), 0), 2) AS death_strike_rate
                 FROM player_batting_stats
-                WHERE {batting_filter} AND period = 'career'
+                WHERE player_id = :stats_pid AND {batting_filter} AND period = 'career'
                 GROUP BY player_id
             )
             SELECT
@@ -333,7 +340,7 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
                 pbs.death_runs, pbs.death_strike_rate
             FROM players p
             LEFT JOIN teams t ON p.team_id = t.id
-            LEFT JOIN pbs ON p.id = pbs.player_id
+            LEFT JOIN pbs ON pbs.player_id = :stats_pid
             WHERE p.id = :pid
         """),
         params
@@ -345,16 +352,16 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
     d = _row_to_dict(row)
     d["id"] = str(d["id"])
     d["format"] = target_format
-    d.update(profile_role_fields(db, d))
+    d.update(profile_role_fields(db, {**d, "id": stats_id}))
     d["profile_source_url"] = (
         f"https://www.icc-cricket.com/rankings/{d['icc_id']}/player"
         if str(d.get("icc_id") or "").isdigit() else None
     )
-    impact_row = next(iter(player_population(db, target_format, player_id=player_id)), None)
+    impact_row = next(iter(player_population(db, target_format, player_id=stats_id)), None)
     d["impact_score"] = impact_row["impact_score"] if impact_row else None
     d["impact_context"] = "career"
     d["impact_details"] = impact_row["impact_details"] if impact_row else {"description": "Insufficient catalog evidence to calculate career impact."}
-    d["team_name"] = _player_display_team(db, player_id, target_format, d.get("team_name"))
+    d["team_name"] = _player_display_team(db, stats_id, target_format, d.get("team_name"))
     d["image_url"] = get_player_image_url(d.get("name"), d.get("full_name"), d.get("id"))
 
     # Get bowling stats if applicable
@@ -369,7 +376,7 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
                    ROUND(6.0 * SUM(runs_conceded) / NULLIF(SUM(balls_bowled), 0), 2) AS economy,
                    ROUND(SUM(dot_ball_pct * balls_bowled) / NULLIF(SUM(balls_bowled), 0), 2) AS dot_ball_pct
             FROM player_bowling_stats
-            WHERE player_id = :pid AND {bowling_filter} AND period = 'career'
+            WHERE player_id = :stats_pid AND {bowling_filter} AND period = 'career'
             GROUP BY player_id
         """),
         params
@@ -405,11 +412,11 @@ def get_player_batting(
     validate_uuid(player_id, "player_id")
     target_format, batting_filter, params = format_scope_clause("format", format)
     target_period = period or "career"
-    params.update({"pid": player_id, "period": target_period})
+    params.update({"pid": player_id, "stats_pid": resolve_player_data_id(db, player_id), "period": target_period})
 
     row = db.execute(
         text(f"""
-            SELECT player_id, :scope AS format, :period AS period,
+            SELECT :pid AS player_id, :scope AS format, :period AS period,
                    SUM(matches) AS matches, SUM(innings) AS innings, {SAFE_NOT_OUTS_SQL} AS not_outs,
                    SUM(runs) AS runs, MAX(highest_score) AS highest_score,
                    ROUND(1.0 * SUM(runs) / NULLIF(SUM(innings) - ({SAFE_NOT_OUTS_SQL}), 0), 2) AS batting_average,
@@ -430,7 +437,7 @@ def get_player_batting(
                    SUM(first_innings_runs) AS first_innings_runs,
                    ROUND(SUM(first_innings_strike_rate * first_innings_runs) / NULLIF(SUM(first_innings_runs), 0), 2) AS first_innings_strike_rate
             FROM player_batting_stats
-            WHERE player_id = :pid AND {batting_filter} AND period = :period
+            WHERE player_id = :stats_pid AND {batting_filter} AND period = :period
             GROUP BY player_id
         """),
         {**params, "scope": target_format}
@@ -453,11 +460,11 @@ def get_player_bowling(
     validate_uuid(player_id, "player_id")
     target_format, bowling_filter, params = format_scope_clause("format", format)
     target_period = period or "career"
-    params.update({"pid": player_id, "period": target_period})
+    params.update({"pid": player_id, "stats_pid": resolve_player_data_id(db, player_id), "period": target_period})
 
     row = db.execute(
         text(f"""
-            SELECT player_id, :scope AS format, :period AS period,
+            SELECT :pid AS player_id, :scope AS format, :period AS period,
                    SUM(matches) AS matches, SUM(innings) AS innings,
                    ROUND(SUM(balls_bowled) / 6.0, 1) AS overs,
                    SUM(balls_bowled) AS balls_bowled,
@@ -474,7 +481,7 @@ def get_player_bowling(
                    SUM(death_overs) AS death_overs, SUM(death_wickets) AS death_wickets,
                    ROUND(AVG(death_economy), 2) AS death_economy
             FROM player_bowling_stats
-            WHERE player_id = :pid AND {bowling_filter} AND period = :period
+            WHERE player_id = :stats_pid AND {bowling_filter} AND period = :period
             GROUP BY player_id
         """),
         {**params, "scope": target_format}
@@ -496,7 +503,7 @@ def get_player_matchups(
     """Get player matchup data against specific opponents."""
     validate_uuid(player_id, "player_id")
     target_format, matchup_filter, params = format_scope_clause("bbm.format", format)
-    params["pid"] = player_id
+    params["pid"] = resolve_player_data_id(db, player_id)
 
     if type not in {"batting", "bowling"}:
         raise HTTPException(
@@ -572,7 +579,7 @@ def get_player_affiliations(player_id: str, db: Session = Depends(get_db)):
             WHERE pta.player_id = :pid
             ORDER BY pta.is_current DESC, t.canonical_name
         """),
-        {"pid": player_id}
+        {"pid": resolve_player_data_id(db, player_id)}
     ).fetchall()
 
     affiliations = []

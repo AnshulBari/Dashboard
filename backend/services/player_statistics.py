@@ -16,6 +16,7 @@ from threading import RLock
 from sqlalchemy import text
 
 from backend.services.player_impact import score_population
+from backend.services.player_identity import resolve_player_data_id
 from backend.utils.validation import FULL_MEMBER_TEAMS, format_scope_clause
 
 _CACHE: dict = {}
@@ -44,6 +45,11 @@ def compact_player_record(player: dict) -> dict:
         return dict(player)
     fields = ("model_version", "context", "description", "sample_innings", "coverage")
     return {**player, "impact_details": {key: details[key] for key in fields if key in details}}
+
+
+def _is_full_member(player: dict) -> bool:
+    """National affiliation determines eligibility, independently of IPL team."""
+    return player.get("team_name") in FULL_MEMBER_TEAMS or player.get("national_team") in FULL_MEMBER_TEAMS
 
 
 def _format_rows(db, scope: str, recent_only: bool, today: date) -> list[dict]:
@@ -126,11 +132,28 @@ def _format_rows(db, scope: str, recent_only: bool, today: date) -> list[dict]:
           rw.balls_bowled AS recent_balls_bowled, rw.runs_conceded AS recent_runs_conceded
         """
     matches_field = "a.matches" if recent_only else "CASE WHEN COALESCE(bat.matches, 0) > COALESCE(bowl.matches, 0) THEN bat.matches ELSE COALESCE(bowl.matches, 0) END"
+    # Retired players may have no appearances in the recent window and their
+    # legacy players.team_id may be an IPL franchise. Resolve an international
+    # affiliation in one set-based join before cohort scoring/member filtering.
+    national_cte = """
+        , national_teams AS (
+          SELECT k.player_id, k.format, t.canonical_name,
+            ROW_NUMBER() OVER (PARTITION BY k.player_id, k.format ORDER BY
+              CASE WHEN pta.format = k.format THEN 0 ELSE 1 END,
+              CASE WHEN pta.is_current THEN 0 ELSE 1 END,
+              pta.end_date DESC, pta.start_date DESC, t.canonical_name) AS position
+          FROM keys k JOIN player_team_affiliations pta ON pta.player_id = k.player_id
+          JOIN teams t ON t.id = pta.team_id
+          WHERE pta.format IN ('Test', 'ODI', 'T20I')
+        )
+    """
+    national_join = "LEFT JOIN national_teams nt ON nt.player_id = k.player_id AND nt.format = k.format AND nt.position = 1"
+    team_field = "COALESCE(t.canonical_name, nt.canonical_name, ct.canonical_name)" if scope != "T20" else "COALESCE(t.canonical_name, ct.canonical_name)"
     sql = f"""WITH {recent_ctes}, {main_ctes}, keys AS (
           SELECT player_id, format FROM bat UNION SELECT player_id, format FROM bowl
-        )
+        ) {national_cte}
         SELECT p.id, p.canonical_name AS name, p.full_name, p.role, p.country, k.format,
-          COALESCE(t.canonical_name, ct.canonical_name) AS team_name,
+          {team_field} AS team_name, nt.canonical_name AS national_team,
           {matches_field} AS matches, a.last_match_date,
           COALESCE(bat.batting_innings, 0) AS batting_innings, COALESCE(bat.runs, 0) AS runs,
           COALESCE(bat.balls_faced, 0) AS balls_faced, COALESCE(bat.not_outs, 0) AS not_outs,
@@ -144,11 +167,13 @@ def _format_rows(db, scope: str, recent_only: bool, today: date) -> list[dict]:
         LEFT JOIN rw ON rw.player_id = k.player_id AND rw.format = k.format
         LEFT JOIN activity a ON a.player_id = k.player_id AND a.format = k.format
         LEFT JOIN ranked_team rt ON rt.player_id = k.player_id AND rt.format = k.format AND rt.position = 1
+        {national_join}
         LEFT JOIN teams t ON t.id = rt.team_id LEFT JOIN teams ct ON ct.id = p.team_id
     """
     rows = [dict(r._mapping) for r in db.execute(text(sql), params).fetchall()]
     for row in rows:
         row["id"] = str(row["id"])
+        row["national_team"] = row.get("national_team") or row.get("country")
         if scope != "T20" and row.get("team_name") not in FULL_MEMBER_TEAMS and row.get("country") in FULL_MEMBER_TEAMS:
             row["team_name"] = row["country"]
     return rows
@@ -162,7 +187,7 @@ def _combine(rows: list[dict], context: str, window: dict) -> list[dict]:
     count_keys = ("matches", "batting_innings", "bowling_innings", "runs", "balls_faced", "not_outs", "wickets", "balls_bowled", "runs_conceded")
     for formats in groups.values():
         latest = max(formats, key=lambda r: str(r.get("last_match_date") or ""))
-        item = {key: latest.get(key) for key in ("id", "name", "full_name", "role", "country", "team_name")}
+        item = {key: latest.get(key) for key in ("id", "name", "full_name", "role", "country", "team_name", "national_team")}
         for key in count_keys:
             item[key] = max(0, sum(int(r.get(key) or 0) for r in formats))
         item["last_match_date"] = max((str(r["last_match_date"]) for r in formats if r.get("last_match_date")), default=None)
@@ -194,6 +219,8 @@ def player_population(db, scope: str, recent_only: bool = False, full_members_on
                       *, today: date | None = None, use_cache: bool = True,
                       player_id: str | None = None, compact: bool = False) -> list[dict]:
     today = today or date.today()
+    if player_id is not None:
+        player_id = resolve_player_data_id(db, player_id)
     # Connection and ORM Session both expose an engine, but never share cached
     # values between test databases or production engines.
     bind = db.get_bind() if hasattr(db, "get_bind") else db.engine
@@ -206,7 +233,7 @@ def player_population(db, scope: str, recent_only: bool = False, full_members_on
             # explanations rather than duplicating thousands of unrelated rows.
             selected = [r for r in saved[1]
                         if (player_id is None or r["id"] == player_id)
-                        and (not full_members_only or r.get("team_name") in FULL_MEMBER_TEAMS)]
+                        and (not full_members_only or _is_full_member(r))]
             # List cards do not need detailed per-format model arrays. Project
             # them out before copying the cohort, not after serializing a page.
             if compact:
@@ -217,8 +244,8 @@ def player_population(db, scope: str, recent_only: bool = False, full_members_on
     # Full Members and associate cohorts are benchmarked separately, before any
     # caller filters. A search, page size or national-team filter cannot change
     # the same player's score in the same context.
-    members = [r for r in rows if r.get("team_name") in FULL_MEMBER_TEAMS]
-    others = [r for r in rows if r.get("team_name") not in FULL_MEMBER_TEAMS]
+    members = [r for r in rows if _is_full_member(r)]
+    others = [r for r in rows if not _is_full_member(r)]
     score_population(members, context=context)
     score_population(others, context=context)
     result = _combine(rows, context, window_bounds(today))
@@ -232,4 +259,4 @@ def player_population(db, scope: str, recent_only: bool = False, full_members_on
             _CACHE[key] = (now, copy.deepcopy(result))
     return [compact_player_record(r) if compact else r for r in result
             if (player_id is None or r["id"] == player_id)
-            and (not full_members_only or r.get("team_name") in FULL_MEMBER_TEAMS)]
+            and (not full_members_only or _is_full_member(r))]

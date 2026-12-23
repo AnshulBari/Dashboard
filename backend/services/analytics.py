@@ -22,6 +22,7 @@ from sqlalchemy import text
 from sqlalchemy.engine import Engine
 from backend.utils.stat_invariants import sanitize_stat_record
 from backend.services.player_statistics import player_population
+from backend.services.player_identity import resolve_player_data_id
 
 logger = logging.getLogger(__name__)
 
@@ -51,6 +52,8 @@ def _year_expression(conn, column: str) -> str:
 
 def player_career(conn, player_id: str) -> dict:
     """Get career statistics across all formats for a player."""
+    requested_id = player_id
+    player_id = resolve_player_data_id(conn, player_id)
     batting = _query(
         conn,
         """SELECT format, matches, innings, not_outs, runs, highest_score,
@@ -88,7 +91,7 @@ def player_career(conn, player_id: str) -> dict:
                 "impact_details": player.get("impact_details"),
             })
     return {
-        "player_id": player_id,
+        "player_id": requested_id,
         "batting": {r["format"]: r for r in batting},
         "bowling": {r["format"]: r for r in bowling},
         "impact": {r["format"]: r for r in impact},
@@ -99,6 +102,7 @@ def player_by_year(
     conn, player_id: str, fmt: str, batting: bool = True
 ) -> list[dict]:
     """Get player statistics grouped by year for a format."""
+    player_id = resolve_player_data_id(conn, player_id)
     table = "match_batting_summary" if batting else "match_bowling_summary"
     year = _year_expression(conn, "m.match_date")
     if batting:
@@ -130,6 +134,7 @@ def player_by_competition(
     conn, player_id: str, fmt: str, batting: bool = True
 ) -> list[dict]:
     """Get player statistics grouped by competition for a format."""
+    player_id = resolve_player_data_id(conn, player_id)
     table = "match_batting_summary" if batting else "match_bowling_summary"
     if batting:
         agg = """COALESCE(c.name, 'Unknown') as competition,
@@ -160,6 +165,7 @@ def player_by_season(
     conn, player_id: str, fmt: str, batting: bool = True
 ) -> list[dict]:
     """Get player statistics grouped by season for a format."""
+    player_id = resolve_player_data_id(conn, player_id)
     table = "match_batting_summary" if batting else "match_bowling_summary"
     if batting:
         agg = """COALESCE(s.name, 'Unknown') as season,
@@ -189,6 +195,7 @@ def player_vs_opponent(
     conn, player_id: str, fmt: str, batting: bool = True
 ) -> list[dict]:
     """Get player statistics vs each opponent team for a format."""
+    player_id = resolve_player_data_id(conn, player_id)
     table = "match_batting_summary" if batting else "match_bowling_summary"
     opponent_team_column = "i.bowling_team_id" if batting else "i.batting_team_id"
     if batting:
@@ -219,6 +226,7 @@ def player_vs_opponent(
 
 def player_at_venue(conn, player_id: str, fmt: str) -> list[dict]:
     """Get player statistics at each venue for a format."""
+    player_id = resolve_player_data_id(conn, player_id)
     return _query(
         conn,
         """SELECT v.name as venue, v.city,
@@ -238,6 +246,7 @@ def player_at_venue(conn, player_id: str, fmt: str) -> list[dict]:
 
 def player_match_history(conn, player_id: str, fmt: str, limit: int = 20) -> list[dict]:
     """Get recent match history for a player in a format."""
+    player_id = resolve_player_data_id(conn, player_id)
     return _query(
         conn,
         """SELECT m.id as match_id, m.match_date, m.format,

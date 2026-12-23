@@ -233,7 +233,7 @@ function PlayerStatistics({ data, activeFormat }: { data: PlayerData; activeForm
             <dl className="profile-facts">
               <div><dt>Batting style</dt><dd>{data.batting_style || 'Not available'}</dd></div>
               <div><dt>Bowling style</dt><dd>{data.bowling_style || 'Not available'}</dd></div>
-              <div><dt>Role</dt><dd title={data.role_source === 'catalog' ? 'Based on batting position across catalog matches' : undefined}>{data.role_source_url ? <a href={data.role_source_url} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2">{data.role_label || 'Player'}</a> : data.role_label || 'Player'}</dd></div>
+              <div><dt>Role</dt><dd title={data.role_source === 'catalog' ? 'Based on batting position across catalog matches' : undefined}>{data.role_label || 'Player'}</dd></div>
               <div><dt>Current team</dt><dd>{data.team_name || 'Not recorded'}</dd></div>
               <div><dt>Data format</dt><dd className="text-brand-300">{activeFormat}</dd></div>
             </dl>
