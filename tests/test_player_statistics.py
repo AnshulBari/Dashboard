@@ -249,7 +249,8 @@ def test_career_and_recent_scores_have_distinct_scopes(db):
     assert recent["impact_score"] != career["impact_score"]
     assert recent["impact_context"] == "recent"
     assert career["impact_context"] == "career"
-    assert career["impact_details"]["formats"][0]["recent_form_scope"] == "last_18_months"
+    assert career["impact_details"]["formats"][0]["recent_form_scope"] is None
+    assert career["impact_details"]["model_version"] == "career-impact-v3"
 
 
 def test_compact_list_preserves_statistics_order_and_metadata(db):

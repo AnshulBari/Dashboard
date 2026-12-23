@@ -15,7 +15,7 @@ from threading import Lock, RLock
 
 from sqlalchemy import text
 
-from backend.services.player_impact import score_population
+from backend.services.player_impact import impact_model_version, score_population
 from backend.services.player_identity import resolve_player_data_id
 from backend.utils.validation import FULL_MEMBER_TEAMS, format_scope_clause
 
@@ -49,7 +49,7 @@ def compact_player_record(player: dict) -> dict:
     details = player.get("impact_details")
     if not isinstance(details, dict):
         return dict(player)
-    fields = ("model_version", "context", "description", "sample_innings", "coverage")
+    fields = ("model_version", "context", "description", "sample_innings", "coverage", "provisional")
     return {**player, "impact_details": {key: details[key] for key in fields if key in details}}
 
 
@@ -216,11 +216,14 @@ def _combine(rows: list[dict], context: str, window: dict) -> list[dict]:
         item["impact_score"] = round(sum(float(r["impact_score"]) * n for r, n in rated) / weight, 2) if weight else None
         item["impact_context"] = context
         description = ("18-month contribution and format-relative efficiency, with a 15% recent-form adjustment when the last 90 days have sufficient evidence."
-                       if context == "recent" else "Career contribution and format-relative efficiency (85%), plus recent 18-month performance (15%) when available; otherwise career performance alone.")
-        item["impact_details"] = {"model_version": "scorecard-impact-v2", "context": context,
+                       if context == "recent" else "Career impact: 80% format-relative performance quality and 20% cumulative runs or wickets, with evidence adjustment and a substantive second-skill bonus. Recent form is excluded.")
+        item["impact_details"] = {"model_version": impact_model_version(context), "context": context,
             "description": description, "sample_innings": weight,
             "formats": [{"format": r["format"], "weight": round(n / weight, 4), "score": r["impact_score"], **r.get("impact_details", {})} for r, n in rated],
             "coverage": "Available catalog scorecards and career aggregates; not an official ICC rating."}
+        if context == "career":
+            item["impact_details"]["provisional"] = all(r["impact_details"].get("provisional", True) for r, _ in rated)
+            item["impact_details"]["career_weights"] = {"quality": .8, "contribution": .2}
         if context == "recent":
             item["window"] = window
         combined.append(item)

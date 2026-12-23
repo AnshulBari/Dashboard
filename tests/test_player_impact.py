@@ -76,7 +76,8 @@ def test_recent_and_career_use_their_own_period_statistics():
     assert career_result["impact_score"] != recent_result["impact_score"]
     assert career_result["impact_details"]["context"] == "career"
     assert recent_result["impact_details"]["context"] == "recent"
-    assert career_result["impact_details"]["recent_form_scope"] == "last_18_months"
+    assert career_result["impact_details"]["recent_form_scope"] is None
+    assert career_result["impact_details"]["recent_form"] is None
 
 
 def test_recent_form_has_bounded_influence_and_does_not_replace_period_output():

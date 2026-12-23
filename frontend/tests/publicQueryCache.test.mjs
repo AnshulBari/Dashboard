@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { QueryClient, QueryObserver } from '@tanstack/react-query'
 import { setupPublicQueryCache } from '../src/lib/publicQueryCache.ts'
-import { setCatalogRevision } from '../src/lib/catalogCache.ts'
+import { IMPACT_MODEL_VERSION, setCatalogRevision } from '../src/lib/catalogCache.ts'
 
 function storage() {
   const data = new Map()
@@ -24,6 +24,29 @@ test('reopening a previously viewed page restores data before observers and avoi
   await new Promise(resolve => setImmediate(resolve))
   assert.equal(requests, 0)
   stop(); cache.dispose(); reopened.clear()
+})
+
+test('old methodology snapshots never hydrate after an upgrade even when the source revision is unchanged', () => {
+  setCatalogRevision('unchanged-source')
+  const key = ['players', 'detail', 'kohli', 'ODI']
+  const entry = { key, data: { impact_score: 69 }, updatedAt: Date.now(), revision: 'unchanged-source' }
+  for (const [storageKey, snapshot] of [
+    ['crease-public-content-v1', { version: 1, entries: [entry] }],
+    ['crease-public-content-v2', { version: 1, entries: [entry] }],
+    ['crease-public-content-v2', { version: 2, impactModel: 'career-impact-v2', entries: [entry] }],
+  ]) {
+    const saved = storage(), queries = client()
+    saved.setItem(storageKey, JSON.stringify(snapshot))
+    const watcher = setupPublicQueryCache(queries, { storage: saved })
+    assert.equal(queries.getQueryData(key), undefined)
+    assert.equal(saved.getItem('crease-public-content-v1'), null)
+    queries.setQueryData(key, { impact_score: 85 })
+    watcher.flush()
+    const published = JSON.parse(saved.getItem('crease-public-content-v2'))
+    assert.equal(published.version, 2)
+    assert.equal(published.impactModel, IMPACT_MODEL_VERSION)
+    watcher.dispose(); queries.clear()
+  }
 })
 
 test('live scores, ICC responses, status, and search terms are never persisted as historical data', () => {

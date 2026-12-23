@@ -3,7 +3,7 @@
 Rows are one player *and one format*. The caller supplies the exact date scope
 and a complete format cohort before filtering, sorting or paginating. Counts in
 the base fields describe that scope; optional ``recent_*`` counts describe the
-last 90 days for a recent leaderboard, or the last 18 months for a career page.
+last 90 days for a recent leaderboard. Career ratings use career evidence only.
 The model does not claim to measure pressure, fielding or opposition strength:
 those require data which is not present in these aggregates.
 """
@@ -16,6 +16,7 @@ from statistics import median
 from typing import Literal
 
 MODEL_VERSION = "scorecard-impact-v2"
+CAREER_MODEL_VERSION = "career-impact-v3"
 Context = Literal["recent", "career", "season"]
 
 # Anchors stop sparse cohorts from manufacturing an elite score. Modest local
@@ -30,6 +31,39 @@ BASELINES = {
     "T20": {"runs_per_innings": 25.0, "average": 29.0, "strike_rate": 138.0,
             "wickets_per_innings": 1.2, "wickets_per_ball": 1 / 20, "economy": 8.2},
 }
+
+# These are explicit model reference points, not claimed historical population
+# averages. Fixed career anchors keep a career independent of the current roster,
+# search filters, and recent form. A baseline-quality established career is near
+# 60 before the career-contribution component; sustained elite rates reach 80+.
+CAREER_BASELINES = {
+    "Test": {"average": 36.0, "runs_per_innings": 32.0, "strike_rate": 52.0,
+             "bowling_average": 31.0, "bowling_strike_rate": 58.0, "economy": 3.2},
+    "ODI": {"average": 35.0, "runs_per_innings": 30.0, "strike_rate": 88.0,
+            "bowling_average": 34.0, "bowling_strike_rate": 34.0, "economy": 5.2},
+    "T20I": {"average": 27.0, "runs_per_innings": 23.0, "strike_rate": 132.0,
+             "bowling_average": 26.0, "bowling_strike_rate": 20.0, "economy": 7.8},
+    "T20": {"average": 29.0, "runs_per_innings": 25.0, "strike_rate": 138.0,
+            "bowling_average": 27.0, "bowling_strike_rate": 20.0, "economy": 8.2},
+}
+CAREER_WEIGHTS = {
+    "Test": {"batting": (.65, .25, .10), "bowling": (.50, .40, .10)},
+    "ODI": {"batting": (.45, .25, .30), "bowling": (.45, .25, .30)},
+    "T20I": {"batting": (.25, .25, .50), "bowling": (.40, .25, .35)},
+    "T20": {"batting": (.25, .25, .50), "bowling": (.40, .25, .35)},
+}
+# Output at which the contribution component reaches 63.2/100. It saturates
+# smoothly, rewarding long productive careers without letting volume dominate.
+CAREER_OUTPUT_SCALES = {
+    "Test": {"batting": 5000.0, "bowling": 150.0},
+    "ODI": {"batting": 5000.0, "bowling": 100.0},
+    "T20I": {"batting": 2000.0, "bowling": 60.0},
+    "T20": {"batting": 2500.0, "bowling": 75.0},
+}
+
+
+def impact_model_version(context: Context) -> str:
+    return CAREER_MODEL_VERSION if context == "career" else MODEL_VERSION
 
 
 def _number(value) -> float:
@@ -60,7 +94,94 @@ def _stats(row: dict, prefix: str = "") -> dict:
     values["wickets_per_innings"] = values["wickets"] / bowling_innings if bowling_innings else 0.0
     values["wickets_per_ball"] = values["wickets"] / bowling_balls if bowling_balls else 0.0
     values["economy"] = 6 * values["runs_conceded"] / bowling_balls if bowling_balls else 0.0
+    values["bowling_average"] = values["runs_conceded"] / values["wickets"] if values["wickets"] else 0.0
+    values["bowling_strike_rate"] = bowling_balls / values["wickets"] if values["wickets"] else 0.0
     return values
+
+
+def _career_discipline(values: dict, fmt: str, batting: bool) -> dict | None:
+    skill = "batting" if batting else "bowling"
+    innings = values["batting_innings" if batting else "bowling_innings"]
+    balls = values["balls_faced" if batting else "balls_bowled"]
+    if innings < 3 or balls <= 0 or (not batting and balls < 30):
+        return None
+    measures = (("average", "runs_per_innings", "strike_rate") if batting else
+                ("bowling_average", "bowling_strike_rate", "economy"))
+    weights = CAREER_WEIGHTS[fmt][skill]
+    benchmark = CAREER_BASELINES[fmt]
+    components = {}
+    log_quality = 0.0
+    for key, weight in zip(measures, weights):
+        # Bound impossible/extreme ratios to keep malformed aggregates finite.
+        ratio = (values[key] / benchmark[key] if batting else
+                 benchmark[key] / max(values[key], benchmark[key] * .05))
+        ratio = min(20.0, max(.05, ratio))
+        log_quality += weight * math.log(ratio)
+        components[key] = {"weight": weight, "value": round(values[key], 4),
+                           "benchmark": benchmark[key], "relative_ratio": round(ratio, 4)}
+    raw_quality = 100 / (1 + math.exp(-(math.log(.6 / .4) + 6 * log_quality)))
+    balls_per_innings = ({"Test": 35, "ODI": 22, "T20I": 12, "T20": 12} if batting else
+                         {"Test": 60, "ODI": 30, "T20I": 18, "T20": 18})[fmt]
+    effective_innings = min(innings, balls / balls_per_innings)
+    confidence = effective_innings / (effective_innings + 12)
+    # Shrink uncertain rate quality toward neutral rather than multiplying an
+    # established player's entire career down toward zero. Output remains earned.
+    quality = 50 + confidence * (raw_quality - 50)
+    output = values["runs" if batting else "wickets"]
+    contribution = 100 * -math.expm1(-output / CAREER_OUTPUT_SCALES[fmt][skill])
+    if output == 0:
+        # Zero runs or wickets cannot earn a contribution through a neutral
+        # prior (nor can zero-wicket economy imply a perfect bowling average).
+        raw_quality = quality = 0.0
+    score = .8 * quality + .2 * contribution
+    if effective_innings < 30:
+        # Platform batting/bowling ratings consume these discipline scores too.
+        score = min(score, 79.9)
+    return {
+        "score": round(score, 3), "quality_score": round(quality, 3),
+        "raw_score": round(raw_quality, 3), "contribution_score": round(contribution, 3),
+        "confidence": round(confidence, 4), "innings": int(innings),
+        "effective_innings": round(effective_innings, 3),
+        "provisional": effective_innings < 30,
+        "output": int(output), "output_scale": CAREER_OUTPUT_SCALES[fmt][skill],
+        "weights": {"quality": .8, "contribution": .2}, "components": components,
+    }
+
+
+def _score_career_population(rows: list[dict]) -> list[dict]:
+    for row in rows:
+        fmt = row.get("format")
+        values = _stats(row)
+        batting = _career_discipline(values, fmt, True) if fmt in CAREER_BASELINES else None
+        bowling = _career_discipline(values, fmt, False) if fmt in CAREER_BASELINES else None
+        available = [part for part in (batting, bowling) if part is not None]
+        primary = max(available, key=lambda part: part["score"]) if available else None
+        secondary = next((part for part in available if part is not primary), None)
+        # Both skill quality and substantive cumulative output are needed for a
+        # second-discipline bonus; a handful of part-time overs adds almost none.
+        bonus = (.15 * secondary["score"] * secondary["contribution_score"] / 100
+                 * (100 - primary["score"]) / 100) if secondary else 0.0
+        score = min(100.0, primary["score"] + bonus) if primary else None
+        if primary and primary["provisional"]:
+            # 80+ denotes a sustained elite career, not a brief exceptional run.
+            score = min(score, 79.9)
+        base = {"score": round(score, 3) if score is not None else None,
+                "batting": batting, "bowling": bowling, "support_bonus": round(bonus, 3)}
+        row["impact_score"] = round(score, 2) if score is not None else None
+        row["impact_details"] = {
+            "model_version": CAREER_MODEL_VERSION, "context": "career", "format": fmt,
+            "batting_score": batting["score"] if batting else None,
+            "bowling_score": bowling["score"] if bowling else None,
+            "eligible": score is not None,
+            "reason": None if score is not None else "At least three innings with usable scorecard data are required.",
+            "sustained": base, "recent_form": None,
+            "weights": {"sustained": 1.0, "recent_form": 0.0}, "recent_form_scope": None,
+            "career_weights": {"quality": .8, "contribution": .2},
+            "primary_discipline": ("batting" if primary is batting else "bowling") if primary else None,
+            "provisional": primary["provisional"] if primary else True,
+            "limitations": "Available career aggregates; no era, opposition, pressure or unrecorded fielding adjustment. Not an ICC rating.",
+        }
+    return rows
 
 
 def _benchmarks(rows: list[dict], prefix: str = "") -> dict[str, dict]:
@@ -154,6 +275,8 @@ def score_population(rows: list[dict], context: Context = "recent") -> list[dict
     """
     if context not in {"recent", "career", "season"}:
         raise ValueError("context must be recent, career or season")
+    if context == "career":
+        return _score_career_population(rows)
     base_benchmarks = _benchmarks(rows)
     recent_benchmarks = _benchmarks(rows, "recent_")
     for row in rows:

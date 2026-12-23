@@ -754,33 +754,27 @@ hours. Refresh the checked-in offline fallback with
 
 ### Player Impact Score
 
-The Impact Score is an **original, project-defined metric** (not an official cricket metric). It provides one role-aware 0–100 measure of meaningful contribution. Recent form is built into the score rather than presented as a second rating.
+Crease Impact is an original, project-defined 0-100 rating, not an ICC rating.
+The scope is always shown: career, the last 18 months, or one IPL season.
 
-**Formula:**
+**Career Impact v3:** each discipline combines 80% format-relative performance
+quality with 20% cumulative career contribution. Batting uses average, runs per
+innings and scoring rate; bowling uses average, balls per wicket and economy.
+Uncertain rate quality shrinks toward neutral, and cumulative runs or wickets
+reward productive longevity. The stronger skill leads, with a bounded bonus for
+substantive allround contribution. Recent form does not change Career Impact.
+80-89 denotes sustained elite contribution; 90+ is exceptional. Limited primary
+samples (fewer than 30 effective innings) remain provisional and below 80.
 
-```
-Impact Score = 0.35 × Performance_Impact
-             + 0.30 × Recent_Form
-             + 0.15 × Pressure_Impact
-             + 0.10 × Opposition_Quality
-             + 0.05 × Consistency
-             + 0.05 × Efficiency
-```
+**Recent and season Impact v2:** the recent leaderboard blends 85% of the last
+18-month contribution with 15% of the last 90 days when sufficient evidence is
+available. IPL season ratings use that edition alone. These calculations are
+unchanged by the career revamp.
 
-**Component definitions:**
-
-| Component | Weight | Calculation |
-|-----------|--------|-------------|
-| **Performance Impact** | 35% | Format-relative career production; batting and bowling are scored independently and combined by role |
-| **Recent Form** | 30% | Rolling batting and bowling output, adjusted for the number of recent appearances |
-| **Pressure Impact** | 15% | Contribution in demanding match situations |
-| **Opposition Quality** | 10% | Quality of opposition faced, weighted by involvement |
-| **Consistency** | 5% | Reliability across innings |
-| **Efficiency** | 5% | Scoring or wicket-taking efficiency relative to the format |
-
-**Normalization:** Performance is percentile-ranked within each format. Batting and bowling are combined role-aware (75% stronger discipline, 25% secondary discipline), and small samples are shrunk toward 50 so brief appearances cannot dominate.
-
-**Sample confidence:** Discipline components need at least 3 innings. Players remain visible, but limited samples receive stronger midpoint adjustment.
+Ratings use available catalog aggregates and do not invent missing historical
+performances, pressure, opposition-strength, era or unrecorded fielding effects.
+See [the complete methodology](docs/impact-score.md) for formulas, benchmarks,
+weights, eligibility rules and coverage limitations.
 
 ### Team Strength Score
 

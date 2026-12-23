@@ -1,4 +1,6 @@
 const REVISION_STORAGE_KEY = 'crease-catalog-revision'
+export const IMPACT_MODEL_VERSION = 'career-impact-v3'
+const IMPACT_ROOTS = new Set(['players', 'analytics', 'dashboard', 'rankings'])
 const HISTORICAL_ROOTS = new Set([
   'players', 'teams', 'matches', 'venues', 'competitions', 'matchups',
   'analytics', 'rankings', 'dashboard', 'news', 'search',
@@ -64,8 +66,9 @@ export function createCatalogBootstrap<T extends { catalog_revision?: string | n
 }
 
 export function isHistoricalEndpoint(endpoint: string): boolean {
-  const segments = new URL(endpoint, 'https://crease.invalid').pathname.replace(/^\/api(?=\/|$)/, '').split('/').filter(Boolean)
-  return isHistoricalQuery(segments)
+  const url = new URL(endpoint, 'https://crease.invalid')
+  const segments = url.pathname.replace(/^\/api(?=\/|$)/, '').split('/').filter(Boolean)
+  return isHistoricalQuery(segments) && !(segments[0] === 'rankings' && url.searchParams.get('source') === 'icc')
 }
 
 /** Refresh catalog queries without disturbing live scores or official rankings. */
@@ -85,14 +88,19 @@ export async function refreshHistoricalCatalog(queryClient: QueryClient, value: 
   await queryClient.invalidateQueries({ ...filters, refetchType: 'active' })
 }
 
-/** A new source revision gets a fresh CDN cache entry without purging live data. */
+/** Source and impact-model changes get fresh CDN entries without touching live/ICC data. */
 export function withCatalogVersion(endpoint: string, value = revision): string {
-  if (!value || !endpoint.startsWith('/')) return endpoint
+  if (!endpoint.startsWith('/')) return endpoint
   const url = new URL(endpoint, 'https://crease.invalid')
   const path = url.pathname.replace(/^\/api(?=\/|$)/, '')
   const segments = path.split('/').filter(Boolean)
-  if (!isHistoricalQuery(segments)) return endpoint
-  url.searchParams.set('catalog_version', value)
+  if (!isHistoricalQuery(segments) || (segments[0] === 'rankings' && url.searchParams.get('source') === 'icc')) return endpoint
+  // Methodology can change without a scorecard import. Version those responses
+  // even when the first metadata request is unavailable or has no revision.
+  const impact = IMPACT_ROOTS.has(segments[0])
+  if (!value && !impact) return endpoint
+  if (value) url.searchParams.set('catalog_version', value)
+  if (impact) url.searchParams.set('impact_model', IMPACT_MODEL_VERSION)
   return `${url.pathname}${url.search}${url.hash}`
 }
 import type { QueryClient } from '@tanstack/react-query'

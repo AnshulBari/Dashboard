@@ -420,6 +420,16 @@ export type ImpactContext = 'recent' | 'career' | 'season'
 
 export interface ImpactDetails {
   description?: string
+  model_version?: string
+  provisional?: boolean
+  formats?: Array<{
+    format: string
+    weight: number
+    score: number | null
+    batting_score?: number | null
+    bowling_score?: number | null
+    provisional?: boolean
+  }>
   [key: string]: unknown
 }
 

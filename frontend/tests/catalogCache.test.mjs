@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { QueryClient, QueryObserver } from '@tanstack/react-query'
-import { createCatalogBootstrap, getCatalogRevision, isHistoricalEndpoint, isHistoricalQuery, refreshHistoricalCatalog, setCatalogRevision, withCatalogVersion } from '../src/lib/catalogCache.ts'
+import { createCatalogBootstrap, getCatalogRevision, IMPACT_MODEL_VERSION, isHistoricalEndpoint, isHistoricalQuery, refreshHistoricalCatalog, setCatalogRevision, withCatalogVersion } from '../src/lib/catalogCache.ts'
 
 test('new catalog revisions preserve historical filters and give each import a new cache URL', () => {
   const first = new URL(withCatalogVersion('/matches/?format=ODI&recent_only=true&limit=6', '2026-12-16T08:00:00Z'), 'https://crease.test')
@@ -14,8 +14,10 @@ test('new catalog revisions preserve historical filters and give each import a n
 })
 
 test('live scores, ICC rankings, and status checks keep their independent cache behavior', () => {
-  for (const endpoint of ['/catalog/status', '/live/', '/live/123', '/rankings/icc?format=ODI', '/api/rankings/icc/']) {
+  for (const endpoint of ['/catalog/status', '/live/', '/live/123', '/rankings/icc?format=ODI', '/api/rankings/icc/', '/rankings/?source=icc&format=Test']) {
     assert.equal(withCatalogVersion(endpoint, 'new-revision'), endpoint)
+    assert.equal(withCatalogVersion(endpoint, null), endpoint)
+    assert.equal(isHistoricalEndpoint(endpoint), false)
   }
   assert.equal(isHistoricalQuery(['live', 'matches']), false)
   assert.equal(isHistoricalQuery(['catalog', 'status']), false)
@@ -44,8 +46,36 @@ test('an existing version is replaced rather than duplicated', () => {
   assert.equal(result.searchParams.get('format'), 'Test')
 })
 
-test('an unknown revision leaves the request untouched', () => {
+test('an unknown revision leaves requests without impact scores untouched', () => {
   assert.equal(withCatalogVersion('/venues/?recent_only=true', null), '/venues/?recent_only=true')
+})
+
+test('methodology deployments give every impact consumer a new CDN cache key, even without an import revision', () => {
+  for (const endpoint of [
+    '/players/?format=International&recent_only=false',
+    '/api/players/p1?format=Test', '/players/p1/impact?format=ODI',
+    '/analytics/players/p1/career', '/dashboard/summary?format=ODI',
+    '/rankings/platform?format=Test', '/rankings/?source=platform&format=ODI',
+  ]) {
+    for (const revision of [null, 'same-source-revision']) {
+      const result = new URL(withCatalogVersion(endpoint, revision), 'https://crease.test')
+      assert.equal(result.searchParams.get('impact_model'), IMPACT_MODEL_VERSION)
+      assert.equal(result.searchParams.get('catalog_version'), revision)
+      const original = new URL(endpoint, 'https://crease.test')
+      for (const [key, value] of original.searchParams) assert.equal(result.searchParams.get(key), value)
+    }
+  }
+  const replaced = new URL(withCatalogVersion('/players/p1?impact_model=old&impact_model=older', null), 'https://crease.test')
+  assert.deepEqual(replaced.searchParams.getAll('impact_model'), [IMPACT_MODEL_VERSION])
+  assert.equal(withCatalogVersion('https://another.test/players/p1', null), 'https://another.test/players/p1')
+})
+
+test('methodology changes do not split independent match, team, venue, competition or source-metadata caches', () => {
+  for (const endpoint of ['/matches/1', '/teams/india', '/venues/1', '/competitions/cwc', '/catalog/coverage']) {
+    const result = new URL(withCatalogVersion(endpoint, 'source'), 'https://crease.test')
+    assert.equal(result.searchParams.get('catalog_version'), 'source')
+    assert.equal(result.searchParams.has('impact_model'), false)
+  }
 })
 
 test('revision updates work even when browser storage is unavailable', () => {

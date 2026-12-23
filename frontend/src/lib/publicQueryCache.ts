@@ -1,7 +1,8 @@
 import type { QueryClient, QueryKey } from '@tanstack/react-query'
-import { getCatalogRevision, isHistoricalQuery } from './catalogCache.ts'
+import { getCatalogRevision, IMPACT_MODEL_VERSION, isHistoricalQuery } from './catalogCache.ts'
 
-const STORAGE_KEY = 'crease-public-content-v1'
+const STORAGE_KEY = 'crease-public-content-v2'
+const SCHEMA_VERSION = 2
 const MAX_AGE = 6 * 60 * 60 * 1000
 const MAX_ENTRIES = 40
 const MAX_BYTES = 750_000
@@ -32,11 +33,13 @@ export function setupPublicQueryCache(client: QueryClient, options: { storage?: 
     else clearTimeout(timer)
     timer = undefined
   }
+  // Earlier snapshots contain scores from the retired impact methodology.
+  try { storage?.removeItem('crease-public-content-v1') } catch { /* Optional cleanup. */ }
   try {
     const raw = storage?.getItem(STORAGE_KEY)
     if (raw && raw.length <= MAX_BYTES) {
       const snapshot = JSON.parse(raw)
-      if (snapshot.version === 1 && Array.isArray(snapshot.entries)) {
+      if (snapshot.version === SCHEMA_VERSION && snapshot.impactModel === IMPACT_MODEL_VERSION && Array.isArray(snapshot.entries)) {
         for (const entry of snapshot.entries.slice(0, MAX_ENTRIES) as Entry[]) {
           if (!Array.isArray(entry.key) || !cacheable(entry.key) || entry.data == null
             || !Number.isFinite(entry.updatedAt) || entry.updatedAt > now()
@@ -52,7 +55,7 @@ export function setupPublicQueryCache(client: QueryClient, options: { storage?: 
     cancelWrite()
     if (!storage) return
     const entries: Entry[] = []
-    let bytes = 40
+    let bytes = JSON.stringify({ version: SCHEMA_VERSION, impactModel: IMPACT_MODEL_VERSION, entries: [] }).length
     for (const query of client.getQueryCache().getAll().sort((a, b) => b.state.dataUpdatedAt - a.state.dataUpdatedAt)) {
       if (!cacheable(query.queryKey) || query.state.status !== 'success' || query.state.isInvalidated
         || now() - query.state.dataUpdatedAt > MAX_AGE || revisions.get(query.queryHash) !== getCatalogRevision()) continue
@@ -66,7 +69,7 @@ export function setupPublicQueryCache(client: QueryClient, options: { storage?: 
       } catch { /* Skip non-JSON data from a future query. */ }
     }
     try {
-      if (entries.length) storage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, entries }))
+      if (entries.length) storage.setItem(STORAGE_KEY, JSON.stringify({ version: SCHEMA_VERSION, impactModel: IMPACT_MODEL_VERSION, entries }))
       else storage.removeItem(STORAGE_KEY)
     } catch { /* Storage quotas/private mode leave normal network loading intact. */ }
   }

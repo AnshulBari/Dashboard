@@ -250,7 +250,23 @@ function PlayerStatistics({ data, activeFormat }: { data: PlayerData; activeForm
             <div>
               <span>Career impact</span>
               <strong>{display(data.impact_score, 1)} / 100</strong>
-              <p>{data.impact_details?.description || 'Format-relative batting and bowling output and efficiency, adjusted for sample size. Career performance carries 85% of the score and recent performance 15% when available.'}</p>
+              <p>{data.impact_details?.description || 'Career performance quality (80%) and cumulative runs or wickets (20%), adjusted for evidence. The stronger skill leads, with a bonus for a substantive second skill. Recent form is excluded.'}</p>
+              {data.impact_details?.provisional && <p className="mt-2 text-xs text-amber-200">Provisional: limited career evidence in this catalog.</p>}
+              <details className="profile-impact-methodology mt-3 text-xs">
+                <summary className="cursor-pointer py-2 font-semibold text-brand-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-300">How Career Impact works</summary>
+                <p className="mt-2">Batting uses average, runs per innings and scoring rate. Bowling uses average, strike rate and economy. Each format has its own benchmarks; a bowler’s batting never lowers their bowling score.</p>
+                <p className="mt-2">80–89 represents sustained elite contribution; 90+ is exceptional. These are Crease ratings based on available career data, with no era, opposition, pressure or unrecorded fielding adjustment.</p>
+                {Boolean(data.impact_details?.formats?.length) && (
+                  <div className="mt-3 space-y-2" aria-label="Career impact by format">
+                    {data.impact_details?.formats?.map(part => (
+                      <div key={part.format} className="flex items-center justify-between gap-3 border-t border-white/10 pt-2">
+                        <span>{part.format}{part.provisional ? ' · provisional' : ''} <span className="text-gray-400">({Math.round(part.weight * 100)}%)</span></span>
+                        <strong className="!text-sm tabular-nums">{display(part.score, 1)}</strong>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </details>
             </div>
           </section>
         </aside>
