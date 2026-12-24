@@ -1,6 +1,6 @@
 {
   "checked_at": "2026-12-24T19:08:44.597698+00:00",
-  "status": "local_validation_passed",
+  "status": "production_verified",
   "backend_tests_passed": 479,
   "frontend_tests_passed": 34,
   "production_build": "passed",
@@ -49,5 +49,79 @@
     },
     "relevant_innings": 5,
     "policy": "Crease product rules, not ICC qualification standards"
+  },
+  "production_verified_at": "2026-12-24T19:17:48.774379+00:00",
+  "production_url": "https://crease-iota.vercel.app",
+  "runtime_commit": "7c0298e",
+  "deployment_id": "dpl_55xc1xLZrXxgH3wvdnGnDGa9ypFH",
+  "production_ui": [
+    {
+      "viewport": "393x852",
+      "test_wickets": "correct bowling average, bowling strike rate and wickets; descending wicket order",
+      "rate_leaderboards": {
+        "batting_average": {
+          "qualified_total": 40,
+          "order": "desc"
+        },
+        "strike_rate": {
+          "qualified_total": 40,
+          "order": "desc"
+        },
+        "bowling_average": {
+          "qualified_total": 35,
+          "order": "asc"
+        },
+        "bowling_strike_rate": {
+          "qualified_total": 35,
+          "order": "asc"
+        },
+        "economy": {
+          "qualified_total": 75,
+          "order": "asc"
+        }
+      },
+      "international_batting_min_runs": 1000,
+      "ipl_season": "2026",
+      "dashboard_bowling_stats": "passed",
+      "horizontal_overflow": false,
+      "page_javascript_errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "test_wickets": "correct bowling average, bowling strike rate and wickets; descending wicket order",
+      "rate_leaderboards": {
+        "batting_average": {
+          "qualified_total": 40,
+          "order": "desc"
+        },
+        "strike_rate": {
+          "qualified_total": 40,
+          "order": "desc"
+        },
+        "bowling_average": {
+          "qualified_total": 35,
+          "order": "asc"
+        },
+        "bowling_strike_rate": {
+          "qualified_total": 35,
+          "order": "asc"
+        },
+        "economy": {
+          "qualified_total": 75,
+          "order": "asc"
+        }
+      },
+      "international_batting_min_runs": 1000,
+      "ipl_season": "2026",
+      "dashboard_bowling_stats": "passed",
+      "horizontal_overflow": false,
+      "page_javascript_errors": []
+    }
+  ],
+  "production_api": {
+    "health_http": 200,
+    "bowling_average_qualification": "20 Test wickets and 5 bowling innings",
+    "bowling_average_order": "asc",
+    "recent_model": "recent-impact-v3"
   }
 }

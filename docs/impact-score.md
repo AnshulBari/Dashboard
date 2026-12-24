@@ -173,8 +173,8 @@ The default is `career-impact-v4`. To roll back, set **both** backend
 `VITE_CAREER_IMPACT_MODEL=v3`, then deploy together. The backend population cache
 includes model version, and browser/CDN URLs and persisted snapshots use the
 same version. Set both back to `v4` (or remove both) to restore v4. Career totals
-are not rewritten by a methodology switch. Recent/season calculations retain
-their independently configured recent model; IPL remains `scorecard-impact-v2`.
+are not rewritten by a methodology switch. Career model flags do not change the
+independently configured Recent Impact model. IPL remains `scorecard-impact-v2`.
 
 ## Recent Impact v3 and IPL season Impact v2
 
