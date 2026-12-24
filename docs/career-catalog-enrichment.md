@@ -6,7 +6,7 @@ It follows the frozen calibration snapshot; that snapshot remains reproducible.
 
 ## Reviewed corrections
 
-The identity reference contains 51 decisions: four wrong-person replacements,
+The identity reference contains 52 decisions: five wrong-person replacements,
 24 verified identities, two independently published ICC format-gap resolutions,
 and 21 entries combining different people. The latter remain withheld from
 career/recent/season leaderboards and automatic source refresh until their
@@ -16,7 +16,10 @@ aggregates and ingestion baselines are retained. This is not a namesake split.
 Jamie Overton was linked to twin Craig; the Cricsheet register itself has a bad
 full-name alias for Jamie. Name aliases, portraits and shared birthdays alone
 cannot justify an identity binding. The review also corrects Wasim Jr, Imran
-Khan jnr and Vaibhav Sooryavanshi. Every replacement checks the expected previous
+Khan jnr and Vaibhav Sooryavanshi. A supplemental check also replaces Khan
+Arbaaz's incorrectly linked Lerotholi Gabriel summary with his own ICC record:
+the two published full names and birthdays differ, and Khan's two-match,
+17-run summary agrees with his actual catalog cards. Every replacement checks the expected previous
 provider identifiers, published full identity and actual match/team context.
 
 The historical Garfield Sobers, Sunil Gavaskar and Imran Khan receive distinct
@@ -38,6 +41,15 @@ The original 293 unresolved catalog entries are not all solved: 25 have reviewed
 bindings, two are mixed identities, and 266 still need investigation. Additional
 mixed identities were found among previously sourced entries. Identity coverage
 and numerical completeness are separate assessments.
+
+The empty Wesley Madhevere alias now resolves to the established W Madhevere
+career owner through its verified ICC link. It no longer publishes a second full
+career or duplicates the refresh queue. No original scorecards were rekeyed.
+Other data-bearing legacy aliases are inventoried in the
+[source alias review](reports/career-source-alias-review-2026-12-24.json); they
+need explicit reconciliation of overlapping/disjoint match identities before
+any merge. A shared provider ID alone is not proof that two catalog names are
+the same person. Source-owner counts are not a deduplicated player population.
 
 ## Published metadata and career dates
 

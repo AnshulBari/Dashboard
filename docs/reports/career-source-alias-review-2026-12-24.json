@@ -1,0 +1,142 @@
+{
+  "checked_at": "2026-12-24T14:30:19.092013+00:00",
+  "format_groups": 19,
+  "source_clusters": 9,
+  "status": "requires_explicit_match_identity_reconciliation",
+  "notice": "A repeated provider ID is not by itself proof of a shared person. Original match records and identities remain intact; these legacy aliases were not automatically merged.",
+  "groups": [
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "1486297",
+      "format": "T20I",
+      "owners": 2,
+      "catalog_names": "U Dorji, Ugyen Dorji"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "15418",
+      "format": "T20",
+      "owners": 2,
+      "catalog_names": "S Arora, Salil Arora"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "34",
+      "format": "ODI",
+      "owners": 2,
+      "catalog_names": "Mohammad Yousuf, Yousuf Youhana"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "34",
+      "format": "T20I",
+      "owners": 2,
+      "catalog_names": "Mohammad Yousuf, Yousuf Youhana"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "34",
+      "format": "Test",
+      "owners": 2,
+      "catalog_names": "Mohammad Yousuf, Yousuf Youhana"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "41725",
+      "format": "T20I",
+      "owners": 2,
+      "catalog_names": "Abdul Majid, Abdul Majid Abbasi"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "441",
+      "format": "ODI",
+      "owners": 2,
+      "catalog_names": "SC Williams, Sean Williams"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "441",
+      "format": "T20I",
+      "owners": 2,
+      "catalog_names": "SC Williams, Sean Williams"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "441",
+      "format": "Test",
+      "owners": 2,
+      "catalog_names": "SC Williams, Sean Williams"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "53076",
+      "format": "T20I",
+      "owners": 2,
+      "catalog_names": "JA Davies, JD Davies"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "8367",
+      "format": "ODI",
+      "owners": 2,
+      "catalog_names": "Mohammad Nawaz, Mohammad Nawaz (3)"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "8367",
+      "format": "T20I",
+      "owners": 2,
+      "catalog_names": "Mohammad Nawaz, Mohammad Nawaz (3)"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "8367",
+      "format": "Test",
+      "owners": 2,
+      "catalog_names": "Mohammad Nawaz, Mohammad Nawaz (3)"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "8670",
+      "format": "ODI",
+      "owners": 2,
+      "catalog_names": "SR Taylor, Steven Ryan Taylor"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "8670",
+      "format": "T20I",
+      "owners": 2,
+      "catalog_names": "SR Taylor, Steven Ryan Taylor"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "9715",
+      "format": "ODI",
+      "owners": 2,
+      "catalog_names": "NA Saini, Navdeep Saini"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "9715",
+      "format": "T20",
+      "owners": 2,
+      "catalog_names": "NA Saini, Navdeep Saini"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "9715",
+      "format": "T20I",
+      "owners": 2,
+      "catalog_names": "NA Saini, Navdeep Saini"
+    },
+    {
+      "source": "Cricbuzz",
+      "source_player_id": "9715",
+      "format": "Test",
+      "owners": 2,
+      "catalog_names": "NA Saini, Navdeep Saini"
+    }
+  ]
+}

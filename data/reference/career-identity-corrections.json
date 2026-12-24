@@ -14,7 +14,7 @@
   "summary": {
     "hold_composite": 21,
     "provider_format_gap": 2,
-    "replace_identity": 4,
+    "replace_identity": 5,
     "reviewed_identity": 24
   },
   "corrections": [
@@ -4280,6 +4280,63 @@
         "T20I"
       ],
       "preferred_source": "ICC"
+    },
+    {
+      "player_id": "433bf6e0-22ed-41ba-b49a-6216bef15d46",
+      "catalog_name": "Khan Arbaaz",
+      "action": "replace_identity",
+      "expected_source_ids": {
+        "Cricbuzz": [
+          "34821"
+        ],
+        "ICC": [
+          "99777"
+        ]
+      },
+      "source_candidates": [
+        {
+          "source": "ICC",
+          "source_player_id": "99777",
+          "published_name": "Khan Arbaaz",
+          "published_full_name": "Khan Mohammad Arbaaz",
+          "country": "Lesotho",
+          "date_of_birth": "2003-07-12",
+          "source_url": "https://www.icc-cricket.com/players/99777",
+          "validated_formats": [
+            "T20I"
+          ],
+          "evidence_level": "validated_profile"
+        }
+      ],
+      "allowed_formats": [
+        "T20I"
+      ],
+      "reason": "Earlier portrait-derived alias matched Lerotholi Mpiti Gabriel (1997-08-28), a different Lesotho player. Official ICC Khan identity (2003-07-12) and two-match, 17-run record agree with actual catalog cards; replace the erroneous Gabriel summary.",
+      "evidence": [
+        {
+          "kind": "official_icc_profile",
+          "source_url": "https://www.icc-cricket.com/players/99777",
+          "published_full_name": "Khan Mohammad Arbaaz",
+          "date_of_birth": "2003-07-12"
+        },
+        {
+          "kind": "catalog_scorecard_context",
+          "team": "Lesotho",
+          "matches": 2,
+          "runs": 17,
+          "first": "2022-11-17",
+          "last": "2022-11-22"
+        }
+      ],
+      "match_context": [
+        {
+          "format": "T20I",
+          "team": "Lesotho",
+          "first": "2022-11-17",
+          "last": "2022-11-22",
+          "matches": 2
+        }
+      ]
     }
   ],
   "unresolved_buckets": {
@@ -5637,5 +5694,6 @@
         "reason": "No usable published career tables; no invented totals."
       }
     ]
-  }
+  },
+  "supplemental_reviewed_at": "2026-12-24T14:30:19.092013+00:00"
 }

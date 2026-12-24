@@ -233,7 +233,8 @@
         "Test",
         "ODI",
         "T20I"
-      ]
+      ],
+      "data_owner": "ad0dd2cd-6aa8-4385-a4e9-3f0a71e4e3a2"
     },
     {
       "player_id": "fe117c2d-a6a2-4ba4-84c0-39b031ed51ff",
@@ -355,6 +356,14 @@
       "action": "provider_format_gap",
       "formats": [
         "ODI",
+        "T20I"
+      ]
+    },
+    {
+      "player_id": "433bf6e0-22ed-41ba-b49a-6216bef15d46",
+      "name": "Khan Arbaaz",
+      "action": "replace_identity",
+      "formats": [
         "T20I"
       ]
     }
@@ -1715,7 +1724,7 @@
       }
     ]
   },
-  "reviewed_career_imports": 33,
+  "reviewed_career_imports": 34,
   "composite_entries_held": 21,
   "metadata_payloads": 4680,
   "metadata_players": 4664,
@@ -1738,7 +1747,7 @@
   ],
   "metadata_changed": 4664,
   "decision_counts": {
-    "replace_identity": 4,
+    "replace_identity": 5,
     "reviewed_identity": 24,
     "identity_review": 21,
     "provider_format_gap": 2
@@ -1749,5 +1758,71 @@
     "eligible_players": 5326,
     "batch_limit": 40,
     "schedule": "7,22,37,52 minutes each hour; existing source rate limits"
+  },
+  "production_worker_smoke_test": {
+    "mode": "apply",
+    "counts": {
+      "checked": 3,
+      "updated_players": 3,
+      "records_written": 6,
+      "failed": 0,
+      "deferred": 0,
+      "source_paused": false
+    }
+  },
+  "linked_empty_aliases": {
+    "7a2f82ad-28bf-43d5-9be3-ec2614330e18": "ad0dd2cd-6aa8-4385-a4e9-3f0a71e4e3a2"
+  },
+  "completed_at": "2026-12-24T14:33:23.728183+00:00",
+  "validation": {
+    "backend_tests_passed": 411,
+    "frontend_tests_passed": 27,
+    "production_build": "passed",
+    "production_url": "https://crease-iota.vercel.app",
+    "deployed_runtime_commit": "bd81a4f",
+    "deployment_id": "dpl_8cjGRyNZpx7Y4HqwXftJLmdQ1EtY",
+    "production_worker_manual_batch": 3,
+    "observed_automatic_batch": 40,
+    "mobile_viewport": "393x852",
+    "desktop_viewport": "1440x900",
+    "ui_checks": [
+      "verified runs and wickets",
+      "published career spans",
+      "missing primary inputs: Not rated",
+      "bowling allrounder: bowling first",
+      "held identity: career withheld",
+      "no horizontal overflow",
+      "no page JavaScript errors"
+    ],
+    "unchanged_v4_controls": {
+      "Virat Kohli": 88.97,
+      "Jasprit Bumrah": 83.53,
+      "Jacques Kallis": 86.62
+    },
+    "supplemental_khan_own_source": "Production verified: ICC 99777, 2 T20Is, 17 runs, 1 wicket",
+    "enrichment_replay_preview": "passed, read-only, correct canonical Madhevere owner"
+  },
+  "schedule_verification": {
+    "jobname": "crease-career-summaries",
+    "schedule": "7,22,37,52 * * * *",
+    "active": true,
+    "status": "succeeded",
+    "end_time": "2026-12-24 14:22:00.269826+00:00"
+  },
+  "current_metadata_counts": {
+    "profiles_with_metadata": 4668,
+    "formats_with_published_debut": 118
+  },
+  "pending_source_alias_review": {
+    "source_clusters": 9,
+    "format_groups": 19,
+    "report": "docs/reports/career-source-alias-review-2026-12-24.json"
+  },
+  "background_backfill": {
+    "status": "queued",
+    "pending": 5281,
+    "retrying": 0,
+    "stale_checks": 0,
+    "checked_at": "2026-12-24T14:32:53.854793+00:00"
   }
 }

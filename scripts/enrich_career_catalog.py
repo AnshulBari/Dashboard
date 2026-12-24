@@ -28,7 +28,7 @@ from backend.providers.career_merge import same_career_identity
 from backend.providers.icc_careers import ICCCareerStatsProvider
 from backend.providers.profile_metadata import icc_catalog_metadata
 from backend.services.career_records import clear_schema_cache
-from data_pipeline.ingestion.career_summaries import birthday, country_key, save_snapshots, save_sync_identities, snapshot_rows
+from data_pipeline.ingestion.career_summaries import birthday, country_key, identity_matches, save_snapshots, save_sync_identities, snapshot_rows
 
 HISTORICAL = (("2830", "Garfield Sobers"), ("1199", "Sunil Gavaskar"), ("1555", "Imran Khan"))
 HISTORICAL_BIOGRAPHIES = {"2830": "4160", "1199": "3817", "1555": "3647"}
@@ -64,6 +64,27 @@ def evidence(payload):
             "icc_evidence": [{"name": identity.get("name"), "full_name": identity.get("full_name"),
                               "dob": identity.get("date_of_birth")}],
             "review_reference": "data/reference/career-identity-corrections.json"}
+
+
+def reviewed_data_owner(pid, payload, players, existing_sources, original_data):
+    """Only empty aliases may share a previously verified source owner."""
+    if pid in original_data:
+        return pid
+    peers = []
+    for owner, sources in existing_sources.items():
+        if owner == pid or str(payload["source_player_id"]) not in sources.get(payload["source"], set()):
+            continue
+        candidate = players[owner]
+        plan = {"source_candidates": [payload["source_player_id"]], "method": "reviewed_alias_owner",
+                "aliases": [candidate["canonical_name"], candidate.get("full_name")],
+                "country": payload["identity"].get("country")}
+        if identity_matches(plan, payload):
+            peers.append(owner)
+    established = [owner for owner in peers if owner in original_data]
+    chosen = established or peers
+    if len(chosen) > 1:
+        raise ValueError("Several existing source owners require an explicit alias review")
+    return chosen[0] if chosen else pid
 
 
 def profile_imports(db, cache, official_catalog, excluded):
@@ -124,7 +145,10 @@ def main():
         existing_sources = {}
         for row in db.execute(text("SELECT player_id, source, source_player_id FROM player_career_records")).mappings():
             existing_sources.setdefault(str(row["player_id"]), {}).setdefault(row["source"], set()).add(str(row["source_player_id"]))
-        imports, holds, metadata = [], [], []
+        original_data = {str(row[0]) for row in db.execute(text("""SELECT player_id FROM player_batting_stats
+            UNION SELECT player_id FROM player_bowling_stats UNION SELECT player_id FROM match_batting_summary
+            UNION SELECT player_id FROM match_bowling_summary"""))}
+        imports, holds, metadata, aliases = [], [], [], {}
         for decision in decisions:
             pid, action = decision["player_id"], decision["action"]
             if pid not in players or players[pid]["canonical_name"] != decision["catalog_name"]:
@@ -144,10 +168,13 @@ def main():
             if payload is None:
                 report["decisions"].append({"player_id": pid, "name": decision["catalog_name"], "action": "source_unavailable"})
                 continue
-            imports.append((pid, payload, evidence(payload), action))
-            metadata.append((pid, payload))
+            owner = reviewed_data_owner(pid, payload, players, existing_sources, original_data)
+            if owner != pid:
+                aliases[pid] = owner
+            imports.append((owner, payload, evidence(payload), action))
+            metadata.append((owner, payload))
             report["decisions"].append({"player_id": pid, "name": decision["catalog_name"], "action": action,
-                                         "formats": [row["format"] for row in payload["formats"]]})
+                                         "data_owner": owner, "formats": [row["format"] for row in payload["formats"]]})
         # Pinned historic identities are separate from modern namesakes.
         historical = []
         for identifier, display_name in HISTORICAL:
@@ -206,16 +233,32 @@ def main():
                          "country": payload["identity"].get("country"), "icc": identifier, "now": now})
             for pid, payload, _, action in imports:
                 if action == "replace_identity":
-                    db.execute(text("DELETE FROM player_career_records WHERE player_id=:id"), {"id": pid})
-                    db.execute(text("DELETE FROM player_profile_records WHERE player_id=:id"), {"id": pid})
-                    decision = next(item for item in decisions if item["player_id"] == pid)
-                    icc = next((candidate["source_player_id"] for candidate in decision["source_candidates"] if candidate["source"] == "ICC"), None)
+                    decision = next(item for item in decisions if aliases.get(item["player_id"], item["player_id"]) == pid)
+                    correct = {}
+                    for candidate in decision["source_candidates"]:
+                        correct.setdefault(candidate["source"], set()).add(candidate["source_player_id"])
+                    wrong_source = any(not values.issubset(correct.get(source, set()))
+                                       for source, values in existing_sources.get(pid, {}).items())
+                    if wrong_source:
+                        db.execute(text("DELETE FROM player_career_records WHERE player_id=:id"), {"id": pid})
+                        db.execute(text("DELETE FROM player_profile_records WHERE player_id=:id"), {"id": pid})
+                        db.execute(text("""UPDATE players SET role=NULL,batting_style=NULL,bowling_style=NULL,
+                            bowling_type=NULL,date_of_birth=NULL WHERE id=:id"""), {"id": pid})
                 if action != "historical_profile":
-                    decision = next(item for item in decisions if item["player_id"] == pid)
+                    decision = next(item for item in decisions if aliases.get(item["player_id"], item["player_id"]) == pid)
                     icc = next((candidate["source_player_id"] for candidate in decision["source_candidates"] if candidate["source"] == "ICC"), None)
                     db.execute(text("UPDATE players SET icc_id=:icc,full_name=:name,country=:country WHERE id=:id"),
                                {"id": pid, "icc": icc, "name": payload["identity"].get("name"), "country": payload["identity"].get("country")})
                 save_snapshots(db, snapshot_rows(pid, payload))
+            for alias, owner in aliases.items():
+                decision = next(item for item in decisions if item["player_id"] == alias)
+                icc = next((candidate["source_player_id"] for candidate in decision["source_candidates"] if candidate["source"] == "ICC"), None)
+                if not icc:
+                    raise ValueError("An empty catalog alias requires its reviewed published ICC link")
+                db.execute(text("UPDATE players SET icc_id=:icc WHERE id=:alias OR id=:owner"), {"icc": icc, "alias": alias, "owner": owner})
+                db.execute(text("DELETE FROM player_career_records WHERE player_id=:id"), {"id": alias})
+                db.execute(text("DELETE FROM career_sync_players WHERE player_id=:id"), {"id": alias})
+            report["linked_empty_aliases"] = aliases
             save_sync_identities(db, [(pid, payload, identity) for pid, payload, identity, _ in imports])
             report["metadata_changed"] = save_profiles_metadata(db, metadata)
             db.commit()
