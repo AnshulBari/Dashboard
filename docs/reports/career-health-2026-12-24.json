@@ -1,0 +1,50 @@
+{
+  "status": "healthy",
+  "checked_at": "2026-12-24T14:06:54.437057+00:00",
+  "reasons": [],
+  "queue": {
+    "total": 5359,
+    "due": 0,
+    "retrying": 0,
+    "never_successful": 0,
+    "recent_appearance": 2040,
+    "older_or_unknown_appearance": 3319,
+    "missing_last_match_date": 0,
+    "without_source_records": 0,
+    "next_check_at": "2026-12-24T21:08:01.433228+00:00"
+  },
+  "freshness": {
+    "stale_owners": 0,
+    "recent_stale": 0,
+    "older_or_unknown_stale": 0,
+    "last_success_at": "2026-12-24T14:05:39.218818+00:00",
+    "last_attempt_at": "2026-12-24T14:05:39.218818+00:00",
+    "most_recent_source_check_at": "2026-12-24T13:53:07.037767+00:00"
+  },
+  "coverage": {
+    "catalog_entries": 5768,
+    "identity_reviews": 21,
+    "verified_career_owners": 5359,
+    "verified_format_records": 8474,
+    "legacy_only_format_records": 277,
+    "records_marked_not_impact_ready": 3,
+    "verified_owners_without_refresh_identity": 0,
+    "formats": {
+      "Test": 1159,
+      "ODI": 2102,
+      "T20I": 4420,
+      "T20": 793
+    },
+    "data_revision": "2026-12-24T14:05:39.087298+00:00"
+  },
+  "policy": {
+    "recent_appearance_lookback_days": 365,
+    "recent_refresh_days": 1,
+    "older_or_unknown_refresh_days": 30,
+    "stale_grace_days": 3,
+    "cache_seconds": 60,
+    "staleness_basis": "last_success_at, not last_attempt_at",
+    "coverage_unit": "canonical source owners and player-format records; not deduplicated people or all catalog aliases",
+    "last_appearance_does_not_assert_retirement": true
+  }
+}

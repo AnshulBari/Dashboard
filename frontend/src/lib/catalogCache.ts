@@ -2,6 +2,8 @@ const REVISION_STORAGE_KEY = 'crease-catalog-revision'
 const configuredImpactModel = import.meta.env?.VITE_CAREER_IMPACT_MODEL
 export const IMPACT_MODEL_VERSION = configuredImpactModel === 'v3' || configuredImpactModel === 'career-impact-v3'
   ? 'career-impact-v3' : 'career-impact-v4'
+// Presentation eligibility is versioned separately from unchanged v4 arithmetic.
+export const IMPACT_PRESENTATION_VERSION = 'published-primary-v1'
 const IMPACT_ROOTS = new Set(['players', 'analytics', 'dashboard', 'rankings'])
 const HISTORICAL_ROOTS = new Set([
   'players', 'teams', 'matches', 'venues', 'competitions', 'matchups',
@@ -102,7 +104,10 @@ export function withCatalogVersion(endpoint: string, value = revision): string {
   const impact = IMPACT_ROOTS.has(segments[0])
   if (!value && !impact) return endpoint
   if (value) url.searchParams.set('catalog_version', value)
-  if (impact) url.searchParams.set('impact_model', IMPACT_MODEL_VERSION)
+  if (impact) {
+    url.searchParams.set('impact_model', IMPACT_MODEL_VERSION)
+    url.searchParams.set('impact_presentation', IMPACT_PRESENTATION_VERSION)
+  }
   return `${url.pathname}${url.search}${url.hash}`
 }
 import type { QueryClient } from '@tanstack/react-query'

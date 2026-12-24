@@ -13,6 +13,12 @@ test('new catalog revisions preserve historical filters and give each import a n
   assert.notEqual(first.href, next.href)
 })
 
+test('eligibility presentation has an independent cache version while v4 mathematics stays fixed', () => {
+  const url = new URL(withCatalogVersion('/players/player-1?format=Test', null), 'https://crease.test')
+  assert.equal(url.searchParams.get('impact_model'), IMPACT_MODEL_VERSION)
+  assert.equal(url.searchParams.get('impact_presentation'), 'published-primary-v1')
+})
+
 test('live scores, ICC rankings, and status checks keep their independent cache behavior', () => {
   for (const endpoint of ['/catalog/status', '/live/', '/live/123', '/rankings/icc?format=ODI', '/api/rankings/icc/', '/rankings/?source=icc&format=Test']) {
     assert.equal(withCatalogVersion(endpoint, 'new-revision'), endpoint)

@@ -355,11 +355,15 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
     d["id"] = str(d["id"])
     d["format"] = target_format
     from backend.services.career_metadata import profile_metadata, career_spans, identity_review
-    d.update(profile_metadata(db, stats_id))
+    d["identity_review"] = identity_review(db, stats_id)
+    if not d["identity_review"]:
+        d.update(profile_metadata(db, stats_id))
+    else:
+        for field in ("full_name", "role", "country", "batting_style", "bowling_style", "bowling_type", "icc_id"):
+            d[field] = None
     d.setdefault("profile_source_url", None)
     d.update(profile_role_fields(db, {**d, "id": stats_id}))
-    d["career_spans"] = career_spans(db, stats_id, target_format)
-    d["identity_review"] = identity_review(db, stats_id)
+    d["career_spans"] = [] if d["identity_review"] else career_spans(db, stats_id, target_format)
     impact_row = next(iter(player_population(db, target_format, player_id=stats_id)), None)
     d["impact_score"] = impact_row["impact_score"] if impact_row else None
     d["impact_context"] = "career"
@@ -371,6 +375,8 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
         if target_format != "T20":
             d["team_name"] = impact_row["source_country"]
     d["image_url"] = get_player_image_url(d.get("name"), d.get("full_name"), d.get("id"))
+    if d["identity_review"]:
+        d["team_name"], d["image_url"] = None, None
 
     # Get bowling stats if applicable
     bowling = db.execute(

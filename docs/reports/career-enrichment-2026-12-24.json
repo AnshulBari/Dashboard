@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-24T13:54:08.025549+00:00",
-  "applied": false,
+  "checked_at": "2026-12-24T14:05:02.490454+00:00",
+  "applied": true,
   "impact_model": "career-impact-v4 (unchanged)",
   "decisions": [
     {
@@ -1717,7 +1717,7 @@
   },
   "reviewed_career_imports": 33,
   "composite_entries_held": 21,
-  "metadata_payloads": 4677,
+  "metadata_payloads": 4680,
   "metadata_players": 4664,
   "historical_profiles": [
     {
@@ -1736,10 +1736,18 @@
       "new": true
     }
   ],
+  "metadata_changed": 4664,
   "decision_counts": {
     "replace_identity": 4,
     "reviewed_identity": 24,
     "identity_review": 21,
     "provider_format_gap": 2
+  },
+  "metadata_backfill_queue": {
+    "checked_at": "2026-12-24T14:07:20.594579+00:00",
+    "applied": true,
+    "eligible_players": 5326,
+    "batch_limit": 40,
+    "schedule": "7,22,37,52 minutes each hour; existing source rate limits"
   }
 }

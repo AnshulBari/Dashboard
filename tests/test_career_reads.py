@@ -82,6 +82,30 @@ def test_unknown_format_exposure_never_becomes_a_partial_international_rate(db):
     assert analytics.player_career(db.connection(), pid)["batting"]["Test"]["strike_rate"] is None
 
 
+@pytest.mark.parametrize("role,detail,available", [
+    ("batsman", None, False), ("bowler", None, True),
+    ("allrounder", "batting_allrounder", False), ("allrounder", "bowling_allrounder", True),
+])
+def test_missing_primary_inputs_do_not_turn_part_time_bowling_into_a_career_rating(db, role, detail, available):
+    from backend.services.career_metadata import save_profile_metadata
+    pid = player(db)
+    source(db, pid, balls_faced=None)
+    fields = {"role": role}
+    if detail:
+        fields["role_detail"] = detail
+    save_profile_metadata(db, pid, {"checked_at": "2026-12-24T12:00:00+00:00", "profile_fields": fields,
+        "profile_fields_source": {"source": "ICC", "representation": "profile", "source_player_id": "1", "source_url": "https://example.com/1"}})
+    row, = player_population(db, "ODI", use_cache=False)
+    profile = get_player(pid, "ODI", db)
+    assert (row["impact_score"] is not None) is available
+    assert profile["impact_score"] == row["impact_score"]
+    if not available:
+        assert row["impact_details"]["available_discipline_score"] is not None
+        assert row["impact_details"]["eligibility_status"] == "missing_primary_inputs"
+        assert row["impact_details"]["formats"][0]["bowling_score"] is not None
+    assert row["impact_details"]["model_version"] == "career-impact-v4"
+
+
 def test_mixed_catalog_and_full_sources_do_not_publish_partial_advanced_totals(db):
     pid = player(db)
     source(db, pid)

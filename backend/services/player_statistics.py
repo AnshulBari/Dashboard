@@ -52,7 +52,7 @@ def compact_player_record(player: dict) -> dict:
     details = player.get("impact_details")
     if not isinstance(details, dict):
         return dict(player)
-    fields = ("model_version", "context", "description", "sample_innings", "coverage", "provisional")
+    fields = ("model_version", "context", "description", "sample_innings", "coverage", "provisional", "eligibility_status", "eligibility_version")
     return {**player, "impact_details": {key: details[key] for key in fields if key in details}}
 
 
@@ -184,10 +184,19 @@ def _format_rows(db, scope: str, recent_only: bool, today: date, player_id: str 
     national_join = "LEFT JOIN national_teams nt ON nt.player_id = k.player_id AND nt.format = k.format AND nt.position = 1"
     team_field = "COALESCE(t.canonical_name, nt.canonical_name, ct.canonical_name)" if scope != "T20" else "COALESCE(t.canonical_name, ct.canonical_name)"
     last_date_field = "a.last_match_date" if recent_only else "COALESCE(cs.last_match_date, a.last_match_date)"
+    profile_join, role_detail_field, verified_role_field = "", "NULL", "NULL"
+    if not recent_only and metadata_available(db):
+        profile_join = "LEFT JOIN player_profile_records pm ON pm.player_id=p.id"
+        profile_bind = db.get_bind() if hasattr(db, "get_bind") else db.engine
+        if profile_bind.dialect.name == "postgresql":
+            role_detail_field, verified_role_field = "pm.fields->>'role_detail'", "pm.fields->>'role'"
+        else:
+            role_detail_field, verified_role_field = "json_extract(pm.fields, '$.role_detail')", "json_extract(pm.fields, '$.role')"
     sql = f"""WITH {career_prefix}{recent_ctes}, {main_ctes}, keys AS (
           SELECT player_id, format FROM bat UNION SELECT player_id, format FROM bowl
         ) {national_cte}
         SELECT p.id, p.canonical_name AS name, p.full_name, p.role, p.country, k.format,
+          {role_detail_field} AS role_detail, {verified_role_field} AS verified_role,
           {team_field} AS team_name, nt.canonical_name AS national_team,
           {matches_field} AS matches, {last_date_field} AS last_match_date,
           COALESCE(bat.batting_innings, 0) AS batting_innings, COALESCE(bat.runs, 0) AS runs,
@@ -198,6 +207,7 @@ def _format_rows(db, scope: str, recent_only: bool, today: date, player_id: str 
           CASE WHEN bowl.player_id IS NULL THEN 0 ELSE bowl.runs_conceded END AS runs_conceded,
           {recent_fields}, {source_fields}
         FROM keys k JOIN players p ON p.id = k.player_id
+        {profile_join}
         LEFT JOIN bat ON bat.player_id = k.player_id AND bat.format = k.format
         LEFT JOIN bowl ON bowl.player_id = k.player_id AND bowl.format = k.format
         {recent_joins}
@@ -231,7 +241,7 @@ def _combine(rows: list[dict], context: str, window: dict) -> list[dict]:
     count_keys = ("matches", "batting_innings", "bowling_innings", "runs", "balls_faced", "not_outs", "wickets", "balls_bowled", "runs_conceded")
     for formats in groups.values():
         latest = max(formats, key=lambda r: str(r.get("last_match_date") or ""))
-        item = {key: latest.get(key) for key in ("id", "name", "full_name", "role", "country", "team_name", "national_team", "source_country")}
+        item = {key: latest.get(key) for key in ("id", "name", "full_name", "role", "role_detail", "verified_role", "country", "team_name", "national_team", "source_country")}
         for key in count_keys:
             # Missing source exposure is unknown, not a zero-length innings.
             # Summing the known formats alone manufactures misleading career
@@ -262,12 +272,25 @@ def _combine(rows: list[dict], context: str, window: dict) -> list[dict]:
         if context == "career":
             item["impact_details"]["provisional"] = all(r["impact_details"].get("provisional", True) for r, _ in rated)
             item["impact_details"]["career_weights"] = {"quality": .8, "contribution": .2}
+            item["impact_details"]["eligibility_version"] = "published-primary-v1"
             item["impact_details"]["unrated_disciplines"] = [
                 {"format": r["format"], "discipline": skill}
                 for r in formats for skill, innings in (("batting", "batting_innings"), ("bowling", "bowling_innings"))
                 if r.get(innings, 0) and r.get("impact_details", {}).get(f"{skill}_score") is None
                 and any(r.get(field) is None for field in (("balls_faced", "not_outs") if skill == "batting" else ("balls_bowled", "runs_conceded")))
             ]
+            role, detail = item.get("verified_role"), item.get("role_detail")
+            primary = ("bowling" if role == "bowler" or detail == "bowling_allrounder" else
+                       "batting" if role in {"batsman", "batter", "wicketkeeper"} or detail == "batting_allrounder" else None)
+            if primary and any(part["discipline"] == primary for part in item["impact_details"]["unrated_disciplines"]):
+                # Keep the frozen engine's known components for inspection. A
+                # batter's occasional bowling cannot stand in for an unknown
+                # batting career rating; this is a presentation eligibility
+                # check based on published role, not new scoring arithmetic.
+                item["impact_details"].update(eligibility_status="missing_primary_inputs",
+                    available_discipline_score=item["impact_score"],
+                    description=f"Career Impact is unavailable because published {primary} inputs are incomplete. Available discipline components are retained below; they are not an overall career rating.")
+                item["impact_score"] = None
             verified = [r for r in formats if r.get("record_scope") == "full_career"]
             sources = [{"format": r["format"], "name": r["record_source"], "url": r["source_url"],
                         "checked_at": (r["source_checked_at"].isoformat() if hasattr(r.get("source_checked_at"), "isoformat") else str(r["source_checked_at"]).replace(" ", "T")) if r.get("source_checked_at") else None}

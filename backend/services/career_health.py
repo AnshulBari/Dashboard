@@ -224,6 +224,8 @@ def compare_rating_observations(previous: list[dict], current: list[dict]) -> di
             counts["insufficient_evidence"] += 1; continue
         if model_a != model_b:
             counts["methodology_changed"] += 1; continue
+        if a.get("eligibility_version") != b.get("eligibility_version"):
+            counts["eligibility_policy_changed"] += 1; continue
         if key[2] != "career" or model_b not in {"career-impact-v3", "career-impact-v4"}:
             counts["unsupported_context"] += 1; continue
         if any("score" not in row for row in (a, b)):

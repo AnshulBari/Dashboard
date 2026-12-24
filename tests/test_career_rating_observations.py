@@ -31,6 +31,12 @@ def test_actual_score_change_is_unexpected_only_with_identical_verified_facts():
     assert result["unexpected_changes"] == 1
 
 
+def test_presentation_eligibility_rollout_is_not_falsely_reported_as_scoring_drift():
+    result = compare_rating_observations([observation()], [observation(score=None, eligibility_version="published-primary-v1")])
+    assert result["counts"] == {"eligibility_policy_changed": 1}
+    assert result["unexpected_changes"] == 0
+
+
 def test_source_change_and_model_rollout_are_not_unexpected_score_changes():
     old = [observation(), observation(subject="other", scope="Test")]
     new = [observation(score=90, facts_fingerprint="b" * 64),

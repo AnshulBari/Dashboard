@@ -24,6 +24,15 @@ ICC-bound profiles. They cannot be merged into modern players with the same
 name. Their official ICC career summaries preserve unavailable balls-faced
 metrics as unknown. Profiles disclose when a rating cannot cover all recorded
 disciplines; no invented strike rate or formula exception is introduced.
+If a verified published primary discipline cannot be rated, the public overall
+rating is unavailable. The unchanged v4 component score is retained separately
+as `available_discipline_score`, with `eligibility_status=missing_primary_inputs`.
+A specialist bowler's unavailable tail-end batting does not suppress a valid
+bowling-led rating. This prevents Gavaskar's occasional bowling score from
+being presented as his career greatness, without inventing batting inputs.
+This presentation policy has its own `published-primary-v1` cache/observation
+version, independent of the unchanged v4 scoring model. Cached old ratings
+cannot hydrate into the revised profile after the deployment.
 
 The original 293 unresolved catalog entries are not all solved: 25 have reviewed
 bindings, two are mixed identities, and 266 still need investigation. Additional

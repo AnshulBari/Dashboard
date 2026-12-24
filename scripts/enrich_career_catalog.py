@@ -15,6 +15,7 @@ from pathlib import Path
 import sys
 import tempfile
 from uuid import NAMESPACE_URL, uuid5
+import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -30,6 +31,7 @@ from backend.services.career_records import clear_schema_cache
 from data_pipeline.ingestion.career_summaries import birthday, country_key, save_snapshots, save_sync_identities, snapshot_rows
 
 HISTORICAL = (("2830", "Garfield Sobers"), ("1199", "Sunil Gavaskar"), ("1555", "Imran Khan"))
+HISTORICAL_BIOGRAPHIES = {"2830": "4160", "1199": "3817", "1555": "3647"}
 
 
 def load(path):
@@ -104,6 +106,7 @@ def profile_imports(db, cache, official_catalog, excluded):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--require-metadata-url", help="Before writing, require the deployed status API to understand identity-review metadata")
     parser.add_argument("--cache", type=Path, default=Path(tempfile.gettempdir()))
     parser.add_argument("--report", type=Path, default=ROOT / "docs/reports/career-enrichment-2026-12-24.json")
     args = parser.parse_args()
@@ -162,12 +165,23 @@ def main():
             historical.append((pid, identifier, display_name, payload, not owners))
             imports.append((pid, payload, evidence(payload), "historical_profile"))
             metadata.append((pid, payload))
+            biography = load(args.cache / "crease-reviewed-identity-profiles" / f"{HISTORICAL_BIOGRAPHIES[identifier]}.json")
+            if biography and same_career_identity(payload["identity"], biography["identity"]):
+                # This source provides granular allrounder roles only. Its
+                # incomplete historical delivery totals never replace ICC.
+                metadata.append((pid, biography))
         excluded = {decision["player_id"] for decision in decisions}
         metadata = profile_imports(db, args.cache, catalog, excluded) + metadata
         report.update(reviewed_career_imports=len(imports), composite_entries_held=len(holds),
                       metadata_payloads=len(metadata), metadata_players=len({pid for pid, _ in metadata}),
                       historical_profiles=[{"player_id": pid, "name": name, "new": new} for pid, _, name, _, new in historical])
         if args.apply:
+            if args.require_metadata_url:
+                response = httpx.get(args.require_metadata_url, timeout=40, params={"verify_metadata": now})
+                response.raise_for_status()
+                live = response.json().get("career_refresh", {})
+                if "identity_reviews" not in (live.get("coverage") or {}):
+                    raise ValueError("The deployed API is not ready for the metadata import; no writes applied")
             from data_pipeline.ingestion.profile_metadata import save_profiles_metadata
             backup_folder = ROOT / "data/processed"
             backup_folder.mkdir(parents=True, exist_ok=True)

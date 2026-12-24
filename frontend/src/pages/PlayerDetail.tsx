@@ -194,6 +194,7 @@ function PlayerStatistics({ data, activeFormat }: { data: PlayerData; activeForm
     <>
       <div className="profile-coverage-note text-xs text-gray-400">
         {data.identity_review && <p className="mb-2 text-amber-200">This catalog entry combines uncertain player identities. Career totals are withheld while its match records are separated.</p>}
+        {data.impact_details?.eligibility_status === 'missing_primary_inputs' && <p className="mb-2 text-amber-200">Career Impact is not rated: published inputs for this player's primary discipline are incomplete. Available components do not represent the whole career.</p>}
         {data.career_coverage?.complete ? <p>Verified full-career totals across all years and opponents{activeFormat === 'T20' ? ' within IPL' : ''}. Match-by-match and tournament views have separate catalog coverage. Unreported metrics are shown as —.</p>
           : <p>These totals include partial catalog records{unverifiedFormats?.length ? ` for ${unverifiedFormats.join(', ')}` : ''} while full-career records are verified. <Link to="/coverage" className="text-brand-400 underline">Check data coverage</Link></p>}
         {sources.length > 0 && <p className="mt-1">Career sources: {sources.map((source, index) => <span key={source.url}>{index > 0 && ' · '}<a className="text-brand-300 underline" href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>{` (${source.formats.join(', ')}`}{source.checkedAt && `; checked ${new Date(source.checkedAt).toLocaleDateString()}`}{')'}</span>)}</p>}
@@ -261,7 +262,7 @@ function PlayerStatistics({ data, activeFormat }: { data: PlayerData; activeForm
             <Sparkles />
             <div>
               <span>Career impact</span>
-              <strong>{display(data.impact_score, 1)} / 100</strong>
+              <strong>{data.impact_details?.eligibility_status === 'missing_primary_inputs' ? 'Not rated' : `${display(data.impact_score, 1)} / 100`}</strong>
               <p>{data.impact_details?.description || 'Career performance quality (80%) and cumulative runs or wickets (20%), adjusted for evidence. The stronger skill leads, with a bonus for a substantive second skill. Recent form is excluded.'}</p>
               {data.impact_details?.provisional && <p className="mt-2 text-xs text-amber-200">Provisional estimate: limited career evidence; this is not an established career rating.</p>}
               {Array.isArray(data.impact_details?.unrated_disciplines) && data.impact_details.unrated_disciplines.length > 0 && <p className="mt-2 text-xs text-amber-200">Some published career inputs are unavailable. This rating covers only the disciplines and formats with enough data; it may understate overall career impact.</p>}
@@ -274,7 +275,7 @@ function PlayerStatistics({ data, activeFormat }: { data: PlayerData; activeForm
                   <div className="mt-3 space-y-2" aria-label="Career impact by format">
                     {data.impact_details?.formats?.map(part => (
                       <div key={part.format} className="flex items-center justify-between gap-3 border-t border-white/10 pt-2">
-                        <span>{part.format}{part.provisional ? ' · provisional' : ''} <span className="text-gray-400">({Math.round(part.weight * 100)}%)</span></span>
+                        <span>{part.format}{data.impact_details?.eligibility_status === 'missing_primary_inputs' && part.batting_score == null && part.bowling_score != null ? ' · bowling component' : ''}{part.provisional ? ' · provisional' : ''} <span className="text-gray-400">({Math.round(part.weight * 100)}%)</span></span>
                         <strong className="!text-sm tabular-nums">{display(part.score, 1)}</strong>
                       </div>
                     ))}
