@@ -95,8 +95,8 @@ def profile_role_fields(db: Session, player: dict) -> dict:
         "role_label": role_label(player.get("role")),
         "role_detail": None,
         "primary_skill": "bowling" if code == "bowler" else "batting" if code in {"batsman", "wicketkeeper"} else None,
-        "role_source": "published" if code and identifier.isdigit() else "catalog_role" if code else None,
-        "role_source_url": f"https://www.icc-cricket.com/rankings/{identifier}/player" if code and identifier.isdigit() else None,
+        "role_source": "published" if code and player.get("profile_field_sources", {}).get("role") else "catalog_role" if code else None,
+        "role_source_url": player.get("profile_field_sources", {}).get("role", {}).get("source_url"),
     }
     if code != "allrounder":
         return fields

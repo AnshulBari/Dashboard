@@ -449,6 +449,8 @@ def tournament_dashboard(db: Session, competition_id: str, season_id: str | None
         ORDER BY wins DESC, win_rate DESC, matches DESC, name
     """), params).fetchall()
 
+    from backend.services.career_records import metadata_available
+    held = " AND s.player_id NOT IN (SELECT player_id FROM player_identity_reviews)" if metadata_available(db, "review") else ""
     top_batters = db.execute(text("""
         SELECT p.id, p.canonical_name AS name, p.full_name,
                s.matches, s.batting_innings AS innings, s.not_outs, s.runs,
@@ -458,6 +460,7 @@ def tournament_dashboard(db: Session, competition_id: str, season_id: str | None
                ROUND(100.0 * s.runs / NULLIF(s.balls_faced, 0), 2) AS strike_rate
         FROM season_player_stats s JOIN players p ON p.id = s.player_id
         WHERE s.season_id = :season_id AND s.batting_innings > 0
+    """ + held + """
         ORDER BY s.runs DESC, average DESC LIMIT 10
     """), params).fetchall()
 
@@ -470,6 +473,7 @@ def tournament_dashboard(db: Session, competition_id: str, season_id: str | None
                ROUND(6.0 * s.runs_conceded / NULLIF(s.balls_bowled, 0), 2) AS economy
         FROM season_player_stats s JOIN players p ON p.id = s.player_id
         WHERE s.season_id = :season_id AND s.bowling_innings > 0
+    """ + held + """
         ORDER BY s.wickets DESC, average ASC LIMIT 10
     """), params).fetchall()
 

@@ -1,5 +1,10 @@
 # Career Impact phased rollout — 24 December 2026
 
+The subsequent [catalog enrichment milestone](career-catalog-enrichment.md)
+adds reviewed identities, roles and published career dates while retaining v4.
+The diagnostic counts and historical controls below describe the earlier frozen
+snapshot; they are not a claim that later catalog coverage remains unchanged.
+
 The user authorized automatic rollout **after validation**. This release changes
 career scoring only; recent/season v2, historical totals and official ICC ratings
 are outside the methodology change.

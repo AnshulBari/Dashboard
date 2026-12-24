@@ -18,7 +18,7 @@ from sqlalchemy import text
 
 from backend.services.player_impact import impact_model_version, score_population
 from backend.services.player_identity import resolve_player_data_id
-from backend.services.career_records import career_ctes, complete_sum
+from backend.services.career_records import career_ctes, complete_sum, metadata_available
 from backend.services.catalog_revision import REQUEST_CATALOG_REVISION
 from backend.utils.validation import FULL_MEMBER_TEAMS, format_scope_clause
 
@@ -206,6 +206,8 @@ def _format_rows(db, scope: str, recent_only: bool, today: date, player_id: str 
         {national_join}
         LEFT JOIN teams t ON t.id = rt.team_id LEFT JOIN teams ct ON ct.id = p.team_id
     """
+    if metadata_available(db, "review"):
+        sql += " WHERE p.id NOT IN (SELECT player_id FROM player_identity_reviews)"
     rows = [dict(r._mapping) for r in db.execute(text(sql), params).fetchall()]
     for row in rows:
         row["id"] = str(row["id"])
@@ -260,6 +262,12 @@ def _combine(rows: list[dict], context: str, window: dict) -> list[dict]:
         if context == "career":
             item["impact_details"]["provisional"] = all(r["impact_details"].get("provisional", True) for r, _ in rated)
             item["impact_details"]["career_weights"] = {"quality": .8, "contribution": .2}
+            item["impact_details"]["unrated_disciplines"] = [
+                {"format": r["format"], "discipline": skill}
+                for r in formats for skill, innings in (("batting", "batting_innings"), ("bowling", "bowling_innings"))
+                if r.get(innings, 0) and r.get("impact_details", {}).get(f"{skill}_score") is None
+                and any(r.get(field) is None for field in (("balls_faced", "not_outs") if skill == "batting" else ("balls_bowled", "runs_conceded")))
+            ]
             verified = [r for r in formats if r.get("record_scope") == "full_career"]
             sources = [{"format": r["format"], "name": r["record_source"], "url": r["source_url"],
                         "checked_at": (r["source_checked_at"].isoformat() if hasattr(r.get("source_checked_at"), "isoformat") else str(r["source_checked_at"]).replace(" ", "T")) if r.get("source_checked_at") else None}

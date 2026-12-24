@@ -1,18 +1,21 @@
 """Read published full-career summary tables, never deliveries or live scores.
 
 The Cricbuzz profile page publishes the same structured batting/bowling tables
-in its server-rendered React response. Only identities and numerical summaries
-are retained. Requests run in offline/scheduled ingestion, never a profile view.
+in its server-rendered React response. Only published identities, biographies
+and summary facts are retained. Requests run in offline/scheduled ingestion,
+never a profile view.
 """
 from __future__ import annotations
 
 import hashlib
 import json
 import re
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from urllib.parse import quote
 
 import httpx
+
+from backend.providers.profile_metadata import career_span, cricbuzz_profile_metadata, published_date
 
 FORMAT_HEADERS = {"Test": "Test", "ODI": "ODI", "T20": "T20I", "T20I": "T20I", "IPL": "T20"}
 BAT_FIELDS = {"Innings": "innings", "Runs": "runs", "Balls": "balls_faced", "Highest": "highest_score",
@@ -113,25 +116,59 @@ def validate_format(record: dict) -> None:
         raise ValueError("Wickets without a bowling innings")
 
 
+def _career_date(value):
+    """Cricbuzz's career rows contain one explicit ISO match date in text."""
+    if not isinstance(value, str) or not value.strip():
+        return None, False
+    found = set(re.findall(r"\b\d{4}-\d{2}-\d{2}\b", value))
+    if len(found) != 1:
+        return None, True
+    parsed = published_date(next(iter(found)), convention="cricbuzz")
+    return parsed, parsed is None
+
+
 def parse_profile(html: str, expected_id: str, source_url: str, *, checked_at: str | None = None,
                   identity_hint: dict | None = None, allow_partial: bool = False) -> dict:
     fields = _structured_fields(html)
     identity = fields.get("playerData")
+    identity_representation = "profile"
     if not identity:
         published_url = fields["battingStats"].get("appIndex", {}).get("webURL", "")
         if not identity_hint or str(identity_hint.get("id")) != str(expected_id) or not re.search(r"/profiles/" + re.escape(str(expected_id)) + r"(?:/|$)", published_url):
             raise MissingCareerIdentity("Published career tables require a corresponding player-search identity")
         identity = {"id": expected_id, "name": identity_hint["name"], "fullName": identity_hint["name"],
                     "intlTeam": identity_hint.get("teamName"), "DoBFormat": identity_hint.get("dob")}
+        identity_representation = "search"
     if str(identity.get("id")) != str(expected_id):
         raise ValueError("Career source returned a different player identity")
+    metadata = cricbuzz_profile_metadata(identity, str(expected_id), source_url, representation=identity_representation)
     batting, bowling = _table(fields["battingStats"]), _table(fields["bowlingStats"])
-    last_matches = {}
+    spans, span_issues = {}, {}
     for row in fields.get("playerCareerData", {}).get("values", []):
-        fmt = {"test": "Test", "odi": "ODI", "t20": "T20I", "ipl": "T20"}.get(row.get("name"))
-        found = re.search(r"\b\d{4}-\d{2}-\d{2}\b", row.get("lastPlayed", ""))
-        if fmt and found:
-            last_matches[fmt] = date.fromisoformat(found[0]).isoformat()
+        if not isinstance(row, dict):
+            continue
+        fmt = {"test": "Test", "odi": "ODI", "t20": "T20I", "t20i": "T20I", "ipl": "T20"}.get(row.get("name"))
+        if not fmt:
+            continue
+        first, bad_first = _career_date(row.get("debut"))
+        alternate, bad_alternate = _career_date(row.get("firstPlayed"))
+        last, bad_last = _career_date(row.get("lastPlayed"))
+        issues = []
+        if bad_first or bad_alternate:
+            issues.append("invalid_published_debut_date")
+        if bad_last:
+            issues.append("invalid_published_last_match_date")
+        if first and alternate and first != alternate:
+            first = None
+            issues.append("conflicting_published_debut_dates")
+        else:
+            first = first or alternate
+        span, ordering_issues = career_span(first, last, birth_date=metadata["profile_fields"].get("date_of_birth"))
+        issues.extend(ordering_issues)
+        if fmt in spans:
+            span = {"first_match_date": None, "last_match_date": None}
+            issues.append("duplicate_published_career_format")
+        spans[fmt], span_issues[fmt] = span, issues
     result = []
     rejected = {}
     for fmt, raw_bat in batting.items():
@@ -165,7 +202,8 @@ def parse_profile(html: str, expected_id: str, source_url: str, *, checked_at: s
             bowl["best_bowling"] = best if re.fullmatch(r"\d+/\d+", best) else None
             record = {"format": fmt, "scope": "ipl" if fmt == "T20" else "international",
                       "matches": matches, "batting": bat, "bowling": bowl,
-                      "last_match_date": last_matches.get(fmt)}
+                      **spans.get(fmt, {"first_match_date": None, "last_match_date": None}),
+                      "metadata_issues": span_issues.get(fmt, [])}
             validate_format(record)
             record["missing_fields"] = [f"{part}.{key}" for part in ("batting", "bowling")
                                         for key, value in record[part].items() if value is None]
@@ -183,9 +221,10 @@ def parse_profile(html: str, expected_id: str, source_url: str, *, checked_at: s
         "source": "Cricbuzz", "source_player_id": str(expected_id), "source_url": source_url,
         "checked_at": checked_at or datetime.now(timezone.utc).isoformat(),
         "identity": {"name": identity.get("name"), "full_name": identity.get("fullName"),
-                     "country": identity.get("intlTeam"), "date_of_birth": identity.get("DoBFormat"),
+                     "country": identity.get("intlTeam"), "date_of_birth": metadata["profile_fields"].get("date_of_birth"),
                      "teams": [team.get("teamName") for team in identity.get("teamNameIds", [])]},
         "formats": result,
+        **metadata,
     }
     if rejected:
         payload["rejected_formats"] = rejected

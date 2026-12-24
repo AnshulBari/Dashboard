@@ -51,6 +51,23 @@ def edition(db, name="ICC Cricket World Cup", year="2019", fmt="ODI"):
     return cid, sid
 
 
+def test_held_composite_never_appears_in_tournament_or_ipl_leaders(db):
+    from backend.routes.players import _competition_season_players
+    from backend.services.career_records import clear_schema_cache
+    cid, sid = edition(db, "Indian Premier League", "2025", "T20")
+    pid = player(db)
+    card(db, pid, cid, sid, team="Mumbai Indians", fmt="T20", when="2025-04-01")
+    db.execute(text("""INSERT INTO season_player_stats(player_id,season_id,matches,batting_innings,
+        bowling_innings,runs,not_outs,balls_faced,wickets,balls_bowled,runs_conceded)
+        VALUES(:pid,:sid,1,1,0,80,0,70,0,0,0)"""), {"pid": pid, "sid": sid})
+    db.execute(text("INSERT INTO player_identity_reviews(player_id,reason,evidence,created_at) VALUES(:id,'Namesakes','{}','2026-12-24')"), {"id": pid})
+    clear_schema_cache()
+    result = tournaments.tournament_dashboard(db, cid, sid)
+    assert result["top_batters"] == [] and result["top_bowlers"] == []
+    result = _competition_season_players(db, "IPL", "2025", "runs", "desc", 20, 0)
+    assert result["players"] == []
+
+
 def player(db, name="Rohit Sharma", current_team="Mumbai Indians", country="Mumbai Indians", alias=None):
     pid = identity(name)
     db.execute(text("""INSERT INTO players

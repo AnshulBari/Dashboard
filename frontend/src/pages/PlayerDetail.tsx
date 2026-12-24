@@ -193,6 +193,7 @@ function PlayerStatistics({ data, activeFormat }: { data: PlayerData; activeForm
   return (
     <>
       <div className="profile-coverage-note text-xs text-gray-400">
+        {data.identity_review && <p className="mb-2 text-amber-200">This catalog entry combines uncertain player identities. Career totals are withheld while its match records are separated.</p>}
         {data.career_coverage?.complete ? <p>Verified full-career totals across all years and opponents{activeFormat === 'T20' ? ' within IPL' : ''}. Match-by-match and tournament views have separate catalog coverage. Unreported metrics are shown as —.</p>
           : <p>These totals include partial catalog records{unverifiedFormats?.length ? ` for ${unverifiedFormats.join(', ')}` : ''} while full-career records are verified. <Link to="/coverage" className="text-brand-400 underline">Check data coverage</Link></p>}
         {sources.length > 0 && <p className="mt-1">Career sources: {sources.map((source, index) => <span key={source.url}>{index > 0 && ' · '}<a className="text-brand-300 underline" href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>{` (${source.formats.join(', ')}`}{source.checkedAt && `; checked ${new Date(source.checkedAt).toLocaleDateString()}`}{')'}</span>)}</p>}
@@ -244,11 +245,14 @@ function PlayerStatistics({ data, activeFormat }: { data: PlayerData; activeForm
               <div><dt>Role</dt><dd title={data.role_source === 'catalog' ? 'Based on batting position across catalog matches' : undefined}>{data.role_label || 'Player'}</dd></div>
               <div><dt>Current team</dt><dd>{data.team_name || 'Not recorded'}</dd></div>
               <div><dt>Data format</dt><dd className="text-brand-300">{activeFormat}</dd></div>
+              {data.career_spans?.filter(span => span.first_match_date && span.last_match_date).map(span => (
+                <div key={span.format}><dt>{span.format === 'T20' ? 'IPL' : span.format} career</dt><dd>{span.first_match_date!.slice(0, 4)}–{span.last_match_date!.slice(0, 4)}</dd></div>
+              ))}
             </dl>
             {data.profile_source_url && (
               <p className="border-t border-white/[.07] px-5 py-3 text-[10px] text-gray-400">
                 Technique details from{' '}
-                <a href={data.profile_source_url} target="_blank" rel="noopener noreferrer" className="text-brand-300 underline underline-offset-2">ICC</a>
+                <a href={data.profile_source_url} target="_blank" rel="noopener noreferrer" className="text-brand-300 underline underline-offset-2">published profile</a>
               </p>
             )}
           </section>
@@ -260,6 +264,7 @@ function PlayerStatistics({ data, activeFormat }: { data: PlayerData; activeForm
               <strong>{display(data.impact_score, 1)} / 100</strong>
               <p>{data.impact_details?.description || 'Career performance quality (80%) and cumulative runs or wickets (20%), adjusted for evidence. The stronger skill leads, with a bonus for a substantive second skill. Recent form is excluded.'}</p>
               {data.impact_details?.provisional && <p className="mt-2 text-xs text-amber-200">Provisional estimate: limited career evidence; this is not an established career rating.</p>}
+              {Array.isArray(data.impact_details?.unrated_disciplines) && data.impact_details.unrated_disciplines.length > 0 && <p className="mt-2 text-xs text-amber-200">Some published career inputs are unavailable. This rating covers only the disciplines and formats with enough data; it may understate overall career impact.</p>}
               <details className="profile-impact-methodology mt-3 text-xs">
                 <summary className="cursor-pointer py-2 font-semibold text-brand-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-300">How Career Impact works</summary>
                 <p className="mt-2">Batting uses average, runs per innings and scoring rate. Bowling uses average, strike rate and economy. Both skills earn independent credit; a weaker skill never reduces the primary score.</p>

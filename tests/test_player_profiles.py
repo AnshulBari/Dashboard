@@ -301,7 +301,9 @@ def test_profile_endpoint_exposes_technique_readable_role_and_source(db, monkeyp
     assert data["batting_style"] == "Right-hand bat"
     assert data["bowling_style"] == "Right-arm medium fast"
     assert data["role_label"] == "All-rounder"
-    assert data["profile_source_url"] == "https://www.icc-cricket.com/rankings/63751/player"
+    # A numeric ID alone does not prove these particular technique fields were
+    # published there. Only stored, verified per-field metadata earns a source.
+    assert data["profile_source_url"] is None
 
 
 def test_legacy_sqlite_catalog_gets_the_missing_profile_identity_column(monkeypatch):

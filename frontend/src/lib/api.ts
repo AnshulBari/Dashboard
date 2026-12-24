@@ -503,6 +503,8 @@ export interface PlayerDetail {
   role_source?: string | null
   role_source_url?: string | null
   profile_source_url?: string | null
+  career_spans?: Array<{ format: string; first_match_date: string | null; last_match_date: string | null; source: string; source_url: string }>
+  identity_review?: { status: string; message: string } | null
   country: string | null
   team_name: string | null
   batting_style: string | null

@@ -9,6 +9,9 @@ from sqlalchemy.orm import Session
 from backend.utils.database import get_db
 from backend.services.coverage import coverage_report
 from backend.services.career_records import career_revision
+from backend.services.career_metadata import profile_revision
+from backend.services.career_health import career_health_snapshot, unavailable_career_health
+from sqlalchemy.exc import SQLAlchemyError
 
 
 router = APIRouter()
@@ -60,7 +63,7 @@ def catalog_status(response: Response, db: Session = Depends(get_db)):
         'last_success_at': None,
         'last_attempt_at': None,
         'last_status': 'not_configured',
-        'catalog_revision': _newest_revision(career_revision(db)),
+        'catalog_revision': _newest_revision(career_revision(db), profile_revision(db)),
         'pending_review': 0,
         'batch_pending': False,
         'next_retry_at': None,
@@ -73,6 +76,11 @@ def catalog_status(response: Response, db: Session = Depends(get_db)):
         'update_schedule': 'Checks for published scorecards every 15 minutes',
         'source_delay_notice': 'Updates follow Cricsheet publication, which can lag behind live match results.',
     }
+    try:
+        result['career_refresh'] = career_health_snapshot(db)
+    except SQLAlchemyError:
+        db.rollback()
+        result['career_refresh'] = unavailable_career_health()
     if not _metadata_exists(db):
         return result
     prefix = 'crease_ingest.' if db.get_bind().dialect.name == 'postgresql' else ''

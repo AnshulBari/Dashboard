@@ -16,6 +16,8 @@ from backend.providers.career_merge import merge_icc_fallback
 from backend.providers.career_stats import CareerStatsProvider
 from backend.providers.icc_careers import ICCCareerStatsProvider
 from backend.services.player_statistics import clear_population_cache
+from backend.services.career_metadata import save_profile_metadata
+from backend.services.career_records import metadata_available
 from data_pipeline.ingestion.career_summaries import identity_matches, save_snapshots, save_sync_identity, snapshot_rows
 
 
@@ -53,8 +55,9 @@ def _enqueue_completed_players(db, now: datetime) -> None:
 
 def _claim(db, limit: int, now: datetime, apply: bool) -> list[dict]:
     lock = " FOR UPDATE SKIP LOCKED" if db.get_bind().dialect.name == "postgresql" and apply else ""
+    held = " AND player_id NOT IN (SELECT player_id FROM player_identity_reviews)" if metadata_available(db, "review") else ""
     rows = [dict(row) for row in db.execute(text("""SELECT * FROM career_sync_players
-        WHERE next_check_at <= :now ORDER BY next_check_at, player_id LIMIT :limit""" + lock),
+        WHERE next_check_at <= :now""" + held + " ORDER BY next_check_at, player_id LIMIT :limit" + lock),
         {"now": now.isoformat(), "limit": limit}).mappings()]
     if apply:
         for row in rows:
@@ -168,6 +171,7 @@ def run_career_sync(database_url: str, *, apply=True, limit=20, max_seconds=110,
                                 old = dict(db.execute(text("SELECT format, fingerprint FROM player_career_records WHERE player_id=:id"),
                                                       {"id": row["player_id"]}).all())
                                 counts["records_written"] += save_snapshots(db, records)
+                                save_profile_metadata(db, str(row["player_id"]), payload)
                                 counts["updated_players"] += any(old.get(r["format"]) != r["fingerprint"] for r in records)
                                 save_sync_identity(db, str(row["player_id"]), payload, evidence)
                         except (httpx.HTTPError, ValueError) as exc:

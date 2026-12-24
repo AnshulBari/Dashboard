@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import text
 
 from backend.services.player_statistics import compact_player_record, player_population, window_bounds
-from backend.services.career_records import career_ctes, complete_sum
+from backend.services.career_records import career_ctes, complete_sum, metadata_available
 from backend.services.player_impact import score_population
 from backend.services.player_profiles import profile_role_fields
 from backend.services.player_identity import resolve_player_data_id, resolve_player_data_ids
@@ -92,6 +92,7 @@ def _competition_season_players(
     if not selected:
         raise HTTPException(status_code=404, detail="Competition season not found")
 
+    held = " AND sp.player_id NOT IN (SELECT player_id FROM player_identity_reviews)" if metadata_available(db, "review") else ""
     rows = db.execute(text("""
         WITH appearances AS (
             SELECT b.player_id, b.batting_team_id AS team_id, b.match_id, m.match_date
@@ -127,7 +128,7 @@ def _competition_season_players(
         LEFT JOIN teams t ON t.id = rt.team_id
         WHERE sp.season_id = :season_id
           AND (sp.batting_innings > 0 OR sp.bowling_innings > 0)
-    """), {"season_id": str(selected.id)}).fetchall()
+    """ + held), {"season_id": str(selected.id)}).fetchall()
     players = [sanitize_stat_record(dict(row._mapping)) for row in rows]
     for player in players:
         player["id"] = str(player["id"])
@@ -353,11 +354,12 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
     d = _row_to_dict(row)
     d["id"] = str(d["id"])
     d["format"] = target_format
+    from backend.services.career_metadata import profile_metadata, career_spans, identity_review
+    d.update(profile_metadata(db, stats_id))
+    d.setdefault("profile_source_url", None)
     d.update(profile_role_fields(db, {**d, "id": stats_id}))
-    d["profile_source_url"] = (
-        f"https://www.icc-cricket.com/rankings/{d['icc_id']}/player"
-        if str(d.get("icc_id") or "").isdigit() else None
-    )
+    d["career_spans"] = career_spans(db, stats_id, target_format)
+    d["identity_review"] = identity_review(db, stats_id)
     impact_row = next(iter(player_population(db, target_format, player_id=stats_id)), None)
     d["impact_score"] = impact_row["impact_score"] if impact_row else None
     d["impact_context"] = "career"

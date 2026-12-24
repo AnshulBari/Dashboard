@@ -18,7 +18,7 @@ def records_available(db) -> bool:
         return False  # Small test/query adapters retain the legacy table contract.
     with _LOCK:
         saved = _TABLES.get(bind)
-        if saved and (saved[1] or time.monotonic() - saved[0] < 60):
+        if saved and time.monotonic() - saved[0] < 60:
             return saved[1]
     # Inspect on the caller's connection. Opening/closing an Engine connection
     # can roll back an active SQLite StaticPool transaction in local/test use.
@@ -29,15 +29,21 @@ def records_available(db) -> bool:
         # from spending seconds discovering this fixed, additive schema.
         schema_rows = connection.execute(text("""SELECT table_name, column_name
             FROM information_schema.columns WHERE table_schema = current_schema()
-            AND table_name IN ('player_career_records', 'player_batting_stats', 'player_bowling_stats')""")).all()
+            AND table_name IN ('player_career_records', 'player_batting_stats', 'player_bowling_stats', 'player_profile_records', 'player_identity_reviews')""")).all()
         exists = any(row.table_name == "player_career_records" for row in schema_rows)
         columns = {skill: {row.column_name for row in schema_rows if row.table_name == f"player_{skill}_stats"}
                    for skill in ("batting", "bowling")} if exists else {}
+        columns["career"] = {row.column_name for row in schema_rows if row.table_name == "player_career_records"}
+        columns["profile"] = {row.column_name for row in schema_rows if row.table_name == "player_profile_records"}
+        columns["review"] = {row.column_name for row in schema_rows if row.table_name == "player_identity_reviews"}
     else:
         inspector = inspect(connection)
         exists = inspector.has_table("player_career_records")
         columns = ({skill: {column["name"] for column in inspector.get_columns(f"player_{skill}_stats")}
                     for skill in ("batting", "bowling")} if exists else {})
+        columns["career"] = {column["name"] for column in inspector.get_columns("player_career_records")} if exists else set()
+        columns["profile"] = {column["name"] for column in inspector.get_columns("player_profile_records")} if inspector.has_table("player_profile_records") else set()
+        columns["review"] = {column["name"] for column in inspector.get_columns("player_identity_reviews")} if inspector.has_table("player_identity_reviews") else set()
     with _LOCK:
         _TABLES[bind] = (time.monotonic(), exists, columns)
     return exists
@@ -46,6 +52,16 @@ def records_available(db) -> bool:
 def clear_schema_cache() -> None:
     with _LOCK:
         _TABLES.clear()
+
+
+def metadata_available(db, kind="profile", column="player_id") -> bool:
+    records_available(db)
+    bind = db.get_bind() if hasattr(db, "get_bind") else getattr(db, "engine", None)
+    if not isinstance(bind, Engine):
+        return False
+    with _LOCK:
+        saved = _TABLES.get(bind)
+        return bool(saved and column in saved[2].get(kind, set()))
 
 
 BAT_COLUMNS = (
@@ -72,10 +88,14 @@ def career_ctes(db) -> str:
     remain NULL, never a mixture of full-career denominators and partial phases.
     Period-specific tables and original ingestion baselines remain untouched.
     """
-    if not records_available(db):
+    available = records_available(db)
+    held = metadata_available(db, "review")
+    legacy_hold = " AND p.player_id NOT IN (SELECT player_id FROM player_identity_reviews)" if held else ""
+    source_hold = " WHERE s.player_id NOT IN (SELECT player_id FROM player_identity_reviews)" if held else ""
+    if not available:
         return ", ".join(f"career_{skill} AS (SELECT p.*, 'catalog' AS record_scope, NULL AS record_source, "
                          "NULL AS source_url, NULL AS source_checked_at, NULL AS last_match_date, NULL AS source_country "
-                         f"FROM player_{skill}_stats p)" for skill in ("batting", "bowling"))
+                         f"FROM player_{skill}_stats p WHERE 1=1{legacy_hold})" for skill in ("batting", "bowling"))
     result = []
     for skill, columns in (("batting", BAT_COLUMNS), ("bowling", BOWL_COLUMNS)):
         values = {
@@ -106,14 +126,14 @@ def career_ctes(db) -> str:
         result.append(f"""career_{skill} AS (
             SELECT {sourced}, 'full_career' AS record_scope, s.source AS record_source,
               s.source_url, s.source_checked_at, s.last_match_date, s.source_country
-            FROM player_career_records s
+            FROM player_career_records s{source_hold}
             UNION ALL
             SELECT {legacy}, 'catalog' AS record_scope, NULL AS record_source,
               NULL AS source_url, NULL AS source_checked_at, NULL AS last_match_date, NULL AS source_country
             FROM player_{skill}_stats p
-            WHERE p.period <> 'career' OR NOT EXISTS (
+            WHERE (p.period <> 'career' OR NOT EXISTS (
               SELECT 1 FROM player_career_records s WHERE s.player_id = p.player_id AND s.format = p.format
-            )
+            )){legacy_hold}
         )""")
     return ", ".join(result)
 

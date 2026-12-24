@@ -1,0 +1,1745 @@
+{
+  "checked_at": "2026-12-24T13:54:08.025549+00:00",
+  "applied": false,
+  "impact_model": "career-impact-v4 (unchanged)",
+  "decisions": [
+    {
+      "player_id": "bcc8d079-863d-4636-9d7f-0142ea1c99e9",
+      "name": "J Overton",
+      "action": "replace_identity",
+      "formats": [
+        "Test",
+        "ODI",
+        "T20I",
+        "T20"
+      ]
+    },
+    {
+      "player_id": "43c83bff-1f17-4535-8b78-2f0ce5a2958b",
+      "name": "Mohammad Wasim",
+      "action": "replace_identity",
+      "formats": [
+        "Test",
+        "ODI",
+        "T20I"
+      ]
+    },
+    {
+      "player_id": "ad4fda45-dbb5-4c5a-a751-bd8355522517",
+      "name": "Imran Khan (1)",
+      "action": "replace_identity",
+      "formats": [
+        "T20I"
+      ]
+    },
+    {
+      "player_id": "d09475d2-54a4-4250-9466-a81e07e7b550",
+      "name": "V Suryavanshi",
+      "action": "replace_identity",
+      "formats": [
+        "T20I",
+        "T20"
+      ]
+    },
+    {
+      "player_id": "00fe969e-3ca4-4b60-baef-26dd960eb3c5",
+      "name": "B Chipli",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "07dd28e5-1565-4fb0-9a34-b6f07291311c",
+      "name": "C Ganapathy",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "051cc555-35a3-4ccb-a333-37690365a2b9",
+      "name": "CM Gautam",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "f78a50ec-fc85-43f4-a031-b59d814085e3",
+      "name": "DJ Muthuswami",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "022e6e90-ea3c-4b8d-b7be-855ed9edc98d",
+      "name": "DS Rathi",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "c88c2ba3-2df6-4325-81da-e8d80411f8d8",
+      "name": "DV Malewar",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "ee421c70-e85b-4671-997a-dddda026a500",
+      "name": "J Arunkumar",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "b0a41a93-c4d9-40ec-9561-fb0f0836aaf3",
+      "name": "J Syed Mohammad",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "bbc07ebd-0de5-4dd1-96bb-904959e0e1f2",
+      "name": "KS Rathore",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "d5288464-3c55-49cc-ac53-25d4198a22ad",
+      "name": "M Siddharth",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "1f1c28b9-7c00-4eee-9378-23244c64d90b",
+      "name": "MA Khote",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "89d4f4bd-c8a6-4352-8252-52999b3a1ba3",
+      "name": "MB Parmar",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "5cee3b56-55f6-420a-9801-4a4a81b893da",
+      "name": "MC Juneja",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "e2d09487-3ce0-4b96-a360-f2180b890db3",
+      "name": "MD Choudhary",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "92bcb1de-ace6-4909-9496-1b7aeb82f1f2",
+      "name": "RR Bhatkal",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "6176b502-e57e-45d8-a406-fd9aa1365e7f",
+      "name": "RS Ghosh",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "e81f29da-a633-4cf1-acd9-d37044bc7c38",
+      "name": "S Anirudha",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "c8a14435-7dec-4e88-a433-c158f576a3d2",
+      "name": "SU Parakh",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "dcf3de5e-4fd9-4f35-8433-fa4f876c6e45",
+      "name": "T Dahiya",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "c67c52bd-3617-4645-99f3-5e00052cc249",
+      "name": "TL Suman",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "efb505ff-0f89-45d1-9626-2af6807395e5",
+      "name": "V Nigam",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "9363cf43-7d26-42a2-a020-3a884eeca528",
+      "name": "VS Malik",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "4db2f9bc-4871-4ce0-8596-766cf7740316",
+      "name": "VS Yeligati",
+      "action": "reviewed_identity",
+      "formats": [
+        "T20"
+      ]
+    },
+    {
+      "player_id": "7a2f82ad-28bf-43d5-9be3-ec2614330e18",
+      "name": "Wesley Madhevere",
+      "action": "reviewed_identity",
+      "formats": [
+        "Test",
+        "ODI",
+        "T20I"
+      ]
+    },
+    {
+      "player_id": "fe117c2d-a6a2-4ba4-84c0-39b031ed51ff",
+      "name": "Mohsin Khan",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "c3cb9259-d7fc-4cdc-bc37-0eb270c5375b",
+      "name": "NK Patel",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "aef91950-a069-4076-94ae-050632d89ee2",
+      "name": "S Rana",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "a85202af-5791-46b1-b0d1-64bee8836f95",
+      "name": "Imran Butt",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "5cb39a59-90fb-40a4-b7f6-d0dd030dd687",
+      "name": "G Singh",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "08465e5e-f477-489e-97a1-8040757fa8e3",
+      "name": "SB Wagh",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "130d6033-7945-4da5-b3ec-002d50f24033",
+      "name": "Aftab Ahmed",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "397d8dab-dc6c-4993-b2f6-f8134855895a",
+      "name": "Arshad Khan",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "75607786-8eb5-403c-bea0-9a3b64e8594a",
+      "name": "Junaid Siddique",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "6e8b0ed3-b67a-4cb2-91f2-df765d8244e7",
+      "name": "Parveen Kumar",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "8209c1b7-4d12-4841-810f-2a8f11125c0f",
+      "name": "Sajid Khan",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "b3e1e362-9855-4b70-95c9-30e75dc1deac",
+      "name": "Usman Khan",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "ed2801d9-2c22-4433-8c28-9a046cdc0fad",
+      "name": "Kamran Khan",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "f870f088-04a1-4fe7-8b95-da9f2fa51a09",
+      "name": "Imran Khan",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "0533420f-30c6-4f92-8cc2-35f4ecf0b868",
+      "name": "Khurram Shahzad",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "63c414db-e568-469f-bd61-86fd4eeb2729",
+      "name": "Zulqarnain Haider",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "76b1607a-b5c3-4e2a-a05d-b4d2137e9231",
+      "name": "Shivam Sharma",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "e05e33ad-5037-48ae-b5cc-316c46dbd4fb",
+      "name": "Yasir Ali",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "a7193f07-6a7c-4943-82b1-916aeabbb558",
+      "name": "Sultan Ahmed",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "92194246-6ec7-4f1e-9335-8204f93c3d51",
+      "name": "Shahadat Hossain",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "835857da-840a-4e6f-903d-95683d0be611",
+      "name": "D Jansen",
+      "action": "identity_review"
+    },
+    {
+      "player_id": "7521e346-670b-4c0b-b36b-69efa9a46ab0",
+      "name": "T van der Gugten",
+      "action": "provider_format_gap",
+      "formats": [
+        "ODI",
+        "T20I"
+      ]
+    },
+    {
+      "player_id": "3f0c1d7c-b3a6-423a-9411-42966d664e0d",
+      "name": "LN Saishiv",
+      "action": "provider_format_gap",
+      "formats": [
+        "ODI",
+        "T20I"
+      ]
+    }
+  ],
+  "unresolved_buckets": {
+    "baseline_unresolved_count": 293,
+    "reviewed_replacement_or_identity_count": 25,
+    "composite_hold_count": 2,
+    "remaining_unreviewed_count": 266,
+    "remaining_unreviewed": [
+      {
+        "id": "5d3e1a43-f222-4e39-8ab2-b672af0c354e",
+        "name": "AG Paunikar",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "d8e230ef-3108-4e44-9594-74f8ef91a84a",
+        "name": "Abdul Samad",
+        "reason": "ambiguous published identities"
+      },
+      {
+        "id": "c1e0da97-baaf-4e4c-b4dc-7946ebc74b77",
+        "name": "Gagandeep Singh",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "bc253055-d16a-45ae-9084-f7fd7638d1f5",
+        "name": "P Prasanth",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "50cdcacf-6ddb-4659-a528-3e3e03d383d9",
+        "name": "R Sharma",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "fa8d363c-f581-4a81-9cab-b48244a4128d",
+        "name": "RA Shaikh",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "ba3ece1d-37f1-4d95-8837-08be73843032",
+        "name": "S Kaushik",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "6e5db758-66d5-4506-b1a3-519c1ba10d27",
+        "name": "Shivam Singh",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "f70a3386-1dad-4312-a987-3539d5ad50d4",
+        "name": "Mian Mehmood",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "cb5a0860-768c-46ab-8126-9b2c64bfacf2",
+        "name": "A Bhadauria",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "58974fe0-a3df-4a01-950b-c3eb14d37260",
+        "name": "A Shukla",
+        "reason": "ambiguous published identities"
+      },
+      {
+        "id": "1a957275-c4b6-46fc-995a-361ff7f2ed31",
+        "name": "Ahmed Faiz",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "76d4c4f3-951f-42ff-910c-4a99a0c080f2",
+        "name": "Ahmed Wardak",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "4e856629-a295-44dd-aa2a-e31e7d088433",
+        "name": "Abhishek Ahuja",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "31946e39-1ba5-40d4-9528-107ea2376131",
+        "name": "E Ul Haq",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "6b3c0431-006e-4a05-ac8b-4a46f728d6bb",
+        "name": "F Baleri",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "77d8c038-9b26-4e3e-8e89-8c18b173511b",
+        "name": "JRMVB Sanjaya",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "3b401e4f-d960-472c-aa18-943fcd809b69",
+        "name": "Javed Maroofkhail",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "0316cd39-002c-4c04-8871-0fed3c353c31",
+        "name": "Mohammed Nadeem",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "cc6dceac-10e5-437b-bc98-0cdb5d6337e8",
+        "name": "PC de Silva",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "89def2c7-1e5e-4add-a886-cb2349625cbb",
+        "name": "S Wickramasekara",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "b7d5a0b0-1988-479b-ba4a-0f0fc41a5e42",
+        "name": "SJ Patel",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "39b72dad-4f78-47d6-951f-69e432b7dc4c",
+        "name": "Sajid Cheema",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "c3ba326e-11e2-425c-82b2-545f469a9e3c",
+        "name": "Syed Amanullah",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "3fe48409-fa2e-4967-b5e2-33660726e73d",
+        "name": "S Waqas Ahmed",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "9562ed0a-c715-4684-978b-b8af9e06f816",
+        "name": "NSK Mehta",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "6a37ecb9-317d-4ea7-aca1-f06ce08622ae",
+        "name": "Naveed Ahmed",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "0ae0ac57-312a-4ab6-a41b-bbc06391064b",
+        "name": "A Ashokan",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "05af96f4-173e-4078-a895-64e80bf5ab6f",
+        "name": "A Bishnoi",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "cde32c0b-9057-4f28-9085-a1b44855d7cf",
+        "name": "S Davizi",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "5b295715-ae5b-44d8-a6b1-0a930e3c5701",
+        "name": "S Jamil",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "b6d90197-2383-4105-a090-c9beff6dc39f",
+        "name": "S Kushretha",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "ec4113dd-2419-4e8a-ae32-5cef5c0de106",
+        "name": "S Pokhriyal",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "974af37b-f8b6-4f22-b39d-95b7192ffad8",
+        "name": "S Rengarajan",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "ab01ca34-5490-4f9b-97d5-c66ae2fa4dd6",
+        "name": "S Singh",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "16a96a35-62a4-4d29-b582-b33ddee96ac5",
+        "name": "S Siriotis",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "5348f48a-7458-48f8-87c9-e2bf2cd91ee4",
+        "name": "Ali Naqi",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "f35a45c1-6313-4ff0-9e54-162335aa509f",
+        "name": "Arsalan Ahmed",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "796f4e7f-56c0-482a-b269-db288f462c41",
+        "name": "D Siva Kumar",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "6d5fee77-d1d7-4137-bfa9-79248dd62197",
+        "name": "F Choudary",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "6ea7fb89-7378-4c76-b910-4dbe5c5b115d",
+        "name": "Bilal Muhammad",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "7839d933-6313-4bc3-95a7-fffa3a5d6814",
+        "name": "CJ Delany",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "77037fcf-5466-499d-bfc1-72b091fb370c",
+        "name": "EB Knowles",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "99dbb3c6-17c6-4612-ae2c-11b136bacb36",
+        "name": "Farzan Afzal",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "2e5c330e-66d7-45af-9a86-9b586cc0c715",
+        "name": "H Gori",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "e3131d77-95c9-4343-be3e-994cd7831a69",
+        "name": "J Trembeath-Moro",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "23921f47-2f4f-4d0a-ad9b-83108bc3c594",
+        "name": "Hilal Ahmad",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "743ae2ed-b7c7-4c0c-8b1d-75e952b13374",
+        "name": "IGTR Kumara",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "4dbce4d2-5e7e-45a9-a91c-2d19e0de74be",
+        "name": "Kuldeep",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "0d482ec5-b100-45e6-b3dd-d3dabaf2410d",
+        "name": "K Gilham",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "36a37a3c-6145-4679-bacd-318006fe40cb",
+        "name": "K Mendon",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "3b897ce3-dcd1-4f12-80c9-53539b3e3f36",
+        "name": "L Gharasim",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "231f6683-34ed-4c1c-9330-95438050b9f1",
+        "name": "Tenzin Wangchuk jnr",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "46f888b7-5f3a-4f76-949d-8e5a918ac19b",
+        "name": "UKPW Kumaranayaka",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "495c8b48-da60-4847-8b34-e34016b77cb5",
+        "name": "Washeem Abbas",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "4becacc1-90f1-4323-8cdc-bd47a5f67ad2",
+        "name": "A Khan",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "83bd6879-c37b-45f9-9638-7b1517b7ee66",
+        "name": "A Kheterpal",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "c644707a-3232-4c45-ba70-3a640dc9732c",
+        "name": "A Natubhai Ahir",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "d4fccae6-9ed4-499b-924e-be119cb09157",
+        "name": "ADL Stokoe",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "168f0a8b-b29e-4b7e-9a8e-346a12e81711",
+        "name": "Abhijeet Ahuja",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "77ee33c2-bbe2-4496-ad51-0d14fdee8f04",
+        "name": "Ayan Khan",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "5313fc9b-5261-40c9-8679-aed410a7057b",
+        "name": "B Kalki Kumar",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "21ec30e5-d6c8-4ed1-8e34-05269e4f37a1",
+        "name": "BLCS Kumara",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "14cbcf42-2218-4c8f-93d4-b9187cbc9878",
+        "name": "Baz Aybui",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "06460d85-ef7f-4107-8665-cd13e082065f",
+        "name": "C Rububagumya",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "48ff648b-b097-450f-b38d-011d5411c94b",
+        "name": "D Abeyrathna",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "83cb4559-26ce-487d-a144-0ef392f7647f",
+        "name": "DKD Warnakulasuriya",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "08518c51-d4f3-4da6-b68e-28213680b584",
+        "name": "DS Vosloo",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "0ac5c2f3-7bc5-4c12-a1e2-1a5ce9ea5eb8",
+        "name": "Haider Butt",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "4f474949-65cf-41d5-b6bf-0a667b1a438c",
+        "name": "Hassan Mehmood",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "99239c86-c215-4f87-8c68-85cc3c5391e3",
+        "name": "Hisham Sheikh",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "b11e6968-1f34-4eca-850b-ae4396d38af0",
+        "name": "Humayun Kabir",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "9eb205d9-bc11-4db6-b47d-45154ff0d19b",
+        "name": "Imran Arif",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "799b0116-02f9-4bd3-8114-2ccdd1bd64df",
+        "name": "J Bangura",
+        "reason": "ambiguous published identities"
+      },
+      {
+        "id": "cac38992-afca-43ad-a75e-d293995ac354",
+        "name": "J Ghadiyali",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "6ddfb9b2-8c34-4d3d-b9a1-5490c2cfce49",
+        "name": "JF Chester",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "993b318c-3b7a-41c0-95c0-62ce36aff318",
+        "name": "KB Ahir",
+        "reason": "ambiguous published identities"
+      },
+      {
+        "id": "985f80f3-c7e9-4fe1-9bfd-c4722460083c",
+        "name": "KD Mehta",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "127667bd-1f84-4009-a890-a3e764738777",
+        "name": "L Zulu",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "09e66c2c-52f5-4836-b20a-145f9c640d8e",
+        "name": "M Sohel Patel",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "225487bd-852e-44f2-a43e-174d13c09e7c",
+        "name": "M Stoman",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "9fa077c1-19d2-4696-b397-f83425034f70",
+        "name": "MMR Obili",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "3bd58a31-1341-4f42-91af-f9bd6a2f172c",
+        "name": "MV Matsau",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "0c428543-f410-4441-bffb-1e06390d7da5",
+        "name": "Mobashar Ashraf",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "a3690d5d-9240-41eb-a83f-7b6c40694b01",
+        "name": "Murtaza Yamin",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "e4c1d799-09d8-4af5-a1ab-64577dbca0b5",
+        "name": "N Krishna",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "168b1cfe-99ec-44fa-806d-e5fdc002362c",
+        "name": "N Magagula",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "8f138b2a-3bf8-4aab-ba6e-3b748160f51d",
+        "name": "NG Collins",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "d40fc2e1-237d-4514-8793-29262b87d52a",
+        "name": "NK Aneesh Kumar",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "5255bd68-2a78-448b-8ba6-326314694512",
+        "name": "P Byron",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "3b0e57a9-bc51-481a-814c-20f2b731ddee",
+        "name": "Qudratullah Mir Afzail",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "9b3ecf52-46b0-4370-8983-0e6e0a938505",
+        "name": "S Samal",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "b51e84dc-2ba5-4ef6-8235-51bfe2365e9c",
+        "name": "Sameer Patel",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "a378f21e-5b0b-4afa-9536-516eed0af35f",
+        "name": "Sirajullah Khadim",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "018fe533-fc13-4d44-af27-081b30039127",
+        "name": "TAW Patterson",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "7866149b-7049-453a-9f61-11479a5b7bf2",
+        "name": "TK Joseph",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "fdc5267a-6b72-47ef-808a-5c55f79874fb",
+        "name": "V Mitari",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "3edf5fe4-418e-4972-a39a-b80a56c8c4f7",
+        "name": "ZR Jaboneke",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "a7e4c20a-03e1-4c98-ab34-29ffdc6cc5ca",
+        "name": "LA Burns",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "c930e8cc-3ca4-463b-b3e9-44b46a0b9397",
+        "name": "Muhammad Fahim",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "a82c97d2-ab96-4cfe-a2d6-b51b5639b199",
+        "name": "R Kumar",
+        "reason": "ambiguous published identities"
+      },
+      {
+        "id": "5dc46f9d-5723-43d1-ae60-96050238beb9",
+        "name": "R Mangal",
+        "reason": "ambiguous published identities"
+      },
+      {
+        "id": "9938826b-9999-47dd-84fd-a182c891fad4",
+        "name": "S Mohan",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "c64c42c5-d685-46a8-9ce5-7bf15f79e141",
+        "name": "SL Clephane",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "40ce7bee-c587-4839-953a-b801a3691126",
+        "name": "AT Chuvale",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "2c3f942f-e66a-45a9-bed8-206e3e0a3e3c",
+        "name": "Tasaduq Hussain",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "2bb4b240-4998-4796-84db-8a02aafdfd9f",
+        "name": "Md Shuayeb",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "6dcc076a-3fcc-4c6d-bd33-c5e82aec2d61",
+        "name": "Mohmedazim Abbasbhai",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "8f43bca3-ffe0-463e-b335-9e319e636cfc",
+        "name": "R Aurora",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "2cff3fd8-9787-4795-911a-c086a0de3977",
+        "name": "BAA Zammitt",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "26765d1f-fdc0-4133-9d55-abd8dbe7f151",
+        "name": "CR Richards",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "56b972ae-888d-4671-b35b-7245dc5b8ba4",
+        "name": "D Johnson",
+        "reason": "ambiguous published identities"
+      },
+      {
+        "id": "2081d426-3abd-4a14-a92c-68d4fd8072d2",
+        "name": "DE Roache",
+        "reason": "ambiguous published identities"
+      },
+      {
+        "id": "acdc0700-ec65-429c-bbcc-d6f19f2b54b4",
+        "name": "HJ Patel",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "324d82ee-864d-4c24-a832-ade072bc2b77",
+        "name": "Hwanhee Lee",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "137e9e8a-ac1a-4046-ae31-ce218f2f3efb",
+        "name": "Ismaila Tanba",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "63b213c4-a931-4913-86ec-36f9c01064d8",
+        "name": "J Batinibulu",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "43618233-81d3-4dcc-9078-c3250c3b2a28",
+        "name": "KK Dobell",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "29bcbf16-af32-40bd-a5c7-27c391232b84",
+        "name": "M Yunusu Issa",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "f487c7e4-b1b9-4592-8b13-de2955286fb1",
+        "name": "MTMMJ Ave",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "9e29193e-3de3-4605-be58-94b3f18f9d98",
+        "name": "Mohamed Khan",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "67d03a3c-ed24-46e6-a76a-fa3bf5d5c471",
+        "name": "Muhammad Yasin",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "9238ccfb-a5e6-4b55-a772-a33e76f30ab7",
+        "name": "Rahat Ali",
+        "reason": "ambiguous published identities"
+      },
+      {
+        "id": "7bd17842-a860-469f-a25f-326e0c7021c9",
+        "name": "STRA de Silva",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "549b8c02-a9cd-4e8c-947e-067f338baca3",
+        "name": "Sikder Billah",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "d59717ac-7733-41f1-aefc-9ef4dc69440f",
+        "name": "Yash Singh",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "3c27ed11-c98a-46ee-a14f-78814713309e",
+        "name": "Yasser Nazir",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "8f922866-5d24-481b-b1da-16f010b3c699",
+        "name": "Ahmed Baladraf",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "eccb7db9-715c-4836-a0a5-81fdd0fe4a16",
+        "name": "Babar Ali",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "d3011e2c-1f9c-4efd-a86b-bdf38c827ca8",
+        "name": "D Jamyansuren",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "3526cb0a-7ef1-440b-b571-4401a07b229e",
+        "name": "Karma Dorji",
+        "reason": "ambiguous published identities"
+      },
+      {
+        "id": "ef8c80f5-7a81-4000-9af8-bbe7a4b72583",
+        "name": "Mohsin Shabbir",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "c359a9d1-153f-4a8c-aa71-76bf0c302a3e",
+        "name": "S di Bartolomeo",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "9c168ef5-63ec-4dff-8520-f4b42e28f837",
+        "name": "Sufiyan Muqeem",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "73a229ca-aa45-4a86-876a-124096aee874",
+        "name": "Waqas Ahmad",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "e1dda382-5b0d-431e-9b30-a0eba302ca48",
+        "name": "A Kadowaki Fleming",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "f0b0d936-63eb-4cde-ba32-6e8831b95f9a",
+        "name": "AQM Yako",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "193bc467-6f64-489f-9aaf-f0d9b27fdbc9",
+        "name": "Ahmed Aqeel",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "dee75ea9-8681-427e-b2fa-8f31024984d2",
+        "name": "D Dewald",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "2d382031-6701-4846-a70d-3582af5e7276",
+        "name": "DV Devjani Mutreja",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "61e58110-ad08-43fa-9ba1-b1684a2133ba",
+        "name": "E Frosler",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "26a1acde-85ff-42de-b7e5-ca73479116ee",
+        "name": "G Van Heerden",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "f631c511-0b39-4c2e-911c-c57010bd9755",
+        "name": "GE Gutierrez Chavez",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "737559c7-9005-4c73-8478-43e2fa22dff9",
+        "name": "GJ van Rensburg",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "15ac6241-6f8d-4c2a-b6e3-9390f9eebaba",
+        "name": "H Niaz",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "686a36d6-081c-41c9-b94d-39a45414ebd1",
+        "name": "H Pieterse",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "b13e77f1-2705-47ec-8dde-7190ac0d31eb",
+        "name": "J Prodehl",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "0d40dce5-a948-4941-8434-2888127b2d89",
+        "name": "J Raubenheimer",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "c8bc010f-69ef-49ef-b488-0595cd4f08c5",
+        "name": "KDACK Gunarathne",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "36dd1683-507d-4532-b829-a0e238d074a6",
+        "name": "L Ntanzi",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "4ca73934-5a73-4341-868a-13a97b64f483",
+        "name": "LSP Siriwardene",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "9f3c811d-ea52-4dd9-b43e-fe4f17107930",
+        "name": "M Joseph",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "9cf3e9a9-cbcf-4261-ba53-021f00c7541b",
+        "name": "NJA Smith",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "28e4ead7-bdbc-4ba1-9f61-398b6695def0",
+        "name": "R Mupfudza",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "87625778-d42f-4391-a62f-35c7bb91b8cd",
+        "name": "RR Saun",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "c81173fa-dac2-4b0b-b001-dc165b16742b",
+        "name": "RV Viraj",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "0e4eba3a-7c94-45e9-a4db-1f309d1fc483",
+        "name": "SPS Shikongo",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "c5d79ba7-fbf1-44f3-b6d0-9ddbb57b3433",
+        "name": "Ubaid Minhas",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "ed2ad1f8-c29c-42f9-8fcf-6f95339d7561",
+        "name": "WSLK Narayana",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "df08ece8-9bdf-4f14-bd78-0b9c6fa7ad4d",
+        "name": "Waleed Waqar",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "78dc160c-c9df-40f2-b9ec-1afce3b157f6",
+        "name": "YJC Altamirano",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "caf22184-c781-4fb0-8771-e8f13bb7e192",
+        "name": "Zaki Ul Hassan",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "447b5da5-99b3-41c7-84eb-f75bfabdddd8",
+        "name": "A Busing-Volschenk",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "cabd2898-f280-4b45-bc86-cacbfc8811c1",
+        "name": "A Davidson Soler",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "0160b0b1-d959-4365-a6dc-ab815789bca1",
+        "name": "A Sathyan",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "0e2585b7-0c9c-4dc3-bf58-3b249e280ba2",
+        "name": "Ali Muaaz",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "2b398b5f-b775-48f7-a27e-a1ec53667b52",
+        "name": "Azin Rafeeg",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "bd43d59a-5566-4a1b-868d-864da6ba67c5",
+        "name": "Bashir Ahmad",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "8f65ad51-7b8a-4c5d-8d23-72987b18c7a4",
+        "name": "D Long Martinez",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "04a1e068-8193-4e5e-af9a-c2fe54892953",
+        "name": "Hassan Nawaz",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "ec23a1e6-6f9d-4f82-ac61-e20aec2ce3ff",
+        "name": "Ibrahim Kursad Dalyan",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "42bc0d80-e61e-4bc7-9282-8b2d42cb1096",
+        "name": "LH Rodrigues",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "3d439cb5-7c29-43e5-ad70-6528a84c79c3",
+        "name": "LS Barkania",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "7f7b6895-1b28-43e2-bc92-ff5e9a1ec262",
+        "name": "M Vandrasi",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "e6349dde-0510-4a01-9d3d-4de050bcc0f2",
+        "name": "M Worndl",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "534f6c23-f6f0-4a32-9a6e-c7451ec25ac2",
+        "name": "MPGT Ketiyage",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "6255f420-9e75-4f97-ace0-3d362c2c8b52",
+        "name": "Muhammad Tahir",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "60bdaebb-379d-4149-99e7-98834f20e699",
+        "name": "Musaddiq Ahmed",
+        "reason": "ambiguous published identities"
+      },
+      {
+        "id": "b8c681f6-b106-45e6-a007-23554d239644",
+        "name": "PS Roberts",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "f306d782-7618-4c3d-b233-5357c4c665d6",
+        "name": "R Sekaran",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "5a403460-30b2-4957-8bb1-57b1f765443d",
+        "name": "RW Hartley",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "bb89e58c-89a6-4697-8bc2-609beef9a322",
+        "name": "Saif Ullah Malik",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "4e6fa745-73d8-4211-b52e-0ff776a5bdaa",
+        "name": "Serdar Burak Emir",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "55601169-80b4-4d1d-b33e-005daa06a0a9",
+        "name": "Shayan Khan",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "740523cf-061b-4590-a9d0-b431b1570582",
+        "name": "ZXM Vukusic",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "0d01fb60-f80a-4e02-8430-d79ae4baaa70",
+        "name": "A Kuthalingham",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "3659aea5-c601-4ce3-8800-3ee6b3045c1f",
+        "name": "AR Perez Rivero",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "a8f9b6dd-8666-40d0-9b53-f5f5afd64c36",
+        "name": "ARH Patel",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "5348ff93-a975-4945-8e18-23bff8961d3a",
+        "name": "B Akhilesh Reddy",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "36cd7508-c7da-4d01-b6d4-87146a8506ff",
+        "name": "B Angeltti",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "e6f15c0e-a2e1-43b8-a710-9b261713b957",
+        "name": "Bilal Shah",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "7366b3ea-91dd-49dc-9168-f63d417e85b1",
+        "name": "Choudhry Md Imran",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "7c458b9c-941b-4d9a-b022-bc9d7b4691f4",
+        "name": "D St Ange",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "8a53e003-8900-461b-8913-165caa554622",
+        "name": "DK Dahyabhai Ahir",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "06409a72-2955-4f06-97ed-5888b29006c1",
+        "name": "I Ganness",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "232bf559-c511-4bb9-a4fd-a5477f98fff1",
+        "name": "JN du Plooy",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "cf08823c-7c03-4dab-a92c-0913446e7fc8",
+        "name": "K Jack",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "8bd084a4-150f-4146-b8a5-d7a53e8fb222",
+        "name": "Kashif Khan",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "1cf214df-5365-44d9-a42a-aeafa5dbf6c9",
+        "name": "M Turner",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "f69c3d2a-0d9d-47dd-99c8-2deb0f8c7589",
+        "name": "Mohammed Aslam",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "f0685e17-08bb-46df-a9f3-967f680b3ae0",
+        "name": "Niyas Pullariyil",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "329f317a-d2f0-42d6-b8c0-4d3b3dd986c0",
+        "name": "O Sam Arthur",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "a591215b-cb40-431e-be95-42f794ab05bf",
+        "name": "OJ Herrington",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "c7e77285-fe50-4ff0-a2cd-b7bf40be8b89",
+        "name": "P Baghel",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "b50125aa-5c25-46cf-9150-ada44d0cc6d8",
+        "name": "P Jayeshbhai Patel",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "2533e2d3-fd00-4a6c-9c4b-fcdee435676d",
+        "name": "P Suman Bhai Ahir",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "f3c723ae-1ed3-49cc-b528-c5842ce52965",
+        "name": "P Vailoa",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "5d4ca0b5-a8b4-4ef6-85e1-d9ed8c37f610",
+        "name": "QF Djakaridja",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "400d6476-84ad-4c6e-8988-d80748f9d5e9",
+        "name": "RM Magare",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "a09100d0-ab9d-4b47-821e-b2c014c54797",
+        "name": "SA Pradhan",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "310ccba1-d12a-492d-ab5e-5a914bdfd27a",
+        "name": "Sheraz Sirwari",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "f5a66fee-ab8c-44cf-a6c8-fe536b29fc5c",
+        "name": "Syed Faizan Tahir",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "47c798a3-ba13-4ab7-a4c2-2b054705fe29",
+        "name": "TV Valivarthi",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "4fac18d8-5ab8-499e-90cd-f556a45e21b5",
+        "name": "VRCF Poubel",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "20c77a25-a845-4b4b-8fbf-003e40b90254",
+        "name": "YI Kachhalia",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "c8e5ca28-12ed-423a-a735-8a652e63636e",
+        "name": "Zuber Sunasara",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "cf6e8850-a224-44a2-b83d-9e990e632448",
+        "name": "Acrey Hugo",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "f5b45a22-1e57-4903-be52-99d098bdc285",
+        "name": "Benjamin Embleton",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "2cec0494-3ff0-467f-90b3-50655a94e6ac",
+        "name": "HMHE Parsons",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "230c8f60-f198-4ce6-b880-ef33c6aa92d2",
+        "name": "MCE Manalo",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "fb89ec74-dc01-4c3f-bac0-e52b02353a9d",
+        "name": "N Ndzeute",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "b2bc9aab-de11-40a2-b56f-e3ec56742387",
+        "name": "Nishat Sakib",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "56702198-bc24-4a5f-8b8a-749644fac9ac",
+        "name": "PUKK Arachchige",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "e49cc91f-703d-46d8-a7c5-bed71d8d6b2d",
+        "name": "RE Francis",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "42908cff-b245-4fca-a2a3-1be400411aed",
+        "name": "SA van Breda",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "ffb76d5c-b3f3-421d-97b6-7068adc40b11",
+        "name": "V Jatinder Kumar",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "6a4c0e27-2c32-4838-a057-8eea4c71e6ea",
+        "name": "Ziaurahman Shinwari",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "50f6566e-4a24-40ca-bda2-f2ca570c4d75",
+        "name": "C Gwilliam-Lopez",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "910efd71-51fc-4dfb-afff-6ec2326c1ef4",
+        "name": "EDS Pimheiro",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "77aa5073-7846-4499-b810-d76212963b44",
+        "name": "FC Muniz",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "3c088d40-1594-4b2d-8aa6-2aae8aa099be",
+        "name": "GF Cardos",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "dcb3e9e4-5938-4d3f-9798-d5b5f8112999",
+        "name": "J Guatam",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "23353edb-df82-4752-b12b-cd425282b4cc",
+        "name": "JF Bangura",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "8d2102bb-57bb-40ef-8fce-65fc33d6c3f7",
+        "name": "RDS Morein",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "6b85a054-c4a4-44b1-a556-2e760060e69f",
+        "name": "Raihan Hossain",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "679a5f78-8c93-45cc-a150-30eaaddb540b",
+        "name": "Saran Maliwan",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "e8d773f6-3a03-49b0-95c0-896a4e9f1466",
+        "name": "Sufyan Yousaf",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "f1b65157-22a1-409c-9dc9-d1cf49a84226",
+        "name": "Tayyeb Javed",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "16f2e034-62f5-4bc4-a783-6c1bb086e9a1",
+        "name": "AS Kumaran",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "da5144d4-1e8c-4869-83d6-3fd7a64b3d80",
+        "name": "B Mngoma",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "cc65dcef-971d-4de4-8236-82ebb766463d",
+        "name": "B van Zyl",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "eb26e15b-65dc-4cd6-bd4f-7b0090af49ac",
+        "name": "DJ Hall",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "120be477-9bba-4e97-8072-0f78a1414e0e",
+        "name": "G Irvin",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "c977f368-e898-4f1e-836d-283e0842c556",
+        "name": "I Mustafoev",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "27345770-381a-47db-91e9-6fc4418d7b45",
+        "name": "JR Cope",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "f0a6396b-4987-4c09-9ff0-030869826292",
+        "name": "M Noble",
+        "reason": "ambiguous published identities"
+      },
+      {
+        "id": "f5bf1a85-b064-4641-88d7-bbf5900a006c",
+        "name": "PH Shamdasani",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "09a82c37-0a60-4b65-8bbf-c855cac478e5",
+        "name": "RL De silva",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "3521cd07-c613-4919-8a50-585d40ff0e81",
+        "name": "Salim Patel",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "5e581dcc-aceb-4dd8-9ccd-2998222e8439",
+        "name": "Tian Senqun",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "f1ff33b5-3f42-4443-8be1-0c224d304b78",
+        "name": "ZJ van Vuuren",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "e197c47d-91c8-4634-bbab-555f563975e1",
+        "name": "Sarkar Ameji",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "0c8505e6-71f7-47c8-add5-b2fa8b6d9331",
+        "name": "Akash Waduwalage",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "cc9891b3-af9a-487c-a150-dbc32dcd589a",
+        "name": "JS Bangera",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "34783598-534a-4d60-a50d-509a8cebc888",
+        "name": "KK Tetik",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "90694158-b654-443d-a293-c92ec0e89e35",
+        "name": "MB van Schelven",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "919dc7a2-7d0f-45d9-aba2-5421b7e9a583",
+        "name": "C de Lange",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "1cdc5f00-8b75-4c87-b3cf-f9df72685f40",
+        "name": "JS Ababu",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "656210eb-69ee-43fa-810a-5357de26d983",
+        "name": "MWA van Nierop",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "0f93ec98-0871-485d-8d39-3b1f73fc25a2",
+        "name": "A van der Merwe",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "6b15d389-18d0-43e5-9ee4-5267b05dc8f1",
+        "name": "RJ van Vuuren",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "cb4d9a67-8034-46cd-b5dd-b8e5e3043a03",
+        "name": "Ankur Sharma",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "89b36aae-a269-42aa-88c8-c44411dc6490",
+        "name": "RA Austin",
+        "reason": "ambiguous published identities"
+      },
+      {
+        "id": "10c60ee5-943f-4029-be48-a9abe10a99d5",
+        "name": "TO Wylie",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "51a940d4-1ca1-49d2-a854-013b52e02494",
+        "name": "L Botha",
+        "reason": "no verified complete summary available"
+      },
+      {
+        "id": "abf78dbe-177c-498c-85b0-5e9c9a67783b",
+        "name": "Muhammad Adil",
+        "reason": "no verified complete summary available"
+      }
+    ],
+    "known_provider_data_error": [
+      {
+        "player_id": "5d3e1a43-f222-4e39-8ab2-b672af0c354e",
+        "catalog_name": "AG Paunikar",
+        "source": "Cricbuzz",
+        "source_player_id": "6291",
+        "reason": "Amit Paunikar identity confirmed by DOB/register; published IPL innings exceed matches. Obtain another valid summary, retain provider rejection."
+      }
+    ],
+    "known_unpublished_tables": [
+      {
+        "player_id": "bc253055-d16a-45ae-9084-f7fd7638d1f5",
+        "catalog_name": "P Prasanth",
+        "source": "Cricbuzz",
+        "source_player_id": "8713",
+        "reason": "No usable published career tables; no invented totals."
+      }
+    ]
+  },
+  "reviewed_career_imports": 33,
+  "composite_entries_held": 21,
+  "metadata_payloads": 4677,
+  "metadata_players": 4664,
+  "historical_profiles": [
+    {
+      "player_id": "5d7e91fb-23b1-5fc3-a776-dc70f6b89433",
+      "name": "Garfield Sobers",
+      "new": true
+    },
+    {
+      "player_id": "9c1b80c4-85e2-5923-9dfa-55a0d496a0a3",
+      "name": "Sunil Gavaskar",
+      "new": true
+    },
+    {
+      "player_id": "af8f387b-745c-5876-9786-ce2363b1cc58",
+      "name": "Imran Khan",
+      "new": true
+    }
+  ],
+  "decision_counts": {
+    "replace_identity": 4,
+    "reviewed_identity": 24,
+    "identity_review": 21,
+    "provider_format_gap": 2
+  }
+}

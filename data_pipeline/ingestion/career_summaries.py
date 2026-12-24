@@ -93,7 +93,7 @@ def identity_matches(plan: dict, payload: dict) -> bool:
 
 RECORD_FIELDS = (
     "player_id", "format", "scope", "source", "source_player_id", "source_url", "source_name", "source_country",
-    "source_checked_at", "data_updated_at", "last_match_date", "fingerprint", "matches", "batting_innings",
+    "source_checked_at", "data_updated_at", "first_match_date", "last_match_date", "fingerprint", "matches", "batting_innings",
     "not_outs", "runs", "balls_faced", "highest_score", "fours", "sixes", "fifties", "hundreds",
     "bowling_innings", "balls_bowled", "runs_conceded", "wickets", "maidens", "best_bowling", "four_wickets",
     "five_wickets", "missing_fields", "impact_ready",
@@ -117,7 +117,7 @@ def snapshot_rows(player_id: str, payload: dict) -> list[dict]:
             "source_name": payload["identity"].get("full_name") or payload["identity"]["name"],
             "source_country": payload["identity"].get("country"),
             "source_checked_at": checked.isoformat(), "data_updated_at": imported_at,
-            "last_match_date": record.get("last_match_date"), "fingerprint": payload["fingerprint"],
+            "first_match_date": record.get("first_match_date"), "last_match_date": record.get("last_match_date"), "fingerprint": payload["fingerprint"],
             "matches": record["matches"], "batting_innings": bat["innings"], "bowling_innings": bowl["innings"],
             **{key: bat.get(key) for key in ("not_outs", "runs", "balls_faced", "highest_score", "fours", "sixes", "fifties", "hundreds")},
             **{key: bowl.get(key) for key in ("balls_bowled", "runs_conceded", "wickets", "maidens", "best_bowling", "four_wickets", "five_wickets")},
@@ -132,7 +132,8 @@ def save_snapshots(db, rows: list[dict]) -> int:
     assignments = ", ".join(
         ("data_updated_at = CASE WHEN player_career_records.fingerprint <> excluded.fingerprint "
          "THEN excluded.data_updated_at ELSE player_career_records.data_updated_at END") if field == "data_updated_at"
-        else f"{field} = excluded.{field}"
+        else ("first_match_date = COALESCE(excluded.first_match_date, player_career_records.first_match_date)" if field == "first_match_date"
+              else f"{field} = excluded.{field}")
         for field in RECORD_FIELDS if field not in {"player_id", "format"}
     )
     for start in range(0, len(rows), 80):

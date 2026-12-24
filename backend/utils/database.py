@@ -74,6 +74,10 @@ def init_db():
         if "icc_id" not in columns:
             with engine.begin() as connection:
                 connection.exec_driver_sql("ALTER TABLE players ADD COLUMN icc_id VARCHAR(50)")
+        career_columns = {column["name"] for column in inspect(engine).get_columns("player_career_records")}
+        if "first_match_date" not in career_columns:
+            with engine.begin() as connection:
+                connection.exec_driver_sql("ALTER TABLE player_career_records ADD COLUMN first_match_date DATE")
 
 
 def close_db():

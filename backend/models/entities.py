@@ -308,6 +308,7 @@ class PlayerCareerRecord(Base):
     source_country = Column(String(100))
     source_checked_at = Column(DateTime(timezone=True), nullable=False)
     data_updated_at = Column(DateTime(timezone=True), nullable=False)
+    first_match_date = Column(Date)
     last_match_date = Column(Date)
     fingerprint = Column(String(64), nullable=False)
     matches = Column(Integer, nullable=False)
@@ -330,6 +331,26 @@ class PlayerCareerRecord(Base):
     five_wickets = Column(Integer)
     missing_fields = Column(JSON, nullable=False, default=list)
     impact_ready = Column(Boolean, nullable=False, default=True)
+
+
+class PlayerProfileRecord(Base):
+    """Published, identity-verified biography with per-field provenance."""
+    __tablename__ = "player_profile_records"
+
+    player_id = Column(UUID(as_uuid=True), ForeignKey("players.id"), primary_key=True)
+    fields = Column(JSON, nullable=False, default=dict)
+    field_sources = Column(JSON, nullable=False, default=dict)
+    fingerprint = Column(String(64), nullable=False)
+    source_checked_at = Column(DateTime(timezone=True), nullable=False)
+    data_updated_at = Column(DateTime(timezone=True), nullable=False)
+
+
+class PlayerIdentityReview(Base):
+    __tablename__ = "player_identity_reviews"
+    player_id = Column(UUID(as_uuid=True), ForeignKey("players.id"), primary_key=True)
+    reason = Column(Text, nullable=False)
+    evidence = Column(JSON, nullable=False, default=dict)
+    created_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
 
 
 class CareerSyncPlayer(Base):
