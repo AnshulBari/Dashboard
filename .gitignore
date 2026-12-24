@@ -60,6 +60,9 @@ spark-warehouse/
 coverage/
 htmlcov/
 
+# Full calibration JSON is exported locally; commit its compressed counterpart.
+docs/reports/impact-calibration-*.json
+
 # Vercel
 .vercel/
 

@@ -8,7 +8,7 @@ from copy import deepcopy
 
 import pytest
 
-from backend.services.player_impact import score_population
+from backend.services.player_impact import score_career_v3_population
 
 
 def batter(*, innings=200, runs=10400, balls=11000, not_outs=25, fmt="ODI"):
@@ -22,7 +22,7 @@ def bowler(*, innings=200, wickets=350, balls=11000, conceded=8000, fmt="ODI"):
 
 
 def rated(row):
-    return score_population([deepcopy(row)], context="career")[0]
+    return score_career_v3_population([deepcopy(row)])[0]
 
 
 @pytest.mark.parametrize("row", [batter(), bowler()])
@@ -130,7 +130,7 @@ def test_fixed_career_anchors_are_independent_of_names_order_and_cohort_membersh
     unrelated = [{**batter(runs=4000 + index * 100, balls=9000), "id": f"peer-{index}"}
                  for index in range(10)]
     alone = rated(base)["impact_score"]
-    population = score_population([deepcopy(base), *unrelated], context="career")
+    population = score_career_v3_population([deepcopy(base), *unrelated])
     assert population[0]["impact_score"] == alone
     renamed = {**base, "id": "another-id", "name": "Anonymous Example"}
     assert rated(renamed)["impact_score"] == alone

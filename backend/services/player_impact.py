@@ -16,7 +16,8 @@ from statistics import median
 from typing import Literal
 
 MODEL_VERSION = "scorecard-impact-v2"
-CAREER_MODEL_VERSION = "career-impact-v3"
+CAREER_V3_MODEL_VERSION = "career-impact-v3"
+CAREER_MODEL_VERSION = CAREER_V3_MODEL_VERSION
 Context = Literal["recent", "career", "season"]
 
 # Anchors stop sparse cohorts from manufacturing an elite score. Modest local
@@ -175,7 +176,7 @@ def _score_career_population(rows: list[dict]) -> list[dict]:
                 "batting": batting, "bowling": bowling, "support_bonus": round(bonus, 3)}
         row["impact_score"] = round(score, 2) if score is not None else None
         row["impact_details"] = {
-            "model_version": CAREER_MODEL_VERSION, "context": "career", "format": fmt,
+            "model_version": CAREER_V3_MODEL_VERSION, "context": "career", "format": fmt,
             "batting_score": batting["score"] if batting else None,
             "bowling_score": bowling["score"] if bowling else None,
             "eligible": score is not None,
@@ -188,6 +189,11 @@ def _score_career_population(rows: list[dict]) -> list[dict]:
             "limitations": "Available career aggregates; no era, opposition, pressure or unrecorded fielding adjustment. Not an ICC rating.",
         }
     return rows
+
+
+def score_career_v3_population(rows: list[dict]) -> list[dict]:
+    """Frozen v3 entry point for baseline replay and rollback."""
+    return _score_career_population(rows)
 
 
 def _benchmarks(rows: list[dict], prefix: str = "") -> dict[str, dict]:
