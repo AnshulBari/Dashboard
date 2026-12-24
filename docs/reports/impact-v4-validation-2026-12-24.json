@@ -9,5 +9,48 @@
   "selected_scenario": "adaptive_012_broad_quality_gate",
   "regression_tests_passed": 283,
   "frontend_tests_passed": 20,
-  "frontend_build": "passed"
+  "frontend_build": "passed",
+  "production": {
+    "model": "career-impact-v4",
+    "source_revision": "2026-12-24T00:00:15.950454+00:00",
+    "profiles": [
+      {
+        "player": "Kallis",
+        "impact": 86.62,
+        "model": "career-impact-v4"
+      },
+      {
+        "player": "Shakib",
+        "impact": 78.19,
+        "model": "career-impact-v4"
+      },
+      {
+        "player": "Kohli",
+        "impact": 88.97,
+        "model": "career-impact-v4"
+      },
+      {
+        "player": "Bumrah",
+        "impact": 83.53,
+        "model": "career-impact-v4"
+      }
+    ],
+    "profile_impact_directory_platform_parity": true,
+    "dashboard_recent_model": "scorecard-impact-v2",
+    "url": "https://crease-iota.vercel.app",
+    "deployment": "dpl_2PXzrr4pWKfahrFUPpP3zh5z43ak",
+    "ready_state": "READY",
+    "commit": "4f1e723",
+    "mobile_desktop": {
+      "viewports": [
+        "393x852",
+        "1440x900"
+      ],
+      "explanation": "passed",
+      "format_switching": "passed",
+      "horizontal_overflow": false,
+      "javascript_errors": 0
+    },
+    "frontend_rollback_model_tags_verified": true
+  }
 }

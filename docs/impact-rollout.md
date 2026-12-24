@@ -86,6 +86,14 @@ totals or materialized rating rows.
 
 ## Phase 5 — delivery and continuing calibration
 
+Production verification is complete on [Crease](https://crease-iota.vercel.app).
+Profiles, the impact endpoint, directory and platform rankings agree on v4;
+dashboard period ratings remain v2. Browser checks at 393x852 and 1440x900 pass
+score/explanation, model-cache-tag and format-switch checks without horizontal
+overflow or JavaScript errors. The release passed 283 relevant backend tests,
+20 frontend tests and the production build. Evidence and deployment identifiers
+are in the [validation record](reports/impact-v4-validation-2026-12-24.json).
+
 Deploy the versioned explanations and score together; verify profile, directory,
 platform-category ratings and dashboard scope in production, including mobile.
 Keeping/fielding, pressure, opposition and era adjustments remain explicitly
