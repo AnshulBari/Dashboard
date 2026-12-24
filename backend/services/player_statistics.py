@@ -252,7 +252,7 @@ def _combine(rows: list[dict], context: str, window: dict) -> list[dict]:
         item["impact_score"] = round(sum(float(r["impact_score"]) * n for r, n in rated) / weight, 2) if weight else None
         item["impact_context"] = context
         description = ("18-month contribution and format-relative efficiency, with a 15% recent-form adjustment when the last 90 days have sufficient evidence."
-                       if context == "recent" else "Career impact: 80% format-relative performance quality and 20% cumulative runs or wickets, with evidence adjustment and a substantive second-skill bonus. Recent form is excluded.")
+                       if context == "recent" else "Career impact: 80% format-relative quality and 20% cumulative contribution, with independent skill evaluation and recognition of substantive allround ability. Recent form is excluded.")
         item["impact_details"] = {"model_version": impact_model_version(context), "context": context,
             "description": description, "sample_innings": weight,
             "formats": [{"format": r["format"], "weight": round(n / weight, 4), "score": r["impact_score"], **r.get("impact_details", {})} for r, n in rated],
@@ -321,7 +321,8 @@ def player_population(db, scope: str, recent_only: bool = False, full_members_on
     # cache lock is never held across SQL, scoring, or waiting for another read.
     bind = db.get_bind() if hasattr(db, "get_bind") else db.engine
     # A new import must not fill a new CDN URL with a still-warm older cohort.
-    key = (bind, scope, bool(recent_only), today.isoformat(), REQUEST_CATALOG_REVISION.get(), selected_id)
+    key = (bind, scope, bool(recent_only), today.isoformat(), REQUEST_CATALOG_REVISION.get(), selected_id,
+           impact_model_version("recent" if recent_only else "career"))
     with _LOCK:
         saved = _CACHE.get(key)
         if saved and time.monotonic() - saved[0] < CACHE_SECONDS:

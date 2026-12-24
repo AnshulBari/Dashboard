@@ -11,13 +11,14 @@ those require data which is not present in these aggregates.
 from __future__ import annotations
 
 import math
+import os
 from collections import defaultdict
 from statistics import median
 from typing import Literal
 
 MODEL_VERSION = "scorecard-impact-v2"
 CAREER_V3_MODEL_VERSION = "career-impact-v3"
-CAREER_MODEL_VERSION = CAREER_V3_MODEL_VERSION
+CAREER_MODEL_VERSION = "career-impact-v4"
 Context = Literal["recent", "career", "season"]
 
 # Anchors stop sparse cohorts from manufacturing an elite score. Modest local
@@ -64,7 +65,14 @@ CAREER_OUTPUT_SCALES = {
 
 
 def impact_model_version(context: Context) -> str:
-    return CAREER_MODEL_VERSION if context == "career" else MODEL_VERSION
+    if context != "career":
+        return MODEL_VERSION
+    selected = os.getenv("CREASE_CAREER_IMPACT_MODEL", "v4")
+    if selected in {"v3", CAREER_V3_MODEL_VERSION}:
+        return CAREER_V3_MODEL_VERSION
+    if selected not in {"v4", CAREER_MODEL_VERSION}:
+        raise ValueError("Unsupported configured Career Impact model")
+    return CAREER_MODEL_VERSION
 
 
 def _number(value) -> float:
@@ -192,7 +200,7 @@ def _score_career_population(rows: list[dict]) -> list[dict]:
 
 
 def score_career_v3_population(rows: list[dict]) -> list[dict]:
-    """Frozen v3 entry point for baseline replay and rollback."""
+    """Frozen v3 baseline for migration audits, independent of public dispatch."""
     return _score_career_population(rows)
 
 
@@ -288,7 +296,10 @@ def score_population(rows: list[dict], context: Context = "recent") -> list[dict
     if context not in {"recent", "career", "season"}:
         raise ValueError("context must be recent, career or season")
     if context == "career":
-        return _score_career_population(rows)
+        if impact_model_version(context) == CAREER_V3_MODEL_VERSION:
+            return score_career_v3_population(rows)
+        from backend.services.career_impact_v4 import score_career_v4_population
+        return score_career_v4_population(rows)
     base_benchmarks = _benchmarks(rows)
     recent_benchmarks = _benchmarks(rows, "recent_")
     for row in rows:

@@ -46,20 +46,22 @@ def test_platform_category_rating_normalizes_only_observed_discipline_weights():
     assert rankings._discipline_rating(row, "bowling") == 70
 
 
-def test_platform_discipline_rating_retains_the_provisional_career_cap(monkeypatch):
+def test_platform_discipline_rating_preserves_smooth_evidence_and_provisional_status(monkeypatch):
     from backend.services.player_impact import score_population
     from backend.services.player_statistics import _combine
 
-    # Exceptional Test bowling rates with fewer than 30 effective innings must
-    # not acquire an established-career rating through the category API.
+    # V4 preserves the provisional disclosure through the category API while
+    # using the continuous discipline ceiling, rather than a 79.9 score cliff.
     source = {"id": "limited-bowler", "name": "Limited Bowler", "format": "Test",
               "bowling_innings": 29, "wickets": 180, "balls_bowled": 4320,
               "runs_conceded": 2160}
     score_population([source], context="career")
     row, = _combine([source], "career", {})
     assert row["impact_details"]["provisional"] is True
-    assert row["impact_score"] < 80
-    assert rankings._discipline_rating(row, "bowling") == pytest.approx(row["impact_score"])
+    assert 79.9 < row["impact_score"] < 100
+    ceiling = source["impact_details"]["sustained"]["bowling"]["evidence_ceiling"]
+    assert row["impact_score"] <= ceiling
+    assert rankings._discipline_rating(row, "bowling") == pytest.approx(row["impact_score"], abs=.005)
 
     monkeypatch.setattr(rankings, "player_population", lambda *_args, **_kwargs: [row])
     result = rankings.get_platform_rankings(
@@ -67,8 +69,9 @@ def test_platform_discipline_rating_retains_the_provisional_career_cap(monkeypat
     )
     rated, = result["rankings"]
     assert rated["rating"] == rated["impact_score"]
-    assert rated["rating"] < 80
-    assert rated["impact_details"]["model_version"] == "career-impact-v3"
+    assert rated["impact_details"]["provisional"] is True
+    assert rated["rating"] <= ceiling
+    assert rated["impact_details"]["model_version"] == "career-impact-v4"
 
 
 def test_legacy_icc_route_does_not_force_refresh_with_a_query_default(monkeypatch):

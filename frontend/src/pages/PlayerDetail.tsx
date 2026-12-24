@@ -259,11 +259,12 @@ function PlayerStatistics({ data, activeFormat }: { data: PlayerData; activeForm
               <span>Career impact</span>
               <strong>{display(data.impact_score, 1)} / 100</strong>
               <p>{data.impact_details?.description || 'Career performance quality (80%) and cumulative runs or wickets (20%), adjusted for evidence. The stronger skill leads, with a bonus for a substantive second skill. Recent form is excluded.'}</p>
-              {data.impact_details?.provisional && <p className="mt-2 text-xs text-amber-200">Provisional: limited career evidence in this catalog.</p>}
+              {data.impact_details?.provisional && <p className="mt-2 text-xs text-amber-200">Provisional estimate: limited career evidence; this is not an established career rating.</p>}
               <details className="profile-impact-methodology mt-3 text-xs">
                 <summary className="cursor-pointer py-2 font-semibold text-brand-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-300">How Career Impact works</summary>
-                <p className="mt-2">Batting uses average, runs per innings and scoring rate. Bowling uses average, strike rate and economy. Each format has its own benchmarks; a bowler’s batting never lowers their bowling score.</p>
-                <p className="mt-2">80–89 represents sustained elite contribution; 90+ is exceptional. These are Crease ratings based on available career data, with no era, opposition, pressure or unrecorded fielding adjustment.</p>
+                <p className="mt-2">Batting uses average, runs per innings and scoring rate. Bowling uses average, strike rate and economy. Both skills earn independent credit; a weaker skill never reduces the primary score.</p>
+                {data.impact_details?.model_version === 'career-impact-v4' && <p className="mt-2">Allrounder recognition depends on both skills’ quality, contribution and evidence. Confidence grows smoothly rather than jumping at an innings threshold.</p>}
+                <p className="mt-2">An established 80–89 indicates sustained elite contribution; 90+ is exceptional. Provisional scores remain estimates. These are Crease ratings with no era, opposition, pressure or unrecorded fielding adjustment.</p>
                 {Boolean(data.impact_details?.formats?.length) && (
                   <div className="mt-3 space-y-2" aria-label="Career impact by format">
                     {data.impact_details?.formats?.map(part => (

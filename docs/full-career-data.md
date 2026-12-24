@@ -33,7 +33,7 @@ An international total is unknown when a contributing format lacks the required
 field. Verification of a full-career summary does not mean every metric is
 available for it.
 
-Career Impact v3 is recalculated from the selected format-level career counts
+Career Impact is recalculated from the selected format-level career counts
 using the [documented methodology](impact-score.md). Missing exposure data can
 make a discipline ineligible for a score; unverified formats remain explicitly
 identified as partial catalog coverage. The profile, directory, impact endpoint
@@ -82,7 +82,7 @@ checks, so profile requests do not repeat discovery or download provider pages.
 ICC can fill a missing Cricbuzz international format only after names and birth
 dates identify the same player. Per-format source attribution is preserved.
 
-Career v3 uses fixed format references. A profile therefore queries and scores
+Career v4 uses fixed format references. A profile therefore queries and scores
 only its own career records; recent leaderboards still build their complete
 comparison cohorts. PostgreSQL schema detection uses one metadata query per
 serving engine, rather than several cold-start inspection round trips.

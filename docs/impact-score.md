@@ -1,16 +1,23 @@
-# Crease Impact: career v3 and period v2
+# Crease Impact: career v4 and period v2
 
 Impact is a project-defined 0-100 rating, not an ICC rating. Its scope is explicit:
-**career**, **last 18 months**, or **one IPL season**. Career v3 changes only career
+**career**, **last 18 months**, or **one IPL season**. Career v4 changes only career
 ratings; recent and season v2 calculations remain unchanged.
 
-## Career Impact v3
+## Career Impact v4
 
-The former model multiplied quality by sample confidence, then blended 85% career
-with 15% recent performance. It compressed established careers into the 50s-70s,
-rewarded career volume only indirectly, and could let a small recent sample lower
-a career rating despite better observed rates. Career v3 uses career evidence
-alone. Retirement or recent form cannot change an unchanged career record.
+Career Impact approximates sustained cricketing greatness from recorded batting
+and bowling quality, productive longevity and genuine dual-skill contribution.
+It does not measure complete cricketing value: keeping, fielding, pressure,
+opposition and era adjustments are absent. It never reads a player's name or
+role label to award a bonus. Retirement or recent form cannot change an
+unchanged career record.
+
+V4 preserves v3's fixed references, 80:20 quality/contribution ratio, output
+scales and prior 12. It replaces the direction-dependent support bonus and hard
+30-innings score cap after a [structural audit](impact-method-review.md) and
+[44-scenario population replay](reports/impact-calibration-2026-12-24.md).
+These parameters are transparent design choices, not statistically proven optima.
 
 ### Performance quality: 80%
 
@@ -75,30 +82,99 @@ A scale is the output where this component reaches 63.2, not a qualification
 cutoff. Smooth saturation rewards accumulation without allowing longevity alone
 to dominate sustained exceptional quality.
 
-### Specialists, allrounders and eligibility
+### Smooth evidence and discipline scores
 
-Use the stronger discipline, plus a substantive second-skill bonus:
+Define a continuous gate with zero endpoint slopes:
 
 ```
-bonus = 0.15 * secondary_score * (secondary_contribution / 100)
-        * (100 - primary_score) / 100
-career_impact = min(100, primary_score + bonus)
+t = clip((x - low) / (high - low), 0, 1)
+smoothstep(x; low, high) = t*t*(3 - 2*t)
+E_skill = smoothstep(effective_innings; 15, 60)
+ceiling_skill = 79.9 + 20.1 * E_skill
+D_skill = min(0.8*Q_skill + 0.2*V_skill, ceiling_skill)
 ```
 
-Tail-end batting never lowers a bowler's rating; occasional bowling never lowers
-a batter's rating. The bonus needs secondary quality and earned secondary output.
+Both disciplines currently use the same 15-60 progression; separate windows and
+priors were simulated but not adopted without evidence for a better calibration.
+The `effective_innings < 30` provisional badge remains a disclosure only: it
+cannot switch on an abrupt final-score cap. Limited/developing/established
+evidence progression is returned separately. A high provisional score is an
+estimate, not a claim of established career greatness.
 
 Fewer than three innings with usable balls return no discipline rating. Bowling
-also requires at least 30 balls. Zero career runs or wickets earn zero for that
+also requires at least 30 balls. Zero career runs or wickets earn zero in that
 discipline. Never-dismissed batting uses runs per innings as its finite average.
-A primary discipline with fewer than 30 effective innings is provisional and its
-final score is capped at 79.9: **80-89 denotes sustained elite contribution; 90+
-is exceptional**, within the model's coverage and assumptions.
+Missing required exposure or conceded counts stay unknown; they do not become
+zero. Partial-metric reweighting remains experimental: masking a weak observed
+metric can improve a score, so it is not a conservative repair.
 
-International impact combines observed format scores weighted by the greater of
-batting or bowling innings in each format. Missing formats are not zero. Raw
-rates are never mixed across formats. Fixed anchors mean roster additions,
-country/search filters and pagination cannot change another career's rating.
+### Symmetric adaptive allrounder recognition: Model C
+
+For two available discipline scores, define:
+
+```
+P = max(D_bat, D_bowl)
+S = min(D_bat, D_bowl)
+H = 100 - P
+gQ = smoothstep(min(Q_bat, Q_bowl); 30, 70)
+gV = smoothstep(min(V_bat, V_bowl); 20, 60)
+gE = min(E_bat, E_bowl)
+A = 0.12 * S * gQ * gV * gE
+F = P + H * (1 - exp(-A/H))       # H > 0
+F = 100                          # P = 100
+```
+
+With just one usable discipline, `F = D_skill`. A zero or unsupported second
+skill earns no bonus. Genuine dual-skill recognition grows with both skills'
+quality, cumulative contribution and evidence. The quality gate starts below
+the reference-quality value of 60 because a useful second discipline need not
+match a specialist reference; the contribution/evidence gates still require
+substantive work. No player-specific floor or famous-player target is used.
+
+The construction is symmetric, continuous, bounded and nondecreasing in the
+component inputs. It cannot lower the stronger discipline and does not jump
+when the identity of that discipline changes. The exponential headroom mapping
+limits saturation without a second primary-dependent cap. Two comparable
+excellent disciplines can earn several additional points, while poor or
+occasional secondary work earns little or none. Full-precision components are
+used internally; published ratings round to two decimals.
+
+International impact combines observed format scores with weights proportional
+to the greater of batting or bowling innings in each format. Missing formats
+are not zero; IPL is excluded from International. Raw rates are not mixed across
+formats. Fixed references keep ratings independent of roster additions, search,
+pagination and role labels.
+
+### Interpretation and retained limitations
+
+- Below 60 can reflect quality, contribution or limited evidence; it does **not**
+  prove below-reference performance quality alone.
+- 60-79 describes stronger combined contribution within this model.
+- Established 80-89 indicates sustained elite contribution; 90+ is exceptional
+  on this scale. Provisional ratings remain estimates at any numeric level.
+- These are not percentiles, ICC rankings, probabilities of winning, or
+  opposition-adjusted comparisons. Associate and Full Member careers are not
+  context-equivalent merely because their numbers match.
+
+Bowling average `R/W`, strike rate `L/W` and economy `6R/L` are algebraically
+dependent. Their weights encode a tradeoff, not three independent observations.
+The audit documents the implied ODI/T20 economy/strike-rate preference. It is
+retained for this release rather than silently recalibrated without outcomes.
+
+### Frozen v3 and rollback
+
+V3 remains available through `score_career_v3_population` for exact replay. Its
+support term was `0.15*S*(V_secondary/100)*(100-P)/100` and it capped a provisional
+primary's final rating at 79.9. Switching which skill was primary could lower a
+score despite better performance; both discontinuities are covered by tests.
+
+The default is `career-impact-v4`. To roll back, set **both** backend
+`CREASE_CAREER_IMPACT_MODEL=v3` and frontend build
+`VITE_CAREER_IMPACT_MODEL=v3`, then deploy together. The backend population cache
+includes model version, and browser/CDN URLs and persisted snapshots use the
+same version. Set both back to `v4` (or remove both) to restore v4. Career totals
+are not rewritten by a methodology switch. Recent/season calculations retain
+`scorecard-impact-v2` in either mode.
 
 ## Recent and IPL season Impact v2
 

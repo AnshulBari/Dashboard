@@ -1,0 +1,13 @@
+{
+  "format_rows_checked": 8770,
+  "production_matches_selected_shadow": true,
+  "bounded_finite": true,
+  "primary_protection": true,
+  "strict_missing_policy": true,
+  "database_writes": 0,
+  "model_version": "career-impact-v4",
+  "selected_scenario": "adaptive_012_broad_quality_gate",
+  "regression_tests_passed": 283,
+  "frontend_tests_passed": 20,
+  "frontend_build": "passed"
+}

@@ -1,5 +1,7 @@
 const REVISION_STORAGE_KEY = 'crease-catalog-revision'
-export const IMPACT_MODEL_VERSION = 'career-impact-v3'
+const configuredImpactModel = import.meta.env?.VITE_CAREER_IMPACT_MODEL
+export const IMPACT_MODEL_VERSION = configuredImpactModel === 'v3' || configuredImpactModel === 'career-impact-v3'
+  ? 'career-impact-v3' : 'career-impact-v4'
 const IMPACT_ROOTS = new Set(['players', 'analytics', 'dashboard', 'rankings'])
 const HISTORICAL_ROOTS = new Set([
   'players', 'teams', 'matches', 'venues', 'competitions', 'matchups',
