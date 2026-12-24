@@ -124,6 +124,17 @@ def test_exact_calendar_window_handles_month_end_and_leap_year(today, start):
     assert bounds == {"start": start, "end": today.isoformat(), "label": "Last 18 months"}
 
 
+def test_recent_full_member_eligibility_uses_window_team_not_lifetime_affiliation(db):
+    pid = player(db, "Changed National Team", team="India", country="India")
+    db.execute(text("""INSERT INTO player_team_affiliations(id,player_id,team_id,format,is_current)
+        VALUES(:id,:pid,:team,'ODI',true)"""), {"id": str(uuid4()), "pid": pid, "team": entity_id("India")})
+    for when in ("2026-09-01", "2026-10-01", "2026-11-01"):
+        bat(db, pid, when, batting_team="Scotland")
+    row, = population(db, full_members=False)
+    assert row["team_name"] == row["national_team"] == row["country"] == "Scotland"
+    assert population(db, full_members=True) == []
+
+
 def test_recent_totals_use_actual_not_outs_and_include_cutoff_and_today(db):
     pid = player(db)
     bat(db, pid, "2025-06-17", runs=60, balls=60, not_out=True)

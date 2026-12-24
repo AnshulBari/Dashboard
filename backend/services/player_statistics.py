@@ -183,6 +183,10 @@ def _format_rows(db, scope: str, recent_only: bool, today: date, player_id: str 
     """
     national_join = "LEFT JOIN national_teams nt ON nt.player_id = k.player_id AND nt.format = k.format AND nt.position = 1"
     team_field = "COALESCE(t.canonical_name, nt.canonical_name, ct.canonical_name)" if scope != "T20" else "COALESCE(t.canonical_name, ct.canonical_name)"
+    if recent_only and scope != "T20":
+        # Recent national eligibility follows actual scorecards. A lifetime
+        # affiliation cannot turn Portugal's runs into Australia's.
+        team_field = "t.canonical_name"
     last_date_field = "a.last_match_date" if recent_only else "COALESCE(cs.last_match_date, a.last_match_date)"
     profile_join, role_detail_field, verified_role_field = "", "NULL", "NULL"
     if not recent_only and metadata_available(db):
@@ -221,6 +225,10 @@ def _format_rows(db, scope: str, recent_only: bool, today: date, player_id: str 
     rows = [dict(r._mapping) for r in db.execute(text(sql), params).fetchall()]
     for row in rows:
         row["id"] = str(row["id"])
+        if recent_only and row["format"] in {"Test", "ODI", "T20I"}:
+            row["national_team"] = row.get("team_name")
+            row["country"] = row.get("team_name")
+            continue
         row["national_team"] = row.get("source_country") or row.get("national_team") or row.get("country")
         if row.get("source_country"):
             row["country"] = row["source_country"]
@@ -263,7 +271,9 @@ def _combine(rows: list[dict], context: str, window: dict) -> list[dict]:
         weight = sum(n for _, n in rated)
         item["impact_score"] = round(sum(float(r["impact_score"]) * n for r, n in rated) / weight, 2) if weight else None
         item["impact_context"] = context
-        description = ("18-month contribution and format-relative efficiency, with a 15% recent-form adjustment when the last 90 days have sufficient evidence."
+        description = (("18-month format-relative performance with a confidence-aligned 15% recent-form adjustment; a smaller recent sample does not count as worse performance."
+                        if impact_model_version(context) == "recent-impact-v3" else
+                        "18-month contribution and format-relative efficiency, with a 15% recent-form adjustment when the last 90 days have sufficient evidence.")
                        if context == "recent" else "Career impact: 80% format-relative quality and 20% cumulative contribution, with independent skill evaluation and recognition of substantive allround ability. Recent form is excluded.")
         item["impact_details"] = {"model_version": impact_model_version(context), "context": context,
             "description": description, "sample_innings": weight,
@@ -302,6 +312,11 @@ def _combine(rows: list[dict], context: str, window: dict) -> list[dict]:
                 if len(verified) == len(formats) else "Some career formats still use partial catalog aggregates.")
         if context == "recent":
             item["window"] = window
+            # Card focus follows this period's strongest rated discipline.
+            # Profile primary skill remains its separately published role.
+            skill_totals = {skill: sum(n * float(r.get("impact_details", {}).get(f"{skill}_score") or 0)
+                                      for r, n in rated) for skill in ("batting", "bowling")}
+            item["primary_skill"] = max(skill_totals, key=skill_totals.get) if any(skill_totals.values()) else None
         combined.append(item)
     return combined
 

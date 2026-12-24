@@ -452,6 +452,8 @@ export interface PlayerRow {
   full_name: string | null
   image_url: string | null
   role: string | null
+  primary_skill?: 'batting' | 'bowling' | null
+  role_detail?: 'batting_allrounder' | 'bowling_allrounder' | null
   country: string | null
   team_name: string | null
   impact_score: number | null
@@ -476,9 +478,22 @@ export interface PlayerListResponse {
   total: number
   limit: number
   offset: number
+  sort_by?: string
+  sort_order?: 'asc' | 'desc'
   format?: string
   impact_context?: ImpactContext
   window?: PlayerStatsWindow | null
+  qualification?: {
+    metric: string
+    scope: '18_months' | 'career' | 'season'
+    format?: string
+    min_runs?: number
+    min_wickets?: number
+    min_balls?: number
+    min_innings: number
+    sort_order?: 'asc' | 'desc'
+    description: string
+  } | null
   competition?: { id: string; name: string }
   season?: {
     id: string

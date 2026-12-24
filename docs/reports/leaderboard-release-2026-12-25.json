@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-24T19:08:44.597698+00:00",
+  "status": "local_validation_passed",
+  "backend_tests_passed": 479,
+  "frontend_tests_passed": 34,
+  "production_build": "passed",
+  "ui_viewports": [
+    "393x852",
+    "1440x900"
+  ],
+  "local_ui_checks": [
+    "Test wicket cards show bowling metrics and correctly ranked wickets",
+    "Batting average and strike rate qualification",
+    "Bowling average and strike rate ascending with wicket qualification",
+    "Economy ascending with balls and innings qualification",
+    "International batting rates require 1000 runs",
+    "Latest IPL season and IPL team labels",
+    "Dashboard bowling featured stats and See all selection",
+    "No horizontal overflow or page JavaScript errors"
+  ],
+  "methodology": {
+    "recent": "recent-impact-v3",
+    "career": "career-impact-v4 (unchanged)",
+    "ipl_season": "scorecard-impact-v2 (unchanged)",
+    "change": "Confidence-aligned 90-day quality projection at full-period evidence, using the same 18-month benchmarks",
+    "review": "docs/reports/recent-impact-review-2026-12-24.md"
+  },
+  "qualification": {
+    "runs": {
+      "International": 1000,
+      "Test": 500,
+      "ODI": 500,
+      "T20I": 250,
+      "IPL": 300
+    },
+    "wickets_for_bowling_average_and_sr": {
+      "International": 20,
+      "Test": 20,
+      "ODI": 15,
+      "T20I": 10,
+      "IPL": 10
+    },
+    "balls_for_economy": {
+      "International": 300,
+      "Test": 300,
+      "ODI": 180,
+      "T20I": 120,
+      "IPL": 120
+    },
+    "relevant_innings": 5,
+    "policy": "Crease product rules, not ICC qualification standards"
+  }
+}

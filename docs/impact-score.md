@@ -1,8 +1,8 @@
-# Crease Impact: career v4 and period v2
+# Crease Impact: career v4, recent v3 and IPL season v2
 
 Impact is a project-defined 0-100 rating, not an ICC rating. Its scope is explicit:
-**career**, **last 18 months**, or **one IPL season**. Career v4 changes only career
-ratings; recent and season v2 calculations remain unchanged.
+**career**, **last 18 months**, or **one IPL season**. Career v4 is independent of
+the confidence-aligned Recent Impact v3 correction; IPL season remains v2.
 
 ## Career Impact v4
 
@@ -174,9 +174,9 @@ The default is `career-impact-v4`. To roll back, set **both** backend
 includes model version, and browser/CDN URLs and persisted snapshots use the
 same version. Set both back to `v4` (or remove both) to restore v4. Career totals
 are not rewritten by a methodology switch. Recent/season calculations retain
-`scorecard-impact-v2` in either mode.
+their independently configured recent model; IPL remains `scorecard-impact-v2`.
 
-## Recent and IPL season Impact v2
+## Recent Impact v3 and IPL season Impact v2
 
 Recent totals use completed regulation scorecards from the same calendar date
 18 months ago through today, inclusive. Live/future fixtures and super overs are
@@ -194,9 +194,63 @@ The recent directory requires three matches in the window.
 4. Multiply by effective-innings confidence `n / (n + prior)`: prior 6 for recent,
    4 for season. Fewer than three innings or unusable balls give no score.
 5. Use the stronger skill plus `0.15 * weaker * (100 - stronger) / 100`.
-6. Recent Impact blends 85% of the 18-month score with 15% of the last 90 days
-   when available. IPL season Impact uses that edition alone.
+6. Recent Impact compares last-90-day raw quality with 18-month raw quality using
+   the same 18-month benchmarks. It projects quality changes at full-period
+   confidence, gated by recent evidence, before applying a 15% form adjustment.
+   A smaller recent sample alone no longer reduces the score. IPL season Impact
+   uses that edition alone, with no recent adjustment.
 7. Combine observed formats with innings weights, as for Career Impact.
+
+For each discipline, with raw weighted quality `Q`, effective-innings confidence
+`c = n/(n+6)` and `D18 = c18*Q18`:
+
+```
+T = D18 + c18*c90*(Q90-Q18)
+T = D18                         # no eligible recent evidence for this skill
+F18 = combine(D18_bat, D18_bowl)
+Fprojected = combine(T_bat, T_bowl)
+RecentImpact = F18 + 0.15*(Fprojected-F18)
+```
+
+`combine(P,S) = P + 0.15*S*(100-P)/100` uses the stronger and weaker skill.
+Both windows use the same format benchmark; recent evidence controls the size
+of a quality change rather than replacing full-period confidence with a smaller
+sample. Missing recent secondary-skill opportunities retain the existing skill.
+The stable delta form avoids decimal rounding drift for unchanged quality.
+The last 90 days remain inside the 18-month window; there is no continuous
+recency decay or automatic inactivity penalty.
+
+Set backend `CREASE_RECENT_IMPACT_MODEL=v2` and frontend
+`VITE_RECENT_IMPACT_MODEL=v2` together to restore the frozen recent v2 calculation.
+Defaults are `v3` / `recent-impact-v3`. Recent-model changes have their own CDN
+parameter and browser-cache version, independent of Career Impact. The
+[paired review](reports/recent-impact-review-2026-12-24.md) records the narrow
+correction, randomized checks, real-population sensitivity and remaining limits.
+
+Recent Full Member eligibility follows national teams actually represented in
+the selected window, rather than lifetime affiliations. This cannot relabel
+Portugal's performances as Australia's, even if an old profile has both teams.
+
+## Qualification for player rate leaderboards
+
+Rates require at least five relevant innings plus the following output within
+the selected 18-month, career or IPL-season scope. These are explicit Crease
+product rules, not ICC qualification standards.
+
+| Scope | Batting average / SR: runs | Bowling average / SR: wickets | Economy: balls bowled |
+| --- | ---: | ---: | ---: |
+| International | 1,000 | 20 | 300 |
+| Test | 500 | 20 | 300 |
+| ODI | 500 | 15 | 180 |
+| T20I | 250 | 10 | 120 |
+| IPL | 300 | 10 | 120 |
+
+Each rate also requires its own valid numerator/denominator. An unknown balls
+count does not invalidate a known bowling average; unknown wickets do not
+invalidate a recorded economy. Bowling rates sort lower first; batting rates
+sort higher first. Qualification applies before totals and pagination and
+does not alter Impact or raw runs/wickets leaderboards. The response and UI
+state the active rule. Cards show the selected discipline's statistics.
 
 ## Explanations, freshness and limits
 

@@ -20,6 +20,7 @@ from backend.services.player_statistics import compact_player_record, player_pop
 from backend.services.career_records import career_ctes, complete_sum, metadata_available
 from backend.services.player_impact import score_population
 from backend.services.player_profiles import profile_role_fields
+from backend.services.leaderboard_qualification import default_sort_order, qualify_players, sort_field
 from backend.services.player_identity import resolve_player_data_id, resolve_player_data_ids
 from backend.utils.database import get_db
 from backend.utils.player_images import get_player_image_url
@@ -66,7 +67,7 @@ def _season_impact_scores(rows: list[dict]) -> None:
 
 def _competition_season_players(
     db: Session, competition: str, season: str | None, sort_by: str,
-    sort_order: str, limit: int, offset: int,
+    sort_order: str | None, limit: int, offset: int,
 ) -> dict:
     competition_value = "Indian Premier League" if competition.strip().casefold() == "ipl" else competition.strip()
     params = {"competition": competition_value, "today": date.today().isoformat()}
@@ -121,6 +122,8 @@ def _competition_season_players(
                ROUND(1.0 * sp.runs / NULLIF(sp.batting_innings - sp.not_outs, 0), 2) AS batting_average,
                ROUND(100.0 * sp.runs / NULLIF(sp.balls_faced, 0), 2) AS strike_rate,
                ROUND(6.0 * sp.runs_conceded / NULLIF(sp.balls_bowled, 0), 2) AS economy,
+               ROUND(1.0 * sp.runs_conceded / NULLIF(sp.wickets, 0), 2) AS bowling_average,
+               ROUND(1.0 * sp.balls_bowled / NULLIF(sp.wickets, 0), 2) AS bowling_strike_rate,
                sp.balls_bowled, sp.balls_faced, sp.not_outs, sp.runs_conceded
         FROM season_player_stats sp
         JOIN players p ON p.id = sp.player_id
@@ -134,14 +137,10 @@ def _competition_season_players(
         player["id"] = str(player["id"])
     _season_impact_scores(players)
 
-    sort_keys = {
-        "impact_score": "impact_score", "name": "name", "runs": "career_runs",
-        "career_runs": "career_runs", "wickets": "career_wickets",
-        "career_wickets": "career_wickets", "batting_average": "batting_average",
-        "strike_rate": "strike_rate",
-    }
-    sort_key = sort_keys.get(sort_by, "impact_score")
-    descending = validate_sort_order(sort_order) == "DESC"
+    sort_key = sort_field(sort_by)
+    order = validate_sort_order(sort_order if isinstance(sort_order, str) else default_sort_order(sort_key))
+    players, qualification = qualify_players(players, sort_key, "T20", "season")
+    descending = order == "DESC"
     rated = [row for row in players if row.get(sort_key) is not None]
     unrated = [row for row in players if row.get(sort_key) is None]
     rated.sort(key=lambda row: (row[sort_key], row["id"]), reverse=descending)
@@ -152,14 +151,13 @@ def _competition_season_players(
         player["image_url"] = get_player_image_url(
             player.get("name"), player.get("full_name"), player["id"]
         )
-        for internal in ("matches", "batting_innings", "bowling_innings", "economy", "balls_bowled"):
-            player.pop(internal, None)
 
     season_data = dict(selected._mapping)
     for key in ("id", "competition_id"):
         season_data[key] = str(season_data[key])
     return {
         "players": players, "total": total, "limit": limit, "offset": offset,
+        "sort_by": sort_key, "sort_order": order.lower(), "qualification": qualification,
         "format": "T20", "impact_context": "season", "competition": {
             "id": season_data.pop("competition_id"),
             "name": season_data.pop("competition_name"),
@@ -238,7 +236,7 @@ def list_players(
         description="Search canonical or full player name",
     ),
     sort_by: str = Query("impact_score", description="Sort field"),
-    sort_order: str = Query("desc", description="Sort order (asc/desc)"),
+    sort_order: Optional[str] = Query(None, description="Sort order (asc/desc); bowling rates default to ascending"),
     limit: int = Query(50, ge=1, le=200),
     offset: int = Query(0, ge=0),
     full_members_only: bool = Query(False, description="Restrict to the 12 ICC Full Members"),
@@ -277,10 +275,9 @@ def list_players(
         alias_ids.update(resolve_player_data_ids(db, missing).values())
         players = [p for p in players if search_term in (p.get("name") or "").casefold()
                    or search_term in (p.get("full_name") or "").casefold() or p["id"] in alias_ids]
-    keys = {"runs": "career_runs", "wickets": "career_wickets", "name": "name", "impact_score": "impact_score",
-            "career_runs": "career_runs", "career_wickets": "career_wickets", "batting_average": "batting_average", "strike_rate": "strike_rate"}
-    sort_key = keys.get(sort_by, "impact_score")
-    order = validate_sort_order(sort_order)
+    sort_key = sort_field(sort_by)
+    order = validate_sort_order(sort_order if isinstance(sort_order, str) else default_sort_order(sort_key))
+    players, qualification = qualify_players(players, sort_key, target_format, "18_months" if recent_only is True else "career")
     available = [p for p in players if p.get(sort_key) is not None]
     missing = [p for p in players if p.get(sort_key) is None]
     available.sort(key=lambda p: (p[sort_key], p["id"]), reverse=order == "DESC")
@@ -290,6 +287,7 @@ def list_players(
     for p in selected:
         p["image_url"] = get_player_image_url(p.get("name"), p.get("full_name"), p["id"])
     return _compact_player_list({"players": selected, "total": total, "format": target_format, "limit": limit, "offset": offset,
+            "sort_by": sort_key, "sort_order": order.lower(), "qualification": qualification,
             "impact_context": "recent" if recent_only is True else "career",
             "window": window_bounds() if recent_only is True else None}, compact)
 

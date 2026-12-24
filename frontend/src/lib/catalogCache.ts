@@ -4,6 +4,9 @@ export const IMPACT_MODEL_VERSION = configuredImpactModel === 'v3' || configured
   ? 'career-impact-v3' : 'career-impact-v4'
 // Presentation eligibility is versioned separately from unchanged v4 arithmetic.
 export const IMPACT_PRESENTATION_VERSION = 'published-primary-v1'
+const configuredRecentModel = import.meta.env?.VITE_RECENT_IMPACT_MODEL
+export const RECENT_IMPACT_MODEL_VERSION = configuredRecentModel === 'v2' || configuredRecentModel === 'scorecard-impact-v2'
+  ? 'scorecard-impact-v2' : 'recent-impact-v3'
 const IMPACT_ROOTS = new Set(['players', 'analytics', 'dashboard', 'rankings'])
 const HISTORICAL_ROOTS = new Set([
   'players', 'teams', 'matches', 'venues', 'competitions', 'matchups',
@@ -107,6 +110,7 @@ export function withCatalogVersion(endpoint: string, value = revision): string {
   if (impact) {
     url.searchParams.set('impact_model', IMPACT_MODEL_VERSION)
     url.searchParams.set('impact_presentation', IMPACT_PRESENTATION_VERSION)
+    url.searchParams.set('recent_impact_model', RECENT_IMPACT_MODEL_VERSION)
   }
   return `${url.pathname}${url.search}${url.hash}`
 }

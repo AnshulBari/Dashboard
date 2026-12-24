@@ -35,6 +35,7 @@ test('old methodology snapshots never hydrate after an upgrade even when the sou
     ['crease-public-content-v2', { version: 1, entries: [entry] }],
     ['crease-public-content-v2', { version: 2, impactModel: 'career-impact-v2', entries: [entry] }],
     ['crease-public-content-v2', { version: 2, impactModel: IMPACT_MODEL_VERSION, entries: [entry] }],
+    ['crease-public-content-v2', { version: 2, impactModel: IMPACT_MODEL_VERSION, impactPresentation: 'published-primary-v1', recentImpactModel: 'scorecard-impact-v2', entries: [entry] }],
   ]) {
     const saved = storage(), queries = client()
     saved.setItem(storageKey, JSON.stringify(snapshot))

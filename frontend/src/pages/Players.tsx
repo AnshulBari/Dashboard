@@ -8,6 +8,9 @@ import EmptyState from '@/components/ui/EmptyState'
 import PlayerPortrait from '@/components/ui/PlayerPortrait'
 import PageFormatFilter from '@/components/ui/PageFormatFilter'
 import type { PlayerRow } from '@/lib/api'
+import { displayPlayerMetric, playerCardMetrics, playerProfileHref, playerSortOrder, validPlayerSort } from '@/lib/playerCardMetrics'
+import type { PlayerSort } from '@/lib/playerCardMetrics'
+import type { ImpactContext } from '@/lib/api'
 interface PageContext { format: string; setFormat: (format: string) => void }
 
 export default function Players() {
@@ -15,7 +18,7 @@ export default function Players() {
   const [searchParams] = useSearchParams()
   const [search, setSearch] = useState(searchParams.get('search') || '')
   const [debouncedSearch, setDebouncedSearch] = useState(search)
-  const [sortBy, setSortBy] = useState('impact_score')
+  const [sortBy, setSortBy] = useState<PlayerSort>(() => validPlayerSort(searchParams.get('sort')))
 
   useEffect(() => {
     setSearch(searchParams.get('search') || '')
@@ -26,20 +29,24 @@ export default function Players() {
     return () => window.clearTimeout(timeout)
   }, [search])
 
+  const isIplSeason = format === 'T20' && !debouncedSearch
   const players = usePlayerList({
     format,
     search: debouncedSearch || undefined,
     sort_by: sortBy,
+    sort_order: playerSortOrder(sortBy),
     limit: 50,
-    full_members_only: true,
-    recent_only: !debouncedSearch,
+    full_members_only: !isIplSeason,
+    recent_only: !debouncedSearch && !isIplSeason,
+    competition: isIplSeason ? 'IPL' : undefined,
+    season: isIplSeason ? 'latest' : undefined,
   })
 
   const playerList = players.data?.players || []
-  const recentStats = players.data?.impact_context
-    ? players.data.impact_context === 'recent'
-    : !debouncedSearch
-  const impactLabel = recentStats ? '18-month impact' : 'Career impact'
+  const statsContext = players.data?.impact_context || (debouncedSearch ? 'career' : isIplSeason ? 'season' : 'recent')
+  const recentStats = statsContext === 'recent'
+  const scopeLabel = recentStats ? '18-month' : statsContext === 'season' ? 'Season' : 'Career'
+  const impactLabel = `${scopeLabel} impact`
   const statsWindow = players.data?.window
   // The API also resolves registered source-name aliases. A second local
   // substring filter would incorrectly remove those canonical search results.
@@ -54,11 +61,11 @@ export default function Players() {
             Players
           </h1>
           <p className="page-subtitle">
-            {debouncedSearch ? 'Search across Full Member player history' : 'Players from the 12 Test-playing nations, ranked on the last 18 months'}
+            {debouncedSearch ? 'Search across Full Member player history' : isIplSeason ? 'Players ranked within the latest IPL season' : 'Players from the 12 Test-playing nations, ranked on the last 18 months'}
           </p>
         </div>
         <p className="page-subtitle">
-          {players.data?.total?.toLocaleString() || '—'} players · {format === 'International' ? 'T20I + ODI + Test' : format}
+          {players.data?.total?.toLocaleString() ?? '—'} players · {isIplSeason ? `IPL ${players.data?.season?.name || ''}` : format === 'International' ? 'T20I + ODI + Test' : format}
         </p>
       </div>
 
@@ -77,23 +84,29 @@ export default function Players() {
           />
         </div>
         <select
+          aria-label="Rank players by"
           value={sortBy}
-          onChange={(e) => setSortBy(e.target.value)}
-          className="form-select w-full sm:w-40"
+          onChange={(e) => setSortBy(validPlayerSort(e.target.value))}
+          className="form-select w-full sm:w-56"
         >
           <option value="impact_score">{impactLabel}</option>
           <option value="batting_average">Batting Average</option>
-          <option value="strike_rate">Strike Rate</option>
-          <option value="career_runs">{recentStats ? '18-month runs' : 'Career runs'}</option>
-          <option value="career_wickets">{recentStats ? '18-month wickets' : 'Career wickets'}</option>
+          <option value="strike_rate">Batting Strike Rate</option>
+          <option value="bowling_average">Bowling Average</option>
+          <option value="bowling_strike_rate">Bowling Strike Rate</option>
+          <option value="economy">Bowling Economy</option>
+          <option value="career_runs">{scopeLabel} runs</option>
+          <option value="career_wickets">{scopeLabel} wickets</option>
         </select>
       </div>
 
       <p className="text-[11px] text-gray-400">
         {recentStats
           ? `Statistics cover the same 18-month period${statsWindow ? `: ${statsWindow.start} to ${statsWindow.end}` : ''}, with at least three matches played. Open a profile for career statistics and career impact.`
-          : 'Search results show career statistics and career impact.'}
+          : statsContext === 'season' ? `Statistics cover IPL ${players.data?.season?.name || 'the latest season'} only. Player labels show their team in this edition; profiles open career statistics.`
+            : 'Search results show career statistics and career impact.'}
       </p>
+      {players.data?.qualification?.description && <p className="text-xs text-gray-300" role="note">{players.data.qualification.description}</p>}
 
       {/* Player Grid */}
       {players.isLoading ? (
@@ -108,9 +121,9 @@ export default function Players() {
       ) : players.isError ? (
         <ErrorCard message="Failed to load players" onRetry={() => players.refetch()} />
       ) : filtered.length > 0 ? (
-        <PlayerGrid players={filtered} format={format} recentStats={recentStats} impactLabel={impactLabel} />
+        <PlayerGrid players={filtered} format={format} statsContext={statsContext} impactLabel={impactLabel} sortBy={sortBy} />
       ) : (
-        <EmptyState title="No players found" message="Try adjusting your search or format filter." />
+        <EmptyState title={players.data?.qualification ? 'No qualified players' : 'No players found'} message={players.data?.qualification ? 'No players meet this leaderboard’s qualification. Try another format or statistic.' : 'Try adjusting your search or format filter.'} />
       )}
     </div>
   )
@@ -118,18 +131,19 @@ export default function Players() {
 
 // Keep keystrokes in the search field from rerendering every player portrait
 // and statistics card before the debounced query changes.
-const PlayerGrid = memo(function PlayerGrid({ players, format, recentStats, impactLabel }: {
+const PlayerGrid = memo(function PlayerGrid({ players, format, statsContext, impactLabel, sortBy }: {
   players: PlayerRow[]
   format: string
-  recentStats: boolean
+  statsContext: ImpactContext
   impactLabel: string
+  sortBy: PlayerSort
 }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
       {players.map((player) => (
         <Link
           key={player.id}
-          to={`/players/${player.id}${format === 'International' ? '' : `?format=${format}`}`}
+          to={playerProfileHref(player.id, format)}
           className="card-solid p-4 hover:bg-white/[0.04] transition-all duration-200 group"
         >
           <div className="flex items-start justify-between mb-2">
@@ -145,28 +159,21 @@ const PlayerGrid = memo(function PlayerGrid({ players, format, recentStats, impa
               </div>
             </div>
             {player.impact_score != null && (
-              <span title={`${impactLabel}: ${player.impact_score.toFixed(1)} / 100${player.impact_details?.description ? `. ${player.impact_details.description}` : ''}`} aria-label={`${impactLabel}: ${player.impact_score.toFixed(1)} out of 100`} className={`inline-flex items-center justify-center w-9 h-9 rounded-full text-xs font-bold ${
+              <span title={`${impactLabel}: ${player.impact_score.toFixed(1)} / 100${player.impact_details?.description ? `. ${player.impact_details.description}` : ''}`} aria-label={`${impactLabel}: ${player.impact_score.toFixed(1)} out of 100`} className={`inline-flex shrink-0 flex-col items-center justify-center w-10 h-10 rounded-full text-xs font-bold ${
                 player.impact_score >= 70 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' :
                 player.impact_score >= 50 ? 'bg-blue-500/15 text-blue-400 border border-blue-500/30' :
                 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
               }`}>
-                {player.impact_score.toFixed(0)}
+                <strong className="text-xs leading-none">{player.impact_score.toFixed(0)}</strong>
+                <span className="mt-1 text-[8px] uppercase leading-none tracking-wide">Impact</span>
               </span>
             )}
           </div>
           <div className="grid grid-cols-3 gap-2 mt-3">
-            <div>
-              <p className="text-[10px] text-gray-500 uppercase tracking-wider">Avg</p>
-              <p className="text-xs font-semibold text-gray-300">{player.batting_average?.toFixed(1) ?? '—'}</p>
-            </div>
-            <div>
-              <p className="text-[10px] text-gray-500 uppercase tracking-wider">SR</p>
-              <p className="text-xs font-semibold text-gray-300">{player.strike_rate?.toFixed(1) ?? '—'}</p>
-            </div>
-            <div>
-              <p className="text-[10px] text-gray-500 uppercase tracking-wider">{recentStats ? '18m runs' : 'Career runs'}</p>
-              <p className="text-xs font-semibold text-gray-300">{player.career_runs?.toLocaleString() ?? '—'}</p>
-            </div>
+            {playerCardMetrics(player, sortBy, statsContext).map(metric => <div key={metric.key}>
+              <p className="text-[10px] text-gray-500 uppercase tracking-wider">{metric.label}</p>
+              <p className="text-xs font-semibold text-gray-300 tabular-nums">{displayPlayerMetric(metric)}</p>
+            </div>)}
           </div>
         </Link>
       ))}

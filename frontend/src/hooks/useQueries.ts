@@ -48,6 +48,7 @@ export function usePlayerList(params?: {
   country?: string
   search?: string
   sort_by?: string
+  sort_order?: string
   limit?: number
   offset?: number
   full_members_only?: boolean

@@ -46,7 +46,7 @@ def test_career_rollout_does_not_change_recent_or_ipl_season_scores(monkeypatch,
     old = score_population(samples(), context=context)
     monkeypatch.setenv("CREASE_CAREER_IMPACT_MODEL", "v4")
     assert score_population(samples(), context=context) == old
-    assert impact_model_version(context) == "scorecard-impact-v2"
+    assert impact_model_version(context) == ("recent-impact-v3" if context == "recent" else "scorecard-impact-v2")
 
 
 def test_role_labels_and_names_do_not_change_the_rating():

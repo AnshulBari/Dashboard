@@ -16,6 +16,7 @@ import CricketPulseWidget from '@/components/CricketPulseWidget'
 import CatalogFreshness from '@/components/CatalogFreshness'
 import { USE_CRICKET_PULSE } from '@/lib/liveScores'
 import type { LiveMatch, MatchRow, PlayerRow, VenueRow } from '@/lib/api'
+import { displayPlayerMetric, playerCardMetrics, playerLeaderboardHref, playerProfileHref as profileHref } from '@/lib/playerCardMetrics'
 
 interface DashboardContext { format: string }
 type PlayerTab = 'impact' | 'batting' | 'bowling'
@@ -53,11 +54,6 @@ function metricValue(player: PlayerRow, tab: PlayerTab) {
   if (tab === 'batting') return player.career_runs?.toLocaleString() ?? '—'
   if (tab === 'bowling') return player.career_wickets?.toLocaleString() ?? '—'
   return player.impact_score?.toFixed(1) ?? '—'
-}
-
-function profileHref(playerId: string, format: string) {
-  if (format === 'International' || format === 'T20') return `/players/${playerId}`
-  return `/players/${playerId}?format=${format}`
 }
 
 function PerformerRow({ player, index, tab, format }: { player: PlayerRow; index: number; tab: PlayerTab; format: string }) {
@@ -208,6 +204,8 @@ export default function Dashboard() {
   const liveAvailable = live.data?.provider_available ?? false
   const showWidget = USE_CRICKET_PULSE || live.isError || live.data?.stale || (!live.isLoading && !liveAvailable)
   const featuredPlayer = filteredPlayers[0] || playerList[0]
+  const featuredMetrics = playerCardMetrics(featuredPlayer, activePlayerTab.sort, isIpl ? 'season' : 'recent')
+  const spotlightMetrics = [featuredMetrics[2], featuredMetrics[0], featuredMetrics[1]]
   const statsWindow = players.data?.window
   const windowLabel = statsWindow ? `${statsWindow.start} to ${statsWindow.end}` : null
   return (
@@ -231,7 +229,7 @@ export default function Dashboard() {
                 <Link
                   to={isIpl && players.data?.competition && players.data?.season
                     ? `/competitions/${players.data.competition.id}?season=${players.data.season.id}`
-                    : `/players${format === 'International' ? '' : `?format=${format}`}`}
+                    : playerLeaderboardHref(format, activePlayerTab.sort)}
                   className="section-link"
                 >See all</Link>
               </div>
@@ -322,9 +320,7 @@ export default function Dashboard() {
             </div>
             <div className="spotlight-stats">
               <div title={featuredPlayer?.impact_details?.description}><strong>{featuredPlayer?.impact_score?.toFixed(1) ?? '—'}</strong><span>{isIpl ? 'Season impact' : '18-month impact'}</span></div>
-              <div><strong>{(playerTab === 'bowling' ? featuredPlayer?.career_wickets : featuredPlayer?.career_runs)?.toLocaleString() ?? '—'}</strong><span>{isIpl ? 'Season' : '18-month'} {playerTab === 'bowling' ? 'wickets' : 'runs'}</span></div>
-              <div><strong>{(playerTab === 'bowling' ? featuredPlayer?.economy : featuredPlayer?.batting_average)?.toFixed(1) ?? '—'}</strong><span>{playerTab === 'bowling' ? 'Economy' : 'Average'}</span></div>
-              <div><strong>{(playerTab === 'bowling' ? featuredPlayer?.bowling_strike_rate : featuredPlayer?.strike_rate)?.toFixed(1) ?? '—'}</strong><span>{playerTab === 'bowling' ? 'Balls / wicket' : 'Strike rate'}</span></div>
+              {spotlightMetrics.map(metric => <div key={metric.key}><strong>{displayPlayerMetric(metric)}</strong><span>{metric.label}</span></div>)}
             </div>
           </section>
 

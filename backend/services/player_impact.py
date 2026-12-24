@@ -17,6 +17,7 @@ from statistics import median
 from typing import Literal
 
 MODEL_VERSION = "scorecard-impact-v2"
+RECENT_MODEL_VERSION = "recent-impact-v3"
 CAREER_V3_MODEL_VERSION = "career-impact-v3"
 CAREER_MODEL_VERSION = "career-impact-v4"
 Context = Literal["recent", "career", "season"]
@@ -65,6 +66,13 @@ CAREER_OUTPUT_SCALES = {
 
 
 def impact_model_version(context: Context) -> str:
+    if context == "recent":
+        selected = os.getenv("CREASE_RECENT_IMPACT_MODEL", "v3")
+        if selected in {"v2", MODEL_VERSION}:
+            return MODEL_VERSION
+        if selected not in {"v3", RECENT_MODEL_VERSION}:
+            raise ValueError("Unsupported configured Recent Impact model")
+        return RECENT_MODEL_VERSION
     if context != "career":
         return MODEL_VERSION
     selected = os.getenv("CREASE_CAREER_IMPACT_MODEL", "v4")
@@ -274,6 +282,10 @@ def _discipline(values: dict, benchmark: dict, fmt: str, context: str, batting: 
 def _scope_score(values: dict, benchmark: dict, fmt: str, context: str) -> dict:
     batting = _discipline(values, benchmark, fmt, context, True)
     bowling = _discipline(values, benchmark, fmt, context, False)
+    return _combine_disciplines(batting, bowling)
+
+
+def _combine_disciplines(batting: dict | None, bowling: dict | None) -> dict:
     available = [part["score"] for part in (batting, bowling) if part is not None]
     if not available:
         return {"score": None, "batting": batting, "bowling": bowling, "support_bonus": 0.0}
@@ -284,6 +296,42 @@ def _scope_score(values: dict, benchmark: dict, fmt: str, context: str) -> dict:
     bonus = .15 * support * (100 - primary) / 100
     return {"score": round(min(100.0, primary + bonus), 3),
             "batting": batting, "bowling": bowling, "support_bonus": round(bonus, 3)}
+
+
+def _project_recent_form(base: dict, observed: dict) -> dict | None:
+    """Project rate changes at full-period confidence, with separate evidence.
+
+    A smaller recent sample is less certain, not intrinsically worse cricket.
+    Both windows use the same format benchmarks. Ineligible recent skills retain
+    their 18-month contribution rather than penalizing lack of opportunities.
+    This projection is blended at 15%; career and IPL season math are untouched.
+    """
+    projected, usable = {}, False
+    for skill in ("batting", "bowling"):
+        original, recent = base.get(skill), observed.get(skill)
+        if original is None:
+            projected[skill] = None
+            continue
+        part = dict(recent or original)
+        part.update(base_score=original["score"], base_confidence=original["confidence"],
+                    recent_available=recent is not None)
+        if recent is not None:
+            usable = True
+            change = recent["raw_score"] - original["raw_score"]
+            part.update(score=round(max(0.0, min(100.0, original["score"] +
+                original["confidence"] * recent["confidence"] * change)), 3),
+                raw_quality_change=round(change, 3), recent_confidence=recent["confidence"])
+        projected[skill] = part
+    if not usable:
+        return None
+    return {**_combine_disciplines(projected["batting"], projected["bowling"]),
+            "method": "quality_projection_at_18_month_confidence",
+            "observed_recent_score": observed.get("score")}
+
+
+def score_recent_v2_population(rows: list[dict]) -> list[dict]:
+    """Frozen recent baseline for paired replay and explicit rollback."""
+    return _score_period_population(rows, "recent", MODEL_VERSION)
 
 
 def score_population(rows: list[dict], context: Context = "recent") -> list[dict]:
@@ -300,8 +348,13 @@ def score_population(rows: list[dict], context: Context = "recent") -> list[dict
             return score_career_v3_population(rows)
         from backend.services.career_impact_v4 import score_career_v4_population
         return score_career_v4_population(rows)
+    return _score_period_population(rows, context, impact_model_version(context))
+
+
+def _score_period_population(rows: list[dict], context: Context, model_version: str) -> list[dict]:
     base_benchmarks = _benchmarks(rows)
-    recent_benchmarks = _benchmarks(rows, "recent_")
+    aligned = context == "recent" and model_version == RECENT_MODEL_VERSION
+    recent_benchmarks = base_benchmarks if aligned else _benchmarks(rows, "recent_")
     for row in rows:
         fmt = row.get("format")
         base = ({"score": None, "batting": None, "bowling": None, "support_bonus": 0.0}
@@ -310,14 +363,18 @@ def score_population(rows: list[dict], context: Context = "recent") -> list[dict
         recent = None
         if fmt in recent_benchmarks and any(key.startswith("recent_") for key in row):
             recent = _scope_score(_stats(row, "recent_"), recent_benchmarks[fmt], fmt, "recent")
+            if aligned:
+                recent = _project_recent_form(base, recent)
         recent_weight = .15 if context != "season" and recent and recent["score"] is not None else 0.0
         sustained_weight = 1 - recent_weight
         score = base["score"]
         if score is not None and recent_weight:
-            score = score * sustained_weight + recent["score"] * recent_weight
+            # Equivalent blend, but exact neutrality survives decimal ties.
+            score = (score + recent_weight * (recent["score"] - score) if aligned else
+                     score * sustained_weight + recent["score"] * recent_weight)
         row["impact_score"] = round(score, 2) if score is not None else None
         row["impact_details"] = {
-            "model_version": MODEL_VERSION, "context": context, "format": fmt,
+            "model_version": model_version, "context": context, "format": fmt,
             "batting_score": base["batting"]["score"] if base["batting"] else None,
             "bowling_score": base["bowling"]["score"] if base["bowling"] else None,
             "eligible": score is not None,

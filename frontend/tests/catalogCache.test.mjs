@@ -17,6 +17,7 @@ test('eligibility presentation has an independent cache version while v4 mathema
   const url = new URL(withCatalogVersion('/players/player-1?format=Test', null), 'https://crease.test')
   assert.equal(url.searchParams.get('impact_model'), IMPACT_MODEL_VERSION)
   assert.equal(url.searchParams.get('impact_presentation'), 'published-primary-v1')
+  assert.equal(url.searchParams.get('recent_impact_model'), 'recent-impact-v3')
 })
 
 test('live scores, ICC rankings, and status checks keep their independent cache behavior', () => {
