@@ -29,13 +29,14 @@ def records_available(db) -> bool:
         # from spending seconds discovering this fixed, additive schema.
         schema_rows = connection.execute(text("""SELECT table_name, column_name
             FROM information_schema.columns WHERE table_schema = current_schema()
-            AND table_name IN ('player_career_records', 'player_batting_stats', 'player_bowling_stats', 'player_profile_records', 'player_identity_reviews')""")).all()
+            AND table_name IN ('player_career_records', 'player_batting_stats', 'player_bowling_stats', 'player_profile_records', 'player_identity_reviews', 'player_identity_links')""")).all()
         exists = any(row.table_name == "player_career_records" for row in schema_rows)
         columns = {skill: {row.column_name for row in schema_rows if row.table_name == f"player_{skill}_stats"}
                    for skill in ("batting", "bowling")} if exists else {}
         columns["career"] = {row.column_name for row in schema_rows if row.table_name == "player_career_records"}
         columns["profile"] = {row.column_name for row in schema_rows if row.table_name == "player_profile_records"}
         columns["review"] = {row.column_name for row in schema_rows if row.table_name == "player_identity_reviews"}
+        columns["identity_links"] = {row.column_name for row in schema_rows if row.table_name == "player_identity_links"}
     else:
         inspector = inspect(connection)
         exists = inspector.has_table("player_career_records")
@@ -44,6 +45,7 @@ def records_available(db) -> bool:
         columns["career"] = {column["name"] for column in inspector.get_columns("player_career_records")} if exists else set()
         columns["profile"] = {column["name"] for column in inspector.get_columns("player_profile_records")} if inspector.has_table("player_profile_records") else set()
         columns["review"] = {column["name"] for column in inspector.get_columns("player_identity_reviews")} if inspector.has_table("player_identity_reviews") else set()
+        columns["identity_links"] = {column["name"] for column in inspector.get_columns("player_identity_links")} if inspector.has_table("player_identity_links") else set()
     with _LOCK:
         _TABLES[bind] = (time.monotonic(), exists, columns)
     return exists
@@ -59,6 +61,8 @@ def metadata_available(db, kind="profile", column="player_id") -> bool:
     bind = db.get_bind() if hasattr(db, "get_bind") else getattr(db, "engine", None)
     if not isinstance(bind, Engine):
         return False
+    if kind == "identity_links" and column == "player_id":
+        column = "alias_player_id"
     with _LOCK:
         saved = _TABLES.get(bind)
         return bool(saved and column in saved[2].get(kind, set()))
@@ -81,25 +85,47 @@ BOWL_COLUMNS = (
 META_COLUMNS = ("record_scope", "record_source", "source_url", "source_checked_at", "last_match_date", "source_country")
 
 
-def career_ctes(db) -> str:
+def career_ctes(db, *, player_param: str | None = None) -> str:
     """Portable CTEs with precisely one selected record per player and format.
 
     Complete summaries supersede an entire catalog row. Unknown advanced metrics
     remain NULL, never a mixture of full-career denominators and partial phases.
     Period-specific tables and original ingestion baselines remain untouched.
     """
+    from backend.services.player_identity import identity_ctes
+    identities = identity_ctes(db)
+    if player_param is not None and (not player_param.replace("_", "").isalnum() or player_param[0].isdigit()):
+        raise ValueError("Expected a trusted player bind name")
+    if player_param:
+        # Scope profile reads by indexed physical owners before ranking. A
+        # COALESCE(canonical_id,id) predicate alone can scan every career row.
+        identities += f""", career_selected_player_ids AS (
+            SELECT id AS player_id FROM players WHERE id=:{player_param}
+            UNION SELECT alias_player_id FROM reviewed_player_links WHERE canonical_player_id=:{player_param}
+        )"""
+    selected = "player_id IN (SELECT player_id FROM career_selected_player_ids)" if player_param else ""
     available = records_available(db)
     held = metadata_available(db, "review")
     legacy_hold = " AND p.player_id NOT IN (SELECT player_id FROM player_identity_reviews)" if held else ""
     source_hold = " WHERE s.player_id NOT IN (SELECT player_id FROM player_identity_reviews)" if held else ""
+    if selected:
+        source_hold += (" AND " if source_hold else " WHERE ") + "s." + selected
     if not available:
-        return ", ".join(f"career_{skill} AS (SELECT p.*, 'catalog' AS record_scope, NULL AS record_source, "
+        return identities + ", " + ", ".join(f"career_{skill} AS (SELECT p.*, 'catalog' AS record_scope, NULL AS record_source, "
                          "NULL AS source_url, NULL AS source_checked_at, NULL AS last_match_date, NULL AS source_country "
-                         f"FROM player_{skill}_stats p WHERE 1=1{legacy_hold})" for skill in ("batting", "bowling"))
-    result = []
+                         f"FROM player_{skill}_stats p WHERE 1=1{legacy_hold}{' AND p.' + selected if selected else ''})" for skill in ("batting", "bowling"))
+    result = [identities, f"""career_source_candidates AS (
+        SELECT s.*, m.canonical_player_id,
+          ROW_NUMBER() OVER (PARTITION BY m.canonical_player_id,s.format ORDER BY
+            CASE WHEN s.player_id=m.canonical_player_id THEN 0 ELSE 1 END,
+            s.source_checked_at DESC,s.player_id) AS source_position
+        FROM player_career_records s JOIN player_identity_map m ON m.player_id=s.player_id{source_hold}
+    ), career_selected_sources AS (
+        SELECT * FROM career_source_candidates WHERE source_position=1
+    )"""]
     for skill, columns in (("batting", BAT_COLUMNS), ("bowling", BOWL_COLUMNS)):
         values = {
-            "id": "s.player_id", "player_id": "s.player_id", "format": "s.format", "period": "'career'",
+            "id": "s.canonical_player_id", "player_id": "s.canonical_player_id", "format": "s.format", "period": "'career'",
             "matches": "s.matches", "innings": f"s.{skill}_innings", "calculated_at": "s.source_checked_at",
         }
         direct = (("not_outs", "runs", "highest_score", "balls_faced", "fours", "sixes", "fifties", "hundreds")
@@ -122,18 +148,27 @@ def career_ctes(db) -> str:
         sourced = ", ".join(f"{values.get(column, 'NULL')} AS {column}" for column in columns)
         bind = db.get_bind() if hasattr(db, "get_bind") else db.engine
         present = _TABLES[bind][2][skill]
-        legacy = ", ".join(f"p.{column}" if column in present else f"NULL AS {column}" for column in columns)
-        result.append(f"""career_{skill} AS (
+        legacy = ", ".join("m.canonical_player_id AS player_id" if column == "player_id" else
+                           f"p.{column}" if column in present else f"NULL AS {column}" for column in columns)
+        legacy_selected = ", ".join(columns)
+        result.append(f"""legacy_{skill}_candidates AS (
+            SELECT {legacy}, ROW_NUMBER() OVER (
+                PARTITION BY m.canonical_player_id,p.format,p.period ORDER BY
+                  CASE WHEN p.player_id=m.canonical_player_id THEN 0 ELSE 1 END,p.id
+            ) AS legacy_position
+            FROM player_{skill}_stats p JOIN player_identity_map m ON m.player_id=p.player_id
+            WHERE (p.period <> 'career' OR NOT EXISTS (
+              SELECT 1 FROM career_selected_sources s
+              WHERE s.canonical_player_id=m.canonical_player_id AND s.format=p.format
+            )){legacy_hold}{' AND p.' + selected if selected else ''}
+        ), career_{skill} AS (
             SELECT {sourced}, 'full_career' AS record_scope, s.source AS record_source,
               s.source_url, s.source_checked_at, s.last_match_date, s.source_country
-            FROM player_career_records s{source_hold}
+            FROM career_selected_sources s
             UNION ALL
-            SELECT {legacy}, 'catalog' AS record_scope, NULL AS record_source,
+            SELECT {legacy_selected}, 'catalog' AS record_scope, NULL AS record_source,
               NULL AS source_url, NULL AS source_checked_at, NULL AS last_match_date, NULL AS source_country
-            FROM player_{skill}_stats p
-            WHERE (p.period <> 'career' OR NOT EXISTS (
-              SELECT 1 FROM player_career_records s WHERE s.player_id = p.player_id AND s.format = p.format
-            )){legacy_hold}
+            FROM legacy_{skill}_candidates WHERE legacy_position=1
         )""")
     return ", ".join(result)
 

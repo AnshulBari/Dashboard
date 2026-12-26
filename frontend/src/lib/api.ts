@@ -507,6 +507,9 @@ export interface PlayerListResponse {
 
 export interface PlayerDetail {
   id: string
+  canonical_id?: string | null
+  requested_id?: string | null
+  display_name?: string | null
   format?: string
   name: string
   full_name: string | null

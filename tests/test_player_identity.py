@@ -64,11 +64,12 @@ def linked_pair(db, name="Bhuvneshwar Kumar", source="B Kumar", icc="5132"):
     ("Bhuvneshwar Kumar", "B Kumar", "5132"),
     ("Shane Watson", "SR Watson", "3355"),
 ])
-def test_empty_searchable_identity_opens_complete_profile_under_requested_name(db, name, source, icc):
+def test_empty_searchable_identity_opens_one_canonical_profile(db, name, source, icc):
     shown, donor = linked_pair(db, name, source, icc)
     for fmt, runs, wickets in [("International", 200, 14), ("ODI", 120, 11), ("Test", 80, 3), ("T20", 200, 12)]:
         result = players.get_player(shown, fmt, db)
-        assert result["id"] == shown and result["name"] == name
+        assert result["id"] == result["canonical_id"] == donor
+        assert result["requested_id"] == shown and result["name"] == source
         assert result["runs"] == runs
         assert result["bowling"]["wickets"] == wickets
         assert result["impact_score"] is not None
@@ -196,7 +197,8 @@ def test_bulk_resolver_does_not_issue_one_query_per_search_match(db):
     finally:
         event.remove(bind, "before_cursor_execute", record)
     assert result == dict(pairs)
-    assert len(statements) == 2
+    # Link discovery is indexed and batched, independent of the eighty aliases.
+    assert len(statements) <= 5
     assert all("EXISTS" in statement for statement in statements)
 
 
@@ -213,7 +215,7 @@ def test_reviewed_register_link_guards_names_and_conflicting_ids(db, monkeypatch
     assert resolve_player_data_id(db, shown) == shown
 
 
-def test_role_fallback_uses_data_identity_without_changing_display_metadata(db, monkeypatch):
+def test_role_fallback_uses_canonical_profile_metadata(db, monkeypatch):
     shown, donor = linked_pair(db, "Reviewed Allrounder", "RA Allrounder", None)
     db.execute(text("UPDATE players SET role='allrounder' WHERE id=:pid"), {"pid": shown})
     monkeypatch.setattr(player_identity, "PLAYER_DATA_LINKS", {
@@ -226,14 +228,17 @@ def test_role_fallback_uses_data_identity_without_changing_display_metadata(db, 
     monkeypatch.setattr(players, "profile_role_fields", classify)
     result = players.get_player(shown, "International", db)
     assert seen[0]["id"] == donor
-    assert seen[0]["role"] == "allrounder" and seen[0]["name"] == "Reviewed Allrounder"
-    assert result["id"] == shown and result["name"] == "Reviewed Allrounder"
+    assert seen[0]["role"] == "batsman" and seen[0]["name"] == "RA Allrounder"
+    assert result["id"] == result["canonical_id"] == donor
+    assert result["requested_id"] == shown and result["name"] == "RA Allrounder"
     assert result["primary_skill"] == "bowling"
 
 
 def test_head_to_head_and_profile_matchups_use_verified_data_and_echo_requested_ids(db):
     batter, batter_source = linked_pair(db, "Shane Watson", "SR Watson", "3355")
     bowler, bowler_source = linked_pair(db)
+    for identifier, published in ((batter_source, "Shane Watson"), (bowler_source, "Bhuvneshwar Kumar")):
+        db.execute(text("UPDATE players SET full_name=:name WHERE id=:id"), {"name": published, "id": identifier})
     for fmt, runs in [("ODI", 30), ("Test", 20), ("T20", 10)]:
         db.execute(text("""INSERT INTO batter_bowler_matchups
             (id,batter_id,bowler_id,format,total_balls,total_runs,total_wickets,dot_balls,boundaries,sixes)

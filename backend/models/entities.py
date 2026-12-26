@@ -17,7 +17,7 @@ import uuid
 from datetime import datetime, date, timezone
 from sqlalchemy import (
     Column, String, Integer, Float, Boolean, Date, DateTime,
-    ForeignKey, Text, JSON, UniqueConstraint, Index, Uuid as UUID
+    ForeignKey, Text, JSON, UniqueConstraint, CheckConstraint, Index, Uuid as UUID
 )
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import relationship
@@ -351,6 +351,16 @@ class PlayerIdentityReview(Base):
     reason = Column(Text, nullable=False)
     evidence = Column(JSON, nullable=False, default=dict)
     created_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
+
+
+class PlayerIdentityLink(Base):
+    """Reviewed names for one person; original scorecard IDs remain intact."""
+    __tablename__ = "player_identity_links"
+    alias_player_id = Column(UUID(as_uuid=True), ForeignKey("players.id"), primary_key=True)
+    canonical_player_id = Column(UUID(as_uuid=True), ForeignKey("players.id"), nullable=False, index=True)
+    evidence = Column(JSON, nullable=False, default=dict)
+    created_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
+    __table_args__ = (CheckConstraint("alias_player_id <> canonical_player_id", name="player_identity_link_not_self"),)
 
 
 class CareerSyncPlayer(Base):

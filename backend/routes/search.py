@@ -18,6 +18,7 @@ from backend.services.tournaments import (
 from backend.utils.database import get_db
 from backend.utils.player_images import get_player_image_url
 from backend.utils.validation import FULL_MEMBER_TEAMS, validate_format_scope
+from backend.services.player_identity import identity_ctes, normalized_player_name
 
 
 router = APIRouter()
@@ -36,6 +37,9 @@ def _players(db: Session, query: str, scope: str) -> list[dict]:
         "term": term,
         "contains": f"%{_like_literal(term)}%",
         "prefix": f"{_like_literal(term)}%",
+        "normalized": normalized_player_name(term),
+        "normalized_contains": f"%{_like_literal(normalized_player_name(term))}%",
+        "normalized_prefix": f"{_like_literal(normalized_player_name(term))}%",
     }
     members = ", ".join(f":member_{index}" for index in range(len(FULL_MEMBER_TEAMS)))
     params.update({f"member_{index}": team for index, team in enumerate(FULL_MEMBER_TEAMS)})
@@ -45,14 +49,34 @@ def _players(db: Session, query: str, scope: str) -> list[dict]:
     # Where unlinked initial/name variants both exist (JE Root/Joe Root), rank
     # readable names first on ties without guessing that their IDs are equal.
     rows = db.execute(text(f"""
-        WITH alias_matches AS (
-          SELECT player_id,
+        WITH {identity_ctes(db)}, alias_matches AS (
+          SELECT im.canonical_player_id AS player_id,
             MIN(CASE WHEN LOWER(name_variant) = :term THEN 0
+                     WHEN :normalized <> '' AND LOWER(REPLACE(REPLACE(name_variant,'.',''),' ','')) = :normalized THEN 0
                      WHEN LOWER(name_variant) LIKE :prefix ESCAPE '\\' THEN 1
+                     WHEN :normalized <> '' AND LOWER(REPLACE(REPLACE(name_variant,'.',''),' ','')) LIKE :normalized_prefix ESCAPE '\\' THEN 1
                      ELSE 2 END) AS relevance
-          FROM player_name_mappings
+          FROM player_name_mappings a JOIN player_identity_map im ON im.player_id=a.player_id
           WHERE LOWER(name_variant) LIKE :contains ESCAPE '\\'
-          GROUP BY player_id
+             OR (:normalized <> '' AND LOWER(REPLACE(REPLACE(name_variant,'.',''),' ','')) LIKE :normalized_contains ESCAPE '\\')
+          GROUP BY im.canonical_player_id
+        ), matched AS (
+          SELECT im.canonical_player_id AS player_id,
+            MIN(CASE WHEN LOWER(p.canonical_name)=:term OR LOWER(COALESCE(p.full_name,''))=:term OR am.relevance=0
+                       OR (:normalized <> '' AND (LOWER(REPLACE(REPLACE(p.canonical_name,'.',''),' ',''))=:normalized
+                         OR LOWER(REPLACE(REPLACE(COALESCE(p.full_name,''),'.',''),' ',''))=:normalized)) THEN 0
+                     WHEN LOWER(p.canonical_name) LIKE :prefix ESCAPE '\\' OR LOWER(COALESCE(p.full_name,'')) LIKE :prefix ESCAPE '\\'
+                       OR am.relevance=1 OR (:normalized <> '' AND
+                         (LOWER(REPLACE(REPLACE(p.canonical_name,'.',''),' ','')) LIKE :normalized_prefix ESCAPE '\\'
+                          OR LOWER(REPLACE(REPLACE(COALESCE(p.full_name,''),'.',''),' ','')) LIKE :normalized_prefix ESCAPE '\\')) THEN 1
+                     ELSE 2 END) AS relevance
+          FROM players p JOIN player_identity_map im ON im.player_id=p.id
+          LEFT JOIN alias_matches am ON am.player_id=im.canonical_player_id
+          WHERE LOWER(p.canonical_name) LIKE :contains ESCAPE '\\'
+             OR LOWER(COALESCE(p.full_name,'')) LIKE :contains ESCAPE '\\' OR am.player_id IS NOT NULL
+             OR (:normalized <> '' AND (LOWER(REPLACE(REPLACE(p.canonical_name,'.',''),' ','')) LIKE :normalized_contains ESCAPE '\\'
+                 OR LOWER(REPLACE(REPLACE(COALESCE(p.full_name,''),'.',''),' ','')) LIKE :normalized_contains ESCAPE '\\'))
+          GROUP BY im.canonical_player_id
         ), named AS (
           SELECT p.id, p.canonical_name AS name, p.full_name, p.role, p.is_active,
             COALESCE(CASE WHEN p.country IN ({members}) THEN p.country END,
@@ -69,17 +93,8 @@ def _players(db: Session, query: str, scope: str) -> list[dict]:
                  AND LOWER(nt.canonical_name) NOT LIKE '% xi'
                ORDER BY a.is_current DESC, nt.canonical_name LIMIT 1),
               CASE WHEN t.canonical_name IN ({members}) THEN t.canonical_name END) AS national_team,
-            CASE WHEN LOWER(p.canonical_name) = :term OR LOWER(COALESCE(p.full_name, '')) = :term
-                   OR am.relevance = 0 THEN 0
-                 WHEN LOWER(p.canonical_name) LIKE :prefix ESCAPE '\\'
-                   OR LOWER(COALESCE(p.full_name, '')) LIKE :prefix ESCAPE '\\'
-                   OR am.relevance = 1 THEN 1
-                 ELSE 2 END AS relevance
-          FROM players p LEFT JOIN teams t ON t.id = p.team_id
-          LEFT JOIN alias_matches am ON am.player_id = p.id
-          WHERE LOWER(p.canonical_name) LIKE :contains ESCAPE '\\'
-             OR LOWER(COALESCE(p.full_name, '')) LIKE :contains ESCAPE '\\'
-             OR am.player_id IS NOT NULL
+            matched.relevance
+          FROM matched JOIN players p ON p.id=matched.player_id LEFT JOIN teams t ON t.id = p.team_id
         )
         SELECT * FROM named
         ORDER BY relevance,

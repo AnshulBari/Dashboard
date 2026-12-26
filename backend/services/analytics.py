@@ -23,7 +23,7 @@ from sqlalchemy.engine import Engine
 from backend.utils.stat_invariants import sanitize_stat_record
 from backend.services.player_statistics import player_population
 from backend.services.career_records import career_ctes
-from backend.services.player_identity import resolve_player_data_id
+from backend.services.player_identity import identity_ctes, resolve_player_data_id
 
 logger = logging.getLogger(__name__)
 
@@ -46,6 +46,34 @@ def _year_expression(conn, column: str) -> str:
     return f"CAST(EXTRACT(YEAR FROM {column}) AS INTEGER)"
 
 
+def _compact_card_ctes(conn, batting: bool, *, selected_player=False,
+                       selected_match=False, selected_venue=False) -> str:
+    """Map reviewed identities and retain each physical innings exactly once.
+
+    Selecting a player/match/venue before the window operation keeps these
+    readers bounded. Match scorecards include super overs; career breakdowns
+    count regulation innings only. The original player_id remains available
+    for provenance while canonical_player_id identifies the profile target.
+    """
+    table = "match_batting_summary" if batting else "match_bowling_summary"
+    predicates = ["m.id=:mid" if selected_match else "m.format=:fmt"]
+    if selected_player:
+        predicates.append("im.canonical_player_id=:pid")
+    if selected_venue:
+        predicates.append("m.venue_id=:vid")
+    if not selected_match:
+        predicates.append("i.innings_number <= CASE WHEN m.format='Test' THEN 4 ELSE 2 END")
+    return f"""{identity_ctes(conn)}, card_candidates AS (
+        SELECT b.*,im.canonical_player_id,
+          ROW_NUMBER() OVER (PARTITION BY im.canonical_player_id,b.match_id,b.innings_id
+            ORDER BY CASE WHEN b.player_id=im.canonical_player_id THEN 0 ELSE 1 END,b.id) AS identity_position
+        FROM {table} b JOIN matches m ON m.id=b.match_id
+        JOIN innings i ON i.id=b.innings_id
+        JOIN player_identity_map im ON im.player_id=b.player_id
+        WHERE {' AND '.join(predicates)}
+    ), player_cards AS (SELECT * FROM card_candidates WHERE identity_position=1)"""
+
+
 # ============================================================
 # PLAYER ANALYTICS
 # ============================================================
@@ -57,7 +85,7 @@ def player_career(conn, player_id: str) -> dict:
     player_id = resolve_player_data_id(conn, player_id)
     batting = _query(
         conn,
-        f"""WITH {career_ctes(conn)} SELECT format, matches, innings, not_outs, runs, highest_score,
+        f"""WITH {career_ctes(conn, player_param='pid')} SELECT format, matches, innings, not_outs, runs, highest_score,
                   batting_average, strike_rate, balls_faced, fours, sixes,
                   fifties, hundreds
            FROM career_batting
@@ -67,7 +95,7 @@ def player_career(conn, player_id: str) -> dict:
     )
     bowling = _query(
         conn,
-        f"""WITH {career_ctes(conn)} SELECT format, matches, innings, overs, wickets, runs_conceded,
+        f"""WITH {career_ctes(conn, player_param='pid')} SELECT format, matches, innings, overs, wickets, runs_conceded,
                   bowling_average, economy, strike_rate,
                   best_bowling, four_wickets, five_wickets
            FROM career_bowling
@@ -104,7 +132,6 @@ def player_by_year(
 ) -> list[dict]:
     """Get player statistics grouped by year for a format."""
     player_id = resolve_player_data_id(conn, player_id)
-    table = "match_batting_summary" if batting else "match_bowling_summary"
     year = _year_expression(conn, "m.match_date")
     if batting:
         agg = f"""{year} as year,
@@ -121,10 +148,10 @@ def player_by_year(
                  COUNT(*) as innings"""
     return _query(
         conn,
-        f"""SELECT {agg}
-            FROM {table} mbs
+        f"""WITH {_compact_card_ctes(conn, batting, selected_player=True)} SELECT {agg}
+            FROM player_cards mbs
             JOIN matches m ON mbs.match_id = m.id
-            JOIN players p ON mbs.player_id = p.id
+            JOIN players p ON mbs.canonical_player_id = p.id
             WHERE p.id = :pid AND m.format = :fmt
             GROUP BY year ORDER BY year""",
         {"pid": player_id, "fmt": fmt},
@@ -136,7 +163,6 @@ def player_by_competition(
 ) -> list[dict]:
     """Get player statistics grouped by competition for a format."""
     player_id = resolve_player_data_id(conn, player_id)
-    table = "match_batting_summary" if batting else "match_bowling_summary"
     if batting:
         agg = """COALESCE(c.name, 'Unknown') as competition,
                  SUM(mbs.runs) as runs, SUM(mbs.balls) as balls,
@@ -151,10 +177,10 @@ def player_by_competition(
                  COUNT(*) as innings"""
     return _query(
         conn,
-        f"""SELECT {agg}
-            FROM {table} mbs
+        f"""WITH {_compact_card_ctes(conn, batting, selected_player=True)} SELECT {agg}
+            FROM player_cards mbs
             JOIN matches m ON mbs.match_id = m.id
-            JOIN players p ON mbs.player_id = p.id
+            JOIN players p ON mbs.canonical_player_id = p.id
             LEFT JOIN competitions c ON m.competition_id = c.id
             WHERE p.id = :pid AND m.format = :fmt
             GROUP BY c.name ORDER BY matches DESC""",
@@ -167,7 +193,6 @@ def player_by_season(
 ) -> list[dict]:
     """Get player statistics grouped by season for a format."""
     player_id = resolve_player_data_id(conn, player_id)
-    table = "match_batting_summary" if batting else "match_bowling_summary"
     if batting:
         agg = """COALESCE(s.name, 'Unknown') as season,
                  SUM(mbs.runs) as runs, SUM(mbs.balls) as balls,
@@ -181,10 +206,10 @@ def player_by_season(
                  COUNT(*) as innings"""
     return _query(
         conn,
-        f"""SELECT {agg}
-            FROM {table} mbs
+        f"""WITH {_compact_card_ctes(conn, batting, selected_player=True)} SELECT {agg}
+            FROM player_cards mbs
             JOIN matches m ON mbs.match_id = m.id
-            JOIN players p ON mbs.player_id = p.id
+            JOIN players p ON mbs.canonical_player_id = p.id
             LEFT JOIN seasons s ON m.season_id = s.id
             WHERE p.id = :pid AND m.format = :fmt
             GROUP BY s.name ORDER BY matches DESC""",
@@ -197,7 +222,6 @@ def player_vs_opponent(
 ) -> list[dict]:
     """Get player statistics vs each opponent team for a format."""
     player_id = resolve_player_data_id(conn, player_id)
-    table = "match_batting_summary" if batting else "match_bowling_summary"
     opponent_team_column = "i.bowling_team_id" if batting else "i.batting_team_id"
     if batting:
         agg = """opp.canonical_name as opponent,
@@ -213,11 +237,11 @@ def player_vs_opponent(
                  COUNT(*) as innings"""
     return _query(
         conn,
-        f"""SELECT {agg}
-            FROM {table} mbs
+        f"""WITH {_compact_card_ctes(conn, batting, selected_player=True)} SELECT {agg}
+            FROM player_cards mbs
             JOIN innings i ON mbs.innings_id = i.id
             JOIN matches m ON mbs.match_id = m.id
-            JOIN players p ON mbs.player_id = p.id
+            JOIN players p ON mbs.canonical_player_id = p.id
             JOIN teams opp ON {opponent_team_column} = opp.id
             WHERE p.id = :pid AND m.format = :fmt
             GROUP BY opp.canonical_name ORDER BY matches DESC""",
@@ -230,14 +254,15 @@ def player_at_venue(conn, player_id: str, fmt: str) -> list[dict]:
     player_id = resolve_player_data_id(conn, player_id)
     return _query(
         conn,
-        """SELECT v.name as venue, v.city,
+        f"""WITH {_compact_card_ctes(conn, True, selected_player=True)}
+           SELECT v.name as venue, v.city,
                   SUM(mbs.runs) as runs, SUM(mbs.balls) as balls,
                   SUM(mbs.fours) as fours, SUM(mbs.sixes) as sixes,
                   COUNT(DISTINCT mbs.match_id) as matches,
                   COUNT(*) as innings
-           FROM match_batting_summary mbs
+           FROM player_cards mbs
            JOIN matches m ON mbs.match_id = m.id
-           JOIN players p ON mbs.player_id = p.id
+           JOIN players p ON mbs.canonical_player_id = p.id
            JOIN venues v ON m.venue_id = v.id
            WHERE p.id = :pid AND m.format = :fmt
            GROUP BY v.name, v.city ORDER BY matches DESC""",
@@ -250,15 +275,16 @@ def player_match_history(conn, player_id: str, fmt: str, limit: int = 20) -> lis
     player_id = resolve_player_data_id(conn, player_id)
     return _query(
         conn,
-        """SELECT m.id as match_id, m.match_date, m.format,
+        f"""WITH {_compact_card_ctes(conn, True, selected_player=True)}
+           SELECT m.id as match_id, m.match_date, m.format,
                   ta.canonical_name as team_a, tb.canonical_name as team_b,
                   tw.canonical_name as winner, v.name as venue,
                   c.name as competition, s.name as season,
                   mbs.runs, mbs.balls, mbs.fours, mbs.sixes,
                   mbs.strike_rate, mbs.is_not_out, mbs.dismissal_type
-           FROM match_batting_summary mbs
+           FROM player_cards mbs
            JOIN matches m ON mbs.match_id = m.id
-           JOIN players p ON mbs.player_id = p.id
+           JOIN players p ON mbs.canonical_player_id = p.id
            LEFT JOIN teams ta ON m.team_a_id = ta.id
            LEFT JOIN teams tb ON m.team_b_id = tb.id
            LEFT JOIN teams tw ON m.winner_id = tw.id
@@ -266,7 +292,7 @@ def player_match_history(conn, player_id: str, fmt: str, limit: int = 20) -> lis
            LEFT JOIN competitions c ON m.competition_id = c.id
            LEFT JOIN seasons s ON m.season_id = s.id
            WHERE p.id = :pid AND m.format = :fmt
-           ORDER BY m.match_date DESC
+           ORDER BY m.match_date DESC,m.id,mbs.innings_id
            LIMIT :limit""",
         {"pid": player_id, "fmt": fmt, "limit": limit},
     )
@@ -488,15 +514,16 @@ def venue_player_performance(conn, venue_id: str, fmt: str, limit: int = 20) -> 
     """Get top player performances at a venue."""
     return _query(
         conn,
-        """SELECT p.canonical_name as player,
+        f"""WITH {_compact_card_ctes(conn, True, selected_venue=True)}
+           SELECT p.id AS player_id,COALESCE(NULLIF(TRIM(p.full_name),''),p.canonical_name) as player,
                   SUM(mbs.runs) as total_runs,
                   COUNT(DISTINCT mbs.match_id) as matches,
                   COUNT(*) as innings
-           FROM match_batting_summary mbs
+           FROM player_cards mbs
            JOIN matches m ON mbs.match_id = m.id
-           JOIN players p ON mbs.player_id = p.id
+           JOIN players p ON mbs.canonical_player_id = p.id
            WHERE m.venue_id = :vid AND m.format = :fmt
-           GROUP BY p.canonical_name
+           GROUP BY p.id,p.full_name,p.canonical_name
            ORDER BY total_runs DESC LIMIT :limit""",
         {"vid": venue_id, "fmt": fmt, "limit": limit},
     )
@@ -546,20 +573,24 @@ def match_detail(conn, match_id: str) -> dict:
 
     batting = _query(
         conn,
-        """SELECT mbs.innings_id, i.innings_number,
-                  p.id AS player_id, p.canonical_name as player_name,
+        f"""WITH {_compact_card_ctes(conn, True, selected_match=True)}
+           SELECT mbs.innings_id, i.innings_number,
+                  p.id AS player_id,mbs.player_id AS source_player_id,
+                  COALESCE(NULLIF(TRIM(p.full_name),''),p.canonical_name) as player_name,
                   bt.canonical_name as team,
                   mbs.runs, mbs.balls, mbs.fours, mbs.sixes,
                   mbs.strike_rate, mbs.is_not_out, mbs.dismissal_type,
-                  dp.canonical_name AS dismissal_bowler,
-                  fp.canonical_name AS dismissal_fielder,
+                  COALESCE(NULLIF(TRIM(dp.full_name),''),dp.canonical_name) AS dismissal_bowler,
+                  COALESCE(NULLIF(TRIM(fp.full_name),''),fp.canonical_name) AS dismissal_fielder,
                   COALESCE(mbs.batting_position, 999) AS batting_position
-           FROM match_batting_summary mbs
+           FROM player_cards mbs
            JOIN innings i ON mbs.innings_id = i.id
-           JOIN players p ON mbs.player_id = p.id
+           JOIN players p ON mbs.canonical_player_id = p.id
            JOIN teams bt ON mbs.batting_team_id = bt.id
-           LEFT JOIN players dp ON mbs.bowler_id = dp.id
-           LEFT JOIN players fp ON mbs.fielder_id = fp.id
+           LEFT JOIN player_identity_map dm ON dm.player_id=mbs.bowler_id
+           LEFT JOIN player_identity_map fm ON fm.player_id=mbs.fielder_id
+           LEFT JOIN players dp ON dm.canonical_player_id = dp.id
+           LEFT JOIN players fp ON fm.canonical_player_id = fp.id
            WHERE mbs.match_id = :mid
            ORDER BY i.innings_number, batting_position, p.canonical_name""",
         {"mid": match_id},
@@ -567,15 +598,17 @@ def match_detail(conn, match_id: str) -> dict:
 
     bowling = _query(
         conn,
-        """SELECT mbs.innings_id, i.innings_number,
-                  p.id AS player_id, p.canonical_name as player_name,
+        f"""WITH {_compact_card_ctes(conn, False, selected_match=True)}
+           SELECT mbs.innings_id, i.innings_number,
+                  p.id AS player_id,mbs.player_id AS source_player_id,
+                  COALESCE(NULLIF(TRIM(p.full_name),''),p.canonical_name) as player_name,
                   bw.canonical_name as team,
                   mbs.overs, mbs.balls_bowled, mbs.maidens, mbs.runs_conceded,
                   mbs.wickets, mbs.economy, mbs.wides, mbs.noballs,
                   COALESCE(mbs.bowling_position, 999) AS bowling_position
-           FROM match_bowling_summary mbs
+           FROM player_cards mbs
            JOIN innings i ON mbs.innings_id = i.id
-           JOIN players p ON mbs.player_id = p.id
+           JOIN players p ON mbs.canonical_player_id = p.id
            JOIN teams bw ON mbs.bowling_team_id = bw.id
            WHERE mbs.match_id = :mid
            ORDER BY i.innings_number, bowling_position, p.canonical_name""",
@@ -606,6 +639,7 @@ def match_detail(conn, match_id: str) -> dict:
     for row in batting:
         batting_by_innings.setdefault(row["innings_number"], []).append({
             "player_id": str(row["player_id"]) if row.get("player_id") else None,
+            "source_player_id": str(row["source_player_id"]) if row.get("source_player_id") else None,
             "player_name": row["player_name"],
             "runs": row["runs"],
             "balls": row["balls"],
@@ -619,6 +653,7 @@ def match_detail(conn, match_id: str) -> dict:
     for row in bowling:
         bowling_by_innings.setdefault(row["innings_number"], []).append({
             "player_id": str(row["player_id"]) if row.get("player_id") else None,
+            "source_player_id": str(row["source_player_id"]) if row.get("source_player_id") else None,
             "player_name": row["player_name"],
             "overs": row["overs"],
             "balls_bowled": row["balls_bowled"],

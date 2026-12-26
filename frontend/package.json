@@ -11,6 +11,7 @@
     "test:catalog": "node --experimental-strip-types --test tests/catalogCache.test.mjs tests/publicQueryCache.test.mjs",
     "test:portraits": "node --experimental-strip-types --test tests/playerPortraits.test.mjs",
     "test:careers": "node --experimental-strip-types --test tests/careerCoverage.test.mjs",
+    "test:names": "node --experimental-strip-types --test tests/playerNames.test.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

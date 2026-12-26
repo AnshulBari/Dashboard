@@ -17,7 +17,7 @@ from weakref import WeakValueDictionary
 from sqlalchemy import text
 
 from backend.services.player_impact import impact_model_version, score_population
-from backend.services.player_identity import resolve_player_data_id
+from backend.services.player_identity import resolve_player_data_id, identity_ctes
 from backend.services.career_records import career_ctes, complete_sum, metadata_available
 from backend.services.catalog_revision import REQUEST_CATALOG_REVISION
 from backend.utils.validation import FULL_MEMBER_TEAMS, format_scope_clause
@@ -68,7 +68,7 @@ def _format_rows(db, scope: str, recent_only: bool, today: date, player_id: str 
     params.update(today=today.isoformat(), cutoff=window_bounds(today)["start"],
                   form_cutoff=(today - timedelta(days=90)).isoformat())
     selected_career = " AND player_id = :selected_player_id" if player_id else ""
-    selected_cards = " AND s.player_id = :selected_player_id" if player_id else ""
+    selected_cards = " AND im.canonical_player_id = :selected_player_id" if player_id else ""
     if player_id:
         params["selected_player_id"] = player_id
     # Read only regulation innings, completed matches, and actual scorecard
@@ -80,18 +80,26 @@ def _format_rows(db, scope: str, recent_only: bool, today: date, player_id: str 
           WHERE {predicate} AND m.match_date >= :cutoff AND m.match_date <= :today
             AND COALESCE(m.is_live, false) = false
             AND m.result_type IN ('win', 'tie', 'draw', 'no_result', 'abandoned')
-        ), bat_cards AS (
-          SELECT s.player_id, s.match_id, s.batting_team_id, s.runs, s.balls,
-            s.is_not_out, m.format, m.match_date FROM match_batting_summary s
+        ), bat_card_candidates AS (
+          SELECT im.canonical_player_id AS player_id, s.match_id, s.batting_team_id, s.runs, s.balls,
+            s.is_not_out, m.format, m.match_date,
+            ROW_NUMBER() OVER (PARTITION BY im.canonical_player_id,s.match_id,s.innings_id ORDER BY
+              CASE WHEN s.player_id=im.canonical_player_id THEN 0 ELSE 1 END,s.id) AS identity_position
+          FROM match_batting_summary s
           JOIN eligible m ON m.id = s.match_id JOIN innings i ON i.id = s.innings_id
+          JOIN player_identity_map im ON im.player_id=s.player_id
           WHERE i.innings_number <= CASE WHEN m.format = 'Test' THEN 4 ELSE 2 END {selected_cards}
-        ), bowl_cards AS (
-          SELECT s.player_id, s.match_id, s.bowling_team_id, s.wickets,
-            s.balls_bowled, s.runs_conceded, m.format, m.match_date FROM match_bowling_summary s
+        ), bat_cards AS (SELECT * FROM bat_card_candidates WHERE identity_position=1), bowl_card_candidates AS (
+          SELECT im.canonical_player_id AS player_id, s.match_id, s.bowling_team_id, s.wickets,
+            s.balls_bowled, s.runs_conceded, m.format, m.match_date,
+            ROW_NUMBER() OVER (PARTITION BY im.canonical_player_id,s.match_id,s.innings_id ORDER BY
+              CASE WHEN s.player_id=im.canonical_player_id THEN 0 ELSE 1 END,s.id) AS identity_position
+          FROM match_bowling_summary s
           JOIN eligible m ON m.id = s.match_id JOIN innings i ON i.id = s.innings_id
+          JOIN player_identity_map im ON im.player_id=s.player_id
           WHERE i.innings_number <= CASE WHEN m.format = 'Test' THEN 4 ELSE 2 END {selected_cards}
             AND s.balls_bowled > 0
-        ), rb AS (
+        ), bowl_cards AS (SELECT * FROM bowl_card_candidates WHERE identity_position=1), rb AS (
           SELECT player_id, format, COUNT(*) AS batting_innings, SUM(runs) AS runs,
             SUM(balls) AS balls_faced,
             SUM(CASE WHEN is_not_out THEN 1 ELSE 0 END) AS not_outs,
@@ -129,10 +137,10 @@ def _format_rows(db, scope: str, recent_only: bool, today: date, player_id: str 
           bowl.recent_bowling_innings, bowl.recent_wickets, bowl.recent_balls_bowled, bowl.recent_runs_conceded
         """
         recent_joins = ""
-        career_prefix = ""
+        career_prefix = identity_ctes(db) + ", "
         source_fields = "'catalog_window' AS record_scope, NULL AS record_source, NULL AS source_url, NULL AS source_checked_at, NULL AS source_country"
     else:
-        career_prefix = career_ctes(db) + ", "
+        career_prefix = career_ctes(db, player_param="selected_player_id" if player_id else None) + ", "
         main_ctes = f"""
           bat AS (SELECT player_id, format, SUM(matches) AS matches, SUM(innings) AS batting_innings,
             SUM(runs) AS runs, {complete_sum('balls_faced')} AS balls_faced,
@@ -199,7 +207,7 @@ def _format_rows(db, scope: str, recent_only: bool, today: date, player_id: str 
     sql = f"""WITH {career_prefix}{recent_ctes}, {main_ctes}, keys AS (
           SELECT player_id, format FROM bat UNION SELECT player_id, format FROM bowl
         ) {national_cte}
-        SELECT p.id, p.canonical_name AS name, p.full_name, p.role, p.country, k.format,
+        SELECT p.id, COALESCE(NULLIF(TRIM(p.full_name),''),p.canonical_name) AS name, p.full_name, p.role, p.country, k.format,
           {role_detail_field} AS role_detail, {verified_role_field} AS verified_role,
           {team_field} AS team_name, nt.canonical_name AS national_team,
           {matches_field} AS matches, {last_date_field} AS last_match_date,

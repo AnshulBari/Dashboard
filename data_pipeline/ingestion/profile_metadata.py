@@ -13,11 +13,12 @@ import json
 from sqlalchemy import bindparam, text
 
 from backend.services.career_metadata import merge_profile, metadata_available
+from backend.services.player_names import name_alias_rows, save_name_aliases
 
 
 BATCH_SIZE = 80
 PROFILE_COLUMNS = ("player_id", "fields", "field_sources", "fingerprint", "source_checked_at", "data_updated_at")
-PLAYER_FIELDS = ("role", "batting_style", "bowling_style", "bowling_type", "date_of_birth")
+PLAYER_FIELDS = ("role", "batting_style", "bowling_style", "bowling_type", "date_of_birth", "full_name")
 
 
 def _dialect(db):
@@ -54,8 +55,8 @@ def _materialize(db, rows, *, postgres):
         db.execute(text(f"UPDATE players AS p SET {assignments} FROM (VALUES {values}) "
                         f"AS v(player_id, {', '.join(PLAYER_FIELDS)}) WHERE p.id=v.player_id"), params)
     else:
-        # CASE works on SQLite versions predating UPDATE FROM. At 80 rows this
-        # uses at most 880 placeholders, below SQLite's older 999-bind limit.
+        # CASE works on SQLite versions predating UPDATE FROM. SQLite batches
+        # are capped at 64 below, keeping repeated binds below older limits.
         assignments = ", ".join(f"{key}=CASE id " + " ".join(
             f"WHEN :player_id_{i} THEN COALESCE(:{key}_{i}, {key})" for i in range(len(rows))) + f" ELSE {key} END"
             for key in PLAYER_FIELDS)
@@ -95,9 +96,24 @@ def save_profiles_metadata(db, items: list[tuple[str, dict]]) -> int:
             changed += 1
     rows = list(merged.values())
     postgres = _dialect(db) == "postgresql"
-    for start in range(0, len(rows), BATCH_SIZE):
-        batch = rows[start:start + BATCH_SIZE]
+    batch_size = BATCH_SIZE if postgres else 64
+    named = [row for row in rows if json.loads(row["fields"]).get("display_name")]
+    original_names = {}
+    if named:
+        names_query = text("SELECT id, canonical_name FROM players WHERE id IN :player_ids").bindparams(bindparam("player_ids", expanding=True))
+        original_names = {str(row["id"]): row["canonical_name"]
+                          for row in db.execute(names_query, {"player_ids": [row["player_id"] for row in named]}).mappings()}
+    aliases = []
+    for start in range(0, len(rows), batch_size):
+        batch = rows[start:start + batch_size]
         _upsert(db, batch, postgres=postgres)
-        materialized = [{"player_id": row["player_id"], **json.loads(row["fields"])} for row in batch]
+        materialized = []
+        for row in batch:
+            fields = json.loads(row["fields"])
+            materialized.append({"player_id": row["player_id"], **fields, "full_name": fields.get("display_name")})
+            if fields.get("display_name"):
+                aliases.extend(name_alias_rows(row["player_id"], [original_names.get(row["player_id"]), fields["display_name"], fields.get("legal_name")]))
         _materialize(db, materialized, postgres=postgres)
+    if aliases:
+        save_name_aliases(db, aliases)
     return changed

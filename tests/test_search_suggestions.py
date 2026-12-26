@@ -181,6 +181,9 @@ def test_results_are_bounded_and_do_not_query_heavy_stat_tables(catalog):
     for index in range(20):
         player(db, f"Cup player {index:02}")
     competition(db)
+    # Compatibility discovery is cached once per engine; the serving path is
+    # still one identity query and one small competition metadata query.
+    suggestions(client, "cup")
     statements.clear()
     result = suggestions(client, "cup")
     assert len([r for r in result if r["kind"] == "player"]) == 5

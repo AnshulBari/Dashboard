@@ -45,13 +45,13 @@ def list_matchups(
                 ROUND(1.0 * SUM(bbm.total_runs) / NULLIF(SUM(bbm.total_wickets), 0), 2) AS batting_average,
                 SUM(bbm.dot_balls) AS dot_balls, SUM(bbm.boundaries) AS boundaries,
                 SUM(bbm.sixes) AS sixes,
-                p1.canonical_name AS batter_name,
-                p2.canonical_name AS bowler_name
+                COALESCE(NULLIF(TRIM(p1.full_name),''),p1.canonical_name) AS batter_name,
+                COALESCE(NULLIF(TRIM(p2.full_name),''),p2.canonical_name) AS bowler_name
             FROM batter_bowler_matchups bbm
             JOIN players p1 ON bbm.batter_id = p1.id
             JOIN players p2 ON bbm.bowler_id = p2.id
             WHERE {matchup_filter}
-            GROUP BY bbm.batter_id, bbm.bowler_id, p1.canonical_name, p2.canonical_name
+            GROUP BY bbm.batter_id, bbm.bowler_id, p1.canonical_name, p2.canonical_name, p1.full_name, p2.full_name
             ORDER BY total_runs DESC
             LIMIT :limit
         """),
@@ -96,15 +96,15 @@ def get_matchup(
                 ROUND(1.0 * SUM(bbm.total_runs) / NULLIF(SUM(bbm.total_wickets), 0), 2) AS batting_average,
                 SUM(bbm.dot_balls) AS dot_balls, SUM(bbm.boundaries) AS boundaries,
                 SUM(bbm.sixes) AS sixes,
-                p1.canonical_name AS batter_name,
-                p2.canonical_name AS bowler_name
+                COALESCE(NULLIF(TRIM(p1.full_name),''),p1.canonical_name) AS batter_name,
+                COALESCE(NULLIF(TRIM(p2.full_name),''),p2.canonical_name) AS bowler_name
             FROM batter_bowler_matchups bbm
-            JOIN players p1 ON p1.id = :requested_batter
-            JOIN players p2 ON p2.id = :requested_bowler
+            JOIN players p1 ON p1.id = :batter_id
+            JOIN players p2 ON p2.id = :bowler_id
             WHERE bbm.batter_id = :batter_id
                 AND bbm.bowler_id = :bowler_id
                 AND {matchup_filter}
-            GROUP BY bbm.batter_id, bbm.bowler_id, p1.canonical_name, p2.canonical_name
+            GROUP BY bbm.batter_id, bbm.bowler_id, p1.canonical_name, p2.canonical_name, p1.full_name, p2.full_name
         """),
         params,
     ).fetchone()

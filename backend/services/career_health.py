@@ -56,10 +56,10 @@ def _tables(db):
         # Fixed names, one metadata round trip, caller's own connection.
         return set(db.execute(text("""SELECT table_name FROM information_schema.tables
             WHERE table_schema=current_schema() AND table_name IN
-            ('career_sync_players','player_career_records','players','player_batting_stats','player_bowling_stats','player_identity_reviews')""")).scalars())
+            ('career_sync_players','player_career_records','players','player_batting_stats','player_bowling_stats','player_identity_reviews','player_identity_links')""")).scalars())
     if dialect == "sqlite":
         return set(db.execute(text("""SELECT name FROM sqlite_master WHERE type='table' AND name IN
-            ('career_sync_players','player_career_records','players','player_batting_stats','player_bowling_stats','player_identity_reviews')""")).scalars())
+            ('career_sync_players','player_career_records','players','player_batting_stats','player_bowling_stats','player_identity_reviews','player_identity_links')""")).scalars())
     return set()
 
 
@@ -74,6 +74,9 @@ def _snapshot(db, now):
     queue_hold = " WHERE q.player_id NOT IN (SELECT player_id FROM player_identity_reviews)" if held else ""
     source_hold = " WHERE player_id NOT IN (SELECT player_id FROM player_identity_reviews)" if held else ""
     held_count = "(SELECT COUNT(*) FROM player_identity_reviews)" if held else "0"
+    alias_monitored = ("AND NOT EXISTS (SELECT 1 FROM player_identity_links il JOIN career_sync_players q "
+                       "ON q.player_id=il.canonical_player_id WHERE il.alias_player_id=s.player_id)"
+                       if "player_identity_links" in tables else "")
     instant = (lambda value: f"datetime({value})") if dialect == "sqlite" else (lambda value: value)
     params = {
         "now": now.isoformat(),
@@ -114,6 +117,7 @@ def _snapshot(db, now):
         MAX({instant("data_updated_at")}) AS data_revision,
         (SELECT COUNT(DISTINCT s.player_id) FROM player_career_records s
           WHERE NOT EXISTS (SELECT 1 FROM career_sync_players q WHERE q.player_id=s.player_id)
+          {alias_monitored}
           {"AND s.player_id NOT IN (SELECT player_id FROM player_identity_reviews)" if held else ""}) AS unmonitored_owners,
         {catalog_count} AS catalog_entries, {legacy_count} AS legacy_only_format_records,
         {held_count} AS identity_reviews

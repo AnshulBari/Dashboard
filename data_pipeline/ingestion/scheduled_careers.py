@@ -18,6 +18,7 @@ from backend.providers.icc_careers import ICCCareerStatsProvider
 from backend.services.player_statistics import clear_population_cache
 from backend.services.career_metadata import save_profile_metadata
 from backend.services.career_records import metadata_available
+from backend.services.player_identity import identity_ctes
 from data_pipeline.ingestion.career_summaries import identity_matches, save_snapshots, save_sync_identity, snapshot_rows
 
 
@@ -28,7 +29,7 @@ def _enqueue_completed_players(db, now: datetime) -> None:
     running a career-long correlated lookup for every verified player. Failed
     checks retain their backoff; completed matches cannot shorten it.
     """
-    db.execute(text("""WITH recent_completed AS (
+    db.execute(text(f"""WITH {identity_ctes(db)}, recent_completed AS (
         SELECT id, match_date FROM matches
         WHERE match_date >= :recent_since AND match_date <= :today
           AND COALESCE(is_live, false) = false
@@ -40,7 +41,9 @@ def _enqueue_completed_players(db, now: datetime) -> None:
         SELECT b.player_id, m.match_date FROM recent_completed m
         JOIN match_bowling_summary b ON b.match_id = m.id
     ), latest AS (
-        SELECT player_id, MAX(match_date) AS match_date FROM appearances GROUP BY player_id
+        SELECT im.canonical_player_id AS player_id, MAX(a.match_date) AS match_date
+        FROM appearances a JOIN player_identity_map im ON im.player_id=a.player_id
+        GROUP BY im.canonical_player_id
     )
     UPDATE career_sync_players SET next_check_at = :now
     WHERE attempts = 0 AND next_check_at > :now
@@ -56,7 +59,8 @@ def _enqueue_completed_players(db, now: datetime) -> None:
 def _claim(db, limit: int, now: datetime, apply: bool) -> list[dict]:
     lock = " FOR UPDATE SKIP LOCKED" if db.get_bind().dialect.name == "postgresql" and apply else ""
     held = " AND player_id NOT IN (SELECT player_id FROM player_identity_reviews)" if metadata_available(db, "review") else ""
-    rows = [dict(row) for row in db.execute(text("""SELECT * FROM career_sync_players
+    held += " AND player_id NOT IN (SELECT alias_player_id FROM reviewed_player_links)"
+    rows = [dict(row) for row in db.execute(text(f"""WITH {identity_ctes(db)} SELECT * FROM career_sync_players
         WHERE next_check_at <= :now""" + held + " ORDER BY next_check_at, player_id LIMIT :limit" + lock),
         {"now": now.isoformat(), "limit": limit}).mappings()]
     if apply:

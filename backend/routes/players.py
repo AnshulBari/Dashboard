@@ -21,7 +21,9 @@ from backend.services.career_records import career_ctes, complete_sum, metadata_
 from backend.services.player_impact import score_population
 from backend.services.player_profiles import profile_role_fields
 from backend.services.leaderboard_qualification import default_sort_order, qualify_players, sort_field
-from backend.services.player_identity import resolve_player_data_id, resolve_player_data_ids
+from backend.services.player_identity import (
+    resolve_player_data_id, resolve_player_data_ids, normalized_player_name, literal_player_pattern, identity_ctes,
+)
 from backend.utils.database import get_db
 from backend.utils.player_images import get_player_image_url
 from backend.utils.stat_invariants import safe_not_outs_sql, sanitize_stat_record
@@ -69,6 +71,9 @@ def _competition_season_players(
     db: Session, competition: str, season: str | None, sort_by: str,
     sort_order: str | None, limit: int, offset: int,
 ) -> dict:
+    from backend.services.canonical_season import season_player_source
+    from backend.services.player_identity import identity_ctes
+
     competition_value = "Indian Premier League" if competition.strip().casefold() == "ipl" else competition.strip()
     params = {"competition": competition_value, "today": date.today().isoformat()}
     season_filter = ""
@@ -94,15 +99,23 @@ def _competition_season_players(
         raise HTTPException(status_code=404, detail="Competition season not found")
 
     held = " AND sp.player_id NOT IN (SELECT player_id FROM player_identity_reviews)" if metadata_available(db, "review") else ""
-    rows = db.execute(text("""
-        WITH appearances AS (
-            SELECT b.player_id, b.batting_team_id AS team_id, b.match_id, m.match_date
+    season_ctes, stats_source = season_player_source(db, str(selected.id))
+    identity_prefix = season_ctes or identity_ctes(db)
+    rows = db.execute(text(f"""
+        WITH {identity_prefix}, appearances AS (
+            SELECT im.canonical_player_id AS player_id, b.batting_team_id AS team_id, b.match_id, m.match_date
             FROM match_batting_summary b JOIN matches m ON m.id = b.match_id
+            JOIN innings i ON i.id=b.innings_id
+            JOIN player_identity_map im ON im.player_id=b.player_id
             WHERE m.season_id = :season_id
+              AND i.innings_number <= CASE WHEN m.format='Test' THEN 4 ELSE 2 END
             UNION
-            SELECT b.player_id, b.bowling_team_id AS team_id, b.match_id, m.match_date
+            SELECT im.canonical_player_id, b.bowling_team_id AS team_id, b.match_id, m.match_date
             FROM match_bowling_summary b JOIN matches m ON m.id = b.match_id
+            JOIN innings i ON i.id=b.innings_id
+            JOIN player_identity_map im ON im.player_id=b.player_id
             WHERE m.season_id = :season_id
+              AND i.innings_number <= CASE WHEN m.format='Test' THEN 4 ELSE 2 END
         ), team_activity AS (
             SELECT player_id, team_id, COUNT(DISTINCT match_id) AS matches,
                    MAX(match_date) AS last_match_date
@@ -115,7 +128,7 @@ def _competition_season_players(
                    ) AS team_rank
             FROM team_activity
         )
-        SELECT p.id, p.canonical_name AS name, p.full_name, p.role, p.country,
+        SELECT p.id, COALESCE(NULLIF(TRIM(p.full_name),''),p.canonical_name) AS name, p.full_name, p.role, p.country,
                t.canonical_name AS team_name,
                sp.matches, sp.batting_innings, sp.bowling_innings,
                sp.runs AS career_runs, sp.wickets AS career_wickets,
@@ -125,7 +138,7 @@ def _competition_season_players(
                ROUND(1.0 * sp.runs_conceded / NULLIF(sp.wickets, 0), 2) AS bowling_average,
                ROUND(1.0 * sp.balls_bowled / NULLIF(sp.wickets, 0), 2) AS bowling_strike_rate,
                sp.balls_bowled, sp.balls_faced, sp.not_outs, sp.runs_conceded
-        FROM season_player_stats sp
+        FROM {stats_source} sp
         JOIN players p ON p.id = sp.player_id
         LEFT JOIN ranked_team rt ON rt.player_id = sp.player_id AND rt.team_rank = 1
         LEFT JOIN teams t ON t.id = rt.team_id
@@ -266,15 +279,22 @@ def list_players(
         players = [p for p in players if p.get("country") == country]
     search_term = search.strip().casefold() if isinstance(search, str) else ""
     if search_term:
+        normalized = normalized_player_name(search_term)
         alias_ids = {str(row[0]) for row in db.execute(text(
-            """SELECT player_id FROM player_name_mappings WHERE LOWER(name_variant) LIKE :search
+            """SELECT player_id FROM player_name_mappings WHERE LOWER(name_variant) LIKE :search ESCAPE '\\'
+               OR (:normalized <> '' AND LOWER(REPLACE(REPLACE(name_variant,'.',''),' ','')) LIKE :normalized_search ESCAPE '\\')
                UNION SELECT id FROM players
-               WHERE LOWER(canonical_name) LIKE :search OR LOWER(COALESCE(full_name, '')) LIKE :search"""
-        ), {"search": f"%{search_term}%"}).fetchall()}
+               WHERE LOWER(canonical_name) LIKE :search ESCAPE '\\' OR LOWER(COALESCE(full_name, '')) LIKE :search ESCAPE '\\'
+                 OR (:normalized <> '' AND (LOWER(REPLACE(REPLACE(canonical_name,'.',''),' ','')) LIKE :normalized_search ESCAPE '\\'
+                    OR LOWER(REPLACE(REPLACE(COALESCE(full_name,''),'.',''),' ','')) LIKE :normalized_search ESCAPE '\\'))"""
+        ), {"search": f"%{literal_player_pattern(search_term)}%", "normalized": normalized,
+            "normalized_search": f"%{literal_player_pattern(normalized)}%"}).fetchall()}
         missing = alias_ids - {player["id"] for player in players}
         alias_ids.update(resolve_player_data_ids(db, missing).values())
         players = [p for p in players if search_term in (p.get("name") or "").casefold()
-                   or search_term in (p.get("full_name") or "").casefold() or p["id"] in alias_ids]
+                   or search_term in (p.get("full_name") or "").casefold() or p["id"] in alias_ids
+                   or (normalized and (normalized in normalized_player_name(p.get("name"))
+                       or normalized in normalized_player_name(p.get("full_name"))))]
     sort_key = sort_field(sort_by)
     order = validate_sort_order(sort_order if isinstance(sort_order, str) else default_sort_order(sort_key))
     players, qualification = qualify_players(players, sort_key, target_format, "18_months" if recent_only is True else "career")
@@ -302,13 +322,13 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
     target_format, batting_filter, params = format_scope_clause("format", format)
     _, bowling_filter, bowling_params = format_scope_clause("format", format)
     params.update(bowling_params)
-    params["pid"] = player_id
     stats_id = resolve_player_data_id(db, player_id)
+    params["pid"] = stats_id
     params["stats_pid"] = stats_id
 
     row = db.execute(
         text(f"""
-            WITH {career_ctes(db)}, pbs AS (
+            WITH {career_ctes(db, player_param='stats_pid')}, pbs AS (
                 SELECT player_id,
                     SUM(matches) AS matches, SUM(innings) AS innings, {SAFE_NOT_OUTS_SQL} AS not_outs,
                     SUM(runs) AS runs, MAX(highest_score) AS highest_score,
@@ -329,7 +349,7 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
                 GROUP BY player_id
             )
             SELECT
-                p.id, p.canonical_name AS name, p.full_name, p.role, p.country,
+                p.id, COALESCE(NULLIF(TRIM(p.full_name),''),p.canonical_name) AS name, p.full_name, p.role, p.country,
                 p.batting_style, p.bowling_style, p.bowling_type, p.icc_id,
                 t.canonical_name AS team_name,
                 pbs.matches, pbs.innings, pbs.runs, pbs.batting_average, pbs.strike_rate,
@@ -351,6 +371,8 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
 
     d = _row_to_dict(row)
     d["id"] = str(d["id"])
+    d["canonical_id"] = stats_id
+    d["requested_id"] = player_id
     d["format"] = target_format
     from backend.services.career_metadata import profile_metadata, career_spans, identity_review
     d["identity_review"] = identity_review(db, stats_id)
@@ -379,7 +401,7 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
     # Get bowling stats if applicable
     bowling = db.execute(
         text(f"""
-            WITH {career_ctes(db)}
+            WITH {career_ctes(db, player_param='stats_pid')}
             SELECT SUM(matches) AS matches, SUM(innings) AS innings,
                    (CAST({complete_sum("balls_bowled")} / 6 AS INTEGER) + ({complete_sum("balls_bowled")} % 6) / 10.0) AS overs,
                    {complete_sum("balls_bowled")} AS balls_bowled, SUM(wickets) AS wickets,
@@ -429,7 +451,7 @@ def get_player_batting(
 
     row = db.execute(
         text(f"""
-            WITH {career_ctes(db)}
+            WITH {career_ctes(db, player_param='stats_pid')}
             SELECT :pid AS player_id, :scope AS format, :period AS period,
                    SUM(matches) AS matches, SUM(innings) AS innings, {SAFE_NOT_OUTS_SQL} AS not_outs,
                    SUM(runs) AS runs, MAX(highest_score) AS highest_score,
@@ -478,7 +500,7 @@ def get_player_bowling(
 
     row = db.execute(
         text(f"""
-            WITH {career_ctes(db)}
+            WITH {career_ctes(db, player_param='stats_pid')}
             SELECT :pid AS player_id, :scope AS format, :period AS period,
                    SUM(matches) AS matches, SUM(innings) AS innings,
                    (CAST({complete_sum("balls_bowled")} / 6 AS INTEGER) + ({complete_sum("balls_bowled")} % 6) / 10.0) AS overs,
@@ -528,9 +550,11 @@ def get_player_matchups(
     if type == "batting":
         rows = db.execute(
             text(f"""
+                WITH {identity_ctes(db)}
                 SELECT
-                    bbm.bowler_id AS opponent_id,
-                    p.canonical_name AS opponent_name,
+                    im.canonical_player_id AS opponent_id,
+                    bbm.bowler_id AS source_opponent_id,
+                    COALESCE(NULLIF(TRIM(p.full_name),''),p.canonical_name) AS opponent_name,
                     SUM(bbm.total_balls) AS total_balls, SUM(bbm.total_runs) AS total_runs,
                     SUM(bbm.total_wickets) AS total_wickets,
                     ROUND(100.0 * SUM(bbm.total_runs) / NULLIF(SUM(bbm.total_balls), 0), 2) AS strike_rate,
@@ -538,9 +562,10 @@ def get_player_matchups(
                     SUM(bbm.dot_balls) AS dot_balls, SUM(bbm.boundaries) AS boundaries,
                     SUM(bbm.sixes) AS sixes
                 FROM batter_bowler_matchups bbm
-                JOIN players p ON bbm.bowler_id = p.id
+                JOIN player_identity_map im ON im.player_id=bbm.bowler_id
+                JOIN players p ON im.canonical_player_id = p.id
                 WHERE bbm.batter_id = :pid AND {matchup_filter}
-                GROUP BY bbm.bowler_id, p.canonical_name
+                GROUP BY bbm.bowler_id, im.canonical_player_id, p.canonical_name, p.full_name
                 ORDER BY total_runs DESC
                 LIMIT 20
             """),
@@ -549,9 +574,11 @@ def get_player_matchups(
     else:
         rows = db.execute(
             text(f"""
+                WITH {identity_ctes(db)}
                 SELECT
-                    bbm.batter_id AS opponent_id,
-                    p.canonical_name AS opponent_name,
+                    im.canonical_player_id AS opponent_id,
+                    bbm.batter_id AS source_opponent_id,
+                    COALESCE(NULLIF(TRIM(p.full_name),''),p.canonical_name) AS opponent_name,
                     SUM(bbm.total_balls) AS total_balls, SUM(bbm.total_runs) AS total_runs,
                     SUM(bbm.total_wickets) AS total_wickets,
                     ROUND(100.0 * SUM(bbm.total_runs) / NULLIF(SUM(bbm.total_balls), 0), 2) AS strike_rate,
@@ -559,9 +586,10 @@ def get_player_matchups(
                     SUM(bbm.dot_balls) AS dot_balls, SUM(bbm.boundaries) AS boundaries,
                     SUM(bbm.sixes) AS sixes
                 FROM batter_bowler_matchups bbm
-                JOIN players p ON bbm.batter_id = p.id
+                JOIN player_identity_map im ON im.player_id=bbm.batter_id
+                JOIN players p ON im.canonical_player_id = p.id
                 WHERE bbm.bowler_id = :pid AND {matchup_filter}
-                GROUP BY bbm.batter_id, p.canonical_name
+                GROUP BY bbm.batter_id, im.canonical_player_id, p.canonical_name, p.full_name
                 ORDER BY total_wickets DESC
                 LIMIT 20
             """),

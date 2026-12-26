@@ -11,6 +11,9 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from backend.utils.player_images import get_player_image_url
+from backend.services.canonical_season import season_player_source
+from backend.services.career_records import metadata_available
+from backend.services.player_identity import identity_ctes
 from backend.services.cwc_reference import (
     bowling_figures,
     cwc_edition,
@@ -235,17 +238,19 @@ def _season_player_teams(db: Session, season_id: str) -> dict[str, dict[str, Any
     competition/season affiliation is a fallback only when a scorecard is absent.
     """
     params = {"season_id": season_id}
-    rows = db.execute(text("""
-        WITH appearances AS (
-            SELECT b.player_id, b.batting_team_id AS team_id, m.id AS match_id, m.match_date
+    rows = db.execute(text(f"""
+        WITH {identity_ctes(db)}, appearances AS (
+            SELECT im.canonical_player_id AS player_id, b.batting_team_id AS team_id, m.id AS match_id, m.match_date
             FROM match_batting_summary b JOIN matches m ON m.id = b.match_id
             JOIN innings i ON i.id = b.innings_id
+            JOIN player_identity_map im ON im.player_id=b.player_id
             WHERE m.season_id = :season_id
               AND i.innings_number <= CASE WHEN m.format = 'Test' THEN 4 ELSE 2 END
             UNION
-            SELECT b.player_id, b.bowling_team_id, m.id, m.match_date
+            SELECT im.canonical_player_id, b.bowling_team_id, m.id, m.match_date
             FROM match_bowling_summary b JOIN matches m ON m.id = b.match_id
             JOIN innings i ON i.id = b.innings_id
+            JOIN player_identity_map im ON im.player_id=b.player_id
             WHERE m.season_id = :season_id
               AND i.innings_number <= CASE WHEN m.format = 'Test' THEN 4 ELSE 2 END
         ), activity AS (
@@ -269,12 +274,14 @@ def _season_player_teams(db: Session, season_id: str) -> dict[str, dict[str, Any
         row["team_id"] = str(row["team_id"])
         row["evidence"] = "scorecard"
         result[player_id] = row
-    fallback = db.execute(text("""
+    fallback = db.execute(text(f"""
+        WITH {identity_ctes(db)}
         SELECT p.id AS player_id, p.canonical_name AS name, p.full_name,
                t.id AS team_id, t.canonical_name AS team_name, t.country
         FROM player_team_affiliations a
         JOIN seasons s ON s.id = :season_id AND a.competition_id = s.competition_id
-        JOIN players p ON p.id = a.player_id JOIN teams t ON t.id = a.team_id
+        JOIN player_identity_map im ON im.player_id=a.player_id
+        JOIN players p ON p.id = im.canonical_player_id JOIN teams t ON t.id = a.team_id
         WHERE a.season = s.name OR a.season = CAST(s.id AS TEXT)
         ORDER BY p.id, t.canonical_name
     """), params).fetchall()
@@ -327,14 +334,20 @@ def _official_player_rows(
         if edition_ids:
             edition_clause = "OR p.id IN (" + ", ".join(f":{key}" for key in edition_ids) + ")"
             params.update(edition_ids)
+        held = ("AND NOT EXISTS (SELECT 1 FROM player_identity_reviews h "
+                "WHERE h.player_id=p.id OR h.player_id=candidate.id)"
+                if metadata_available(db, "review") else "")
         players = db.execute(text(f"""
-            SELECT p.id, p.canonical_name AS name, p.full_name, p.country
-            FROM players p
-            WHERE LOWER(p.canonical_name) IN ({markers})
-               OR LOWER(COALESCE(p.full_name, '')) IN ({markers})
-               OR p.id IN (SELECT player_id FROM player_name_mappings
+            WITH {identity_ctes(db)}
+            SELECT DISTINCT p.id, p.canonical_name AS name, p.full_name, p.country
+            FROM players candidate
+            JOIN player_identity_map im ON im.player_id=candidate.id
+            JOIN players p ON p.id=im.canonical_player_id
+            WHERE (LOWER(candidate.canonical_name) IN ({markers})
+               OR LOWER(COALESCE(candidate.full_name, '')) IN ({markers})
+               OR candidate.id IN (SELECT player_id FROM player_name_mappings
                            WHERE LOWER(name_variant) IN ({markers}))
-               {edition_clause}
+               {edition_clause}) {held}
         """), params).fetchall()
         if not players:
             continue
@@ -449,29 +462,30 @@ def tournament_dashboard(db: Session, competition_id: str, season_id: str | None
         ORDER BY wins DESC, win_rate DESC, matches DESC, name
     """), params).fetchall()
 
-    from backend.services.career_records import metadata_available
     held = " AND s.player_id NOT IN (SELECT player_id FROM player_identity_reviews)" if metadata_available(db, "review") else ""
-    top_batters = db.execute(text("""
+    season_ctes, stats_source = season_player_source(db, sid)
+    season_prefix = f"WITH {season_ctes} " if season_ctes else ""
+    top_batters = db.execute(text(season_prefix + f"""
         SELECT p.id, p.canonical_name AS name, p.full_name,
                s.matches, s.batting_innings AS innings, s.not_outs, s.runs,
                s.balls_faced, s.fours, s.sixes, s.highest_score,
                s.fifties, s.hundreds,
                ROUND(1.0 * s.runs / NULLIF(s.batting_innings - s.not_outs, 0), 2) AS average,
                ROUND(100.0 * s.runs / NULLIF(s.balls_faced, 0), 2) AS strike_rate
-        FROM season_player_stats s JOIN players p ON p.id = s.player_id
+        FROM {stats_source} s JOIN players p ON p.id = s.player_id
         WHERE s.season_id = :season_id AND s.batting_innings > 0
     """ + held + """
         ORDER BY s.runs DESC, average DESC LIMIT 10
     """), params).fetchall()
 
-    top_bowlers = db.execute(text("""
+    top_bowlers = db.execute(text(season_prefix + f"""
         SELECT p.id, p.canonical_name AS name, p.full_name,
                s.matches, s.bowling_innings AS innings, s.wickets,
                s.balls_bowled, s.runs_conceded, s.maidens,
                s.best_wickets, s.best_runs,
                ROUND(1.0 * s.runs_conceded / NULLIF(s.wickets, 0), 2) AS average,
                ROUND(6.0 * s.runs_conceded / NULLIF(s.balls_bowled, 0), 2) AS economy
-        FROM season_player_stats s JOIN players p ON p.id = s.player_id
+        FROM {stats_source} s JOIN players p ON p.id = s.player_id
         WHERE s.season_id = :season_id AND s.bowling_innings > 0
     """ + held + """
         ORDER BY s.wickets DESC, average ASC LIMIT 10

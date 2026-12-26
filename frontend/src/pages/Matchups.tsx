@@ -1,10 +1,11 @@
-import { useOutletContext } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 import { Swords } from 'lucide-react'
 import { useMatchupList } from '@/hooks/useQueries'
 import { SkeletonTable } from '@/components/ui/Skeleton'
 import ErrorCard from '@/components/ui/ErrorCard'
 import EmptyState from '@/components/ui/EmptyState'
 import PlayerPortrait from '@/components/ui/PlayerPortrait'
+import { playerProfileHref } from '@/lib/playerCardMetrics'
 
 interface PageContext {
   format: string
@@ -75,8 +76,8 @@ export default function Matchups() {
               <tbody>
                 {matchups.map((m, idx) => (
                   <tr key={idx}>
-                    <td className="font-medium text-gray-200"><span className="flex items-center gap-2"><PlayerPortrait name={m.batter_name} imageUrl={m.batter_image_url} size="xs" />{m.batter_name}</span></td>
-                    <td className="text-gray-400"><span className="flex items-center gap-2"><PlayerPortrait name={m.bowler_name} imageUrl={m.bowler_image_url} size="xs" />{m.bowler_name}</span></td>
+                    <td className="font-medium text-gray-200"><Link to={playerProfileHref(m.batter_id, format)} className="flex items-center gap-2 hover:text-brand-300"><PlayerPortrait name={m.batter_name} imageUrl={m.batter_image_url} size="xs" />{m.batter_name || 'Unknown player'}</Link></td>
+                    <td className="text-gray-400"><Link to={playerProfileHref(m.bowler_id, format)} className="flex items-center gap-2 hover:text-brand-300"><PlayerPortrait name={m.bowler_name} imageUrl={m.bowler_image_url} size="xs" />{m.bowler_name || 'Unknown player'}</Link></td>
                     <td className="text-right font-mono text-gray-300">{m.total_balls}</td>
                     <td className="text-right font-mono font-bold text-gray-100">{m.total_runs}</td>
                     <td className="text-right font-mono text-gray-300">{m.total_wickets}</td>

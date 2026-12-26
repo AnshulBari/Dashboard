@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { Link, useOutletContext, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useOutletContext, useParams } from 'react-router-dom'
+import { useQueryClient } from '@tanstack/react-query'
 import {
   Activity, ArrowLeft, Award, ChevronDown, CircleDot, Gauge, ShieldCheck,
   Sparkles, Target, TrendingUp, Zap,
@@ -8,9 +9,10 @@ import { usePlayer } from '@/hooks/useQueries'
 import ErrorCard from '@/components/ui/ErrorCard'
 import { Skeleton } from '@/components/ui/Skeleton'
 import PlayerPortrait from '@/components/ui/PlayerPortrait'
-import type { PlayerDetail as PlayerData } from '@/lib/api'
+import { queryKeys, type PlayerDetail as PlayerData } from '@/lib/api'
 import { groupCareerSources } from '@/lib/careerCoverage'
 import { MATCH_FORMATS } from '@/lib/matchFormats'
+import { canonicalPlayerLocation, playerDisplayName } from '@/lib/playerNames'
 
 interface PageContext { format: string; setFormat: (format: string) => void }
 
@@ -66,8 +68,7 @@ function ProfileHero({ data, identity = data, format, setFormat, loading }: {
             {identity ? <PlayerPortrait name={identity.name} fullName={identity.full_name} imageUrl={identity.image_url} size="hero" className="profile-avatar" showStatus /> : <Skeleton className="profile-avatar" />}
             <div className="profile-identity-copy min-w-0">
               <p className="panel-kicker flex items-center gap-2"><CircleDot className="h-3 w-3" /> Player intelligence</p>
-              {identity ? <h1>{identity.full_name || identity.name}</h1> : loading ? <Skeleton className="mt-3 h-10 w-full max-w-72" /> : <h1>Player profile</h1>}
-              {identity?.full_name && identity.full_name !== identity.name && <p className="profile-known-as">Known as {identity.name}</p>}
+              {identity ? <h1>{playerDisplayName(identity)}</h1> : loading ? <Skeleton className="mt-3 h-10 w-full max-w-72" /> : <h1>Player profile</h1>}
             </div>
             <div className="profile-tags">
                 {identity && <span className="profile-role-tag" title={identity.role_source === 'catalog' ? 'Role based on batting position across catalog matches' : undefined}>{identity.role_label || 'Player'}</span>}
@@ -109,8 +110,22 @@ function ProfileHero({ data, identity = data, format, setFormat, loading }: {
 
 export default function PlayerDetail() {
   const { id = '' } = useParams()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
   const { format, setFormat } = useOutletContext<PageContext>()
   const player = usePlayer(id, format)
+  const canonicalId = player.data?.canonical_id || player.data?.id
+  useEffect(() => {
+    const canonical = canonicalPlayerLocation(id, canonicalId, location.search, location.hash)
+    if (!canonical) return
+    // The alias response already contains the canonical profile. Reuse that
+    // verified response so replacing its URL does not flash or fetch twice.
+    if (player.data && player.data.id === canonicalId) {
+      queryClient.setQueryData(queryKeys.player.detail(canonicalId, format), player.data)
+    }
+    navigate(canonical, { replace: true })
+  }, [id, canonicalId, location.search, location.hash, format, player.data, queryClient, navigate])
   const previousIdentity = useRef<PlayerData>()
   useEffect(() => { if (player.data) previousIdentity.current = player.data }, [player.data])
   const identity = player.data || (previousIdentity.current?.id === id ? previousIdentity.current : undefined)

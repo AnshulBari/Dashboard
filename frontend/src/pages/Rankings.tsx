@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useOutletContext } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 import { ArrowDown, ArrowUp, ExternalLink, Minus } from 'lucide-react'
 import { useIccRankings } from '@/hooks/useQueries'
 import CountryFlag from '@/components/ui/CountryFlag'
 import { SkeletonTable } from '@/components/ui/Skeleton'
 import ErrorCard from '@/components/ui/ErrorCard'
+import { canonicalPlayerLocation } from '@/lib/playerNames'
 
 interface PageContext {
   format: string
@@ -170,6 +171,7 @@ export default function Rankings() {
                 {visibleRankings.map((row, index) => {
                   const team = row.team_name || row.country || row.team || 'Unknown'
                   const name = row.team_name || row.name || 'Unknown'
+                  const profile = !isTeams ? canonicalPlayerLocation('', row.player_id, `?format=${rankFormat}`) : null
                   return (
                     <tr key={`${row.source_id || row.player_id || row.team_id || name}-${index}`}>
                       <td>
@@ -183,7 +185,9 @@ export default function Rankings() {
                       <td>
                         <div className="flex items-center gap-3">
                           <CountryFlag team={team} size="sm" />
-                          <span className="font-semibold text-gray-200">{name}</span>
+                          {profile
+                            ? <Link to={profile} className="font-semibold text-gray-200 hover:text-brand-300">{name}</Link>
+                            : <span className="font-semibold text-gray-200">{name}</span>}
                         </div>
                       </td>
                       {!isTeams && <td className="text-sm text-gray-400">{team}</td>}

@@ -8,8 +8,10 @@ from datetime import datetime, timezone
 from sqlalchemy import text
 
 from backend.services.career_records import metadata_available
+from backend.services.player_names import clean_player_name, name_alias_rows, save_name_aliases
 
-FIELDS = {"role", "role_detail", "batting_style", "bowling_style", "bowling_type", "date_of_birth"}
+FIELDS = {"role", "role_detail", "batting_style", "bowling_style", "bowling_type", "date_of_birth", "display_name", "legal_name"}
+PLAYER_FIELDS = {"role", "batting_style", "bowling_style", "bowling_type", "date_of_birth"}
 
 
 def _json(value):
@@ -17,9 +19,11 @@ def _json(value):
 
 
 def _priority(source, field):
+    if field in {"display_name", "legal_name"} and source.get("representation") == "search":
+        return 0
     if source.get("representation") == "catalog":
         return 1
-    return (3 if source.get("source") == "Cricbuzz" else 2) if field == "role_detail" else (3 if source.get("source") == "ICC" else 2)
+    return (3 if source.get("source") == "Cricbuzz" else 2) if field in {"role_detail", "display_name"} else (3 if source.get("source") == "ICC" else 2)
 
 
 def merge_profile(existing, payload, *, now=None):
@@ -27,14 +31,27 @@ def merge_profile(existing, payload, *, now=None):
     now = now or datetime.now(timezone.utc).isoformat()
     fields = dict(_json((existing or {}).get("fields")))
     sources = dict(_json((existing or {}).get("field_sources")))
-    incoming = payload.get("profile_fields", {})
+    incoming = dict(payload.get("profile_fields", {}))
+    identity = payload.get("identity") or {}
+    incoming.setdefault("display_name", identity.get("name"))
+    incoming.setdefault("legal_name", identity.get("full_name"))
     source = payload.get("profile_fields_source", {})
     if not source.get("source_url") or not source.get("source_player_id"):
         raise ValueError("Profile facts require published identity provenance")
     for key in FIELDS:
         value = incoming.get(key)
+        field_source = source
+        if key in {"display_name", "legal_name"}:
+            previous = sources.get(key, {})
+            locked_source = (previous.get("name_identity_verified") is True
+                             and previous.get("source") == source.get("source")
+                             and str(previous.get("source_player_id")) == str(source.get("source_player_id")))
+            if not source.get("name_identity_verified") and not locked_source:
+                continue  # A newly fetched surname/initial is not identity proof.
+            value = clean_player_name(value)
+            field_source = {**source, "name_identity_verified": True}
         if value is not None and value != "" and (key not in fields or _priority(source, key) >= _priority(sources.get(key, {}), key)):
-            fields[key], sources[key] = value, source
+            fields[key], sources[key] = value, field_source
     fingerprint = hashlib.sha256(json.dumps([fields, sources], sort_keys=True).encode()).hexdigest()
     return {"fields": json.dumps(fields, sort_keys=True), "field_sources": json.dumps(sources, sort_keys=True),
             "fingerprint": fingerprint, "source_checked_at": payload.get("checked_at") or now,
@@ -54,10 +71,16 @@ def save_profile_metadata(db, player_id, payload):
     fields = _json(row["fields"])
     # Existing role filters read players. Keep the broad published role there;
     # subtype and per-field provenance remain in the additive metadata record.
-    materialized = {key: value for key, value in fields.items() if key != "role_detail"}
+    materialized = {key: value for key, value in fields.items() if key in PLAYER_FIELDS}
+    if fields.get("display_name"):
+        materialized["full_name"] = fields["display_name"]
     if materialized:
         db.execute(text("UPDATE players SET " + ", ".join(f"{key}=:{key}" for key in sorted(materialized)) + " WHERE id=:id"),
                    {"id": str(player_id), **materialized})
+    if fields.get("display_name"):
+        original = db.execute(text("SELECT canonical_name FROM players WHERE id=:id"), {"id": str(player_id)}).scalar()
+        save_name_aliases(db, name_alias_rows(player_id, [original, fields["display_name"], fields.get("legal_name")],
+                                            source_id=payload.get("source_player_id")))
     return old is None or old["fingerprint"] != row["fingerprint"]
 
 
@@ -77,9 +100,12 @@ def profile_metadata(db, player_id):
 def profile_revision(db):
     if not metadata_available(db):
         return None
-    query = "SELECT MAX(data_updated_at) FROM player_profile_records"
+    sources = ["SELECT MAX(data_updated_at) AS revision FROM player_profile_records"]
     if metadata_available(db, "review"):
-        query = "SELECT MAX(revision) FROM (SELECT MAX(data_updated_at) AS revision FROM player_profile_records UNION ALL SELECT MAX(created_at) AS revision FROM player_identity_reviews) changes"
+        sources.append("SELECT MAX(created_at) AS revision FROM player_identity_reviews")
+    if metadata_available(db, "identity_links"):
+        sources.append("SELECT MAX(created_at) AS revision FROM player_identity_links")
+    query = "SELECT MAX(revision) FROM (" + " UNION ALL ".join(sources) + ") changes"
     return db.execute(text(query)).scalar()
 
 
