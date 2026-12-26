@@ -24,3 +24,9 @@ Local API checks confirmed Gautam Gambhir (10,324 international runs), Sachin Te
 Validation includes source-binding and DOB rejection, ambiguous namesakes, held identities, cycles, compatibility before migration, canonical career source precedence, overlapping/disjoint recent innings, IPL/tournament grouping and team labels, scorecard/dismissal names, profile URL preservation, refresh scheduling, health monitoring, cache invalidation, and idempotent name/alias persistence. The broad active backend suite passed 526 tests; a subsequently added alias-refresh/health regression also passes. All 39 frontend tests and the TypeScript/Vite production build pass.
 
 Local real-browser checks passed at 393×852 and 1440×900: 16 search/profile scenarios, no JavaScript errors, no profile-page horizontal overflow, and preservation of `?format=ODI#career` when old Sean Williams and Salil Arora URLs redirect. Search covers Gambhir's initials and full name, Sachin's initials/legal name, Yousuf's former name, and Arjun Tendulkar remaining a different person. Production verification is recorded after deployment.
+
+## Production verification
+
+Runtime commit `4aaf6df` was pushed to `main` and deployed as `dpl_82njCV623vRjdAP1T6YroSKyxtg3`, [production](https://crease-iota.vercel.app), [deployment](https://crease-4mz83b56u-ashray.vercel.app). Vercel verified `/` and `/api/health` with HTTP 200; the backend remains in `hnd1`.
+
+The production browser repeated all 16 scenarios successfully at mobile and desktop sizes with no JavaScript errors. Public API checks verified all seven reviewed aliases return the canonical ID, published name and identical runs/matches/bowling/impact to the canonical URL. A historical Sachin scorecard now displays Sachin Tendulkar and canonical profile links. Career-refresh health reports zero verified source owners without a refresh identity, including the consolidated queues.
