@@ -46,3 +46,9 @@ Full baseline and post-update distributions, including role/format eligibility a
 Local verification: 24 real-browser scenarios passed across 393x852 and 1440x900 with no JavaScript errors or horizontal page overflow, covering all 7 filled profiles, withheld mixed identities, classification notices, original scorecards and corrected team/venue pages. All 575 active backend tests, 41 frontend tests and the production build passed. Deployment verification is recorded after release.
 
 The completeness audit concerns full career-format summaries. Recent leaderboards still depend on indexed match coverage, and the existing importer restricts international fixtures to two Full Members. Broadening that acquisition to include Full Member appearances against associate teams is separate follow-up work; a complete career summary cannot supply dates or reconstruct missing recent innings.
+
+## Production verification
+
+Runtime commit `9477984` was pushed to `main` and deployed as `dpl_4rgYoexmtW3EDHXLBXBcPPH8LyHG`: [production](https://crease-iota.vercel.app), [deployment](https://crease-2hgr1lct7-ashray.vercel.app). Vercel confirmed `/` and `/api/health` with HTTP 200; functions remain in Tokyo (`hnd1`).
+
+Production repeated all 24 browser scenarios at mobile and desktop sizes with no JavaScript errors or page overflow. Public API checks confirmed all seven updated profiles match their reviewed runs, wickets and recalculated Impact, all three new composite profiles withhold their combined totals, and all six original scorecards remain accessible with non-international notices. Team and venue APIs use the corrected catalog aggregates. The PCB DOB override is present in the production profile. Searches using Sufiyan Muqeem, Hassan Nawaz and JRMVB Sanjaya return their verified current names on the same existing UUIDs.
