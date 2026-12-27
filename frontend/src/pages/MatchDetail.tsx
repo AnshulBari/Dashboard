@@ -40,7 +40,9 @@ export default function MatchDetail() {
 
       <section className="match-hero">
         <div className="match-hero-top">
-          <FormatBadge format={detail.format} />
+          {detail.classification_review?.scope === 'unofficial_t20'
+            ? <span className="rounded border border-amber-300/30 px-2 py-1 text-xs font-semibold text-amber-100">Non-international T20</span>
+            : <FormatBadge format={detail.format} />}
           <span>{detail.competition_name || 'Historical match'}</span>
         </div>
         <div className="match-versus">
@@ -61,6 +63,14 @@ export default function MatchDetail() {
           {detail.winner && <span><Trophy /> {detail.winner}</span>}
         </div>
       </section>
+
+      {detail.classification_review && detail.scope_note && (
+        <div className="card-solid space-y-2 border border-amber-300/20 p-4 text-sm text-amber-100" role="note" aria-label="Match classification">
+          <p>{detail.scope_note}</p>
+          <p className="text-xs text-gray-400">This scorecard is retained as a historical record. This fixture is excluded from official international statistics.</p>
+          <p className="text-xs"><Link to="/coverage" className="text-brand-300 underline underline-offset-2">Data coverage</Link>{detail.classification_review.source_urls.map((url, index) => <span key={url}> · <a href={url} target="_blank" rel="noopener noreferrer" className="text-brand-300 underline underline-offset-2">Classification source{detail.classification_review!.source_urls.length > 1 ? ` ${index + 1}` : ''}</a></span>)}</p>
+        </div>
+      )}
 
       {scorecard.isLoading ? (
         <Skeleton className="h-96 w-full rounded-[20px]" />

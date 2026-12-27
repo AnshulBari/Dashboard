@@ -170,6 +170,19 @@ class Match(Base):
     updated_at = Column(DateTime, default=utc_now, onupdate=utc_now)
 
 
+class MatchClassificationReview(Base):
+    """A reviewed match scope correction; original fixture records stay intact."""
+    __tablename__ = "match_classification_reviews"
+
+    match_id = Column(UUID(as_uuid=True), ForeignKey("matches.id"), primary_key=True)
+    reason = Column(Text, nullable=False)
+    scope = Column(String(30), nullable=False, default="unofficial_t20", server_default="unofficial_t20")
+    evidence = Column(JSON, nullable=False, default=dict)
+    reviewed_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
+
+    __table_args__ = (CheckConstraint("scope = 'unofficial_t20'", name="match_classification_review_scope"),)
+
+
 class Innings(Base):
     __tablename__ = "innings"
     

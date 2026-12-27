@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { QueryClient, QueryObserver } from '@tanstack/react-query'
-import { createCatalogBootstrap, getCatalogRevision, IMPACT_MODEL_VERSION, isHistoricalEndpoint, isHistoricalQuery, refreshHistoricalCatalog, setCatalogRevision, withCatalogVersion } from '../src/lib/catalogCache.ts'
+import { CAREER_SCOPE_VERSION, createCatalogBootstrap, getCatalogRevision, IMPACT_MODEL_VERSION, isHistoricalEndpoint, isHistoricalQuery, refreshHistoricalCatalog, setCatalogRevision, withCatalogVersion } from '../src/lib/catalogCache.ts'
 
 test('new catalog revisions preserve historical filters and give each import a new cache URL', () => {
   const first = new URL(withCatalogVersion('/matches/?format=ODI&recent_only=true&limit=6', '2026-12-16T08:00:00Z'), 'https://crease.test')
@@ -18,6 +18,19 @@ test('eligibility presentation has an independent cache version while v4 mathema
   assert.equal(url.searchParams.get('impact_model'), IMPACT_MODEL_VERSION)
   assert.equal(url.searchParams.get('impact_presentation'), 'published-primary-v1')
   assert.equal(url.searchParams.get('recent_impact_model'), 'recent-impact-v3')
+})
+
+test('reviewed fixture scope gets fresh historical URLs even without a catalog revision', () => {
+  assert.equal(CAREER_SCOPE_VERSION, 'reviewed-fixtures-v1')
+  for (const endpoint of ['/players/player-1?format=T20I', '/matches/fixture-1', '/analytics/players/p1/career', '/teams/india', '/catalog/coverage']) {
+    const url = new URL(withCatalogVersion(endpoint, null), 'https://crease.test')
+    assert.equal(url.searchParams.get('career_scope'), CAREER_SCOPE_VERSION)
+    assert.equal(url.searchParams.get('catalog_version'), null)
+  }
+  const old = '/players/p1?format=T20I&career_scope=old'
+  const next = new URL(withCatalogVersion(old, null), 'https://crease.test')
+  assert.deepEqual(next.searchParams.getAll('career_scope'), [CAREER_SCOPE_VERSION])
+  assert.equal(next.searchParams.get('impact_model'), IMPACT_MODEL_VERSION)
 })
 
 test('live scores, ICC rankings, and status checks keep their independent cache behavior', () => {

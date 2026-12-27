@@ -1,0 +1,984 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-27T09:31:39.667Z",
+  "purpose": "Independently reviewed Full Member career bindings. Only listed exact UUID actions apply. Preserve original scorecards and existing identity holds.",
+  "decisions": [
+    {
+      "player_id": "77d8c038-9b26-4e3e-8e89-8c18b173511b",
+      "catalog_name": "JRMVB Sanjaya",
+      "action": "fill_missing_formats",
+      "source_candidates": [
+        {
+          "source": "Cricbuzz",
+          "source_player_id": "12057",
+          "published_name": "Vikum Sanjaya",
+          "published_full_name": "Jayasundara Ranasinghe Mudiyanselage Vikum Sanjaya Bandara",
+          "date_of_birth": "1992-02-10",
+          "country": "Sri Lanka",
+          "source_url": "https://www.cricbuzz.com/profiles/12057/vikum-sanjaya"
+        }
+      ],
+      "formats": [
+        "T20I"
+      ],
+      "evidence": [
+        {
+          "source": "Primary cricket authority",
+          "url": "https://www.cricket.com.au/players/CA%3A1313/jayasundara-bandara",
+          "detail": "Cricket Australia publishes Jayasundara Ranasinghe Mudiyanselage Vikum Sanjaya Bandara, DOB 1992-02-10, and a Sri Lanka T20I debut against Australia in 2017. The original catalog starts on 2017-02-17 and contains eight Sri Lanka T20Is."
+        },
+        {
+          "source": "Cricsheet register",
+          "url": "https://github.com/cricsheet/register/blob/master/data/people.csv",
+          "detail": "Retained people.csv identifier 530b20e3 uses catalog name JRMVB Sanjaya. Published person and actual original team/date/format context corroborate the binding; a names.csv expansion alone is not used."
+        },
+        {
+          "source": "Cricbuzz",
+          "url": "https://www.cricbuzz.com/profiles/12057/vikum-sanjaya",
+          "detail": "Fresh normalized payload checked 2026-12-27T09:29:13.786483+00:00; publishes Vikum Sanjaya, DOB 1992-02-10, Sri Lanka. Its full-format summaries replace partial imports and are never added to legacy totals."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/t20i/1001349.json",
+          "sha256": "dc50489b0504e65ff4b92815bb93e3cf6bbd9b180a5ab593f924a39f84a2784d",
+          "detail": "2017-02-17: Australia v Sri Lanka uses JRMVB Sanjaya = 530b20e3. The exact original identity corroborates this UUID binding."
+        }
+      ],
+      "reason": "Previously unsourced data-bearing profile; published person and original team/date/format context agree. Preserve original scorecards and canonical_name.",
+      "source_ids": {
+        "Cricbuzz": "12057",
+        "ICC": "61933",
+        "Cricsheet": "530b20e3"
+      },
+      "original_context": [
+        {
+          "player_id": "77d8c038-9b26-4e3e-8e89-8c18b173511b",
+          "format": "T20I",
+          "team_name": "Sri Lanka",
+          "matches": 8,
+          "first_match": "2017-02-17",
+          "last_match": "2017-10-29"
+        }
+      ]
+    },
+    {
+      "player_id": "cc6dceac-10e5-437b-bc98-0cdb5d6337e8",
+      "catalog_name": "PC de Silva",
+      "action": "fill_missing_formats",
+      "source_candidates": [
+        {
+          "source": "Cricbuzz",
+          "source_player_id": "9310",
+          "published_name": "Chaturanga de Silva",
+          "published_full_name": "Pinnaduwage Chaturanga de Silva",
+          "date_of_birth": "1990-01-17",
+          "country": "Sri Lanka",
+          "source_url": "https://www.cricbuzz.com/profiles/9310/chaturanga-de-silva"
+        }
+      ],
+      "formats": [
+        "ODI",
+        "T20I"
+      ],
+      "evidence": [
+        {
+          "source": "Primary cricket authority",
+          "url": "https://www.cricket.com.au/players/CA%3A1490/chaturanga-de-silva",
+          "detail": "Cricket Australia publishes Pinnaduwage Chaturanga de Silva, DOB 1990-01-17, and a Sri Lanka Asia Cup ODI debut against Pakistan in early 2014. ICC 15500 publishes debut 2014-02-25 and last match 2017-12-22. The catalog begins ODI 2014-02-25 and T20I 2017-10-29. Reject Cricbuzz 13995 Chathuranga de Silva, DOB 1987-03-14."
+        },
+        {
+          "source": "Cricsheet register",
+          "url": "https://github.com/cricsheet/register/blob/master/data/people.csv",
+          "detail": "Retained people.csv identifier b40ee8a8 uses catalog name PC de Silva. Published person and actual original team/date/format context corroborate the binding; a names.csv expansion alone is not used."
+        },
+        {
+          "source": "Cricbuzz",
+          "url": "https://www.cricbuzz.com/profiles/9310/chaturanga-de-silva",
+          "detail": "Fresh normalized payload checked 2026-12-27T09:29:14.620609+00:00; publishes Chaturanga de Silva, DOB 1990-01-17, Sri Lanka. Its full-format summaries replace partial imports and are never added to legacy totals."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/odi/710291.json",
+          "sha256": "4edd2980d6f10a0e0c238e27b37b434595c393f5e3ff35b9b321f45ebcf6a1b6",
+          "detail": "2014-02-25: Pakistan v Sri Lanka uses PC de Silva = b40ee8a8. The exact original identity corroborates this UUID binding."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/t20i/1120293.json",
+          "sha256": "a4db173a2fa99c2fc035833ef9581418ba6d30cdc9d1acef7db63eafbaff025c",
+          "detail": "2017-10-29: Pakistan v Sri Lanka uses PC de Silva = b40ee8a8. The exact original identity corroborates this UUID binding."
+        }
+      ],
+      "reason": "Previously unsourced data-bearing profile; published person and original team/date/format context agree. Preserve original scorecards and canonical_name.",
+      "source_ids": {
+        "Cricbuzz": "9310",
+        "ICC": "15500",
+        "Cricsheet": "b40ee8a8"
+      },
+      "original_context": [
+        {
+          "player_id": "cc6dceac-10e5-437b-bc98-0cdb5d6337e8",
+          "format": "ODI",
+          "team_name": "Sri Lanka",
+          "matches": 6,
+          "first_match": "2014-02-25",
+          "last_match": "2017-02-01"
+        },
+        {
+          "player_id": "cc6dceac-10e5-437b-bc98-0cdb5d6337e8",
+          "format": "T20I",
+          "team_name": "Sri Lanka",
+          "matches": 2,
+          "first_match": "2017-10-29",
+          "last_match": "2017-12-22"
+        }
+      ]
+    },
+    {
+      "player_id": "04a1e068-8193-4e5e-af9a-c2fe54892953",
+      "catalog_name": "Hassan Nawaz",
+      "action": "fill_missing_formats",
+      "source_candidates": [
+        {
+          "source": "Cricbuzz",
+          "source_player_id": "41113",
+          "published_name": "Hasan Nawaz",
+          "published_full_name": "Hasan Nawaz",
+          "date_of_birth": "2002-08-21",
+          "country": "Pakistan",
+          "source_url": "https://www.cricbuzz.com/profiles/41113/hasan-nawaz"
+        }
+      ],
+      "formats": [
+        "ODI",
+        "T20I"
+      ],
+      "evidence": [
+        {
+          "source": "Primary cricket authority",
+          "url": "https://www.pcb.com.pk/player-detail.php?action=view_profile&player_id=51446",
+          "detail": "PCB 51446 publishes Hasan Nawaz, DOB 2002-08-21 and Pakistan. Fresh provider T20I debut 2025-03-16 and ODI debut 2025-08-08 both exactly match the original catalog starts."
+        },
+        {
+          "source": "Cricsheet register",
+          "url": "https://github.com/cricsheet/register/blob/master/data/people.csv",
+          "detail": "Retained people.csv identifier 26a8b2fe uses catalog name Hassan Nawaz. Published person and actual original team/date/format context corroborate the binding; a names.csv expansion alone is not used."
+        },
+        {
+          "source": "Cricbuzz",
+          "url": "https://www.cricbuzz.com/profiles/41113/hasan-nawaz",
+          "detail": "Fresh normalized payload checked 2026-12-27T09:29:15.150798+00:00; publishes Hasan Nawaz, DOB 2002-08-21, Pakistan. Its full-format summaries replace partial imports and are never added to legacy totals."
+        },
+        {
+          "source": "PCB",
+          "url": "https://www.pcb.com.pk/press-release-detail/pakistan-set-for-new-zealand-challenge.html",
+          "detail": "The 14 March 2025 announcement names Hasan Nawaz among uncapped Pakistan players before the T20I series starting 16 March 2025, matching the original catalog and fresh provider debut."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/t20i/1443549.json",
+          "sha256": "ecd8b934c740d9be85b70e41111cd5e0900037bb5c236b8e926e8f1751a2423f",
+          "detail": "2025-03-16: Pakistan v New Zealand uses Hassan Nawaz = 26a8b2fe. The exact original identity corroborates this UUID binding."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/odi/1472528.json",
+          "sha256": "16c9e2ffe4f388e03b08ea0ec122eaa3f5e5a0c5aa0cd56d4cf8a5f9686390cd",
+          "detail": "2025-08-08: West Indies v Pakistan uses Hassan Nawaz = 26a8b2fe. The exact original identity corroborates this UUID binding."
+        }
+      ],
+      "reason": "Previously unsourced data-bearing profile; published person and original team/date/format context agree. Preserve original scorecards and canonical_name.",
+      "source_ids": {
+        "Cricbuzz": "41113",
+        "ICC": "97312",
+        "Cricsheet": "26a8b2fe"
+      },
+      "original_context": [
+        {
+          "player_id": "04a1e068-8193-4e5e-af9a-c2fe54892953",
+          "format": "ODI",
+          "team_name": "Pakistan",
+          "matches": 9,
+          "first_match": "2025-08-08",
+          "last_match": "2026-10-31"
+        },
+        {
+          "player_id": "04a1e068-8193-4e5e-af9a-c2fe54892953",
+          "format": "T20I",
+          "team_name": "Pakistan",
+          "matches": 26,
+          "first_match": "2025-03-16",
+          "last_match": "2026-10-13"
+        }
+      ]
+    },
+    {
+      "player_id": "0f93ec98-0871-485d-8d39-3b1f73fc25a2",
+      "catalog_name": "A van der Merwe",
+      "action": "fill_missing_formats",
+      "source_candidates": [
+        {
+          "source": "Cricbuzz",
+          "source_player_id": "6713",
+          "published_name": "Albert van der Merwe",
+          "published_full_name": "Albert van der Merwe",
+          "date_of_birth": "1979-06-01",
+          "country": "Ireland",
+          "source_url": "https://www.cricbuzz.com/profiles/6713/albert-van-der-merwe"
+        }
+      ],
+      "formats": [
+        "ODI"
+      ],
+      "evidence": [
+        {
+          "source": "Primary cricket authority",
+          "url": "https://www.cricketarchive.com/CricketIreland/Players/297/297082/297082.html",
+          "detail": "The Cricket Ireland archive publishes Albert van der Merwe, DOB 1979-06-01, an Ireland ODI career in 2010-2011 and nine matches. The original catalog's three Ireland ODIs begin 2010-08-18 within that span. Reject Adri van der Merwe, Namibia, DOB 2002-06-06, registry 02610bad."
+        },
+        {
+          "source": "Cricsheet register",
+          "url": "https://github.com/cricsheet/register/blob/master/data/people.csv",
+          "detail": "Retained people.csv identifier a159b802 uses catalog name A van der Merwe. Published person and actual original team/date/format context corroborate the binding; a names.csv expansion alone is not used."
+        },
+        {
+          "source": "Cricbuzz",
+          "url": "https://www.cricbuzz.com/profiles/6713/albert-van-der-merwe",
+          "detail": "Fresh normalized payload checked 2026-12-27T09:29:16.082902+00:00; publishes Albert van der Merwe, DOB 1979-06-01, Ireland. Its full-format summaries replace partial imports and are never added to legacy totals."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/odi/464720.json",
+          "sha256": "cca422ed206031bb168e35673f19b220275eda72a5a81dff9e0d3535d6c17576",
+          "detail": "2010-08-18: Ireland v Netherlands uses A van der Merwe = a159b802. The exact original identity corroborates this UUID binding."
+        }
+      ],
+      "reason": "Previously unsourced data-bearing profile; published person and original team/date/format context agree. Preserve original scorecards and canonical_name.",
+      "source_ids": {
+        "Cricbuzz": "6713",
+        "ICC": "11926",
+        "Cricsheet": "a159b802"
+      },
+      "original_context": [
+        {
+          "player_id": "0f93ec98-0871-485d-8d39-3b1f73fc25a2",
+          "format": "ODI",
+          "team_name": "Ireland",
+          "matches": 3,
+          "first_match": "2010-08-18",
+          "last_match": "2011-09-20"
+        }
+      ]
+    },
+    {
+      "player_id": "89b36aae-a269-42aa-88c8-c44411dc6490",
+      "catalog_name": "RA Austin",
+      "action": "fill_missing_formats",
+      "source_candidates": [
+        {
+          "source": "Cricbuzz",
+          "source_player_id": "1983",
+          "published_name": "Ryan Austin",
+          "published_full_name": "Ryan Anthony Austin",
+          "date_of_birth": "1981-11-15",
+          "country": "West Indies",
+          "source_url": "https://www.cricbuzz.com/profiles/1983/ryan-austin"
+        }
+      ],
+      "formats": [
+        "Test"
+      ],
+      "evidence": [
+        {
+          "source": "Primary cricket authority",
+          "url": "https://assets-icc.sportz.io/cricket/v2/player",
+          "detail": "ICC catalog 7857 publishes Ryan Austin, full name Ryan Anthony Austin, DOB 1981-11-15, West Indies. Fresh Cricbuzz publishes two Tests from 2009-07-09 to 2009-07-17, matching the catalog's two West Indies Tests. Scope the register to 578bb280 / ESPN 51194, not the other RA Austin identifier b9824330 / ESPN 51113."
+        },
+        {
+          "source": "Cricsheet register",
+          "url": "https://github.com/cricsheet/register/blob/master/data/people.csv",
+          "detail": "Retained people.csv identifier 578bb280 uses catalog name RA Austin. Published person and actual original team/date/format context corroborate the binding; a names.csv expansion alone is not used."
+        },
+        {
+          "source": "Cricbuzz",
+          "url": "https://www.cricbuzz.com/profiles/1983/ryan-austin",
+          "detail": "Fresh normalized payload checked 2026-12-27T09:29:17.021409+00:00; publishes Ryan Austin, DOB 1981-11-15, West Indies. Its full-format summaries replace partial imports and are never added to legacy totals."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/test/401071.json",
+          "sha256": "130e22b9fd179cac7913013f195e3f46f3348596c7d2ddb6c3c51587f07a845a",
+          "detail": "2009-07-09: West Indies v Bangladesh uses RA Austin = 578bb280. The exact original identity corroborates this UUID binding."
+        }
+      ],
+      "reason": "Previously unsourced data-bearing profile; published person and original team/date/format context agree. Preserve original scorecards and canonical_name.",
+      "source_ids": {
+        "Cricbuzz": "1983",
+        "ICC": "7857",
+        "Cricsheet": "578bb280"
+      },
+      "original_context": [
+        {
+          "player_id": "89b36aae-a269-42aa-88c8-c44411dc6490",
+          "format": "Test",
+          "team_name": "West Indies",
+          "matches": 2,
+          "first_match": "2009-07-09",
+          "last_match": "2009-07-17"
+        }
+      ]
+    },
+    {
+      "player_id": "9c168ef5-63ec-4dff-8520-f4b42e28f837",
+      "catalog_name": "Sufiyan Muqeem",
+      "action": "fill_missing_formats",
+      "source_candidates": [
+        {
+          "source": "Cricbuzz",
+          "source_player_id": "41169",
+          "published_name": "Sufyan Moqim",
+          "published_full_name": "Sufyan Moqim",
+          "date_of_birth": "2002-05-15",
+          "country": "Pakistan",
+          "source_url": "https://www.cricbuzz.com/profiles/41169/sufyan-moqim"
+        }
+      ],
+      "formats": [
+        "ODI",
+        "T20I"
+      ],
+      "evidence": [
+        {
+          "source": "Primary cricket authority",
+          "url": "https://www.pcb.com.pk/player/sufyan-moqim-55558.html",
+          "detail": "PCB 55558 publishes Sufyan Moqim, DOB 1999-11-15, Pakistan and left-arm wrist spin. Fresh Cricbuzz 41169 gives T20I debut 2023-10-03 and ODI debut 2024-12-22, both exact original catalog start dates. Published DOB disagreement remains explicit."
+        },
+        {
+          "source": "Cricsheet register",
+          "url": "https://github.com/cricsheet/register/blob/master/data/people.csv",
+          "detail": "Retained people.csv identifier 4277234d uses catalog name Sufiyan Muqeem. Published person and actual original team/date/format context corroborate the binding; a names.csv expansion alone is not used."
+        },
+        {
+          "source": "Cricbuzz",
+          "url": "https://www.cricbuzz.com/profiles/41169/sufyan-moqim",
+          "detail": "Fresh normalized payload checked 2026-12-27T09:29:17.514067+00:00; publishes Sufyan Moqim, DOB 2002-05-15, Pakistan. Its full-format summaries replace partial imports and are never added to legacy totals."
+        },
+        {
+          "source": "PCB",
+          "url": "https://www.pcb.com.pk/news-detail/fiery-batting-cameo-by-aamir-jamal-takes-pakistan-to-asian-games-semi-finals.html",
+          "detail": "The contemporaneous 3 October 2023 Pakistan-Hong Kong quarterfinal report identifies Sufiyan Muqeem taking 2-11. Its date and team match Cricbuzz 41169's T20I debut and the original catalog."
+        },
+        {
+          "source": "Asian Games official athlete registry",
+          "url": "https://www.ocagames.com/HZ_Info/AG2022-/en/results/cricket/athlete-profile-n2008213-moqim-sufyan.htm",
+          "detail": "Sufyan MOQIM represents Pakistan in the same 3 October 2023 quarterfinal. The event registry publishes DOB 2002-05-15, repeated by ICC 97317 / Cricbuzz 41169, conflicting with PCB's 1999-11-15. Preserve the disagreement and PCB authority."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/t20i/1399114.json",
+          "sha256": "4406a1913ede14ec4c2428170ab027a7398e5177167fcbc647c87773709f012b",
+          "detail": "2023-10-03: Pakistan v Hong Kong uses Sufiyan Muqeem = 4277234d. The exact original identity corroborates this UUID binding."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/odi/1432216.json",
+          "sha256": "84de4a12a5c6634b17359918b491ebbf63e1fccb82aec0f4ace6d4945f91286e",
+          "detail": "2024-12-22: Pakistan v South Africa uses Sufiyan Muqeem = 4277234d. The exact original identity corroborates this UUID binding."
+        }
+      ],
+      "reason": "Same-person binding uses official match context and two published professional spellings. Import the source career summaries while retaining the DOB conflict and PCB override.",
+      "source_ids": {
+        "Cricbuzz": "41169",
+        "ICC": "97317",
+        "Cricsheet": "4277234d"
+      },
+      "original_context": [
+        {
+          "player_id": "9c168ef5-63ec-4dff-8520-f4b42e28f837",
+          "format": "ODI",
+          "team_name": "Pakistan",
+          "matches": 4,
+          "first_match": "2024-12-22",
+          "last_match": "2025-08-08"
+        },
+        {
+          "player_id": "9c168ef5-63ec-4dff-8520-f4b42e28f837",
+          "format": "T20I",
+          "team_name": "Pakistan",
+          "matches": 18,
+          "first_match": "2023-10-03",
+          "last_match": "2026-10-13"
+        }
+      ],
+      "metadata_issues": [
+        "published_dob_conflict"
+      ],
+      "profile_overrides": [
+        {
+          "field": "date_of_birth",
+          "value": "1999-11-15",
+          "source": "PCB",
+          "source_player_id": "55558",
+          "source_url": "https://www.pcb.com.pk/player/sufyan-moqim-55558.html"
+        }
+      ]
+    },
+    {
+      "player_id": "4becacc1-90f1-4323-8cdc-bd47a5f67ad2",
+      "catalog_name": "A Khan",
+      "action": "fill_missing_formats",
+      "source_candidates": [
+        {
+          "source": "Cricbuzz",
+          "source_player_id": "1687",
+          "published_name": "Amjad Khan",
+          "published_full_name": "Amjad Khan",
+          "date_of_birth": "1980-10-14",
+          "country": "England",
+          "source_url": "https://www.cricbuzz.com/profiles/1687/amjad-khan"
+        }
+      ],
+      "formats": [
+        "T20I",
+        "Test"
+      ],
+      "evidence": [
+        {
+          "source": "Danish Cricket Federation",
+          "url": "https://cricket.dk/wp-content/uploads/DanskCricket_%C3%85rsskrift_2009.pdf#page=33",
+          "detail": "Official 2009 annual records Amjad Khan's England Test debut on 6 March 2009 and his earlier Danish cricket career."
+        },
+        {
+          "source": "Danish Cricket Federation",
+          "url": "https://cricket.dk/holdet-til-belgien/",
+          "detail": "Official Denmark T20 squad announcement includes Amjad Khan. The retained ICC catalog 3898 identifies the Danish player born 1980-10-14; fresh Cricbuzz 1687 agrees and explicitly lists both England and Denmark."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/test/352664.json",
+          "sha256": "a3570cb3af424ca709af82a5c48c98cadb67da4a917a1871bf220b444d0af9bc",
+          "detail": "2009-03-06: West Indies v England uses A Khan = e27cff77. This is the original per-match identity, not a names.csv alias."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/t20i/352674.json",
+          "sha256": "e0d103a74815903fe3539edce792a5e031f6e15148a1ced479c7486372be7899",
+          "detail": "2009-03-15: West Indies v England uses A Khan = e27cff77. This is the original per-match identity, not a names.csv alias."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/t20i/1282739.json",
+          "sha256": "eb6d2fbefb443466d4e84afe746f3c657d03e1fb599e520a31c4d700a567124a",
+          "detail": "2021-10-15: Denmark v Italy uses A Khan = e27cff77. This is the original per-match identity, not a names.csv alias."
+        },
+        {
+          "source": "Cricbuzz",
+          "url": "https://www.cricbuzz.com/profiles/1687/amjad-khan",
+          "detail": "Fresh payload checked 2026-12-27T09:32:52.479859+00:00 publishes Test 1 and T20I 9, with England T20I debut 2009-03-15 and latest Denmark T20I 2022-05-08."
+        }
+      ],
+      "reason": "Same person representing England and Denmark. All ten retained original matches use registry e27cff77; do not infer a composite from national-team changes.",
+      "source_ids": {
+        "Cricbuzz": "1687",
+        "ICC": "3898",
+        "Cricsheet": "e27cff77"
+      },
+      "original_context": [
+        {
+          "player_id": "4becacc1-90f1-4323-8cdc-bd47a5f67ad2",
+          "format": "T20I",
+          "team_name": "Denmark",
+          "matches": 8,
+          "first_match": "2021-10-15",
+          "last_match": "2022-05-08"
+        },
+        {
+          "player_id": "4becacc1-90f1-4323-8cdc-bd47a5f67ad2",
+          "format": "T20I",
+          "team_name": "England",
+          "matches": 1,
+          "first_match": "2009-03-15",
+          "last_match": "2009-03-15"
+        },
+        {
+          "player_id": "4becacc1-90f1-4323-8cdc-bd47a5f67ad2",
+          "format": "Test",
+          "team_name": "England",
+          "matches": 1,
+          "first_match": "2009-03-06",
+          "last_match": "2009-03-06"
+        }
+      ]
+    },
+    {
+      "player_id": "9238ccfb-a5e6-4b55-a772-a33e76f30ab7",
+      "catalog_name": "Rahat Ali",
+      "action": "hold",
+      "source_candidates": [
+        {
+          "source": "ICC",
+          "source_player_id": "22672",
+          "published_name": "Rahat Ali",
+          "published_full_name": "Rahat Ali",
+          "date_of_birth": "1988-09-12",
+          "country": "Pakistan",
+          "source_url": "https://www.icc-cricket.com/players/22672"
+        },
+        {
+          "source": "ICC",
+          "source_player_id": "78526",
+          "published_name": "Rahat Ali",
+          "published_full_name": "Rahat Ali",
+          "date_of_birth": "1986-01-01",
+          "country": "Czechia",
+          "source_url": "https://www.icc-cricket.com/players/78526"
+        },
+        {
+          "source": "Cricbuzz",
+          "source_player_id": "8301",
+          "published_name": "Rahat Ali",
+          "published_full_name": null,
+          "date_of_birth": "1988-09-12",
+          "country": "Pakistan",
+          "source_url": "https://www.cricbuzz.com/profiles/8301/rahat-ali"
+        },
+        {
+          "source": "Cricbuzz",
+          "source_player_id": "46391",
+          "published_name": "Rahat Ali",
+          "published_full_name": null,
+          "date_of_birth": "1986-01-01",
+          "country": "Czech Republic",
+          "source_url": "https://www.cricbuzz.com/profiles/46391/rahat-ali"
+        }
+      ],
+      "formats": [],
+      "missing_source_formats": [
+        "ODI",
+        "T20I",
+        "Test"
+      ],
+      "evidence": [
+        {
+          "source": "PCB",
+          "url": "https://www.pcb.com.pk/player-detail.php?action=view_profile&player_id=23435",
+          "detail": "PCB publishes Rahat Ali born 12 September 1988 in Multan, Pakistan, a left-arm fast-medium bowler."
+        },
+        {
+          "source": "Cricket Australia",
+          "url": "https://www.cricket.com.au/players/CA%3A1524/rahat-ali",
+          "detail": "Publishes DOB 1988-09-12, ODI debut 2012-06-09 and Test debut 2013-02-01, exactly matching the Pakistan original catalog."
+        },
+        {
+          "source": "ICC official catalog",
+          "url": "https://assets-icc.sportz.io/cricket/v2/player",
+          "detail": "Separate ICC 78526 is Czechia Rahat Ali, DOB 1986-01-01. Cricbuzz 46391 independently agrees on Czech identity, DOB and 2023-2024 T20Is."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/odi/562440.json",
+          "sha256": "a5ffb2d1565ad896e7c6b900d8ed34a6c99b66c5a99925ffb69e3efad7bd7d73",
+          "detail": "2012-06-09: Sri Lanka v Pakistan uses Rahat Ali = a63775d6. This is the original per-match identity, not a names.csv alias."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/test/567363.json",
+          "sha256": "d99ee1676a5bc52767239c0a22541076d8e45e3b5fa9f950bcc826dfbf03c2b5",
+          "detail": "2013-02-01: South Africa v Pakistan uses Rahat Ali = a63775d6. This is the original per-match identity, not a names.csv alias."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/t20i/1380586.json",
+          "sha256": "ba769b374201118cadc1b71b737e3a0227d7018bd088d56c65356cc0229648c9",
+          "detail": "2023-06-11: Czech Republic v Hungary uses Rahat Ali = 3cc13c68. This is the original per-match identity, not a names.csv alias."
+        }
+      ],
+      "reason": "Distinct original registry identities and published DOB/bowling style prove a composite: Pakistan left-arm pace bowler a63775d6, born 1988-09-12, versus Czech right-arm medium bowler 3cc13c68, born 1986-01-01. Preserve original records and withhold a single full-career identity until a validated player split.",
+      "ownership": {
+        "a63775d6": {
+          "country": "Pakistan",
+          "formats": [
+            "Test",
+            "ODI"
+          ]
+        },
+        "3cc13c68": {
+          "country": "Czech Republic",
+          "formats": [
+            "T20I"
+          ]
+        }
+      },
+      "automatic_import": false,
+      "original_context": [
+        {
+          "player_id": "9238ccfb-a5e6-4b55-a772-a33e76f30ab7",
+          "format": "ODI",
+          "team_name": "Pakistan",
+          "matches": 14,
+          "first_match": "2012-06-09",
+          "last_match": "2016-01-31"
+        },
+        {
+          "player_id": "9238ccfb-a5e6-4b55-a772-a33e76f30ab7",
+          "format": "T20I",
+          "team_name": "Czech Republic",
+          "matches": 5,
+          "first_match": "2023-06-11",
+          "last_match": "2024-08-28"
+        },
+        {
+          "player_id": "9238ccfb-a5e6-4b55-a772-a33e76f30ab7",
+          "format": "Test",
+          "team_name": "Pakistan",
+          "matches": 21,
+          "first_match": "2013-02-01",
+          "last_match": "2018-05-11"
+        }
+      ]
+    },
+    {
+      "player_id": "50cdcacf-6ddb-4659-a528-3e3e03d383d9",
+      "catalog_name": "R Sharma",
+      "action": "hold",
+      "source_candidates": [
+        {
+          "source": "ICC",
+          "source_player_id": "9835",
+          "published_name": "Rahul Sharma",
+          "published_full_name": "Rahul Sharma",
+          "date_of_birth": "1986-11-30",
+          "country": "India",
+          "source_url": "https://www.icc-cricket.com/players/9835"
+        },
+        {
+          "source": "ICC",
+          "source_player_id": "106931",
+          "published_name": "Raoul Sharma",
+          "published_full_name": "Raoul Sharma",
+          "date_of_birth": "2003-10-20",
+          "country": "Singapore",
+          "source_url": "https://www.icc-cricket.com/players/106931"
+        },
+        {
+          "source": "Cricbuzz",
+          "source_player_id": "6304",
+          "published_name": "Rahul Sharma",
+          "published_full_name": null,
+          "date_of_birth": "1986-11-30",
+          "country": "India",
+          "source_url": "https://www.cricbuzz.com/profiles/6304/rahul-sharma"
+        },
+        {
+          "source": "Cricbuzz",
+          "source_player_id": "43248",
+          "published_name": "Raoul Sharma",
+          "published_full_name": null,
+          "date_of_birth": "2003-10-20",
+          "country": "Singapore",
+          "source_url": "https://www.cricbuzz.com/profiles/43248/raoul-sharma"
+        }
+      ],
+      "formats": [],
+      "missing_source_formats": [
+        "ODI",
+        "T20",
+        "T20I"
+      ],
+      "evidence": [
+        {
+          "source": "Team Singapore",
+          "url": "https://www.teamsingapore.sg/athletes/raoul-sharma",
+          "detail": "Official national-team athlete page identifies Raoul Sharma as a young Singapore all-rounder who came through the U19 pathway and made his T20I debut at the 2023 SEA Games."
+        },
+        {
+          "source": "Singapore Cricket Association",
+          "url": "https://scores.cricketsingapore.com/SingaporeCricketAssoc/viewPlayer.do?clubId=7683&playerId=1083315",
+          "detail": "Association player 1083315 identifies Raoul Sharma, Singapore, right-arm medium. ICC catalog 106931 / Cricbuzz 43248 publish DOB 2003-10-20."
+        },
+        {
+          "source": "Cricbuzz",
+          "url": "https://www.cricbuzz.com/profiles/6304/rahul-sharma",
+          "detail": "India Rahul Sharma, DOB 1986-11-30, right-arm legbreak, teams Deccan Chargers, Pune Warriors and Delhi Capitals; original India/IPL registry 5d9a1a73 links ESPN 272994."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/ipl/419120.json",
+          "sha256": "585d920d55bedc641f487240fd8cebf9b5eb810880a88a12bd84587b453dc24f",
+          "detail": "2010-03-21: Deccan Chargers v Delhi Daredevils uses R Sharma = 5d9a1a73. This is the original per-match identity, not a names.csv alias."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/t20i/518954.json",
+          "sha256": "ef1895dfc3497f836dd306d809f9c8a4bdda4e790f4966dca0aff2c7f20042fb",
+          "detail": "2012-02-01: Australia v India uses R Sharma = 5d9a1a73. This is the original per-match identity, not a names.csv alias."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/t20i/1418182.json",
+          "sha256": "a4d0b35a1858b1b7206f5f67c8593d54edd144de8abd0427f473806c1839918b",
+          "detail": "2024-02-02: Singapore v Maldives uses R Sharma = 2278c4ca. This is the original per-match identity, not a names.csv alias."
+        }
+      ],
+      "reason": "The catalog combines India/ IPL Rahul Sharma (1986-11-30, registry 5d9a1a73) and Singapore Raoul Sharma (2003-10-20, registry 2278c4ca). Their original match registries differ. Neither Hong Kong Rahul Sharma nor a broad R Sharma alias can resolve this UUID; preserve records and hold a full-career overlay pending a validated split.",
+      "ownership": {
+        "5d9a1a73": {
+          "country": "India",
+          "formats": [
+            "ODI",
+            "T20I",
+            "T20"
+          ]
+        },
+        "2278c4ca": {
+          "country": "Singapore",
+          "formats": [
+            "T20I"
+          ]
+        }
+      },
+      "automatic_import": false,
+      "original_context": [
+        {
+          "player_id": "50cdcacf-6ddb-4659-a528-3e3e03d383d9",
+          "format": "ODI",
+          "team_name": "India",
+          "matches": 4,
+          "first_match": "2011-12-08",
+          "last_match": "2012-07-28"
+        },
+        {
+          "player_id": "50cdcacf-6ddb-4659-a528-3e3e03d383d9",
+          "format": "T20",
+          "team_name": "Deccan Chargers",
+          "matches": 6,
+          "first_match": "2010-03-21",
+          "last_match": "2010-04-24"
+        },
+        {
+          "player_id": "50cdcacf-6ddb-4659-a528-3e3e03d383d9",
+          "format": "T20",
+          "team_name": "Delhi Capitals",
+          "matches": 2,
+          "first_match": "2014-04-17",
+          "last_match": "2014-05-03"
+        },
+        {
+          "player_id": "50cdcacf-6ddb-4659-a528-3e3e03d383d9",
+          "format": "T20",
+          "team_name": "Pune Warriors",
+          "matches": 36,
+          "first_match": "2011-04-10",
+          "last_match": "2013-05-05"
+        },
+        {
+          "player_id": "50cdcacf-6ddb-4659-a528-3e3e03d383d9",
+          "format": "T20I",
+          "team_name": "India",
+          "matches": 2,
+          "first_match": "2012-02-01",
+          "last_match": "2012-02-03"
+        },
+        {
+          "player_id": "50cdcacf-6ddb-4659-a528-3e3e03d383d9",
+          "format": "T20I",
+          "team_name": "Singapore",
+          "matches": 9,
+          "first_match": "2024-02-02",
+          "last_match": "2025-12-13"
+        }
+      ]
+    },
+    {
+      "player_id": "d8e230ef-3108-4e44-9594-74f8ef91a84a",
+      "catalog_name": "Abdul Samad",
+      "action": "hold",
+      "source_candidates": [
+        {
+          "source": "Cricbuzz",
+          "source_player_id": "14628",
+          "published_name": "Abdul Samad",
+          "published_full_name": null,
+          "date_of_birth": "2001-10-28",
+          "country": "India",
+          "source_url": "https://www.cricbuzz.com/profiles/14628/abdul-samad"
+        },
+        {
+          "source": "Cricbuzz",
+          "source_player_id": "1433121",
+          "published_name": "Abdul Samad",
+          "published_full_name": null,
+          "date_of_birth": "1998-01-25",
+          "country": "Pakistan",
+          "source_url": "https://www.cricbuzz.com/profiles/1433121/abdul-samad"
+        },
+        {
+          "source": "Cricbuzz",
+          "source_player_id": "1425621",
+          "published_name": "Abdul Samad",
+          "published_full_name": null,
+          "date_of_birth": "1994-01-15",
+          "country": "Japan",
+          "source_url": "https://www.cricbuzz.com/profiles/1425621/abdul-samad"
+        },
+        {
+          "source": "ICC",
+          "source_player_id": "66774",
+          "published_name": "Abdul Samad",
+          "published_full_name": "Syed Muhammad Abdul Samad",
+          "date_of_birth": "1998-01-25",
+          "country": "Pakistan",
+          "source_url": "https://www.icc-cricket.com/players/66774"
+        },
+        {
+          "source": "ICC",
+          "source_player_id": "106838",
+          "published_name": "Abdul Samad",
+          "published_full_name": "Abdul Samad",
+          "date_of_birth": "1994-01-15",
+          "country": "Japan",
+          "source_url": "https://www.icc-cricket.com/players/106838"
+        }
+      ],
+      "formats": [],
+      "missing_source_formats": [
+        "ODI",
+        "T20",
+        "T20I"
+      ],
+      "evidence": [
+        {
+          "source": "IPL",
+          "url": "https://www.iplt20.com/players/f7f8217f-56b7-43b5-893a-129e45e3d4be/abdul-samad/stats?timeline=2020",
+          "detail": "Official IPL player page identifies Abdul Samad, India, DOB 2001-10-28, IPL debut 2020 and SRH/LSG appearances, independently matching the original IPL registry 8e514b4c."
+        },
+        {
+          "source": "PCB",
+          "url": "https://www.pcb.com.pk/player-detail.php?action=view_profile&player_id=40822",
+          "detail": "Official player 40822 identifies Pakistan Abdul Samad, DOB 1998-01-25, Faisalabad. PCB's 14 March 2025 tour announcement calls him uncapped before the 16 March opener; the original Pakistan fixture uses registry 8e554b6b."
+        },
+        {
+          "source": "ICC official catalog",
+          "url": "https://assets-icc.sportz.io/cricket/v2/player",
+          "detail": "Separate Japan player 106838 is Abdul Samad born 1994-01-15, with 2024 debut against Mongolia. The original Japan-Mongolia fixture 1431120 uses registry 21dbacff."
+        },
+        {
+          "source": "Japan Cricket Association",
+          "url": "https://www.cricket.or.jp/en/records",
+          "detail": "Official JCA international records separately identify Samad, Abdul, Japan player number 106."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/ipl/1216532.json",
+          "sha256": "9e6b8224c9b78e6baaa20ce7ed6e4a87766eff3c17da5383ee1f670537173fc5",
+          "detail": "2020-09-29: Sunrisers Hyderabad v Delhi Capitals uses Abdul Samad = 8e514b4c. This is the original per-match identity, not a names.csv alias."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/t20i/1443549.json",
+          "sha256": "ecd8b934c740d9be85b70e41111cd5e0900037bb5c236b8e926e8f1751a2423f",
+          "detail": "2025-03-16: Pakistan v New Zealand uses Abdul Samad = 8e554b6b. This is the original per-match identity, not a names.csv alias."
+        },
+        {
+          "source": "Original Cricsheet match registry",
+          "url": "https://cricsheet.org/",
+          "path": "data/raw/t20i/1431120.json",
+          "sha256": "923a6513579b3f57638117d9fe5dc9c70e7162c422972cf0a9e1fedd7807f0aa",
+          "detail": "2024-05-07: Japan v Mongolia uses Abdul Samad = 21dbacff. This is the original per-match identity, not a names.csv alias."
+        }
+      ],
+      "reason": "Original scorecards bind three different people to this one catalog UUID: Indian IPL player 8e514b4c (2001-10-28), Pakistan player 8e554b6b (1998-01-25), and Japan player 21dbacff (1994-01-15). A single career provider would omit or misattribute other people's records. Preserve all original scorecards and hold full-career overlays pending an audited split.",
+      "ownership": {
+        "8e514b4c": {
+          "country": "India",
+          "formats": [
+            "T20"
+          ]
+        },
+        "8e554b6b": {
+          "country": "Pakistan",
+          "formats": [
+            "ODI",
+            "T20I"
+          ]
+        },
+        "21dbacff": {
+          "country": "Japan",
+          "formats": [
+            "T20I"
+          ]
+        }
+      },
+      "automatic_import": false,
+      "original_context": [
+        {
+          "player_id": "d8e230ef-3108-4e44-9594-74f8ef91a84a",
+          "format": "ODI",
+          "team_name": "Pakistan",
+          "matches": 6,
+          "first_match": "2026-03-11",
+          "last_match": "2026-06-04"
+        },
+        {
+          "player_id": "d8e230ef-3108-4e44-9594-74f8ef91a84a",
+          "format": "T20",
+          "team_name": "Lucknow Super Giants",
+          "matches": 20,
+          "first_match": "2025-03-27",
+          "last_match": "2026-05-23"
+        },
+        {
+          "player_id": "d8e230ef-3108-4e44-9594-74f8ef91a84a",
+          "format": "T20",
+          "team_name": "Sunrisers Hyderabad",
+          "matches": 40,
+          "first_match": "2020-09-29",
+          "last_match": "2024-05-26"
+        },
+        {
+          "player_id": "d8e230ef-3108-4e44-9594-74f8ef91a84a",
+          "format": "T20I",
+          "team_name": "Japan",
+          "matches": 19,
+          "first_match": "2024-05-07",
+          "last_match": "2026-05-18"
+        },
+        {
+          "player_id": "d8e230ef-3108-4e44-9594-74f8ef91a84a",
+          "format": "T20I",
+          "team_name": "Pakistan",
+          "matches": 7,
+          "first_match": "2025-03-16",
+          "last_match": "2026-10-13"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "fill_missing_formats": 7,
+    "held_composite_profiles": 3,
+    "approved_identity_links": 0,
+    "new_format_summaries": 11
+  }
+}
+

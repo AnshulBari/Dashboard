@@ -12,6 +12,7 @@ from sqlalchemy import text
 
 from backend.utils.database import get_db
 from backend.utils.validation import format_scope_clause, full_member_clause, validate_uuid
+from backend.services.match_classification import official_match_clause, match_classification_review
 
 router = APIRouter()
 
@@ -121,7 +122,7 @@ def list_matches(
         )
         params["venue"] = venue
 
-    where_sql = " AND ".join(where_clauses)
+    where_sql = " AND ".join(where_clauses) + official_match_clause(db)
 
     rows = db.execute(
         text(f"""
@@ -246,4 +247,8 @@ def get_match(match_id: str, db: Session = Depends(get_db)):
     else:
         d["result"] = "No result"
 
+    review = match_classification_review(db, match_id)
+    if review:
+        d.update(original_format=d["format"], scope_note=review["message"],
+                 classification_scope=review["scope"], classification_review=review)
     return d

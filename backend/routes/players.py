@@ -383,12 +383,33 @@ def get_player(player_id: str, format: Optional[str] = Query(None), db: Session 
             d[field] = None
     d.setdefault("profile_source_url", None)
     d.update(profile_role_fields(db, {**d, "id": stats_id}))
-    d["career_spans"] = [] if d["identity_review"] else career_spans(db, stats_id, target_format)
+    d["career_spans"] = [] if d["identity_review"] else career_spans(db, stats_id, target_format, resolved=True)
     impact_row = next(iter(player_population(db, target_format, player_id=stats_id)), None)
     d["impact_score"] = impact_row["impact_score"] if impact_row else None
     d["impact_context"] = "career"
     d["career_coverage"] = impact_row.get("career_coverage") if impact_row else {"scope": "partial_catalog", "complete": False, "sources": []}
     d["impact_details"] = impact_row["impact_details"] if impact_row else {"description": "Insufficient catalog evidence to calculate career impact."}
+    from backend.services.match_classification import player_classification_review
+    classification = player_classification_review(db, stats_id, target_format, resolved=True)
+    d["classification_review"], d["scope_note"] = None, None
+    if classification:
+        coverage = dict(d["career_coverage"] or {})
+        verified_formats = {source["format"] for source in coverage.get("sources", [])}
+        withheld_formats = [fmt for fmt in classification["formats"] if fmt not in verified_formats]
+        d["classification_review"] = {**classification, "withheld_formats": withheld_formats}
+        if withheld_formats:
+            labels = ", ".join(withheld_formats)
+            d["scope_note"] = (f"Some recorded appearances are non-international fixtures. Official {labels} career totals "
+                               "are unavailable until a complete official career record is verified. Any verified formats are shown separately.")
+            coverage.update(scope="partial_catalog", complete=False, withheld_formats=withheld_formats)
+            if not impact_row:
+                d["impact_details"] = {**d["impact_details"], "eligibility_status": "match_classification_review",
+                                       "description": "Career Impact is unavailable until official career evidence is verified for this format."}
+        else:
+            d["scope_note"] = ("Some catalog appearances are non-international fixtures and are excluded from official statistics. "
+                               "The verified full-career totals shown here remain available.")
+        coverage["scope_note"] = d["scope_note"]
+        d["career_coverage"] = coverage
     d["team_name"] = _player_display_team(db, stats_id, target_format, d.get("team_name"))
     if impact_row and impact_row.get("source_country"):
         d["country"] = impact_row["source_country"]
@@ -547,6 +568,7 @@ def get_player_matchups(
             status_code=400, detail="Invalid matchup type. Must be batting or bowling"
         )
 
+    from backend.services.match_classification import official_matchup_clause
     if type == "batting":
         rows = db.execute(
             text(f"""
@@ -564,7 +586,7 @@ def get_player_matchups(
                 FROM batter_bowler_matchups bbm
                 JOIN player_identity_map im ON im.player_id=bbm.bowler_id
                 JOIN players p ON im.canonical_player_id = p.id
-                WHERE bbm.batter_id = :pid AND {matchup_filter}
+                WHERE bbm.batter_id = :pid AND {matchup_filter}{official_matchup_clause(db)}
                 GROUP BY bbm.bowler_id, im.canonical_player_id, p.canonical_name, p.full_name
                 ORDER BY total_runs DESC
                 LIMIT 20
@@ -588,7 +610,7 @@ def get_player_matchups(
                 FROM batter_bowler_matchups bbm
                 JOIN player_identity_map im ON im.player_id=bbm.batter_id
                 JOIN players p ON im.canonical_player_id = p.id
-                WHERE bbm.bowler_id = :pid AND {matchup_filter}
+                WHERE bbm.bowler_id = :pid AND {matchup_filter}{official_matchup_clause(db)}
                 GROUP BY bbm.batter_id, im.canonical_player_id, p.canonical_name, p.full_name
                 ORDER BY total_wickets DESC
                 LIMIT 20

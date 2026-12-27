@@ -29,7 +29,7 @@ def records_available(db) -> bool:
         # from spending seconds discovering this fixed, additive schema.
         schema_rows = connection.execute(text("""SELECT table_name, column_name
             FROM information_schema.columns WHERE table_schema = current_schema()
-            AND table_name IN ('player_career_records', 'player_batting_stats', 'player_bowling_stats', 'player_profile_records', 'player_identity_reviews', 'player_identity_links')""")).all()
+            AND table_name IN ('player_career_records', 'player_batting_stats', 'player_bowling_stats', 'player_profile_records', 'player_identity_reviews', 'player_identity_links', 'match_classification_reviews')""")).all()
         exists = any(row.table_name == "player_career_records" for row in schema_rows)
         columns = {skill: {row.column_name for row in schema_rows if row.table_name == f"player_{skill}_stats"}
                    for skill in ("batting", "bowling")} if exists else {}
@@ -37,6 +37,7 @@ def records_available(db) -> bool:
         columns["profile"] = {row.column_name for row in schema_rows if row.table_name == "player_profile_records"}
         columns["review"] = {row.column_name for row in schema_rows if row.table_name == "player_identity_reviews"}
         columns["identity_links"] = {row.column_name for row in schema_rows if row.table_name == "player_identity_links"}
+        columns["match_classification"] = {row.column_name for row in schema_rows if row.table_name == "match_classification_reviews"}
     else:
         inspector = inspect(connection)
         exists = inspector.has_table("player_career_records")
@@ -46,6 +47,7 @@ def records_available(db) -> bool:
         columns["profile"] = {column["name"] for column in inspector.get_columns("player_profile_records")} if inspector.has_table("player_profile_records") else set()
         columns["review"] = {column["name"] for column in inspector.get_columns("player_identity_reviews")} if inspector.has_table("player_identity_reviews") else set()
         columns["identity_links"] = {column["name"] for column in inspector.get_columns("player_identity_links")} if inspector.has_table("player_identity_links") else set()
+        columns["match_classification"] = {column["name"] for column in inspector.get_columns("match_classification_reviews")} if inspector.has_table("match_classification_reviews") else set()
     with _LOCK:
         _TABLES[bind] = (time.monotonic(), exists, columns)
     return exists
@@ -93,7 +95,10 @@ def career_ctes(db, *, player_param: str | None = None) -> str:
     Period-specific tables and original ingestion baselines remain untouched.
     """
     from backend.services.player_identity import identity_ctes
+    from backend.services.match_classification import classification_ctes
     identities = identity_ctes(db)
+    classified = classification_ctes(db)
+    identities += classified
     if player_param is not None and (not player_param.replace("_", "").isalnum() or player_param[0].isdigit()):
         raise ValueError("Expected a trusted player bind name")
     if player_param:
@@ -107,6 +112,11 @@ def career_ctes(db, *, player_param: str | None = None) -> str:
     available = records_available(db)
     held = metadata_available(db, "review")
     legacy_hold = " AND p.player_id NOT IN (SELECT player_id FROM player_identity_reviews)" if held else ""
+    if classified:
+        legacy_hold += """ AND (p.period <> 'career' OR NOT EXISTS (
+            SELECT 1 FROM classified_player_formats cf JOIN player_identity_map ci
+              ON ci.canonical_player_id=cf.player_id
+            WHERE ci.player_id=p.player_id AND cf.format=p.format))"""
     source_hold = " WHERE s.player_id NOT IN (SELECT player_id FROM player_identity_reviews)" if held else ""
     if selected:
         source_hold += (" AND " if source_hold else " WHERE ") + "s." + selected

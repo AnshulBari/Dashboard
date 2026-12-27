@@ -9,6 +9,7 @@ from sqlalchemy import text
 
 from backend.services.career_records import metadata_available
 from backend.services.player_identity import identity_ctes
+from backend.services.match_classification import classification_available, official_match_clause
 
 
 _FIELDS = (
@@ -38,7 +39,9 @@ tie. Unrelated reference-only records are preserved verbatim.
           JOIN matches m ON m.id=b.match_id WHERE m.season_id=:season_id
     ) SELECT 1 FROM reviewed_player_links l JOIN participants p ON p.player_id=l.alias_player_id
       LIMIT 1"""), {"season_id": season_id}).first()
-    if not linked:
+    classified = (db.execute(text("""SELECT 1 FROM match_classification_reviews mc JOIN matches m ON m.id=mc.match_id
+        WHERE m.season_id=:season_id LIMIT 1"""), {"season_id": season_id}).first() if classification_available(db) else None)
+    if not linked and not classified:
         return "", "season_player_stats"
 
     def complete(column):
@@ -55,10 +58,14 @@ tie. Unrelated reference-only records are preserved verbatim.
     ), linked_season_players AS (
         SELECT DISTINCT l.canonical_player_id AS player_id FROM reviewed_player_links l
         JOIN canonical_season_participants p ON p.player_id=l.alias_player_id
+        UNION SELECT im.canonical_player_id FROM canonical_season_participants p
+        JOIN player_identity_map im ON im.player_id=p.player_id
+        WHERE {1 if classified else 0}=1
     ), canonical_season_matches AS (
-        SELECT id, format FROM matches WHERE season_id=:season_id
+        SELECT m.id, m.format FROM matches m WHERE m.season_id=:season_id
           AND match_date <= CURRENT_DATE AND COALESCE(is_live,false)=false
           AND result_type IN ('win','tie','draw','no_result','abandoned')
+          {official_match_clause(db, 'm')}
     ), canonical_bat_candidates AS (
         SELECT im.canonical_player_id AS player_id,b.match_id,b.innings_id,
           b.runs,b.balls,b.fours,b.sixes,b.is_not_out,
@@ -140,6 +147,7 @@ tie. Unrelated reference-only records are preserved verbatim.
         FROM season_player_stats s JOIN player_identity_map im ON im.player_id=s.player_id
         JOIN linked_season_players l ON l.player_id=im.canonical_player_id
         WHERE s.season_id=:season_id
+          AND {0 if classified else 1}=1
           AND NOT EXISTS (SELECT 1 FROM canonical_season_activity a WHERE a.player_id=im.canonical_player_id)
     ), canonical_season_stats AS (
         SELECT {','.join('s.' + field for field in _FIELDS)} FROM season_player_stats s

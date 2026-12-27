@@ -13,6 +13,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from backend.player_roles_snapshot import PLAYER_ROLES_SNAPSHOT
+from backend.services.match_classification import official_match_clause
 
 
 ROLE_CODES = {
@@ -43,6 +44,7 @@ CAREER_ROLE_EVIDENCE_SQL = text("""
         JOIN match_batting_summary s ON s.player_id = p.id
         JOIN matches m ON m.id = s.match_id
         WHERE s.batting_position BETWEEN 1 AND 11
+          /* official_match_scope */
           AND m.match_date <= :today AND COALESCE(m.is_live, false) = false
     )
     SELECT COUNT(*) AS innings, AVG(1.0 * batting_position) AS average_position
@@ -106,7 +108,7 @@ def profile_role_fields(db: Session, player: dict) -> dict:
         detail = published["role_detail"]
         fields.update(role_source="published", role_source_url=published["source_url"])
     if not detail:
-        evidence = db.execute(CAREER_ROLE_EVIDENCE_SQL,
+        evidence = db.execute(text(str(CAREER_ROLE_EVIDENCE_SQL).replace("/* official_match_scope */", official_match_clause(db, "m"))),
             {"pid": player["id"], "icc_id": identifier if identifier.isdigit() else "",
              "today": date.today().isoformat()}).mappings().one()
         if evidence["innings"] >= 5 and evidence["average_position"] is not None:

@@ -19,6 +19,10 @@ def _json(value):
 
 
 def _priority(source, field):
+    # A reviewed national-board correction takes precedence over a conflicting
+    # syndicated birth date. The binding itself is verified before import.
+    if field == "date_of_birth" and source.get("source") == "PCB" and source.get("review_reference"):
+        return 4
     if field in {"display_name", "legal_name"} and source.get("representation") == "search":
         return 0
     if source.get("representation") == "catalog":
@@ -105,16 +109,24 @@ def profile_revision(db):
         sources.append("SELECT MAX(created_at) AS revision FROM player_identity_reviews")
     if metadata_available(db, "identity_links"):
         sources.append("SELECT MAX(created_at) AS revision FROM player_identity_links")
+    if metadata_available(db, "match_classification", "match_id"):
+        sources.append("SELECT MAX(reviewed_at) AS revision FROM match_classification_reviews")
     query = "SELECT MAX(revision) FROM (" + " UNION ALL ".join(sources) + ") changes"
     return db.execute(text(query)).scalar()
 
 
-def career_spans(db, player_id, scope):
+def career_spans(db, player_id, scope, *, resolved=False):
     if not metadata_available(db, "career", "first_match_date"):
         return []
+    from backend.services.career_records import career_ctes
+    from backend.services.player_identity import resolve_player_data_id
+
+    player_id = str(player_id) if resolved else resolve_player_data_id(db, str(player_id))
     formats = ("Test", "ODI", "T20I") if scope in {"INTL", "International"} else (scope,)
-    rows = db.execute(text("""SELECT format, first_match_date, last_match_date, source, source_url
-        FROM player_career_records WHERE player_id=:id ORDER BY format"""), {"id": str(player_id)}).mappings()
+    rows = db.execute(text(f"""WITH {career_ctes(db, player_param='span_player_id')}
+        SELECT format, first_match_date, last_match_date, source, source_url
+        FROM career_selected_sources WHERE canonical_player_id=:span_player_id ORDER BY format"""),
+        {"span_player_id": player_id}).mappings()
     return [{"format": row["format"], "first_match_date": str(row["first_match_date"]) if row["first_match_date"] else None,
              "last_match_date": str(row["last_match_date"]) if row["last_match_date"] else None,
              "source": row["source"], "source_url": row["source_url"]} for row in rows if row["format"] in formats]

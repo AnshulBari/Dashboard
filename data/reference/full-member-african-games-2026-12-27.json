@@ -1,0 +1,1710 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-27T09:34:32.157979+00:00",
+  "purpose": "Separate match-classification review for nine South African university players and Rodney Mupfudza. This file authorizes no player identity merge, career import, match relabel or database mutation.",
+  "summary": {
+    "review_match_classification": 10,
+    "fixture_reviews": 6,
+    "affected_scorecard_player_ids": 78,
+    "verified_full_career_payloads": 0
+  },
+  "decisions": [
+    {
+      "player_id": "f0b0d936-63eb-4cde-ba32-6e8831b95f9a",
+      "catalog_name": "AQM Yako",
+      "action": "review_match_classification",
+      "source_candidates": [
+        {
+          "source": "ICC",
+          "source_player_id": "120278",
+          "published_name": "Aohiwe Yako",
+          "published_full_name": "Aohiwe Yako",
+          "date_of_birth": null,
+          "country": "South Africa",
+          "source_url": "https://www.icc-cricket.com/players/120278",
+          "identity_review_status": "candidate_biography_only",
+          "career_availability": "no_international_summary"
+        }
+      ],
+      "formats": [],
+      "catalog_formats_under_review": [
+        "T20I"
+      ],
+      "evidence": [
+        {
+          "reference": "classification-espn-ani"
+        },
+        {
+          "reference": "primary-teamsa-match"
+        },
+        {
+          "reference": "primary-icc-feed"
+        },
+        {
+          "reference": "register",
+          "identifier": "3f4456f5",
+          "espn_id": "1425077"
+        }
+      ],
+      "reason": "The retained Ghana appearance belongs to the university side at the African Games; reported status withdrawal makes it unsuitable for automatic international-career filling.",
+      "original_context": [
+        {
+          "player_id": "f0b0d936-63eb-4cde-ba32-6e8831b95f9a",
+          "format": "T20I",
+          "team_name": "South Africa",
+          "matches": 1,
+          "first_match": "2024-03-17",
+          "last_match": "2024-03-17"
+        }
+      ],
+      "fixture_ids": [
+        "183ebf78-4d52-4b8a-a09b-a99076c78e5f"
+      ],
+      "provider_check": {
+        "id": "120278",
+        "error": "ICC publishes no international career summary for this identity",
+        "checked_at": "2026-12-27T09:31:08.501188+00:00"
+      },
+      "automatic_import_allowed": false
+    },
+    {
+      "player_id": "61e58110-ad08-43fa-9ba1-b1684a2133ba",
+      "catalog_name": "E Frosler",
+      "action": "review_match_classification",
+      "source_candidates": [
+        {
+          "source": "ICC",
+          "source_player_id": "120279",
+          "published_name": "Ethan Fosler",
+          "published_full_name": "Ethan Fosler",
+          "date_of_birth": null,
+          "country": "South Africa",
+          "source_url": "https://www.icc-cricket.com/players/120279",
+          "identity_review_status": "candidate_biography_only",
+          "career_availability": "no_international_summary"
+        }
+      ],
+      "formats": [],
+      "catalog_formats_under_review": [
+        "T20I"
+      ],
+      "evidence": [
+        {
+          "reference": "classification-espn-ani"
+        },
+        {
+          "reference": "primary-teamsa-match"
+        },
+        {
+          "reference": "primary-icc-feed"
+        },
+        {
+          "reference": "register",
+          "identifier": "333cbc00",
+          "espn_id": "1255962"
+        }
+      ],
+      "reason": "The retained Ghana appearance belongs to the university side at the African Games; reported status withdrawal makes it unsuitable for automatic international-career filling.",
+      "original_context": [
+        {
+          "player_id": "61e58110-ad08-43fa-9ba1-b1684a2133ba",
+          "format": "T20I",
+          "team_name": "South Africa",
+          "matches": 1,
+          "first_match": "2024-03-17",
+          "last_match": "2024-03-17"
+        }
+      ],
+      "fixture_ids": [
+        "183ebf78-4d52-4b8a-a09b-a99076c78e5f"
+      ],
+      "provider_check": {
+        "id": "120279",
+        "error": "ICC publishes no international career summary for this identity",
+        "checked_at": "2026-12-27T09:31:08.500842+00:00"
+      },
+      "automatic_import_allowed": false
+    },
+    {
+      "player_id": "26a1acde-85ff-42de-b7e5-ca73479116ee",
+      "catalog_name": "G Van Heerden",
+      "action": "review_match_classification",
+      "source_candidates": [
+        {
+          "source": "ICC",
+          "source_player_id": "84739",
+          "published_name": "George Van Heerden",
+          "published_full_name": "George Van Heerden",
+          "date_of_birth": "2003-09-11",
+          "country": "South Africa",
+          "source_url": "https://www.icc-cricket.com/players/84739",
+          "identity_review_status": "candidate_biography_only",
+          "career_availability": "no_international_summary"
+        }
+      ],
+      "formats": [],
+      "catalog_formats_under_review": [
+        "T20I"
+      ],
+      "evidence": [
+        {
+          "reference": "classification-espn-ani"
+        },
+        {
+          "reference": "primary-teamsa-match"
+        },
+        {
+          "reference": "primary-icc-feed"
+        },
+        {
+          "reference": "register",
+          "identifier": "d0332cfb",
+          "espn_id": "946177"
+        }
+      ],
+      "reason": "The retained Ghana appearance belongs to the university side at the African Games; reported status withdrawal makes it unsuitable for automatic international-career filling.",
+      "original_context": [
+        {
+          "player_id": "26a1acde-85ff-42de-b7e5-ca73479116ee",
+          "format": "T20I",
+          "team_name": "South Africa",
+          "matches": 1,
+          "first_match": "2024-03-17",
+          "last_match": "2024-03-17"
+        }
+      ],
+      "fixture_ids": [
+        "183ebf78-4d52-4b8a-a09b-a99076c78e5f"
+      ],
+      "provider_check": {
+        "id": "84739",
+        "error": "ICC publishes no international career summary for this identity",
+        "checked_at": "2026-12-27T09:31:09.105776+00:00"
+      },
+      "automatic_import_allowed": false
+    },
+    {
+      "player_id": "686a36d6-081c-41c9-b94d-39a45414ebd1",
+      "catalog_name": "H Pieterse",
+      "action": "review_match_classification",
+      "source_candidates": [
+        {
+          "source": "ICC",
+          "source_player_id": "72514",
+          "published_name": "Heinrigh Pieterse",
+          "published_full_name": "Heinrigh Pieterse",
+          "date_of_birth": "2002-01-11",
+          "country": "South Africa",
+          "source_url": "https://www.icc-cricket.com/players/72514",
+          "identity_review_status": "candidate_biography_only",
+          "career_availability": "no_international_summary"
+        }
+      ],
+      "formats": [],
+      "catalog_formats_under_review": [
+        "T20I"
+      ],
+      "evidence": [
+        {
+          "reference": "classification-espn-ani"
+        },
+        {
+          "reference": "primary-teamsa-match"
+        },
+        {
+          "reference": "primary-icc-feed"
+        },
+        {
+          "reference": "register",
+          "identifier": "fc2ddc2c",
+          "espn_id": "1192197"
+        }
+      ],
+      "reason": "The retained Ghana appearance belongs to the university side at the African Games; reported status withdrawal makes it unsuitable for automatic international-career filling.",
+      "original_context": [
+        {
+          "player_id": "686a36d6-081c-41c9-b94d-39a45414ebd1",
+          "format": "T20I",
+          "team_name": "South Africa",
+          "matches": 1,
+          "first_match": "2024-03-17",
+          "last_match": "2024-03-17"
+        }
+      ],
+      "fixture_ids": [
+        "183ebf78-4d52-4b8a-a09b-a99076c78e5f"
+      ],
+      "provider_check": {
+        "id": "72514",
+        "error": "ICC publishes no international career summary for this identity",
+        "checked_at": "2026-12-27T09:31:09.064811+00:00"
+      },
+      "automatic_import_allowed": false
+    },
+    {
+      "player_id": "b13e77f1-2705-47ec-8dde-7190ac0d31eb",
+      "catalog_name": "J Prodehl",
+      "action": "review_match_classification",
+      "source_candidates": [
+        {
+          "source": "ICC",
+          "source_player_id": "88482",
+          "published_name": "Jesse Prodehl",
+          "published_full_name": "Jesse Prodehl",
+          "date_of_birth": "2003-11-11",
+          "country": "South Africa",
+          "source_url": "https://www.icc-cricket.com/players/88482",
+          "identity_review_status": "candidate_biography_only",
+          "career_availability": "no_international_summary"
+        }
+      ],
+      "formats": [],
+      "catalog_formats_under_review": [
+        "T20I"
+      ],
+      "evidence": [
+        {
+          "reference": "classification-espn-ani"
+        },
+        {
+          "reference": "primary-teamsa-match"
+        },
+        {
+          "reference": "primary-icc-feed"
+        },
+        {
+          "reference": "register",
+          "identifier": "45be80ed",
+          "espn_id": "1282001"
+        }
+      ],
+      "reason": "The retained Ghana appearance belongs to the university side at the African Games; reported status withdrawal makes it unsuitable for automatic international-career filling.",
+      "original_context": [
+        {
+          "player_id": "b13e77f1-2705-47ec-8dde-7190ac0d31eb",
+          "format": "T20I",
+          "team_name": "South Africa",
+          "matches": 1,
+          "first_match": "2024-03-17",
+          "last_match": "2024-03-17"
+        }
+      ],
+      "fixture_ids": [
+        "183ebf78-4d52-4b8a-a09b-a99076c78e5f"
+      ],
+      "provider_check": {
+        "id": "88482",
+        "error": "ICC publishes no international career summary for this identity",
+        "checked_at": "2026-12-27T09:31:09.631026+00:00"
+      },
+      "automatic_import_allowed": false
+    },
+    {
+      "player_id": "0d40dce5-a948-4941-8434-2888127b2d89",
+      "catalog_name": "J Raubenheimer",
+      "action": "review_match_classification",
+      "source_candidates": [
+        {
+          "source": "ICC",
+          "source_player_id": "75120",
+          "published_name": "Jason Raubenheimer",
+          "published_full_name": "Jason Raubenheimer",
+          "date_of_birth": "1999-01-04",
+          "country": "South Africa",
+          "source_url": "https://www.icc-cricket.com/players/75120",
+          "identity_review_status": "candidate_biography_only",
+          "career_availability": "no_international_summary"
+        }
+      ],
+      "formats": [],
+      "catalog_formats_under_review": [
+        "T20I"
+      ],
+      "evidence": [
+        {
+          "reference": "classification-espn-ani"
+        },
+        {
+          "reference": "primary-teamsa-match"
+        },
+        {
+          "reference": "primary-icc-feed"
+        },
+        {
+          "reference": "register",
+          "identifier": "3c338b6a",
+          "espn_id": "595881"
+        }
+      ],
+      "reason": "The retained Ghana appearance belongs to the university side at the African Games; reported status withdrawal makes it unsuitable for automatic international-career filling.",
+      "original_context": [
+        {
+          "player_id": "0d40dce5-a948-4941-8434-2888127b2d89",
+          "format": "T20I",
+          "team_name": "South Africa",
+          "matches": 1,
+          "first_match": "2024-03-17",
+          "last_match": "2024-03-17"
+        }
+      ],
+      "fixture_ids": [
+        "183ebf78-4d52-4b8a-a09b-a99076c78e5f"
+      ],
+      "provider_check": {
+        "id": "75120",
+        "error": "ICC publishes no international career summary for this identity",
+        "checked_at": "2026-12-27T09:31:09.667082+00:00"
+      },
+      "automatic_import_allowed": false
+    },
+    {
+      "player_id": "36dd1683-507d-4532-b829-a0e238d074a6",
+      "catalog_name": "L Ntanzi",
+      "action": "review_match_classification",
+      "source_candidates": [
+        {
+          "source": "ICC",
+          "source_player_id": "71157",
+          "published_name": "Lifa Ntanzi",
+          "published_full_name": "Lifa Ntanzi",
+          "date_of_birth": "2001-08-13",
+          "country": "South Africa",
+          "source_url": "https://www.icc-cricket.com/players/71157",
+          "identity_review_status": "candidate_biography_only",
+          "career_availability": "no_international_summary"
+        }
+      ],
+      "formats": [],
+      "catalog_formats_under_review": [
+        "T20I"
+      ],
+      "evidence": [
+        {
+          "reference": "classification-espn-ani"
+        },
+        {
+          "reference": "primary-teamsa-match"
+        },
+        {
+          "reference": "primary-icc-feed"
+        },
+        {
+          "reference": "register",
+          "identifier": "5260d30c",
+          "espn_id": "1071023"
+        }
+      ],
+      "reason": "The retained Ghana appearance belongs to the university side at the African Games; reported status withdrawal makes it unsuitable for automatic international-career filling.",
+      "original_context": [
+        {
+          "player_id": "36dd1683-507d-4532-b829-a0e238d074a6",
+          "format": "T20I",
+          "team_name": "South Africa",
+          "matches": 1,
+          "first_match": "2024-03-17",
+          "last_match": "2024-03-17"
+        }
+      ],
+      "fixture_ids": [
+        "183ebf78-4d52-4b8a-a09b-a99076c78e5f"
+      ],
+      "provider_check": {
+        "id": "71157",
+        "error": "ICC publishes no international career summary for this identity",
+        "checked_at": "2026-12-27T09:31:10.216084+00:00"
+      },
+      "automatic_import_allowed": false
+    },
+    {
+      "player_id": "9f3c811d-ea52-4dd9-b43e-fe4f17107930",
+      "catalog_name": "M Joseph",
+      "action": "review_match_classification",
+      "source_candidates": [
+        {
+          "source": "ICC",
+          "source_player_id": "114732",
+          "published_name": "Maahir Joseph",
+          "published_full_name": "Maahir Joseph",
+          "date_of_birth": "2004-03-26",
+          "country": "South Africa",
+          "source_url": "https://www.icc-cricket.com/players/114732",
+          "identity_review_status": "candidate_biography_only",
+          "career_availability": "no_international_summary"
+        }
+      ],
+      "formats": [],
+      "catalog_formats_under_review": [
+        "T20I"
+      ],
+      "evidence": [
+        {
+          "reference": "classification-espn-ani"
+        },
+        {
+          "reference": "primary-teamsa-match"
+        },
+        {
+          "reference": "primary-icc-feed"
+        },
+        {
+          "reference": "register",
+          "identifier": "b18ba97a",
+          "espn_id": "1407142"
+        }
+      ],
+      "reason": "The retained Ghana appearance belongs to the university side at the African Games; reported status withdrawal makes it unsuitable for automatic international-career filling.",
+      "original_context": [
+        {
+          "player_id": "9f3c811d-ea52-4dd9-b43e-fe4f17107930",
+          "format": "T20I",
+          "team_name": "South Africa",
+          "matches": 1,
+          "first_match": "2024-03-17",
+          "last_match": "2024-03-17"
+        }
+      ],
+      "fixture_ids": [
+        "183ebf78-4d52-4b8a-a09b-a99076c78e5f"
+      ],
+      "provider_check": {
+        "id": "114732",
+        "error": "ICC publishes no international career summary for this identity",
+        "checked_at": "2026-12-27T09:31:10.238286+00:00"
+      },
+      "automatic_import_allowed": false
+    },
+    {
+      "player_id": "28e4ead7-bdbc-4ba1-9f61-398b6695def0",
+      "catalog_name": "R Mupfudza",
+      "action": "review_match_classification",
+      "source_candidates": [
+        {
+          "source": "ICC",
+          "source_player_id": "75283",
+          "published_name": "Rodney Mupfudza",
+          "published_full_name": "Rodney Mupfudza",
+          "date_of_birth": "2001-08-12",
+          "country": "Zimbabwe",
+          "source_url": "https://www.icc-cricket.com/players/75283",
+          "identity_review_status": "candidate_biography_only",
+          "career_availability": "no_international_summary"
+        }
+      ],
+      "formats": [],
+      "catalog_formats_under_review": [
+        "T20I"
+      ],
+      "evidence": [
+        {
+          "reference": "classification-espn-ani"
+        },
+        {
+          "reference": "primary-mupfudza-club"
+        },
+        {
+          "reference": "primary-icc-feed"
+        },
+        {
+          "reference": "register",
+          "identifier": "f4417987",
+          "espn_id": "1217623"
+        }
+      ],
+      "reason": "Retained appearances are from Zimbabwe Emerging at the African Games; no verified published full international career is available.",
+      "original_context": [
+        {
+          "player_id": "28e4ead7-bdbc-4ba1-9f61-398b6695def0",
+          "format": "T20I",
+          "team_name": "Zimbabwe",
+          "matches": 5,
+          "first_match": "2024-03-17",
+          "last_match": "2024-03-23"
+        }
+      ],
+      "fixture_ids": [
+        "95a0c78c-eeae-49a6-8389-59e64675a1c7",
+        "e29f93bb-d317-4450-a277-7f271683162a",
+        "a1084c05-e572-4582-bb88-aecf97f74efe",
+        "16b8c972-379a-44dc-8bdd-7ad273164051",
+        "986f875d-dd0a-4365-ac58-f8a22ade924e"
+      ],
+      "provider_check": {
+        "id": "75283",
+        "error": "ICC publishes no international career summary for this identity",
+        "checked_at": "2026-12-27T09:31:10.819015+00:00"
+      },
+      "automatic_import_allowed": false
+    },
+    {
+      "player_id": "51a940d4-1ca1-49d2-a854-013b52e02494",
+      "catalog_name": "L Botha",
+      "action": "review_match_classification",
+      "source_candidates": [
+        {
+          "source": "ICC",
+          "source_player_id": "84556",
+          "published_name": "Lehan Botha",
+          "published_full_name": "Lehan Botha",
+          "date_of_birth": "2001-08-02",
+          "country": "South Africa",
+          "source_url": "https://www.icc-cricket.com/players/84556",
+          "identity_review_status": "candidate_biography_only",
+          "career_availability": "no_international_summary"
+        }
+      ],
+      "formats": [],
+      "catalog_formats_under_review": [
+        "T20I"
+      ],
+      "evidence": [
+        {
+          "reference": "classification-espn-ani"
+        },
+        {
+          "reference": "primary-teamsa-match"
+        },
+        {
+          "reference": "primary-icc-feed"
+        },
+        {
+          "reference": "register",
+          "identifier": "60285d55",
+          "espn_id": "1255246"
+        }
+      ],
+      "reason": "The retained Ghana appearance belongs to the university side at the African Games; reported status withdrawal makes it unsuitable for automatic international-career filling.",
+      "original_context": [
+        {
+          "player_id": "51a940d4-1ca1-49d2-a854-013b52e02494",
+          "format": "T20I",
+          "team_name": "South Africa",
+          "matches": 1,
+          "first_match": "2024-03-17",
+          "last_match": "2024-03-17"
+        }
+      ],
+      "fixture_ids": [
+        "183ebf78-4d52-4b8a-a09b-a99076c78e5f"
+      ],
+      "provider_check": {
+        "id": "84556",
+        "error": "ICC publishes no international career summary for this identity",
+        "checked_at": "2026-12-27T09:31:10.837570+00:00"
+      },
+      "automatic_import_allowed": false
+    }
+  ],
+  "match_reviews": [
+    {
+      "id": "95a0c78c-eeae-49a6-8389-59e64675a1c7",
+      "external_id": "1424752",
+      "match_date": "2024-03-17",
+      "competition": "African Games",
+      "team_a": "Zimbabwe",
+      "team_b": "Namibia",
+      "action": "review_match_classification",
+      "external_registry": "Cricsheet/ESPN match identifier",
+      "original_format": "T20I",
+      "published_event_team": "Zimbabwe Emerging",
+      "affected_player_ids": [
+        "7638b440-1388-4af7-97c1-c6b56cc12dba",
+        "04833fd9-2c44-4e92-b08a-fafcbb57bd14",
+        "893af54a-f788-4d48-8eb6-50e0394c9edc",
+        "703e5d09-fff3-4774-a627-ebf4ee67ef6a",
+        "737559c7-9005-4c73-8478-43e2fa22dff9",
+        "cc005d55-9560-4731-8e61-8ef02bb5ea5d",
+        "02410fd4-cc36-4dbe-8930-5beec36335e7",
+        "d593257c-92b9-4655-aa2d-057965e2a7f7",
+        "ef7a2049-14ea-4261-901a-e7a232342e92",
+        "e24e45c9-ce3f-4b04-b180-5bbf5271cf50",
+        "9dfc5d94-44da-4331-b93e-c06891663841",
+        "e216a1da-7e8b-4cad-8d74-07312aa305dd",
+        "969e28e3-4f08-462f-a519-dddcc11110a2",
+        "28e4ead7-bdbc-4ba1-9f61-398b6695def0",
+        "477e1aee-3b1a-4986-a8ea-d2da1759208b",
+        "0e4eba3a-7c94-45e9-a4db-1f309d1fc483",
+        "fe564e57-3671-4f97-8549-ef4fbba7d457",
+        "15bcd07b-0031-4a3f-91f4-e983de178740",
+        "194e8b89-8a1d-4db4-b477-f7c48b0b6e99",
+        "83b15308-3a2d-4804-b0a2-a1d8d45526ed",
+        "fc5050ce-df08-4667-999a-dd9bc0129bf9",
+        "614affa8-5a19-4840-ad84-1c94dada16fc"
+      ],
+      "evidence": {
+        "review_reference": "data/reference/full-member-african-games-2026-12-27.json",
+        "status": "reviewed_non_international",
+        "sources": [
+          {
+            "id": "classification-espn-ani",
+            "source": "ANI report of ICC confirmation to ESPNcricinfo",
+            "url": "https://thenewsmill.com/2024/03/south-africa-zimbabwes-matches-at-african-games-not-given-t20i-status/",
+            "detail": "The 2024-03-26 report explicitly includes South Africa men/women and Zimbabwe men among matches without T20I status. The original ESPNcricinfo report URL is retained separately; direct ICC/CSA status statements could not be retrieved."
+          },
+          {
+            "id": "classification-timeslive",
+            "source": "TimesLive report of ICC statement",
+            "url": "https://www.timeslive.co.za/sport/cricket/2024-03-26-icc-finally-provides-clarity-over-status-of-africa-games-t20-matches/",
+            "detail": "The 2024-03-26 article reports no international status for South African matches. This account does not explicitly enumerate Zimbabwe, so Zimbabwe scope relies on the more specific ANI/ESPN report and lack of an ICC career summary."
+          },
+          {
+            "id": "primary-ghana-host",
+            "source": "Ghana Cricket Association official host report",
+            "url": "https://ghanacricketassociation.com/cricket-players-that-wont-leave-you-unimpressed/",
+            "detail": "Host association confirms the March 17 Ghana match and names George Van Heerden, Maahir Joseph and Jason Raubenheimer."
+          }
+        ],
+        "original_format": "T20I",
+        "external_registry": "Cricsheet/ESPN match identifier",
+        "external_id": "1424752"
+      },
+      "no_relabel_to": "T20/IPL",
+      "import_action": "quarantine_official_statistics",
+      "scope": "unofficial_t20",
+      "reason": "African Games university/emerging fixture; excluded from official international statistics after reviewed ICC-status reports."
+    },
+    {
+      "id": "183ebf78-4d52-4b8a-a09b-a99076c78e5f",
+      "external_id": "1424754",
+      "match_date": "2024-03-17",
+      "competition": "African Games",
+      "team_a": "South Africa",
+      "team_b": "Ghana",
+      "action": "review_match_classification",
+      "external_registry": "Cricsheet/ESPN match identifier",
+      "original_format": "T20I",
+      "published_event_team": "University Sports South Africa",
+      "affected_player_ids": [
+        "f0b0d936-63eb-4cde-ba32-6e8831b95f9a",
+        "708da1a8-5c74-460a-a3bf-2a59c90ce410",
+        "61e58110-ad08-43fa-9ba1-b1684a2133ba",
+        "125db3d2-3f08-48e0-a72b-08dcba1b302c",
+        "26a1acde-85ff-42de-b7e5-ca73479116ee",
+        "686a36d6-081c-41c9-b94d-39a45414ebd1",
+        "b13e77f1-2705-47ec-8dde-7190ac0d31eb",
+        "0d40dce5-a948-4941-8434-2888127b2d89",
+        "9de18cbf-0e48-423a-8966-51b823ed1307",
+        "4808ea2a-96db-45b8-9d86-2c7dd02a57a7",
+        "8f5787e4-b624-42eb-b348-60044e255f3c",
+        "51a940d4-1ca1-49d2-a854-013b52e02494",
+        "36dd1683-507d-4532-b829-a0e238d074a6",
+        "46c2b4d0-4254-46b0-afdb-65be448147a6",
+        "9f3c811d-ea52-4dd9-b43e-fe4f17107930",
+        "a37a2fb4-e389-41c4-92d1-7a86194335cf",
+        "2e3cf138-c185-48dd-8e67-8d3d868be804",
+        "6a99fecc-80ef-460b-b2a7-e5b4b33ab262",
+        "60b2591c-9790-4596-ae43-dc79bf8d2350",
+        "7866149b-7049-453a-9f61-11479a5b7bf2"
+      ],
+      "evidence": {
+        "review_reference": "data/reference/full-member-african-games-2026-12-27.json",
+        "status": "reviewed_non_international",
+        "sources": [
+          {
+            "id": "classification-espn-ani",
+            "source": "ANI report of ICC confirmation to ESPNcricinfo",
+            "url": "https://thenewsmill.com/2024/03/south-africa-zimbabwes-matches-at-african-games-not-given-t20i-status/",
+            "detail": "The 2024-03-26 report explicitly includes South Africa men/women and Zimbabwe men among matches without T20I status. The original ESPNcricinfo report URL is retained separately; direct ICC/CSA status statements could not be retrieved."
+          },
+          {
+            "id": "classification-timeslive",
+            "source": "TimesLive report of ICC statement",
+            "url": "https://www.timeslive.co.za/sport/cricket/2024-03-26-icc-finally-provides-clarity-over-status-of-africa-games-t20-matches/",
+            "detail": "The 2024-03-26 article reports no international status for South African matches. This account does not explicitly enumerate Zimbabwe, so Zimbabwe scope relies on the more specific ANI/ESPN report and lack of an ICC career summary."
+          },
+          {
+            "id": "primary-ghana-host",
+            "source": "Ghana Cricket Association official host report",
+            "url": "https://ghanacricketassociation.com/cricket-players-that-wont-leave-you-unimpressed/",
+            "detail": "Host association confirms the March 17 Ghana match and names George Van Heerden, Maahir Joseph and Jason Raubenheimer."
+          }
+        ],
+        "original_format": "T20I",
+        "external_registry": "Cricsheet/ESPN match identifier",
+        "external_id": "1424754"
+      },
+      "no_relabel_to": "T20/IPL",
+      "import_action": "quarantine_official_statistics",
+      "scope": "unofficial_t20",
+      "reason": "African Games university/emerging fixture; excluded from official international statistics after reviewed ICC-status reports."
+    },
+    {
+      "id": "e29f93bb-d317-4450-a277-7f271683162a",
+      "external_id": "1424756",
+      "match_date": "2024-03-18",
+      "competition": "African Games",
+      "team_a": "Tanzania",
+      "team_b": "Zimbabwe",
+      "action": "review_match_classification",
+      "external_registry": "Cricsheet/ESPN match identifier",
+      "original_format": "T20I",
+      "published_event_team": "Zimbabwe Emerging",
+      "affected_player_ids": [
+        "b3be7edd-9364-48b2-8858-01fb437772f0",
+        "5c648b70-81cb-4821-b3fc-e600250e0afa",
+        "04833fd9-2c44-4e92-b08a-fafcbb57bd14",
+        "893af54a-f788-4d48-8eb6-50e0394c9edc",
+        "4849aca0-7d17-4815-91f6-b88a5841dca7",
+        "cc005d55-9560-4731-8e61-8ef02bb5ea5d",
+        "90c6b74a-af39-4cee-9718-9ce29a27f9f0",
+        "050f8de2-c35a-4230-92f3-f3820ab599b7",
+        "29bcbf16-af32-40bd-a5c7-27c391232b84",
+        "ad0d4da7-b3b4-40a9-9c95-6fd86345e398",
+        "969e28e3-4f08-462f-a519-dddcc11110a2",
+        "28e4ead7-bdbc-4ba1-9f61-398b6695def0",
+        "7691d1c9-432d-4729-967d-c6d359062e71",
+        "58bf6457-d19e-4b04-8f6e-4c890fbca15c",
+        "fe564e57-3671-4f97-8549-ef4fbba7d457",
+        "15bcd07b-0031-4a3f-91f4-e983de178740",
+        "194e8b89-8a1d-4db4-b477-f7c48b0b6e99",
+        "83b15308-3a2d-4804-b0a2-a1d8d45526ed",
+        "fc5050ce-df08-4667-999a-dd9bc0129bf9",
+        "614affa8-5a19-4840-ad84-1c94dada16fc",
+        "413ebf30-c2c3-4079-8a26-67fe9a60e92e",
+        "3edf5fe4-418e-4972-a39a-b80a56c8c4f7"
+      ],
+      "evidence": {
+        "review_reference": "data/reference/full-member-african-games-2026-12-27.json",
+        "status": "reviewed_non_international",
+        "sources": [
+          {
+            "id": "classification-espn-ani",
+            "source": "ANI report of ICC confirmation to ESPNcricinfo",
+            "url": "https://thenewsmill.com/2024/03/south-africa-zimbabwes-matches-at-african-games-not-given-t20i-status/",
+            "detail": "The 2024-03-26 report explicitly includes South Africa men/women and Zimbabwe men among matches without T20I status. The original ESPNcricinfo report URL is retained separately; direct ICC/CSA status statements could not be retrieved."
+          },
+          {
+            "id": "classification-timeslive",
+            "source": "TimesLive report of ICC statement",
+            "url": "https://www.timeslive.co.za/sport/cricket/2024-03-26-icc-finally-provides-clarity-over-status-of-africa-games-t20-matches/",
+            "detail": "The 2024-03-26 article reports no international status for South African matches. This account does not explicitly enumerate Zimbabwe, so Zimbabwe scope relies on the more specific ANI/ESPN report and lack of an ICC career summary."
+          },
+          {
+            "id": "primary-ghana-host",
+            "source": "Ghana Cricket Association official host report",
+            "url": "https://ghanacricketassociation.com/cricket-players-that-wont-leave-you-unimpressed/",
+            "detail": "Host association confirms the March 17 Ghana match and names George Van Heerden, Maahir Joseph and Jason Raubenheimer."
+          }
+        ],
+        "original_format": "T20I",
+        "external_registry": "Cricsheet/ESPN match identifier",
+        "external_id": "1424756"
+      },
+      "no_relabel_to": "T20/IPL",
+      "import_action": "quarantine_official_statistics",
+      "scope": "unofficial_t20",
+      "reason": "African Games university/emerging fixture; excluded from official international statistics after reviewed ICC-status reports."
+    },
+    {
+      "id": "a1084c05-e572-4582-bb88-aecf97f74efe",
+      "external_id": "1424762",
+      "match_date": "2024-03-20",
+      "competition": "African Games",
+      "team_a": "Nigeria",
+      "team_b": "Zimbabwe",
+      "action": "review_match_classification",
+      "external_registry": "Cricsheet/ESPN match identifier",
+      "original_format": "T20I",
+      "published_event_team": "Zimbabwe Emerging",
+      "affected_player_ids": [
+        "f119c96b-d893-4738-95a1-ae0e54150601",
+        "dc87c322-6da2-43a0-ae8b-83496752ea4a",
+        "8b84329a-1827-4548-8f82-c285592f3371",
+        "dca7c6e8-cc33-49f4-b913-a9f72199d5cf",
+        "25ca8808-1a5a-405c-b47b-a56a34ff81ed",
+        "6f234da4-dfca-4c15-b00c-78f41129da3a",
+        "969e28e3-4f08-462f-a519-dddcc11110a2",
+        "a8410b3d-e779-449c-9631-b29da30aeb61",
+        "1a3fca99-4b87-412c-b438-e2151f187705",
+        "28e4ead7-bdbc-4ba1-9f61-398b6695def0",
+        "faf9b49b-4362-49b6-9854-758e3eff1ace",
+        "e805362b-2dee-4c8f-835f-8ecaf14d854f",
+        "fe564e57-3671-4f97-8549-ef4fbba7d457",
+        "15bcd07b-0031-4a3f-91f4-e983de178740",
+        "194e8b89-8a1d-4db4-b477-f7c48b0b6e99",
+        "83b15308-3a2d-4804-b0a2-a1d8d45526ed",
+        "fc5050ce-df08-4667-999a-dd9bc0129bf9",
+        "a630df2d-05c5-4441-b542-a7a015890423",
+        "614affa8-5a19-4840-ad84-1c94dada16fc"
+      ],
+      "evidence": {
+        "review_reference": "data/reference/full-member-african-games-2026-12-27.json",
+        "status": "reviewed_non_international",
+        "sources": [
+          {
+            "id": "classification-espn-ani",
+            "source": "ANI report of ICC confirmation to ESPNcricinfo",
+            "url": "https://thenewsmill.com/2024/03/south-africa-zimbabwes-matches-at-african-games-not-given-t20i-status/",
+            "detail": "The 2024-03-26 report explicitly includes South Africa men/women and Zimbabwe men among matches without T20I status. The original ESPNcricinfo report URL is retained separately; direct ICC/CSA status statements could not be retrieved."
+          },
+          {
+            "id": "classification-timeslive",
+            "source": "TimesLive report of ICC statement",
+            "url": "https://www.timeslive.co.za/sport/cricket/2024-03-26-icc-finally-provides-clarity-over-status-of-africa-games-t20-matches/",
+            "detail": "The 2024-03-26 article reports no international status for South African matches. This account does not explicitly enumerate Zimbabwe, so Zimbabwe scope relies on the more specific ANI/ESPN report and lack of an ICC career summary."
+          },
+          {
+            "id": "primary-ghana-host",
+            "source": "Ghana Cricket Association official host report",
+            "url": "https://ghanacricketassociation.com/cricket-players-that-wont-leave-you-unimpressed/",
+            "detail": "Host association confirms the March 17 Ghana match and names George Van Heerden, Maahir Joseph and Jason Raubenheimer."
+          }
+        ],
+        "original_format": "T20I",
+        "external_registry": "Cricsheet/ESPN match identifier",
+        "external_id": "1424762"
+      },
+      "no_relabel_to": "T20/IPL",
+      "import_action": "quarantine_official_statistics",
+      "scope": "unofficial_t20",
+      "reason": "African Games university/emerging fixture; excluded from official international statistics after reviewed ICC-status reports."
+    },
+    {
+      "id": "16b8c972-379a-44dc-8bdd-7ad273164051",
+      "external_id": "1424765",
+      "match_date": "2024-03-21",
+      "competition": "African Games",
+      "team_a": "Zimbabwe",
+      "team_b": "Kenya",
+      "action": "review_match_classification",
+      "external_registry": "Cricsheet/ESPN match identifier",
+      "original_format": "T20I",
+      "published_event_team": "Zimbabwe Emerging",
+      "affected_player_ids": [
+        "67a568a1-6c39-4bb4-aba7-ab74fbd2d600",
+        "04833fd9-2c44-4e92-b08a-fafcbb57bd14",
+        "893af54a-f788-4d48-8eb6-50e0394c9edc",
+        "91ccc692-3179-469a-97b8-ebe91da8a92a",
+        "735723d7-481b-4ecf-9906-932aa9ce322c",
+        "5a3d375f-a31f-4992-a9c6-ffe0c4bb6834",
+        "cc005d55-9560-4731-8e61-8ef02bb5ea5d",
+        "a5ce4ca8-a188-4333-aaa5-0d2399d42f75",
+        "a5985687-0877-4e17-94f1-02f07ac6347b",
+        "f1a263c6-5b97-48bc-bbfa-70dddacf3486",
+        "d97db515-df3a-4732-bd6a-0631ad715f97",
+        "969e28e3-4f08-462f-a519-dddcc11110a2",
+        "28e4ead7-bdbc-4ba1-9f61-398b6695def0",
+        "52eb6028-107f-4212-83d5-63b3566cd101",
+        "ab01ca34-5490-4f9b-97d5-c66ae2fa4dd6",
+        "f5136d63-50db-4c86-b878-e90b287f9826",
+        "fe564e57-3671-4f97-8549-ef4fbba7d457",
+        "15bcd07b-0031-4a3f-91f4-e983de178740",
+        "194e8b89-8a1d-4db4-b477-f7c48b0b6e99",
+        "83b15308-3a2d-4804-b0a2-a1d8d45526ed",
+        "98e44845-46ac-4199-9062-27e9020a79cb",
+        "614affa8-5a19-4840-ad84-1c94dada16fc"
+      ],
+      "evidence": {
+        "review_reference": "data/reference/full-member-african-games-2026-12-27.json",
+        "status": "reviewed_non_international",
+        "sources": [
+          {
+            "id": "classification-espn-ani",
+            "source": "ANI report of ICC confirmation to ESPNcricinfo",
+            "url": "https://thenewsmill.com/2024/03/south-africa-zimbabwes-matches-at-african-games-not-given-t20i-status/",
+            "detail": "The 2024-03-26 report explicitly includes South Africa men/women and Zimbabwe men among matches without T20I status. The original ESPNcricinfo report URL is retained separately; direct ICC/CSA status statements could not be retrieved."
+          },
+          {
+            "id": "classification-timeslive",
+            "source": "TimesLive report of ICC statement",
+            "url": "https://www.timeslive.co.za/sport/cricket/2024-03-26-icc-finally-provides-clarity-over-status-of-africa-games-t20-matches/",
+            "detail": "The 2024-03-26 article reports no international status for South African matches. This account does not explicitly enumerate Zimbabwe, so Zimbabwe scope relies on the more specific ANI/ESPN report and lack of an ICC career summary."
+          },
+          {
+            "id": "primary-ghana-host",
+            "source": "Ghana Cricket Association official host report",
+            "url": "https://ghanacricketassociation.com/cricket-players-that-wont-leave-you-unimpressed/",
+            "detail": "Host association confirms the March 17 Ghana match and names George Van Heerden, Maahir Joseph and Jason Raubenheimer."
+          }
+        ],
+        "original_format": "T20I",
+        "external_registry": "Cricsheet/ESPN match identifier",
+        "external_id": "1424765"
+      },
+      "no_relabel_to": "T20/IPL",
+      "import_action": "quarantine_official_statistics",
+      "scope": "unofficial_t20",
+      "reason": "African Games university/emerging fixture; excluded from official international statistics after reviewed ICC-status reports."
+    },
+    {
+      "id": "986f875d-dd0a-4365-ac58-f8a22ade924e",
+      "external_id": "1424767",
+      "match_date": "2024-03-23",
+      "competition": "African Games",
+      "team_a": "Namibia",
+      "team_b": "Zimbabwe",
+      "action": "review_match_classification",
+      "external_registry": "Cricsheet/ESPN match identifier",
+      "original_format": "T20I",
+      "published_event_team": "Zimbabwe Emerging",
+      "affected_player_ids": [
+        "7638b440-1388-4af7-97c1-c6b56cc12dba",
+        "893af54a-f788-4d48-8eb6-50e0394c9edc",
+        "703e5d09-fff3-4774-a627-ebf4ee67ef6a",
+        "737559c7-9005-4c73-8478-43e2fa22dff9",
+        "5bd70fdd-356d-4ac0-82dc-419a7f230848",
+        "cc005d55-9560-4731-8e61-8ef02bb5ea5d",
+        "02410fd4-cc36-4dbe-8930-5beec36335e7",
+        "ef7a2049-14ea-4261-901a-e7a232342e92",
+        "e24e45c9-ce3f-4b04-b180-5bbf5271cf50",
+        "a5ce4ca8-a188-4333-aaa5-0d2399d42f75",
+        "9dfc5d94-44da-4331-b93e-c06891663841",
+        "e216a1da-7e8b-4cad-8d74-07312aa305dd",
+        "969e28e3-4f08-462f-a519-dddcc11110a2",
+        "00cf338a-97a5-45c2-b1c9-027da8ff1fc4",
+        "28e4ead7-bdbc-4ba1-9f61-398b6695def0",
+        "0e4eba3a-7c94-45e9-a4db-1f309d1fc483",
+        "fe564e57-3671-4f97-8549-ef4fbba7d457",
+        "15bcd07b-0031-4a3f-91f4-e983de178740",
+        "194e8b89-8a1d-4db4-b477-f7c48b0b6e99",
+        "83b15308-3a2d-4804-b0a2-a1d8d45526ed",
+        "614affa8-5a19-4840-ad84-1c94dada16fc"
+      ],
+      "evidence": {
+        "review_reference": "data/reference/full-member-african-games-2026-12-27.json",
+        "status": "reviewed_non_international",
+        "sources": [
+          {
+            "id": "classification-espn-ani",
+            "source": "ANI report of ICC confirmation to ESPNcricinfo",
+            "url": "https://thenewsmill.com/2024/03/south-africa-zimbabwes-matches-at-african-games-not-given-t20i-status/",
+            "detail": "The 2024-03-26 report explicitly includes South Africa men/women and Zimbabwe men among matches without T20I status. The original ESPNcricinfo report URL is retained separately; direct ICC/CSA status statements could not be retrieved."
+          },
+          {
+            "id": "classification-timeslive",
+            "source": "TimesLive report of ICC statement",
+            "url": "https://www.timeslive.co.za/sport/cricket/2024-03-26-icc-finally-provides-clarity-over-status-of-africa-games-t20-matches/",
+            "detail": "The 2024-03-26 article reports no international status for South African matches. This account does not explicitly enumerate Zimbabwe, so Zimbabwe scope relies on the more specific ANI/ESPN report and lack of an ICC career summary."
+          },
+          {
+            "id": "primary-ghana-host",
+            "source": "Ghana Cricket Association official host report",
+            "url": "https://ghanacricketassociation.com/cricket-players-that-wont-leave-you-unimpressed/",
+            "detail": "Host association confirms the March 17 Ghana match and names George Van Heerden, Maahir Joseph and Jason Raubenheimer."
+          }
+        ],
+        "original_format": "T20I",
+        "external_registry": "Cricsheet/ESPN match identifier",
+        "external_id": "1424767"
+      },
+      "no_relabel_to": "T20/IPL",
+      "import_action": "quarantine_official_statistics",
+      "scope": "unofficial_t20",
+      "reason": "African Games university/emerging fixture; excluded from official international statistics after reviewed ICC-status reports."
+    }
+  ],
+  "affected_scorecard_players": [
+    {
+      "player_id": "b3be7edd-9364-48b2-8858-01fb437772f0",
+      "catalog_name": "AJ Jabiri",
+      "display_name": "Abdallah Jabiri"
+    },
+    {
+      "player_id": "5c648b70-81cb-4821-b3fc-e600250e0afa",
+      "catalog_name": "AM Kimote",
+      "display_name": "Ally Kimote"
+    },
+    {
+      "player_id": "f0b0d936-63eb-4cde-ba32-6e8831b95f9a",
+      "catalog_name": "AQM Yako",
+      "display_name": null
+    },
+    {
+      "player_id": "67a568a1-6c39-4bb4-aba7-ab74fbd2d600",
+      "catalog_name": "Aarnav Patel",
+      "display_name": "Aarnav Patel"
+    },
+    {
+      "player_id": "7638b440-1388-4af7-97c1-c6b56cc12dba",
+      "catalog_name": "B Shikongo",
+      "display_name": "Ben Shikongo"
+    },
+    {
+      "player_id": "04833fd9-2c44-4e92-b08a-fafcbb57bd14",
+      "catalog_name": "BJ Bennett",
+      "display_name": "Brian Bennett"
+    },
+    {
+      "player_id": "893af54a-f788-4d48-8eb6-50e0394c9edc",
+      "catalog_name": "C Madande",
+      "display_name": "Clive Madande"
+    },
+    {
+      "player_id": "f119c96b-d893-4738-95a1-ae0e54150601",
+      "catalog_name": "C Udekwe",
+      "display_name": "Chiemelie Udekwe"
+    },
+    {
+      "player_id": "91ccc692-3179-469a-97b8-ebe91da8a92a",
+      "catalog_name": "CO Obuya",
+      "display_name": "Collins Obuya"
+    },
+    {
+      "player_id": "dc87c322-6da2-43a0-ae8b-83496752ea4a",
+      "catalog_name": "D Ajekun",
+      "display_name": "Daniel Ajekun"
+    },
+    {
+      "player_id": "703e5d09-fff3-4774-a627-ebf4ee67ef6a",
+      "catalog_name": "DO Leicher",
+      "display_name": "Dylan Leicher"
+    },
+    {
+      "player_id": "708da1a8-5c74-460a-a3bf-2a59c90ce410",
+      "catalog_name": "Devender Singh",
+      "display_name": "Devender Singh Malik"
+    },
+    {
+      "player_id": "61e58110-ad08-43fa-9ba1-b1684a2133ba",
+      "catalog_name": "E Frosler",
+      "display_name": null
+    },
+    {
+      "player_id": "735723d7-481b-4ecf-9906-932aa9ce322c",
+      "catalog_name": "EB Ringera",
+      "display_name": "Emmanuel Bundi"
+    },
+    {
+      "player_id": "5a3d375f-a31f-4992-a9c6-ffe0c4bb6834",
+      "catalog_name": "F Mutua",
+      "display_name": "Francis Mutua"
+    },
+    {
+      "player_id": "125db3d2-3f08-48e0-a72b-08dcba1b302c",
+      "catalog_name": "G Bakiweyem",
+      "display_name": "Godfred Bakiweyem"
+    },
+    {
+      "player_id": "26a1acde-85ff-42de-b7e5-ca73479116ee",
+      "catalog_name": "G Van Heerden",
+      "display_name": null
+    },
+    {
+      "player_id": "737559c7-9005-4c73-8478-43e2fa22dff9",
+      "catalog_name": "GJ van Rensburg",
+      "display_name": null
+    },
+    {
+      "player_id": "5bd70fdd-356d-4ac0-82dc-419a7f230848",
+      "catalog_name": "H Klazinge",
+      "display_name": "Handre Klazinge"
+    },
+    {
+      "player_id": "686a36d6-081c-41c9-b94d-39a45414ebd1",
+      "catalog_name": "H Pieterse",
+      "display_name": null
+    },
+    {
+      "player_id": "8b84329a-1827-4548-8f82-c285592f3371",
+      "catalog_name": "I Danladi",
+      "display_name": "Isaac Danladi"
+    },
+    {
+      "player_id": "4849aca0-7d17-4815-91f6-b88a5841dca7",
+      "catalog_name": "II Selemani",
+      "display_name": "Ivan Selemani"
+    },
+    {
+      "player_id": "dca7c6e8-cc33-49f4-b913-a9f72199d5cf",
+      "catalog_name": "IO Okpe",
+      "display_name": "Isaac Okpe"
+    },
+    {
+      "player_id": "cc005d55-9560-4731-8e61-8ef02bb5ea5d",
+      "catalog_name": "J Campbell",
+      "display_name": "Johnathan Campbell"
+    },
+    {
+      "player_id": "90c6b74a-af39-4cee-9718-9ce29a27f9f0",
+      "catalog_name": "J Masquater",
+      "display_name": "Jumanne Masquater"
+    },
+    {
+      "player_id": "b13e77f1-2705-47ec-8dde-7190ac0d31eb",
+      "catalog_name": "J Prodehl",
+      "display_name": null
+    },
+    {
+      "player_id": "0d40dce5-a948-4941-8434-2888127b2d89",
+      "catalog_name": "J Raubenheimer",
+      "display_name": null
+    },
+    {
+      "player_id": "02410fd4-cc36-4dbe-8930-5beec36335e7",
+      "catalog_name": "JC Balt",
+      "display_name": "Jan Balt"
+    },
+    {
+      "player_id": "9de18cbf-0e48-423a-8966-51b823ed1307",
+      "catalog_name": "JK Vifah",
+      "display_name": "James Vifah"
+    },
+    {
+      "player_id": "d593257c-92b9-4655-aa2d-057965e2a7f7",
+      "catalog_name": "JN Loftie-Eaton",
+      "display_name": "Jan Nicol Loftie-Eaton"
+    },
+    {
+      "player_id": "25ca8808-1a5a-405c-b47b-a56a34ff81ed",
+      "catalog_name": "JO Adedeji",
+      "display_name": "Sesan Adedeji"
+    },
+    {
+      "player_id": "ef7a2049-14ea-4261-901a-e7a232342e92",
+      "catalog_name": "JP Kotze",
+      "display_name": "JP Kotze"
+    },
+    {
+      "player_id": "e24e45c9-ce3f-4b04-b180-5bbf5271cf50",
+      "catalog_name": "JT Brassell",
+      "display_name": "Jack Brassell"
+    },
+    {
+      "player_id": "6f234da4-dfca-4c15-b00c-78f41129da3a",
+      "catalog_name": "Joshua Asia",
+      "display_name": "Joshua Asia"
+    },
+    {
+      "player_id": "a5ce4ca8-a188-4333-aaa5-0d2399d42f75",
+      "catalog_name": "K Macheka",
+      "display_name": "Kudakwashe Macheka"
+    },
+    {
+      "player_id": "050f8de2-c35a-4230-92f3-f3820ab599b7",
+      "catalog_name": "K Nassoro",
+      "display_name": "Kassim Nassoro"
+    },
+    {
+      "player_id": "4808ea2a-96db-45b8-9d86-2c7dd02a57a7",
+      "catalog_name": "KM Awala",
+      "display_name": "Kelvin Awala"
+    },
+    {
+      "player_id": "8f5787e4-b624-42eb-b348-60044e255f3c",
+      "catalog_name": "KS Bagabena",
+      "display_name": "Kofi Bagabena"
+    },
+    {
+      "player_id": "51a940d4-1ca1-49d2-a854-013b52e02494",
+      "catalog_name": "L Botha",
+      "display_name": null
+    },
+    {
+      "player_id": "36dd1683-507d-4532-b829-a0e238d074a6",
+      "catalog_name": "L Ntanzi",
+      "display_name": null
+    },
+    {
+      "player_id": "a5985687-0877-4e17-94f1-02f07ac6347b",
+      "catalog_name": "LN Oluoch",
+      "display_name": "Lucas Oluoch"
+    },
+    {
+      "player_id": "46c2b4d0-4254-46b0-afdb-65be448147a6",
+      "catalog_name": "M Aboagye",
+      "display_name": "Michael Aboagye"
+    },
+    {
+      "player_id": "9f3c811d-ea52-4dd9-b43e-fe4f17107930",
+      "catalog_name": "M Joseph",
+      "display_name": null
+    },
+    {
+      "player_id": "29bcbf16-af32-40bd-a5c7-27c391232b84",
+      "catalog_name": "M Yunusu Issa",
+      "display_name": null
+    },
+    {
+      "player_id": "9dfc5d94-44da-4331-b93e-c06891663841",
+      "catalog_name": "MB Kruger",
+      "display_name": "Malan Kruger"
+    },
+    {
+      "player_id": "ad0d4da7-b3b4-40a9-9c95-6fd86345e398",
+      "catalog_name": "MO Kitunda",
+      "display_name": "Omary Kitunda"
+    },
+    {
+      "player_id": "e216a1da-7e8b-4cad-8d74-07312aa305dd",
+      "catalog_name": "N Davin",
+      "display_name": "Nikolaas Davin"
+    },
+    {
+      "player_id": "f1a263c6-5b97-48bc-bbfa-70dddacf3486",
+      "catalog_name": "N Mugabe",
+      "display_name": "Neil Mugabe"
+    },
+    {
+      "player_id": "d97db515-df3a-4732-bd6a-0631ad715f97",
+      "catalog_name": "NM Odhiambo",
+      "display_name": "Nelson Odhiambo"
+    },
+    {
+      "player_id": "969e28e3-4f08-462f-a519-dddcc11110a2",
+      "catalog_name": "O Muzondo",
+      "display_name": "Owen Muzondo"
+    },
+    {
+      "player_id": "a37a2fb4-e389-41c4-92d1-7a86194335cf",
+      "catalog_name": "OH Agbomadzie",
+      "display_name": "Obed Harvey"
+    },
+    {
+      "player_id": "a8410b3d-e779-449c-9631-b29da30aeb61",
+      "catalog_name": "P Useni",
+      "display_name": "Prosper Useni"
+    },
+    {
+      "player_id": "00cf338a-97a5-45c2-b1c9-027da8ff1fc4",
+      "catalog_name": "PD Blignaut",
+      "display_name": "Peter-Daniel Blignaut"
+    },
+    {
+      "player_id": "1a3fca99-4b87-412c-b438-e2151f187705",
+      "catalog_name": "R Abdulkareem",
+      "display_name": "Ridwan Abdulkareem"
+    },
+    {
+      "player_id": "2e3cf138-c185-48dd-8e67-8d3d868be804",
+      "catalog_name": "R Baaleri",
+      "display_name": "Richmond Baaleri"
+    },
+    {
+      "player_id": "6a99fecc-80ef-460b-b2a7-e5b4b33ab262",
+      "catalog_name": "R Bakum",
+      "display_name": "Rexford Bakum"
+    },
+    {
+      "player_id": "28e4ead7-bdbc-4ba1-9f61-398b6695def0",
+      "catalog_name": "R Mupfudza",
+      "display_name": null
+    },
+    {
+      "player_id": "52eb6028-107f-4212-83d5-63b3566cd101",
+      "catalog_name": "RR Patel",
+      "display_name": "Rakep Patel"
+    },
+    {
+      "player_id": "477e1aee-3b1a-4986-a8ea-d2da1759208b",
+      "catalog_name": "S Fouch\u00e9",
+      "display_name": "Shaun Fouche"
+    },
+    {
+      "player_id": "ab01ca34-5490-4f9b-97d5-c66ae2fa4dd6",
+      "catalog_name": "S Singh",
+      "display_name": null
+    },
+    {
+      "player_id": "7691d1c9-432d-4729-967d-c6d359062e71",
+      "catalog_name": "S Thakor",
+      "display_name": "SanjayKumar Thakor"
+    },
+    {
+      "player_id": "58bf6457-d19e-4b04-8f6e-4c890fbca15c",
+      "catalog_name": "SA Jumbe",
+      "display_name": "Salum Jumbe"
+    },
+    {
+      "player_id": "faf9b49b-4362-49b6-9854-758e3eff1ace",
+      "catalog_name": "SA Okpe",
+      "display_name": "Sylvester Okpe"
+    },
+    {
+      "player_id": "f5136d63-50db-4c86-b878-e90b287f9826",
+      "catalog_name": "SO Ngoche",
+      "display_name": "Shem Ngoche"
+    },
+    {
+      "player_id": "0e4eba3a-7c94-45e9-a4db-1f309d1fc483",
+      "catalog_name": "SPS Shikongo",
+      "display_name": null
+    },
+    {
+      "player_id": "e805362b-2dee-4c8f-835f-8ecaf14d854f",
+      "catalog_name": "Sulaimon Runsewe",
+      "display_name": "Sulaimon Runsewe"
+    },
+    {
+      "player_id": "60b2591c-9790-4596-ae43-dc79bf8d2350",
+      "catalog_name": "Syed Aqeel Israr",
+      "display_name": "Syed Aqeel Israr"
+    },
+    {
+      "player_id": "fe564e57-3671-4f97-8549-ef4fbba7d457",
+      "catalog_name": "T Gwandu",
+      "display_name": "Trevor Gwandu"
+    },
+    {
+      "player_id": "15bcd07b-0031-4a3f-91f4-e983de178740",
+      "catalog_name": "T Marumani",
+      "display_name": "Tadiwanashe Marumani"
+    },
+    {
+      "player_id": "194e8b89-8a1d-4db4-b477-f7c48b0b6e99",
+      "catalog_name": "T Munyonga",
+      "display_name": "Tony Munyonga"
+    },
+    {
+      "player_id": "83b15308-3a2d-4804-b0a2-a1d8d45526ed",
+      "catalog_name": "T Musekiwa",
+      "display_name": "Tashinga Musekiwa"
+    },
+    {
+      "player_id": "7866149b-7049-453a-9f61-11479a5b7bf2",
+      "catalog_name": "TK Joseph",
+      "display_name": null
+    },
+    {
+      "player_id": "fc5050ce-df08-4667-999a-dd9bc0129bf9",
+      "catalog_name": "TZ Chataira",
+      "display_name": "Takudzwa Chataira"
+    },
+    {
+      "player_id": "a630df2d-05c5-4441-b542-a7a015890423",
+      "catalog_name": "VD Adewoye",
+      "display_name": "Vincent Adewoye"
+    },
+    {
+      "player_id": "98e44845-46ac-4199-9062-27e9020a79cb",
+      "catalog_name": "Vishil Patel",
+      "display_name": "Vishil Patel"
+    },
+    {
+      "player_id": "614affa8-5a19-4840-ad84-1c94dada16fc",
+      "catalog_name": "WT Mubayiwa",
+      "display_name": "Wallace Tapiwanashe Mubayiwa"
+    },
+    {
+      "player_id": "413ebf30-c2c3-4079-8a26-67fe9a60e92e",
+      "catalog_name": "YM Nkanya",
+      "display_name": "Yalinde Nkanya"
+    },
+    {
+      "player_id": "3edf5fe4-418e-4972-a39a-b80a56c8c4f7",
+      "catalog_name": "ZR Jaboneke",
+      "display_name": null
+    }
+  ],
+  "evidence_catalog": [
+    {
+      "id": "classification-espn-ani",
+      "source": "ANI report of ICC confirmation to ESPNcricinfo",
+      "url": "https://thenewsmill.com/2024/03/south-africa-zimbabwes-matches-at-african-games-not-given-t20i-status/",
+      "detail": "The 2024-03-26 report explicitly includes South Africa men/women and Zimbabwe men among matches without T20I status. The original ESPNcricinfo report URL is retained separately; direct ICC/CSA status statements could not be retrieved."
+    },
+    {
+      "id": "classification-espn-original",
+      "source": "ESPNcricinfo original report (not accessible during review)",
+      "url": "https://www.espncricinfo.com/story/south-africa-and-zimbabwe-s-matches-at-africa-games-not-given-t20i-status-1426253",
+      "detail": "Original report identified by the tournament reference list. Do not imply this inaccessible page was independently read."
+    },
+    {
+      "id": "classification-timeslive",
+      "source": "TimesLive report of ICC statement",
+      "url": "https://www.timeslive.co.za/sport/cricket/2024-03-26-icc-finally-provides-clarity-over-status-of-africa-games-t20-matches/",
+      "detail": "The 2024-03-26 article reports no international status for South African matches. This account does not explicitly enumerate Zimbabwe, so Zimbabwe scope relies on the more specific ANI/ESPN report and lack of an ICC career summary."
+    },
+    {
+      "id": "primary-teamsa-match",
+      "source": "Team South Africa official event report",
+      "url": "https://www.teamsa.co.za/van-heerden-dazzles-in-thumping-cricket-win/",
+      "detail": "The 2024-03-17 official report confirms the Ghana fixture, 237/2 versus 103/7, and names Maahir Joseph, George van Heerden, Heinrigh Pieterse, Lehan Botha, Jesse Prodehl and Jason Raubenheimer. This proves event participation, not current T20I status."
+    },
+    {
+      "id": "primary-teamsa-yako",
+      "source": "Team South Africa official event report",
+      "url": "https://www.teamsa.co.za/results-how-team-sa-fared-on-wednesday/",
+      "detail": "The 2024-03-20 report names Aphiwe Yako bowling the last over against Uganda; it corroborates the event roster without proving that ICC catalog spelling Aohiwe is a reviewed identity binding."
+    },
+    {
+      "id": "primary-ghana-host",
+      "source": "Ghana Cricket Association official host report",
+      "url": "https://ghanacricketassociation.com/cricket-players-that-wont-leave-you-unimpressed/",
+      "detail": "Host association confirms the March 17 Ghana match and names George Van Heerden, Maahir Joseph and Jason Raubenheimer."
+    },
+    {
+      "id": "primary-mupfudza-club",
+      "source": "Takashinga Cricket Club official player biography",
+      "url": "https://www.takashingacricket.com/players/rodney-mupfudza",
+      "detail": "Club publishes Rodney Mupfudza and birth date 2001-08-12. Domestic competition rows shown as zero are not international career evidence."
+    },
+    {
+      "id": "primary-mupfudza-icc",
+      "source": "ICC public player profile",
+      "url": "https://www.icc-cricket.com/rankings/75283/rodney-mupfudza",
+      "detail": "The current page publishes Zimbabwe and Rodney Mupfudza but no career statistics or international debut. Fresh existing ICCCareerStatsProvider checks found no international summary for all ten candidate IDs."
+    },
+    {
+      "id": "primary-frosler-csa",
+      "source": "Cricket South Africa 2019 Khaya Majola tournament roster",
+      "url": "https://cricket.co.za/wp-content/uploads/2021/06/2019-Khaya-Majola-Tournament.pdf",
+      "detail": "Eastern Province team list publishes Ethan Frosler, date of birth 08/09/2002. This is a biography cross-check only, not a senior international career."
+    },
+    {
+      "id": "primary-university-roster",
+      "source": "University of Pretoria 2024 annual report",
+      "url": "https://drupalwebprod-files.up.ac.za/Public/media/297/documents/inline/257169/booklet-2024.zp265259.pdf?VersionId=Okp4VPGiokcLp3uFV5_bMNjF.wWddsB9",
+      "detail": "Lists Aphiwe Yako as a USSA Team representative at the March 2024 African Games."
+    },
+    {
+      "id": "register",
+      "source": "Cricsheet people register (local reviewed copy)",
+      "url": "https://github.com/cricsheet/register/blob/master/data/people.csv",
+      "detail": "Exact retained catalog names identify the ten source registry rows. Register names and provider IDs alone do not authorize any player merge."
+    },
+    {
+      "id": "primary-icc-feed",
+      "source": "ICC public profile feed used by existing provider",
+      "url": "https://assets-icc.sportz.io/cricket/v2/player",
+      "detail": "HTTP-success checks at 2026-12-27T09:31:08Z through 09:31:10Z returned no international-format summary accepted by ICCCareerStatsProvider. Provider invariant failures were cached as errors; no empty or zero-valued career was fabricated."
+    }
+  ],
+  "limitations": [
+    "A direct ICC or CSA final status bulletin was not retrievable; the precise status scope is attributed to reports explicitly quoting ICC confirmation, and is recorded for review.",
+    "Several contemporary and current third-party sites retain T20I labels and totals; those labels conflict with the later status reports and current official source availability.",
+    "Do not map general T20 exhibition or domestic records into the dashboard T20 format, which means IPL.",
+    "A source candidate is retained for biography investigation only. In particular Aohiwe/Aphiwe Yako and Ethan Fosler/Frosler spelling differences are not auto-approved bindings."
+  ],
+  "recommended_serving_action": "Quarantine the six exact fixtures from international statistics. For contaminated legacy career aggregates without a verified independent full-career replacement, suppress the affected international aggregate until it can be rebuilt with the reviewed fixture exclusion. Keep raw scorecards and UUIDs unchanged; use a match-classification review state rather than a player identity hold.",
+  "classification_import_actions": [
+    {
+      "match_id": "95a0c78c-eeae-49a6-8389-59e64675a1c7",
+      "expected_external_id": "1424752",
+      "expected_original_format": "T20I",
+      "expected_match_date": "2024-03-17",
+      "expected_team_names": [
+        "Zimbabwe",
+        "Namibia"
+      ],
+      "scope": "unofficial_t20",
+      "reason": "African Games university/emerging fixture; excluded from official international statistics after reviewed ICC-status reports.",
+      "evidence": {
+        "review_reference": "data/reference/full-member-african-games-2026-12-27.json",
+        "status": "reviewed_non_international",
+        "sources": [
+          {
+            "id": "classification-espn-ani",
+            "source": "ANI report of ICC confirmation to ESPNcricinfo",
+            "url": "https://thenewsmill.com/2024/03/south-africa-zimbabwes-matches-at-african-games-not-given-t20i-status/",
+            "detail": "The 2024-03-26 report explicitly includes South Africa men/women and Zimbabwe men among matches without T20I status. The original ESPNcricinfo report URL is retained separately; direct ICC/CSA status statements could not be retrieved."
+          },
+          {
+            "id": "classification-timeslive",
+            "source": "TimesLive report of ICC statement",
+            "url": "https://www.timeslive.co.za/sport/cricket/2024-03-26-icc-finally-provides-clarity-over-status-of-africa-games-t20-matches/",
+            "detail": "The 2024-03-26 article reports no international status for South African matches. This account does not explicitly enumerate Zimbabwe, so Zimbabwe scope relies on the more specific ANI/ESPN report and lack of an ICC career summary."
+          },
+          {
+            "id": "primary-ghana-host",
+            "source": "Ghana Cricket Association official host report",
+            "url": "https://ghanacricketassociation.com/cricket-players-that-wont-leave-you-unimpressed/",
+            "detail": "Host association confirms the March 17 Ghana match and names George Van Heerden, Maahir Joseph and Jason Raubenheimer."
+          }
+        ],
+        "original_format": "T20I",
+        "external_registry": "Cricsheet/ESPN match identifier",
+        "external_id": "1424752"
+      },
+      "action": "quarantine_official_statistics"
+    },
+    {
+      "match_id": "183ebf78-4d52-4b8a-a09b-a99076c78e5f",
+      "expected_external_id": "1424754",
+      "expected_original_format": "T20I",
+      "expected_match_date": "2024-03-17",
+      "expected_team_names": [
+        "South Africa",
+        "Ghana"
+      ],
+      "scope": "unofficial_t20",
+      "reason": "African Games university/emerging fixture; excluded from official international statistics after reviewed ICC-status reports.",
+      "evidence": {
+        "review_reference": "data/reference/full-member-african-games-2026-12-27.json",
+        "status": "reviewed_non_international",
+        "sources": [
+          {
+            "id": "classification-espn-ani",
+            "source": "ANI report of ICC confirmation to ESPNcricinfo",
+            "url": "https://thenewsmill.com/2024/03/south-africa-zimbabwes-matches-at-african-games-not-given-t20i-status/",
+            "detail": "The 2024-03-26 report explicitly includes South Africa men/women and Zimbabwe men among matches without T20I status. The original ESPNcricinfo report URL is retained separately; direct ICC/CSA status statements could not be retrieved."
+          },
+          {
+            "id": "classification-timeslive",
+            "source": "TimesLive report of ICC statement",
+            "url": "https://www.timeslive.co.za/sport/cricket/2024-03-26-icc-finally-provides-clarity-over-status-of-africa-games-t20-matches/",
+            "detail": "The 2024-03-26 article reports no international status for South African matches. This account does not explicitly enumerate Zimbabwe, so Zimbabwe scope relies on the more specific ANI/ESPN report and lack of an ICC career summary."
+          },
+          {
+            "id": "primary-ghana-host",
+            "source": "Ghana Cricket Association official host report",
+            "url": "https://ghanacricketassociation.com/cricket-players-that-wont-leave-you-unimpressed/",
+            "detail": "Host association confirms the March 17 Ghana match and names George Van Heerden, Maahir Joseph and Jason Raubenheimer."
+          }
+        ],
+        "original_format": "T20I",
+        "external_registry": "Cricsheet/ESPN match identifier",
+        "external_id": "1424754"
+      },
+      "action": "quarantine_official_statistics"
+    },
+    {
+      "match_id": "e29f93bb-d317-4450-a277-7f271683162a",
+      "expected_external_id": "1424756",
+      "expected_original_format": "T20I",
+      "expected_match_date": "2024-03-18",
+      "expected_team_names": [
+        "Tanzania",
+        "Zimbabwe"
+      ],
+      "scope": "unofficial_t20",
+      "reason": "African Games university/emerging fixture; excluded from official international statistics after reviewed ICC-status reports.",
+      "evidence": {
+        "review_reference": "data/reference/full-member-african-games-2026-12-27.json",
+        "status": "reviewed_non_international",
+        "sources": [
+          {
+            "id": "classification-espn-ani",
+            "source": "ANI report of ICC confirmation to ESPNcricinfo",
+            "url": "https://thenewsmill.com/2024/03/south-africa-zimbabwes-matches-at-african-games-not-given-t20i-status/",
+            "detail": "The 2024-03-26 report explicitly includes South Africa men/women and Zimbabwe men among matches without T20I status. The original ESPNcricinfo report URL is retained separately; direct ICC/CSA status statements could not be retrieved."
+          },
+          {
+            "id": "classification-timeslive",
+            "source": "TimesLive report of ICC statement",
+            "url": "https://www.timeslive.co.za/sport/cricket/2024-03-26-icc-finally-provides-clarity-over-status-of-africa-games-t20-matches/",
+            "detail": "The 2024-03-26 article reports no international status for South African matches. This account does not explicitly enumerate Zimbabwe, so Zimbabwe scope relies on the more specific ANI/ESPN report and lack of an ICC career summary."
+          },
+          {
+            "id": "primary-ghana-host",
+            "source": "Ghana Cricket Association official host report",
+            "url": "https://ghanacricketassociation.com/cricket-players-that-wont-leave-you-unimpressed/",
+            "detail": "Host association confirms the March 17 Ghana match and names George Van Heerden, Maahir Joseph and Jason Raubenheimer."
+          }
+        ],
+        "original_format": "T20I",
+        "external_registry": "Cricsheet/ESPN match identifier",
+        "external_id": "1424756"
+      },
+      "action": "quarantine_official_statistics"
+    },
+    {
+      "match_id": "a1084c05-e572-4582-bb88-aecf97f74efe",
+      "expected_external_id": "1424762",
+      "expected_original_format": "T20I",
+      "expected_match_date": "2024-03-20",
+      "expected_team_names": [
+        "Nigeria",
+        "Zimbabwe"
+      ],
+      "scope": "unofficial_t20",
+      "reason": "African Games university/emerging fixture; excluded from official international statistics after reviewed ICC-status reports.",
+      "evidence": {
+        "review_reference": "data/reference/full-member-african-games-2026-12-27.json",
+        "status": "reviewed_non_international",
+        "sources": [
+          {
+            "id": "classification-espn-ani",
+            "source": "ANI report of ICC confirmation to ESPNcricinfo",
+            "url": "https://thenewsmill.com/2024/03/south-africa-zimbabwes-matches-at-african-games-not-given-t20i-status/",
+            "detail": "The 2024-03-26 report explicitly includes South Africa men/women and Zimbabwe men among matches without T20I status. The original ESPNcricinfo report URL is retained separately; direct ICC/CSA status statements could not be retrieved."
+          },
+          {
+            "id": "classification-timeslive",
+            "source": "TimesLive report of ICC statement",
+            "url": "https://www.timeslive.co.za/sport/cricket/2024-03-26-icc-finally-provides-clarity-over-status-of-africa-games-t20-matches/",
+            "detail": "The 2024-03-26 article reports no international status for South African matches. This account does not explicitly enumerate Zimbabwe, so Zimbabwe scope relies on the more specific ANI/ESPN report and lack of an ICC career summary."
+          },
+          {
+            "id": "primary-ghana-host",
+            "source": "Ghana Cricket Association official host report",
+            "url": "https://ghanacricketassociation.com/cricket-players-that-wont-leave-you-unimpressed/",
+            "detail": "Host association confirms the March 17 Ghana match and names George Van Heerden, Maahir Joseph and Jason Raubenheimer."
+          }
+        ],
+        "original_format": "T20I",
+        "external_registry": "Cricsheet/ESPN match identifier",
+        "external_id": "1424762"
+      },
+      "action": "quarantine_official_statistics"
+    },
+    {
+      "match_id": "16b8c972-379a-44dc-8bdd-7ad273164051",
+      "expected_external_id": "1424765",
+      "expected_original_format": "T20I",
+      "expected_match_date": "2024-03-21",
+      "expected_team_names": [
+        "Zimbabwe",
+        "Kenya"
+      ],
+      "scope": "unofficial_t20",
+      "reason": "African Games university/emerging fixture; excluded from official international statistics after reviewed ICC-status reports.",
+      "evidence": {
+        "review_reference": "data/reference/full-member-african-games-2026-12-27.json",
+        "status": "reviewed_non_international",
+        "sources": [
+          {
+            "id": "classification-espn-ani",
+            "source": "ANI report of ICC confirmation to ESPNcricinfo",
+            "url": "https://thenewsmill.com/2024/03/south-africa-zimbabwes-matches-at-african-games-not-given-t20i-status/",
+            "detail": "The 2024-03-26 report explicitly includes South Africa men/women and Zimbabwe men among matches without T20I status. The original ESPNcricinfo report URL is retained separately; direct ICC/CSA status statements could not be retrieved."
+          },
+          {
+            "id": "classification-timeslive",
+            "source": "TimesLive report of ICC statement",
+            "url": "https://www.timeslive.co.za/sport/cricket/2024-03-26-icc-finally-provides-clarity-over-status-of-africa-games-t20-matches/",
+            "detail": "The 2024-03-26 article reports no international status for South African matches. This account does not explicitly enumerate Zimbabwe, so Zimbabwe scope relies on the more specific ANI/ESPN report and lack of an ICC career summary."
+          },
+          {
+            "id": "primary-ghana-host",
+            "source": "Ghana Cricket Association official host report",
+            "url": "https://ghanacricketassociation.com/cricket-players-that-wont-leave-you-unimpressed/",
+            "detail": "Host association confirms the March 17 Ghana match and names George Van Heerden, Maahir Joseph and Jason Raubenheimer."
+          }
+        ],
+        "original_format": "T20I",
+        "external_registry": "Cricsheet/ESPN match identifier",
+        "external_id": "1424765"
+      },
+      "action": "quarantine_official_statistics"
+    },
+    {
+      "match_id": "986f875d-dd0a-4365-ac58-f8a22ade924e",
+      "expected_external_id": "1424767",
+      "expected_original_format": "T20I",
+      "expected_match_date": "2024-03-23",
+      "expected_team_names": [
+        "Namibia",
+        "Zimbabwe"
+      ],
+      "scope": "unofficial_t20",
+      "reason": "African Games university/emerging fixture; excluded from official international statistics after reviewed ICC-status reports.",
+      "evidence": {
+        "review_reference": "data/reference/full-member-african-games-2026-12-27.json",
+        "status": "reviewed_non_international",
+        "sources": [
+          {
+            "id": "classification-espn-ani",
+            "source": "ANI report of ICC confirmation to ESPNcricinfo",
+            "url": "https://thenewsmill.com/2024/03/south-africa-zimbabwes-matches-at-african-games-not-given-t20i-status/",
+            "detail": "The 2024-03-26 report explicitly includes South Africa men/women and Zimbabwe men among matches without T20I status. The original ESPNcricinfo report URL is retained separately; direct ICC/CSA status statements could not be retrieved."
+          },
+          {
+            "id": "classification-timeslive",
+            "source": "TimesLive report of ICC statement",
+            "url": "https://www.timeslive.co.za/sport/cricket/2024-03-26-icc-finally-provides-clarity-over-status-of-africa-games-t20-matches/",
+            "detail": "The 2024-03-26 article reports no international status for South African matches. This account does not explicitly enumerate Zimbabwe, so Zimbabwe scope relies on the more specific ANI/ESPN report and lack of an ICC career summary."
+          },
+          {
+            "id": "primary-ghana-host",
+            "source": "Ghana Cricket Association official host report",
+            "url": "https://ghanacricketassociation.com/cricket-players-that-wont-leave-you-unimpressed/",
+            "detail": "Host association confirms the March 17 Ghana match and names George Van Heerden, Maahir Joseph and Jason Raubenheimer."
+          }
+        ],
+        "original_format": "T20I",
+        "external_registry": "Cricsheet/ESPN match identifier",
+        "external_id": "1424767"
+      },
+      "action": "quarantine_official_statistics"
+    }
+  ]
+}

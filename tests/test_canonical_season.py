@@ -83,6 +83,19 @@ def test_tournament_combines_split_innings_and_deduplicates_overlapping_aliases(
     assert db.execute(text("SELECT COUNT(*) FROM match_bowling_summary")).scalar() == 3
 
 
+def test_reviewed_fixtures_never_return_through_stored_edition_fallback(db):
+    cid, sid, owner, alias = _linked_cards(db)
+    for mid in db.execute(text("SELECT id FROM matches WHERE season_id=:sid"), {"sid": sid}).scalars().all():
+        db.execute(text("""INSERT INTO match_classification_reviews(match_id,reason,scope,evidence,reviewed_at)
+            VALUES (:id,'Non-international fixture','unofficial_t20','{}','2026-12-27')"""), {"id": mid})
+    clear_schema_cache()
+    result = tournaments.tournament_dashboard(db, cid, sid)
+    assert result["overview"]["matches"] == 0
+    assert result["top_batters"] == result["top_bowlers"] == result["teams"] == result["matches"] == []
+    assert db.execute(text("SELECT COUNT(*) FROM season_player_stats")).scalar() == 2
+    assert db.execute(text("SELECT COUNT(*) FROM match_batting_summary")).scalar() == 3
+
+
 def test_ipl_list_uses_canonical_season_totals_and_that_editions_franchise(db):
     _, sid, owner, alias = _linked_cards(db, ipl=True)
     result = _competition_season_players(db, "IPL", "2025", "wickets", "desc", 20, 0)

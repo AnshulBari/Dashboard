@@ -8,6 +8,7 @@ from datetime import date
 from typing import Any
 
 from sqlalchemy import text
+from backend.services.match_classification import official_match_clause
 from sqlalchemy.orm import Session
 
 from backend.utils.player_images import get_player_image_url
@@ -145,7 +146,7 @@ def rank_competition_candidates(rows: list[dict[str, Any]], query: str, limit: i
 
 
 def search_competitions(db: Session, query: str, limit: int = 5) -> list[dict[str, Any]]:
-    rows = db.execute(text("""
+    rows = db.execute(text(f"""
         SELECT c.id, c.name, c.short_name, c.format,
                s.id AS season_id, s.name AS season_name,
                s.start_date, s.end_date,
@@ -154,7 +155,7 @@ def search_competitions(db: Session, query: str, limit: int = 5) -> list[dict[st
                MAX(m.match_date) AS last_match_date
         FROM competitions c
         JOIN seasons s ON s.competition_id = c.id
-        LEFT JOIN matches m ON m.season_id = s.id
+        LEFT JOIN matches m ON m.season_id = s.id {official_match_clause(db, 'm')}
         GROUP BY c.id, c.name, c.short_name, c.format,
                  s.id, s.name, s.start_date, s.end_date
     """)).fetchall()
@@ -244,14 +245,14 @@ def _season_player_teams(db: Session, season_id: str) -> dict[str, dict[str, Any
             FROM match_batting_summary b JOIN matches m ON m.id = b.match_id
             JOIN innings i ON i.id = b.innings_id
             JOIN player_identity_map im ON im.player_id=b.player_id
-            WHERE m.season_id = :season_id
+            WHERE m.season_id = :season_id {official_match_clause(db, 'm')}
               AND i.innings_number <= CASE WHEN m.format = 'Test' THEN 4 ELSE 2 END
             UNION
             SELECT im.canonical_player_id, b.bowling_team_id, m.id, m.match_date
             FROM match_bowling_summary b JOIN matches m ON m.id = b.match_id
             JOIN innings i ON i.id = b.innings_id
             JOIN player_identity_map im ON im.player_id=b.player_id
-            WHERE m.season_id = :season_id
+            WHERE m.season_id = :season_id {official_match_clause(db, 'm')}
               AND i.innings_number <= CASE WHEN m.format = 'Test' THEN 4 ELSE 2 END
         ), activity AS (
             SELECT player_id, team_id, COUNT(DISTINCT match_id) AS matches,
@@ -395,13 +396,13 @@ def tournament_dashboard(db: Session, competition_id: str, season_id: str | None
     if not competition:
         return None
 
-    seasons = db.execute(text("""
+    seasons = db.execute(text(f"""
         SELECT s.id, s.name, s.start_date, s.end_date,
                COUNT(m.id) AS matches,
                MIN(m.match_date) AS first_match_date,
                MAX(m.match_date) AS last_match_date
         FROM seasons s
-        LEFT JOIN matches m ON m.season_id = s.id
+        LEFT JOIN matches m ON m.season_id = s.id {official_match_clause(db, 'm')}
         WHERE s.competition_id = :competition_id
         GROUP BY s.id, s.name, s.start_date, s.end_date
         ORDER BY MAX(m.match_date) DESC, s.name DESC
@@ -416,10 +417,10 @@ def tournament_dashboard(db: Session, competition_id: str, season_id: str | None
     sid = str(selected["id"])
     params = {"season_id": sid}
 
-    overview = db.execute(text("""
+    overview = db.execute(text(f"""
         WITH season_matches AS (
             SELECT id, team_a_id, team_b_id, venue_id, winner_id
-            FROM matches WHERE season_id = :season_id
+            FROM matches m WHERE season_id = :season_id {official_match_clause(db, 'm')}
         ), participants AS (
             SELECT team_a_id AS team_id FROM season_matches
             UNION SELECT team_b_id AS team_id FROM season_matches
@@ -436,19 +437,19 @@ def tournament_dashboard(db: Session, competition_id: str, season_id: str | None
         JOIN season_matches sm ON sm.id = i.match_id
     """), params).fetchone()
 
-    champion = db.execute(text("""
+    champion = db.execute(text(f"""
         SELECT t.id, t.canonical_name AS name
         FROM matches m JOIN teams t ON t.id = m.winner_id
-        WHERE m.season_id = :season_id AND m.winner_id IS NOT NULL
+        WHERE m.season_id = :season_id AND m.winner_id IS NOT NULL {official_match_clause(db, 'm')}
         ORDER BY m.match_date DESC, m.event_match_number DESC
         LIMIT 1
     """), params).fetchone()
 
-    teams = db.execute(text("""
+    teams = db.execute(text(f"""
         WITH appearances AS (
-            SELECT team_a_id AS team_id, winner_id, result_type FROM matches WHERE season_id = :season_id
+            SELECT team_a_id AS team_id, winner_id, result_type FROM matches m WHERE season_id = :season_id {official_match_clause(db, 'm')}
             UNION ALL
-            SELECT team_b_id AS team_id, winner_id, result_type FROM matches WHERE season_id = :season_id
+            SELECT team_b_id AS team_id, winner_id, result_type FROM matches m WHERE season_id = :season_id {official_match_clause(db, 'm')}
         )
         SELECT t.id, t.canonical_name AS name, t.short_name, t.country,
                COUNT(*) AS matches,
@@ -491,7 +492,7 @@ def tournament_dashboard(db: Session, competition_id: str, season_id: str | None
         ORDER BY s.wickets DESC, average ASC LIMIT 10
     """), params).fetchall()
 
-    matches = db.execute(text("""
+    matches = db.execute(text(f"""
         SELECT m.id, m.match_date, m.format, m.result_type, m.win_margin, m.win_type,
                ta.canonical_name AS team_a, tb.canonical_name AS team_b,
                tw.canonical_name AS winner, v.name AS venue,
@@ -503,18 +504,18 @@ def tournament_dashboard(db: Session, competition_id: str, season_id: str | None
         LEFT JOIN venues v ON v.id = m.venue_id
         JOIN competitions c ON c.id = m.competition_id
         JOIN seasons s ON s.id = m.season_id
-        WHERE m.season_id = :season_id
+        WHERE m.season_id = :season_id {official_match_clause(db, 'm')}
         ORDER BY m.match_date DESC, m.event_match_number DESC
         LIMIT 100
     """), params).fetchall()
 
-    venues = db.execute(text("""
+    venues = db.execute(text(f"""
         SELECT v.id, v.name, v.city, v.country, COUNT(DISTINCT m.id) AS matches,
                ROUND(AVG(CASE WHEN i.innings_number = 1 THEN i.total_runs END), 1) AS avg_first_innings,
                MAX(i.total_runs) AS highest_total
         FROM matches m JOIN venues v ON v.id = m.venue_id
         LEFT JOIN innings i ON i.match_id = m.id
-        WHERE m.season_id = :season_id
+        WHERE m.season_id = :season_id {official_match_clause(db, 'm')}
         GROUP BY v.id, v.name, v.city, v.country
         ORDER BY matches DESC, avg_first_innings DESC
     """), params).fetchall()

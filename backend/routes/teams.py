@@ -11,6 +11,12 @@ from typing import Optional
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 
+from backend.services.classified_team_stats import (
+    AVERAGE_FIELDS,
+    aggregate_team_performance_cte,
+    team_performance_ctes,
+)
+from backend.services.match_classification import official_match_clause
 from backend.services.player_statistics import window_bounds
 from backend.utils.database import get_db
 from backend.utils.validation import (
@@ -77,6 +83,7 @@ def list_teams(
                       AND COALESCE(m.is_live, false) = false
                       AND m.result_type IN ('win', 'tie', 'draw', 'no_result', 'abandoned')
                       AND (m.result_type != 'win' OR m.winner_id IS NOT NULL)
+                      {official_match_clause(db)}
                       {match_member_filter}
                 ), team_matches AS (
                     SELECT id, team_a_id AS team_id, winner_id, result_type FROM eligible_matches
@@ -122,30 +129,21 @@ def list_teams(
         text(f"SELECT COUNT(*) FROM teams t WHERE {team_where}"), params
     ).scalar() or 0
 
+    performance_ctes, performance_params = team_performance_ctes(db, target_format, today=date.today())
+    params.update(performance_params)
+    fields = tuple(field for field in AVERAGE_FIELDS if field not in {
+        "avg_powerplay_score", "avg_middle_overs_score", "avg_death_overs_score", "avg_total_score",
+    })
     rows = db.execute(
         text(f"""
-            WITH tp AS (
-                SELECT team_id, SUM(matches) AS matches, SUM(wins) AS wins,
-                    SUM(losses) AS losses,
-                    ROUND(100.0 * SUM(wins) / NULLIF(SUM(matches), 0), 2) AS win_rate,
-                    ROUND(SUM(avg_first_innings_score * matches) / NULLIF(SUM(matches), 0), 2) AS avg_first_innings_score,
-                    ROUND(SUM(avg_second_innings_score * matches) / NULLIF(SUM(matches), 0), 2) AS avg_second_innings_score,
-                    ROUND(SUM(avg_economy * matches) / NULLIF(SUM(matches), 0), 2) AS avg_economy,
-                    ROUND(SUM(chasing_win_pct * matches) / NULLIF(SUM(matches), 0), 2) AS chasing_win_pct,
-                    ROUND(SUM(defending_win_pct * matches) / NULLIF(SUM(matches), 0), 2) AS defending_win_pct,
-                    ROUND(SUM(batting_strength_score * matches) / NULLIF(SUM(matches), 0), 2) AS batting_strength_score,
-                    ROUND(SUM(bowling_strength_score * matches) / NULLIF(SUM(matches), 0), 2) AS bowling_strength_score,
-                    ROUND(SUM(overall_strength_score * matches) / NULLIF(SUM(matches), 0), 2) AS overall_strength_score
-                FROM team_performance
-                WHERE {performance_filter} AND period = 'career'
-                GROUP BY team_id
-            )
+            WITH {performance_ctes}{aggregate_team_performance_cte(fields=fields)}
             SELECT
                 t.id, t.canonical_name AS name, t.short_name, t.country,
                 tp.matches, tp.wins, tp.losses, tp.win_rate,
                 tp.batting_strength_score, tp.bowling_strength_score, tp.overall_strength_score,
                 tp.avg_first_innings_score, tp.avg_second_innings_score,
-                tp.avg_economy, tp.chasing_win_pct, tp.defending_win_pct
+                tp.avg_economy, tp.chasing_win_pct, tp.defending_win_pct,
+                tp.statistics_source, tp.scope_note
             FROM teams t
             LEFT JOIN tp ON t.id = tp.team_id
             WHERE {team_where}
@@ -170,20 +168,19 @@ def get_team(team_id: str, format: Optional[str] = Query(None), db: Session = De
     validate_uuid(team_id, "team_id")
     target_format, performance_filter, params = format_scope_clause("format", format)
     params["tid"] = team_id
+    performance_ctes, performance_params = team_performance_ctes(
+        db, target_format, team_id=team_id, today=date.today(),
+    )
+    params.update(performance_params)
+    fields = ("batting_strength_score", "bowling_strength_score", "overall_strength_score")
     row = db.execute(
         text(f"""
-            WITH tp AS (
-                SELECT team_id, SUM(matches) AS matches, SUM(wins) AS wins, SUM(losses) AS losses,
-                    ROUND(100.0 * SUM(wins) / NULLIF(SUM(matches), 0), 2) AS win_rate,
-                    ROUND(SUM(batting_strength_score * matches) / NULLIF(SUM(matches), 0), 2) AS batting_strength_score,
-                    ROUND(SUM(bowling_strength_score * matches) / NULLIF(SUM(matches), 0), 2) AS bowling_strength_score,
-                    ROUND(SUM(overall_strength_score * matches) / NULLIF(SUM(matches), 0), 2) AS overall_strength_score
-                FROM team_performance WHERE {performance_filter} AND period = 'career' GROUP BY team_id
-            )
+            WITH {performance_ctes}{aggregate_team_performance_cte(fields=fields)}
             SELECT
                 t.id, t.canonical_name AS name, t.short_name, t.country,
                 tp.matches, tp.wins, tp.losses, tp.win_rate,
-                tp.batting_strength_score, tp.bowling_strength_score, tp.overall_strength_score
+                tp.batting_strength_score, tp.bowling_strength_score, tp.overall_strength_score,
+                tp.statistics_source, tp.scope_note
             FROM teams t
             LEFT JOIN tp ON t.id = tp.team_id
             WHERE t.id = :tid
@@ -212,27 +209,18 @@ def get_team_analytics(
     target_format, performance_filter, params = format_scope_clause("format", format)
     target_period = period or "career"
     params.update({"tid": team_id, "period": target_period})
+    performance_ctes, performance_params = team_performance_ctes(
+        db, target_format, team_id=team_id, period=target_period, today=date.today(),
+    )
+    params.update(performance_params)
 
     row = db.execute(
         text(f"""
+            WITH {performance_ctes}{aggregate_team_performance_cte()}
             SELECT team_id, :scope AS format, :period AS period,
-                SUM(matches) AS matches, SUM(wins) AS wins, SUM(losses) AS losses,
-                ROUND(100.0 * SUM(wins) / NULLIF(SUM(matches), 0), 2) AS win_rate,
-                ROUND(SUM(avg_first_innings_score * matches) / NULLIF(SUM(matches), 0), 2) AS avg_first_innings_score,
-                ROUND(SUM(avg_second_innings_score * matches) / NULLIF(SUM(matches), 0), 2) AS avg_second_innings_score,
-                ROUND(SUM(avg_powerplay_score * matches) / NULLIF(SUM(matches), 0), 2) AS avg_powerplay_score,
-                ROUND(SUM(avg_middle_overs_score * matches) / NULLIF(SUM(matches), 0), 2) AS avg_middle_overs_score,
-                ROUND(SUM(avg_death_overs_score * matches) / NULLIF(SUM(matches), 0), 2) AS avg_death_overs_score,
-                ROUND(SUM(avg_total_score * matches) / NULLIF(SUM(matches), 0), 2) AS avg_total_score,
-                ROUND(SUM(avg_economy * matches) / NULLIF(SUM(matches), 0), 2) AS avg_economy,
-                ROUND(SUM(chasing_win_pct * matches) / NULLIF(SUM(matches), 0), 2) AS chasing_win_pct,
-                ROUND(SUM(defending_win_pct * matches) / NULLIF(SUM(matches), 0), 2) AS defending_win_pct,
-                ROUND(SUM(batting_strength_score * matches) / NULLIF(SUM(matches), 0), 2) AS batting_strength_score,
-                ROUND(SUM(bowling_strength_score * matches) / NULLIF(SUM(matches), 0), 2) AS bowling_strength_score,
-                ROUND(SUM(overall_strength_score * matches) / NULLIF(SUM(matches), 0), 2) AS overall_strength_score
-            FROM team_performance
-            WHERE team_id = :tid AND {performance_filter} AND period = :period
-            GROUP BY team_id
+                matches, wins, losses, ties, no_results, win_rate,
+                {', '.join(AVERAGE_FIELDS)}, statistics_source, scope_note
+            FROM tp WHERE team_id = :tid
         """),
         {**params, "scope": target_format}
     ).fetchone()

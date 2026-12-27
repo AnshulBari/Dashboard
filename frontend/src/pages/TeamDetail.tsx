@@ -98,6 +98,7 @@ export default function TeamDetail() {
       </div>
 
       {/* Performance Overview */}
+      {team.scope_note && <p className="card p-4 text-sm text-gray-200" role="note">{team.scope_note}</p>}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div className="card p-4 text-center">
           <p className="text-2xl font-bold text-gray-100">{team.matches || 0}</p>

@@ -1,0 +1,532 @@
+{
+  "checked_at": "2026-12-27T00:00:00+00:00",
+  "checks_skipped": [],
+  "findings": [
+    {
+      "code": "innings_exceed_match_capacity",
+      "fields": [
+        "batting_innings",
+        "matches"
+      ],
+      "format": "T20I",
+      "player_id": "3c27ed11-c98a-46ee-a14f-78814713309e",
+      "record_scope": "catalog",
+      "severity": "error"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "0533420f-30c6-4f92-8cc2-35f4ecf0b868",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "08465e5e-f477-489e-97a1-8040757fa8e3",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "130d6033-7945-4da5-b3ec-002d50f24033",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "397d8dab-dc6c-4993-b2f6-f8134855895a",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "50cdcacf-6ddb-4659-a528-3e3e03d383d9",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "5cb39a59-90fb-40a4-b7f6-d0dd030dd687",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "63c414db-e568-469f-bd61-86fd4eeb2729",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "6e8b0ed3-b67a-4cb2-91f2-df765d8244e7",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "75607786-8eb5-403c-bea0-9a3b64e8594a",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "76b1607a-b5c3-4e2a-a05d-b4d2137e9231",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "8209c1b7-4d12-4841-810f-2a8f11125c0f",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "835857da-840a-4e6f-903d-95683d0be611",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "92194246-6ec7-4f1e-9335-8204f93c3d51",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "9238ccfb-a5e6-4b55-a772-a33e76f30ab7",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "a7193f07-6a7c-4943-82b1-916aeabbb558",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "a85202af-5791-46b1-b0d1-64bee8836f95",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "aef91950-a069-4076-94ae-050632d89ee2",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "b3e1e362-9855-4b70-95c9-30e75dc1deac",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "c3cb9259-d7fc-4cdc-bc37-0eb270c5375b",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "d8e230ef-3108-4e44-9594-74f8ef91a84a",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "e05e33ad-5037-48ae-b5cc-316c46dbd4fb",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "ed2801d9-2c22-4433-8c28-9a046cdc0fad",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "f870f088-04a1-4fe7-8b95-da9f2fa51a09",
+      "severity": "warning"
+    },
+    {
+      "code": "identity_held_for_review",
+      "player_id": "fe117c2d-a6a2-4ba4-84c0-39b031ed51ff",
+      "severity": "warning"
+    },
+    {
+      "classification": "non_international",
+      "code": "match_classification_disputed",
+      "match_id": "16b8c972-379a-44dc-8bdd-7ad273164051",
+      "severity": "warning"
+    },
+    {
+      "classification": "non_international",
+      "code": "match_classification_disputed",
+      "match_id": "183ebf78-4d52-4b8a-a09b-a99076c78e5f",
+      "severity": "warning"
+    },
+    {
+      "classification": "non_international",
+      "code": "match_classification_disputed",
+      "match_id": "95a0c78c-eeae-49a6-8389-59e64675a1c7",
+      "severity": "warning"
+    },
+    {
+      "classification": "non_international",
+      "code": "match_classification_disputed",
+      "match_id": "986f875d-dd0a-4365-ac58-f8a22ade924e",
+      "severity": "warning"
+    },
+    {
+      "classification": "non_international",
+      "code": "match_classification_disputed",
+      "match_id": "a1084c05-e572-4582-bb88-aecf97f74efe",
+      "severity": "warning"
+    },
+    {
+      "classification": "non_international",
+      "code": "match_classification_disputed",
+      "match_id": "e29f93bb-d317-4450-a277-7f271683162a",
+      "severity": "warning"
+    },
+    {
+      "code": "unresolved_source_alias",
+      "player_id": "a6e9d9fa-433b-4111-ba7a-e2019755a95d",
+      "severity": "warning"
+    },
+    {
+      "code": "unresolved_source_alias",
+      "player_id": "b07136d9-4a6b-4ed3-bb11-d49df20ddfa9",
+      "severity": "warning"
+    },
+    {
+      "code": "unresolved_source_alias",
+      "player_id": "dca208bb-e5ce-4d15-97df-e6c8d0af1568",
+      "severity": "warning"
+    },
+    {
+      "code": "unresolved_source_alias",
+      "player_id": "e87a42b1-bf59-46d7-999b-27a61efa4837",
+      "severity": "warning"
+    }
+  ],
+  "freshness": {
+    "checked_at": "2026-12-27T00:00:00+00:00",
+    "coverage": {
+      "catalog_entries": 5768,
+      "data_revision": "2026-12-27T16:11:59.099681+00:00",
+      "formats": {
+        "ODI": 2105,
+        "T20": 793,
+        "T20I": 4424,
+        "Test": 1160
+      },
+      "identity_reviews": 24,
+      "legacy_only_format_records": 257,
+      "records_marked_not_impact_ready": 3,
+      "verified_career_owners": 5365,
+      "verified_format_records": 8482,
+      "verified_owners_without_refresh_identity": 0
+    },
+    "freshness": {
+      "last_attempt_at": "2026-12-27T16:12:00.363486+00:00",
+      "last_success_at": "2026-12-27T16:12:00.363486+00:00",
+      "most_recent_source_check_at": "2026-12-27T16:07:08.347498+00:00",
+      "older_or_unknown_stale": 0,
+      "recent_stale": 0,
+      "stale_owners": 0
+    },
+    "policy": {
+      "cache_seconds": 60,
+      "coverage_unit": "canonical source owners and player-format records; not deduplicated people or all catalog aliases",
+      "last_appearance_does_not_assert_retirement": true,
+      "older_or_unknown_refresh_days": 30,
+      "recent_appearance_lookback_days": 365,
+      "recent_refresh_days": 1,
+      "stale_grace_days": 3,
+      "staleness_basis": "last_success_at, not last_attempt_at"
+    },
+    "queue": {
+      "due": 0,
+      "missing_last_match_date": 1,
+      "never_successful": 0,
+      "next_check_at": "2026-12-27T16:07:02.459073+00:00",
+      "older_or_unknown_appearance": 3325,
+      "recent_appearance": 2033,
+      "retrying": 0,
+      "total": 5358,
+      "without_source_records": 0
+    },
+    "reasons": [],
+    "status": "healthy"
+  },
+  "impact": {
+    "basis": "Observed selected serving careers; rated/provisional/unrated are disjoint. No target distribution or rank requirement.",
+    "context": "career",
+    "model_version": "career-impact-v4",
+    "scopes": {
+      "International": {
+        "all": {
+          "full_career": 5087,
+          "partial_catalog": 233,
+          "percentiles": {
+            "max": 97.07,
+            "median": 43.85,
+            "min": 0.0,
+            "p25": 33.9,
+            "p75": 55.14,
+            "p90": 66.04
+          },
+          "provisional": 3324,
+          "rated": 1215,
+          "score_bands": {
+            "0-20": 69,
+            "20-40": 1857,
+            "40-60": 1800,
+            "60-80": 746,
+            "80-100": 67
+          },
+          "scored": 4539,
+          "total": 5320,
+          "unrated": 781
+        },
+        "full_members": {
+          "full_career": 1740,
+          "partial_catalog": 0,
+          "percentiles": {
+            "max": 89.69,
+            "median": 45.7,
+            "min": 0.0,
+            "p25": 35.2,
+            "p75": 57.3,
+            "p90": 67.95
+          },
+          "provisional": 804,
+          "rated": 751,
+          "score_bands": {
+            "0-20": 17,
+            "20-40": 578,
+            "40-60": 634,
+            "60-80": 298,
+            "80-100": 28
+          },
+          "scored": 1555,
+          "total": 1740,
+          "unrated": 185
+        }
+      },
+      "ODI": {
+        "all": {
+          "full_career": 2100,
+          "partial_catalog": 7,
+          "percentiles": {
+            "max": 92.71,
+            "median": 43.97,
+            "min": 0.0,
+            "p25": 33.65,
+            "p75": 55.72,
+            "p90": 67.03
+          },
+          "provisional": 1126,
+          "rated": 690,
+          "score_bands": {
+            "0-20": 38,
+            "20-40": 735,
+            "40-60": 694,
+            "60-80": 307,
+            "80-100": 42
+          },
+          "scored": 1816,
+          "total": 2107,
+          "unrated": 291
+        },
+        "full_members": {
+          "full_career": 1418,
+          "partial_catalog": 0,
+          "percentiles": {
+            "max": 92.71,
+            "median": 45.31,
+            "min": 0.0,
+            "p25": 34.86,
+            "p75": 57.87,
+            "p90": 69.6
+          },
+          "provisional": 688,
+          "rated": 553,
+          "score_bands": {
+            "0-20": 23,
+            "20-40": 468,
+            "40-60": 469,
+            "60-80": 242,
+            "80-100": 39
+          },
+          "scored": 1241,
+          "total": 1418,
+          "unrated": 177
+        }
+      },
+      "T20": {
+        "all": {
+          "full_career": 791,
+          "partial_catalog": 6,
+          "percentiles": {
+            "max": 84.44,
+            "median": 42.11,
+            "min": 0.0,
+            "p25": 34.73,
+            "p75": 55.1,
+            "p90": 64.14
+          },
+          "provisional": 426,
+          "rated": 242,
+          "score_bands": {
+            "0-20": 4,
+            "20-40": 284,
+            "40-60": 264,
+            "60-80": 108,
+            "80-100": 8
+          },
+          "scored": 668,
+          "total": 797,
+          "unrated": 129
+        },
+        "full_members": {
+          "full_career": 784,
+          "partial_catalog": 0,
+          "percentiles": {
+            "max": 84.44,
+            "median": 42.15,
+            "min": 0.0,
+            "p25": 35.01,
+            "p75": 55.33,
+            "p90": 64.25
+          },
+          "provisional": 417,
+          "rated": 242,
+          "score_bands": {
+            "0-20": 4,
+            "20-40": 277,
+            "40-60": 262,
+            "60-80": 108,
+            "80-100": 8
+          },
+          "scored": 659,
+          "total": 784,
+          "unrated": 125
+        }
+      },
+      "T20I": {
+        "all": {
+          "full_career": 4418,
+          "partial_catalog": 228,
+          "percentiles": {
+            "max": 97.07,
+            "median": 44.48,
+            "min": 0.0,
+            "p25": 34.27,
+            "p75": 56.19,
+            "p90": 66.93
+          },
+          "provisional": 3127,
+          "rated": 704,
+          "score_bands": {
+            "0-20": 49,
+            "20-40": 1536,
+            "40-60": 1515,
+            "60-80": 670,
+            "80-100": 61
+          },
+          "scored": 3831,
+          "total": 4646,
+          "unrated": 815
+        },
+        "full_members": {
+          "full_career": 1218,
+          "partial_catalog": 0,
+          "percentiles": {
+            "max": 92.02,
+            "median": 47.03,
+            "min": 0.0,
+            "p25": 36.39,
+            "p75": 58.94,
+            "p90": 69.15
+          },
+          "provisional": 673,
+          "rated": 308,
+          "score_bands": {
+            "0-20": 4,
+            "20-40": 331,
+            "40-60": 427,
+            "60-80": 204,
+            "80-100": 15
+          },
+          "scored": 981,
+          "total": 1218,
+          "unrated": 237
+        }
+      },
+      "Test": {
+        "all": {
+          "full_career": 1156,
+          "partial_catalog": 0,
+          "percentiles": {
+            "max": 93.97,
+            "median": 41.45,
+            "min": 12.4,
+            "p25": 31.74,
+            "p75": 56.82,
+            "p90": 71.82
+          },
+          "provisional": 577,
+          "rated": 440,
+          "score_bands": {
+            "0-20": 25,
+            "20-40": 457,
+            "40-60": 317,
+            "60-80": 169,
+            "80-100": 49
+          },
+          "scored": 1017,
+          "total": 1156,
+          "unrated": 139
+        },
+        "full_members": {
+          "full_career": 1154,
+          "partial_catalog": 0,
+          "percentiles": {
+            "max": 93.97,
+            "median": 41.55,
+            "min": 12.4,
+            "p25": 31.74,
+            "p75": 56.83,
+            "p90": 71.82
+          },
+          "provisional": 576,
+          "rated": 440,
+          "score_bands": {
+            "0-20": 25,
+            "20-40": 456,
+            "40-60": 317,
+            "60-80": 169,
+            "80-100": 49
+          },
+          "scored": 1016,
+          "total": 1154,
+          "unrated": 138
+        }
+      }
+    }
+  },
+  "limits": [
+    "Historical regulation scorecards prove participation, not complete career totals.",
+    "Catalog membership and catalog-only aggregates may cover only post-2000 restricted matches.",
+    "Unknown metrics remain unknown; name spelling alone never establishes an identity conflict.",
+    "Impact distributions describe the current serving data and model; they are not calibration targets."
+  ],
+  "status": "attention",
+  "summary": {
+    "canonical_players": 5761,
+    "catalog_players": 5768,
+    "counts": {
+      "identity_held_for_review": 24,
+      "innings_exceed_match_capacity": 1,
+      "match_classification_disputed": 6,
+      "unresolved_source_alias": 4
+    },
+    "details_returned": 35,
+    "details_truncated": false,
+    "empty_metadata_aliases_resolved": 123,
+    "errors": 1,
+    "findings": 35,
+    "full_member_players": 2155,
+    "held_identities": 24,
+    "historical_player_formats": 8496,
+    "reviewed_aliases": 7,
+    "reviewed_match_classifications": 6,
+    "selected_serving_format_records": 8706,
+    "source_format_records": 8505,
+    "stale_source_owners": 0,
+    "warnings": 34
+  },
+  "version": "career-quality-v1"
+}

@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import text
 
 from backend.services.player_identity import resolve_player_data_ids
+from backend.services.match_classification import official_matchup_clause
 from backend.utils.database import get_db
 from backend.utils.player_images import get_player_image_url
 from backend.utils.stat_invariants import sanitize_stat_record
@@ -50,7 +51,7 @@ def list_matchups(
             FROM batter_bowler_matchups bbm
             JOIN players p1 ON bbm.batter_id = p1.id
             JOIN players p2 ON bbm.bowler_id = p2.id
-            WHERE {matchup_filter}
+            WHERE {matchup_filter}{official_matchup_clause(db)}
             GROUP BY bbm.batter_id, bbm.bowler_id, p1.canonical_name, p2.canonical_name, p1.full_name, p2.full_name
             ORDER BY total_runs DESC
             LIMIT :limit
@@ -103,7 +104,7 @@ def get_matchup(
             JOIN players p2 ON p2.id = :bowler_id
             WHERE bbm.batter_id = :batter_id
                 AND bbm.bowler_id = :bowler_id
-                AND {matchup_filter}
+                AND {matchup_filter}{official_matchup_clause(db)}
             GROUP BY bbm.batter_id, bbm.bowler_id, p1.canonical_name, p2.canonical_name, p1.full_name, p2.full_name
         """),
         params,

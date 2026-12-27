@@ -19,6 +19,7 @@ from backend.services.player_statistics import clear_population_cache
 from backend.services.career_metadata import save_profile_metadata
 from backend.services.career_records import metadata_available
 from backend.services.player_identity import identity_ctes
+from backend.services.match_classification import official_match_clause
 from data_pipeline.ingestion.career_summaries import identity_matches, save_snapshots, save_sync_identity, snapshot_rows
 
 
@@ -30,10 +31,11 @@ def _enqueue_completed_players(db, now: datetime) -> None:
     checks retain their backoff; completed matches cannot shorten it.
     """
     db.execute(text(f"""WITH {identity_ctes(db)}, recent_completed AS (
-        SELECT id, match_date FROM matches
+        SELECT id, match_date FROM matches m
         WHERE match_date >= :recent_since AND match_date <= :today
           AND COALESCE(is_live, false) = false
           AND result_type IN ('win', 'tie', 'draw', 'no_result', 'abandoned')
+          {official_match_clause(db, 'm')}
     ), appearances AS (
         SELECT b.player_id, m.match_date FROM recent_completed m
         JOIN match_batting_summary b ON b.match_id = m.id

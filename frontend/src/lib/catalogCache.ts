@@ -5,6 +5,8 @@ export const IMPACT_MODEL_VERSION = configuredImpactModel === 'v3' || configured
 // Presentation eligibility is versioned separately from unchanged v4 arithmetic.
 export const IMPACT_PRESENTATION_VERSION = 'published-primary-v1'
 export const PLAYER_IDENTITY_VERSION = 'published-names-v1'
+// Fixture classification changes response scope independently of score math.
+export const CAREER_SCOPE_VERSION = 'reviewed-fixtures-v1'
 const configuredRecentModel = import.meta.env?.VITE_RECENT_IMPACT_MODEL
 export const RECENT_IMPACT_MODEL_VERSION = configuredRecentModel === 'v2' || configuredRecentModel === 'scorecard-impact-v2'
   ? 'scorecard-impact-v2' : 'recent-impact-v3'
@@ -107,6 +109,7 @@ export function withCatalogVersion(endpoint: string, value = revision): string {
   // even when the first metadata request is unavailable or has no revision.
   const impact = IMPACT_ROOTS.has(segments[0])
   url.searchParams.set('player_identity', PLAYER_IDENTITY_VERSION)
+  url.searchParams.set('career_scope', CAREER_SCOPE_VERSION)
   if (value) url.searchParams.set('catalog_version', value)
   if (impact) {
     url.searchParams.set('impact_model', IMPACT_MODEL_VERSION)

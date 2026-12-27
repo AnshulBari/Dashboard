@@ -24,6 +24,7 @@ from backend.utils.stat_invariants import sanitize_stat_record
 from backend.services.player_statistics import player_population
 from backend.services.career_records import career_ctes
 from backend.services.player_identity import identity_ctes, resolve_player_data_id
+from backend.services.match_classification import official_match_clause, match_classification_review
 
 logger = logging.getLogger(__name__)
 
@@ -70,7 +71,7 @@ def _compact_card_ctes(conn, batting: bool, *, selected_player=False,
         FROM {table} b JOIN matches m ON m.id=b.match_id
         JOIN innings i ON i.id=b.innings_id
         JOIN player_identity_map im ON im.player_id=b.player_id
-        WHERE {' AND '.join(predicates)}
+        WHERE {' AND '.join(predicates)}{'' if selected_match else official_match_clause(conn)}
     ), player_cards AS (SELECT * FROM card_candidates WHERE identity_position=1)"""
 
 
@@ -305,15 +306,17 @@ def player_match_history(conn, player_id: str, fmt: str, limit: int = 20) -> lis
 
 def team_by_format(conn, team_id: str) -> list[dict]:
     """Get team performance broken down by format."""
+    from backend.services.classified_team_stats import team_performance_ctes
+    ctes, params = team_performance_ctes(conn, team_id=team_id, all_formats=True)
     return _query(
         conn,
-        """SELECT format, matches, wins, losses, ties, no_results, win_rate,
+        f"""WITH {ctes} SELECT format, matches, wins, losses, ties, no_results, win_rate,
                   avg_first_innings_score, avg_second_innings_score,
-                  batting_strength_score, bowling_strength_score
-           FROM team_performance
+                  batting_strength_score, bowling_strength_score, statistics_source, scope_note
+           FROM team_performance_source
            WHERE team_id = :tid AND period = 'career'
            ORDER BY matches DESC""",
-        {"tid": team_id},
+        {**params, "tid": team_id},
     )
 
 
@@ -330,6 +333,7 @@ def team_by_year(conn, team_id: str, fmt: str) -> list[dict]:
                   SUM(CASE WHEN m.result_type IN ('no_result','abandoned') THEN 1 ELSE 0 END) as no_results
            FROM matches m
            WHERE (m.team_a_id = :tid OR m.team_b_id = :tid) AND m.format = :fmt
+             {official_match_clause(conn)}
            GROUP BY year ORDER BY year""",
         {"tid": team_id, "fmt": fmt},
     )
@@ -346,7 +350,7 @@ def team_vs_team(
         where_clause = f"({base}) AND m.format = :fmt"
         params = {"a": team_a_id, "b": team_b_id, "fmt": fmt}
     else:
-        where_clause = base
+        where_clause = f"({base})"
         params = {"a": team_a_id, "b": team_b_id}
 
     overall = _query(
@@ -358,7 +362,7 @@ def team_vs_team(
                     SUM(CASE WHEN m.result_type = 'draw' THEN 1 ELSE 0 END) as draws,
                     SUM(CASE WHEN m.result_type = 'tie' THEN 1 ELSE 0 END) as ties,
                     SUM(CASE WHEN m.result_type IN ('no_result','abandoned') THEN 1 ELSE 0 END) as no_results
-             FROM matches m WHERE {where_clause}
+             FROM matches m WHERE {where_clause}{official_match_clause(conn)}
              GROUP BY m.format ORDER BY m.format""",
         params,
     )
@@ -369,13 +373,14 @@ def team_at_venue(conn, team_id: str, fmt: str) -> list[dict]:
     """Get team statistics at each venue."""
     return _query(
         conn,
-        """SELECT v.name as venue, v.city,
+        f"""SELECT v.name as venue, v.city,
                   COUNT(*) as matches,
                   SUM(CASE WHEN m.winner_id = :tid THEN 1 ELSE 0 END) as wins,
                   SUM(CASE WHEN m.result_type = 'draw' THEN 1 ELSE 0 END) as draws
            FROM matches m
            JOIN venues v ON m.venue_id = v.id
            WHERE (m.team_a_id = :tid OR m.team_b_id = :tid) AND m.format = :fmt
+             {official_match_clause(conn)}
            GROUP BY v.name, v.city ORDER BY matches DESC""",
         {"tid": team_id, "fmt": fmt},
     )
@@ -385,13 +390,13 @@ def team_by_competition(conn, team_id: str) -> list[dict]:
     """Get team performance by competition."""
     return _query(
         conn,
-        """SELECT COALESCE(c.name, 'Unknown') as competition, m.format,
+        f"""SELECT COALESCE(c.name, 'Unknown') as competition, m.format,
                   COUNT(*) as matches,
                   SUM(CASE WHEN m.winner_id = :tid THEN 1 ELSE 0 END) as wins,
                   SUM(CASE WHEN m.result_type = 'draw' THEN 1 ELSE 0 END) as draws
            FROM matches m
            LEFT JOIN competitions c ON m.competition_id = c.id
-           WHERE m.team_a_id = :tid OR m.team_b_id = :tid
+           WHERE (m.team_a_id = :tid OR m.team_b_id = :tid){official_match_clause(conn)}
            GROUP BY c.name, m.format ORDER BY c.name, m.format""",
         {"tid": team_id},
     )
@@ -401,7 +406,7 @@ def team_match_history(conn, team_id: str, fmt: str, limit: int = 20) -> list[di
     """Get recent match history for a team in a format."""
     return _query(
         conn,
-        """SELECT m.id as match_id, m.match_date,
+        f"""SELECT m.id as match_id, m.match_date,
                   ta.canonical_name as team_a, tb.canonical_name as team_b,
                   tw.canonical_name as winner, v.name as venue,
                   c.name as competition, s.name as season,
@@ -414,6 +419,7 @@ def team_match_history(conn, team_id: str, fmt: str, limit: int = 20) -> list[di
            LEFT JOIN competitions c ON m.competition_id = c.id
            LEFT JOIN seasons s ON m.season_id = s.id
            WHERE (m.team_a_id = :tid OR m.team_b_id = :tid) AND m.format = :fmt
+             {official_match_clause(conn)}
            ORDER BY m.match_date DESC LIMIT :limit""",
         {"tid": team_id, "fmt": fmt, "limit": limit},
     )
@@ -436,10 +442,10 @@ def competition_summary(conn, competition_id: str) -> dict:
         return {}
     seasons = _query(
         conn,
-        """SELECT s.id, s.name, s.start_date, s.end_date,
+        f"""SELECT s.id, s.name, s.start_date, s.end_date,
                   COUNT(m.id) as matches
            FROM seasons s
-           LEFT JOIN matches m ON m.season_id = s.id
+           LEFT JOIN matches m ON m.season_id = s.id{official_match_clause(conn)}
            WHERE s.competition_id = :cid
            GROUP BY s.id, s.name, s.start_date, s.end_date
            ORDER BY s.name DESC""",
@@ -454,7 +460,7 @@ def competition_season_matches(
     """Get matches in a specific season."""
     matches = _query(
         conn,
-        """SELECT m.id, m.match_date, m.format,
+        f"""SELECT m.id, m.match_date, m.format,
                   ta.canonical_name as team_a, tb.canonical_name as team_b,
                   tw.canonical_name as winner, v.name as venue,
                   m.win_margin, m.win_type, m.result_type
@@ -463,14 +469,14 @@ def competition_season_matches(
            LEFT JOIN teams tb ON m.team_b_id = tb.id
            LEFT JOIN teams tw ON m.winner_id = tw.id
            LEFT JOIN venues v ON m.venue_id = v.id
-           WHERE m.season_id = :sid
+           WHERE m.season_id = :sid{official_match_clause(conn)}
            ORDER BY m.match_date
            LIMIT :limit OFFSET :offset""",
         {"sid": season_id, "limit": limit, "offset": offset},
     )
     total = _scalar(
         conn,
-        "SELECT COUNT(*) FROM matches WHERE season_id = :sid",
+        f"SELECT COUNT(*) FROM matches m WHERE m.season_id = :sid{official_match_clause(conn)}",
         {"sid": season_id},
     )
     return {"matches": matches, "total": total}
@@ -483,12 +489,15 @@ def competition_season_matches(
 
 def venue_by_format(conn, venue_id: str) -> list[dict]:
     """Get venue statistics by format."""
+    from backend.services.classified_venue_stats import venue_stats_source
+    classified_ctes, stats_source = venue_stats_source(conn, venue_id)
     return _query(
         conn,
-        """SELECT format, total_matches, avg_first_innings_score,
+        f"""{'WITH ' + classified_ctes if classified_ctes else ''}
+           SELECT format, total_matches, avg_first_innings_score,
                   avg_second_innings_score, highest_total, lowest_total,
                   chasing_win_pct, pace_wickets_pct, spin_wickets_pct
-           FROM venue_stats
+           FROM {stats_source}
            WHERE venue_id = :vid ORDER BY total_matches DESC""",
         {"vid": venue_id},
     )
@@ -498,13 +507,13 @@ def venue_team_performance(conn, venue_id: str, fmt: str) -> list[dict]:
     """Get team performance at a venue."""
     return _query(
         conn,
-        """SELECT t.canonical_name as team,
+        f"""SELECT t.canonical_name as team,
                   COUNT(*) as matches,
                   SUM(CASE WHEN m.winner_id = t.id THEN 1 ELSE 0 END) as wins
            FROM matches m
            JOIN venues v ON m.venue_id = v.id
            JOIN teams t ON (m.team_a_id = t.id OR m.team_b_id = t.id)
-           WHERE m.venue_id = :vid AND m.format = :fmt
+           WHERE m.venue_id = :vid AND m.format = :fmt{official_match_clause(conn)}
            GROUP BY t.canonical_name ORDER BY wins DESC""",
         {"vid": venue_id, "fmt": fmt},
     )
@@ -711,6 +720,10 @@ def match_detail(conn, match_id: str) -> dict:
     # predate the per-innings scorecard response used by the frontend.
     result["batting"] = batting
     result["bowling"] = bowling
+    review = match_classification_review(conn, match_id)
+    if review:
+        result.update(original_format=result["format"], scope_note=review["message"],
+                      classification_scope=review["scope"], classification_review=review)
     return result
 
 

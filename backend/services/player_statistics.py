@@ -20,6 +20,7 @@ from backend.services.player_impact import impact_model_version, score_populatio
 from backend.services.player_identity import resolve_player_data_id, identity_ctes
 from backend.services.career_records import career_ctes, complete_sum, metadata_available
 from backend.services.catalog_revision import REQUEST_CATALOG_REVISION
+from backend.services.match_classification import official_match_clause
 from backend.utils.validation import FULL_MEMBER_TEAMS, format_scope_clause
 
 _CACHE: dict = {}
@@ -78,6 +79,7 @@ def _format_rows(db, scope: str, recent_only: bool, today: date, player_id: str 
         eligible AS (
           SELECT m.id, m.format, m.match_date FROM matches m
           WHERE {predicate} AND m.match_date >= :cutoff AND m.match_date <= :today
+            {official_match_clause(db, 'm')}
             AND COALESCE(m.is_live, false) = false
             AND m.result_type IN ('win', 'tie', 'draw', 'no_result', 'abandoned')
         ), bat_card_candidates AS (

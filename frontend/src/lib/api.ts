@@ -444,6 +444,35 @@ export interface CareerCoverage {
   complete: boolean
   sources: Array<{ format: string; name: string; url: string; checked_at: string | null }>
   unverified_formats?: string[]
+  withheld_formats?: string[]
+  scope_note?: string | null
+}
+
+export interface PlayerClassificationReview {
+  status: 'match_classification_review'
+  message: string
+  reason: string
+  formats: string[]
+  withheld_formats?: string[]
+  match_ids: string[]
+  source_urls: string[]
+  matches: Array<{
+    id: string
+    external_id: string | null
+    original_format: string
+    scope: string
+    match_date?: string | null
+    team_a?: string | null
+    team_b?: string | null
+  }>
+}
+
+export interface MatchClassificationReview {
+  status: 'match_classification_review'
+  scope: string
+  message: string
+  source_urls: string[]
+  reviewed_at?: string
 }
 
 export interface PlayerRow {
@@ -523,6 +552,8 @@ export interface PlayerDetail {
   profile_source_url?: string | null
   career_spans?: Array<{ format: string; first_match_date: string | null; last_match_date: string | null; source: string; source_url: string }>
   identity_review?: { status: string; message: string } | null
+  classification_review?: PlayerClassificationReview | null
+  scope_note?: string | null
   country: string | null
   team_name: string | null
   batting_style: string | null
@@ -734,6 +765,8 @@ export interface ProgressionPoint {
 }
 
 export interface TeamRow {
+  scope_note?: string | null
+  statistics_source?: string
   id: string
   name: string
   short_name: string | null
@@ -755,6 +788,8 @@ export interface TeamRow {
 export interface TeamDetail extends TeamRow {}
 
 export interface TeamAnalytics {
+  scope_note?: string | null
+  statistics_source?: string
   team_id: string
   format: string
   period: string
@@ -819,7 +854,12 @@ export interface MatchRow {
   score_team_b: string | null
 }
 
-export interface MatchDetail extends MatchRow {}
+export interface MatchDetail extends MatchRow {
+  original_format?: string
+  scope_note?: string | null
+  classification_scope?: string
+  classification_review?: MatchClassificationReview | null
+}
 
 export interface MatchScorecard {
   match_id: string
@@ -876,6 +916,8 @@ export interface VenueRow {
 }
 
 export interface VenueAnalytics {
+  scope_note?: string | null
+  statistics_source?: string
   venue_id: string
   format: string
   name: string | null
