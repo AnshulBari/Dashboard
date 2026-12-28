@@ -482,6 +482,8 @@
     "backup_sha256": "87c6f3f13ebe04d633b7bbc7ae7db95cd6639fd2fcb7b497a9afc89d0a022808",
     "retained_deliveries_in_serving_database": false,
     "feature_commit": "50fbc6e",
-    "replacement_fix_commit": "f592257"
+    "replacement_fix_commit": "f592257",
+    "optimized_runtime_commit": "7a9a808",
+    "deployment_id": "dpl_4rvoo7JKmKL3f5SFFHaLrVbiUim7"
   }
 }

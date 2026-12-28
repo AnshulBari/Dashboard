@@ -93,3 +93,19 @@ confirmed all four format scopes and the final 385/388 coverage counts.
 Two additional production browser scenarios verified both innings of newly
 imported fixture 1558235 at mobile/desktop sizes, including source totals,
 batting/bowling row counts and scorecard width without horizontal scrolling.
+
+## Production release
+
+Runtime commit `7a9a808` was pushed to `main` and deployed as
+`dpl_4rvoo7JKmKL3f5SFFHaLrVbiUim7`:
+[production](https://crease-iota.vercel.app),
+[deployment](https://crease-hyayejm7q-ashray.vercel.app).
+Vercel verified `/` and `/api/health` with HTTP 200; functions remain in `hnd1`.
+
+The optimized release repeated all 12 production browser scenarios without
+JavaScript errors or horizontal page/scorecard overflow. Independent public API
+checks confirmed the exact final counts for International, T20I, ODI and Test,
+including replacement innings and held-identity warnings. The normal scheduled
+scorecard check also succeeded at 09:30 UTC on 28 December. The final report
+commit changes documentation/reference evidence only and requires no further
+runtime deployment.
