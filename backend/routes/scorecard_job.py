@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 @router.post("/completed-scorecards", include_in_schema=False)
 def completed_scorecards(
     dry_run: bool = False, authorization: str | None = Header(default=None),
-    backfill: bool = False, start_after: str | None = Query(default=None, pattern=r"^[0-9]+$"),
+    backfill: bool = False, start_after: str | None = Query(default=None, pattern=r"^(?:[0-9]{4}:)?[0-9]+$"),
 ):
     secret = os.getenv("SCORECARD_JOB_SECRET")
     if not secret or not hmac.compare_digest((authorization or "").encode(), f"Bearer {secret}".encode()):

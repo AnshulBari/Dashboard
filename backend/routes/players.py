@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import text
 
 from backend.services.player_statistics import compact_player_record, player_population, window_bounds
+from backend.services.recent_coverage import recent_coverage_snapshot
 from backend.services.career_records import career_ctes, complete_sum, metadata_available
 from backend.services.player_impact import score_population
 from backend.services.player_profiles import profile_role_fields
@@ -309,7 +310,9 @@ def list_players(
     return _compact_player_list({"players": selected, "total": total, "format": target_format, "limit": limit, "offset": offset,
             "sort_by": sort_key, "sort_order": order.lower(), "qualification": qualification,
             "impact_context": "recent" if recent_only is True else "career",
-            "window": window_bounds() if recent_only is True else None}, compact)
+            "window": window_bounds() if recent_only is True else None,
+            "coverage": recent_coverage_snapshot(db, target_format, full_members_only is True)
+                if recent_only is True and target_format != "T20" else None}, compact)
 
 
 @router.get("/{player_id}")

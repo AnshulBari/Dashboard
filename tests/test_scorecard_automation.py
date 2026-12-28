@@ -14,6 +14,7 @@ from sqlalchemy.pool import StaticPool
 from backend.models import entities  # noqa: F401
 from backend.routes.catalog import router as catalog_router
 from backend.utils.database import Base, get_db
+from backend.main import add_edge_cache_headers
 from data_pipeline.ingestion import job_tracking
 from data_pipeline.ingestion import scheduled_scorecards
 from data_pipeline.ingestion.import_tracking import (
@@ -124,6 +125,7 @@ def test_catalog_status_is_operationally_truthful_and_never_exposes_review_detai
         raw = conn.connection.driver_connection
         tracking_tables(raw)
     app = FastAPI()
+    app.middleware('http')(add_edge_cache_headers)
     app.include_router(catalog_router, prefix='/api/catalog')
     def session():
         with Session(engine) as db:
@@ -132,7 +134,8 @@ def test_catalog_status_is_operationally_truthful_and_never_exposes_review_detai
     with TestClient(app) as client:
         response = client.get('/api/catalog/status')
         assert response.status_code == 200
-        assert response.headers['cache-control'] == 'no-store'
+        assert response.headers['cache-control'] == 'public, max-age=0, must-revalidate'
+        assert 's-maxage=30' in response.headers['cdn-cache-control']
         assert response.json()['last_status'] == 'not_configured'
         with engine.begin() as conn:
             raw = conn.connection.driver_connection

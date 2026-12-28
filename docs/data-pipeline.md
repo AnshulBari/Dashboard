@@ -11,7 +11,9 @@ python -m data_pipeline.ingestion.completed_scorecards --database path/to/catalo
 python -m data_pipeline.ingestion.completed_scorecards --apply --database path/to/catalog-copy.db path/to/matches.zip
 ```
 
-The pilot covers men's internationals between two ICC Full Members and IPL.
+The importer covers men's official internationals involving at least one ICC
+Full Member and IPL. Associate opponents are included; associate-only matches,
+women's matches and other domestic competitions remain outside this scope.
 It writes match results, innings, batting and bowling cards, and available
 lineups. It records the source revision and fingerprint. Replays are skipped;
 newer revisions replace scorecards imported by this tool. Existing catalog
@@ -100,15 +102,38 @@ every five minutes while the site is in use. Historical careers and advanced
 ball-by-ball metrics can have incomplete coverage, and source publication can
 lag behind a match finishing.
 
-## Catching up the 2026 archive
+## Catching up the rolling 18-month window
 
-The authenticated job endpoint accepts `backfill=true` to read the 2026 men's
-archive and select matches starting on or after 23 August 2026. Preview the
-first batch with `dry_run=true&backfill=true`. Apply it with `backfill=true`,
-then pass the returned `counts.next_after` as `start_after` on the next call.
-Continue until `next_after` is absent. Each call processes at most 20 eligible
-matches, including already imported matches. Source revisions and transactions
-make a repeated batch safe. Investigate any `review` counts before continuing.
+Apply `database/migrations/20261227_recent_source_manifest.sql` before deploying
+the source coverage indicator. The manifest retains fixture metadata and source
+fingerprints, without deliveries. `checked_at` records acquisition freshness;
+`updated_at` changes only with source content, status or metadata, so unchanged
+checks do not invalidate every historical cache. Public leaderboard responses
+include a bounded coverage check, also available at `/api/catalog/recent-coverage`.
+Completeness is relative to indexed published sources, never a claim that the
+source has published every official match. Held identities remain visible as a
+separate coverage limitation even when their original physical cards reconcile.
+
+The authenticated endpoint accepts `backfill=true` to scan the annual men's
+archives intersecting the last 18 calendar months. Preview with
+`dry_run=true&backfill=true`, then apply with `backfill=true`. Its separate durable
+checkpoint resumes subsequent calls; an explicit `start_after=YYYY:ID` selects a
+returned checkpoint. `YYYY:0` starts the next archive. Continue until
+`counts.next_after` is absent. Each call scans at most 200 eligible fixtures with
+a 45-second soft processing budget. New-card analytics are published in one
+final window sweep; corrections retain immediate refresh of their previous
+venue/season scopes. Explicit backfills allow 60 seconds per SQL statement;
+regular polling retains its 12-second SQL budget and existing IPL scope.
+
+For a reviewed international-only offline backfill, use
+`scripts/backfill_recent_scorecards.py`. It audits retained annual archives
+against a read-only catalog export, checks source row counts and totals, and
+preflights registry identities. `--preview-import` executes a bounded rollback
+preview. `--apply --backup PATH --apply-manifest` requires a nonempty backup and
+adds only genuinely absent, unambiguous matches. An optional `--cursor PATH`
+binds progress to the exact source digests and calendar window. Existing catalog
+matches are never enrolled into legacy career deltas by this tool. Reviewed
+classification exclusions and unresolved composite identities remain protected.
 
 ## Shared live feed
 

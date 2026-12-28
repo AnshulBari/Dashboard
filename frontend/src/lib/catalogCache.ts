@@ -6,7 +6,7 @@ export const IMPACT_MODEL_VERSION = configuredImpactModel === 'v3' || configured
 export const IMPACT_PRESENTATION_VERSION = 'published-primary-v1'
 export const PLAYER_IDENTITY_VERSION = 'published-names-v1'
 // Fixture classification changes response scope independently of score math.
-export const CAREER_SCOPE_VERSION = 'reviewed-fixtures-v1'
+export const CAREER_SCOPE_VERSION = 'full-member-opponents-v2'
 const configuredRecentModel = import.meta.env?.VITE_RECENT_IMPACT_MODEL
 export const RECENT_IMPACT_MODEL_VERSION = configuredRecentModel === 'v2' || configuredRecentModel === 'scorecard-impact-v2'
   ? 'scorecard-impact-v2' : 'recent-impact-v3'
@@ -84,7 +84,7 @@ export function isHistoricalEndpoint(endpoint: string): boolean {
 /** Refresh catalog queries without disturbing live scores or official rankings. */
 export function isHistoricalQuery(queryKey: readonly unknown[]): boolean {
   const root = queryKey[0]
-  if (root === 'catalog') return queryKey[1] === 'coverage'
+  if (root === 'catalog') return queryKey[1] === 'coverage' || queryKey[1] === 'recent-coverage'
   return typeof root === 'string' && HISTORICAL_ROOTS.has(root)
     && !(root === 'rankings' && queryKey[1] === 'icc')
 }

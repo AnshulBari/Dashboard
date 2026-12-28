@@ -621,6 +621,7 @@ def test_recent_full_member_leaderboard_uses_windowed_stats(monkeypatch):
         return population
 
     monkeypatch.setattr(players, "player_population", recent_population)
+    monkeypatch.setattr(players, "recent_coverage_snapshot", lambda *_args: {"status": "unavailable"})
     db = _RecordingDB()
     result = players.list_players(
         format=None, role=None, country=None, search=None,
@@ -631,6 +632,7 @@ def test_recent_full_member_leaderboard_uses_windowed_stats(monkeypatch):
     assert [row["id"] for row in result["players"]] == ["first", "second"]
     assert result["players"][0]["career_runs"] == 700
     assert result["impact_context"] == "recent"
+    assert result["coverage"]["status"] == "unavailable"
     assert result["window"]["start"] < result["window"]["end"]
 
 

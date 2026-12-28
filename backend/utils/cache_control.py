@@ -99,6 +99,8 @@ def edge_cache_policy(
         return RECENT
     if _matches_prefix(path, '/api/catalog/coverage'):
         return RECENT
+    if _matches_prefix(path, '/api/catalog/recent-coverage'):
+        return RECENT
     if _matches_prefix(path, "/api/live"):
         if _is_true(query_params.get("refresh")):
             return None

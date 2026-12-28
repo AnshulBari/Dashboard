@@ -89,6 +89,7 @@ def test_count_and_impact_views_do_not_hide_low_volume_players(metric):
 def api(monkeypatch, population, **changes):
     monkeypatch.setattr(routes, "player_population", lambda *_args, **_kwargs: deepcopy(population))
     monkeypatch.setattr(routes, "get_player_image_url", lambda *_args: None)
+    monkeypatch.setattr(routes, "recent_coverage_snapshot", lambda *_args: {"status": "unavailable"})
     params = {"format": "ODI", "role": None, "country": None, "search": None,
               "sort_by": "bowling_average", "sort_order": None, "limit": 50, "offset": 0,
               "full_members_only": True, "recent_only": True, "competition": None,

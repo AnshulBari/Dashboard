@@ -6,6 +6,8 @@ from datetime import datetime, timezone
 import json
 from uuid import uuid4
 
+from data_pipeline.ingestion.scorecard_scope import identity_holds, official_match_clause
+
 
 def _rate(numerator, denominator, multiplier=1):
     return round(numerator * multiplier / denominator, 2) if denominator else None
@@ -63,7 +65,8 @@ def _player_innings(db, table, player_id, match_format, fields):
         f"SELECT s.match_id, {fields} FROM {table} s "
         "JOIN innings i ON i.id = s.innings_id JOIN matches m ON m.id = s.match_id "
         "JOIN scorecard_imports src ON m.external_id = src.external_id "
-        "WHERE s.player_id = ? AND m.format = ? AND (m.format = 'Test' OR i.innings_number <= 2)",
+        "WHERE s.player_id = ? AND m.format = ? AND (m.format = 'Test' OR i.innings_number <= 2)"
+        + official_match_clause(db),
         (player_id, match_format),
     ).fetchall()
 
@@ -78,7 +81,7 @@ def _refresh_batting(db, player_id, match_format):
     appearances.update(row[0] for row in db.execute(
         "SELECT m.id FROM scorecard_lineups l JOIN matches m ON m.id = l.match_id "
         "JOIN scorecard_imports src ON m.external_id = src.external_id "
-        "WHERE l.player_id = ? AND m.format = ? AND m.total_deliveries > 0",
+        "WHERE l.player_id = ? AND m.format = ? AND m.total_deliveries > 0" + official_match_clause(db),
         (player_id, match_format),
     ))
     additions = {
@@ -153,11 +156,11 @@ def _refresh_bowling(db, player_id, match_format):
 
 def _refresh_team(db, team_id, match_format):
     eligible = """
-        FROM matches
-        WHERE format = :format AND (team_a_id = :team OR team_b_id = :team)
-          AND COALESCE(is_live, false) = false AND match_date <= CURRENT_DATE
-          AND result_type IN ('win', 'tie', 'draw', 'no_result', 'abandoned')
-    """
+        FROM matches m
+        WHERE m.format = :format AND (m.team_a_id = :team OR m.team_b_id = :team)
+          AND COALESCE(m.is_live, false) = false AND m.match_date <= CURRENT_DATE
+          AND m.result_type IN ('win', 'tie', 'draw', 'no_result', 'abandoned')
+    """ + official_match_clause(db)
     params = {"team": team_id, "format": match_format}
     matches, wins, losses, ties, no_results = db.execute(
         f"""
@@ -201,7 +204,10 @@ def _refresh_team(db, team_id, match_format):
 
 
 def refresh_career_totals(db, match_format, players, teams):
+    held = identity_holds(db)
     for player_id in players:
+        if str(player_id) in held:
+            continue
         _refresh_batting(db, player_id, match_format)
         _refresh_bowling(db, player_id, match_format)
     for team_id in teams:

@@ -439,6 +439,35 @@ export interface PlayerStatsWindow {
   label?: string
 }
 
+export interface RecentCoverageCounts {
+  source_indexed_matches: number
+  complete_matches: number
+  complete_scorecard_matches: number
+  no_play_matches: number
+  missing_matches: number
+  incomplete_scorecards: number
+  pending_matches: number
+  review_matches: number
+  unavailable_matches: number
+  held_identity_matches: number
+  classified_matches: number
+}
+
+/** Completeness against a dated provider index, never all official fixtures. */
+export interface RecentCoverage extends RecentCoverageCounts {
+  window: PlayerStatsWindow
+  format: string
+  scope: 'source_indexed'
+  status: 'complete_for_source' | 'partial' | 'unavailable'
+  globally_verified: boolean
+  checked_at: string | null
+  latest_source_match_date: string | null
+  sources: Array<{ name: string; url: string | null; checked_at: string | null }>
+  formats: Array<RecentCoverageCounts & { format: string }>
+  message: string
+  caveat: string
+}
+
 export interface CareerCoverage {
   scope: 'full_career' | 'partial_catalog'
   complete: boolean
@@ -512,6 +541,7 @@ export interface PlayerListResponse {
   format?: string
   impact_context?: ImpactContext
   window?: PlayerStatsWindow | null
+  coverage?: RecentCoverage | null
   qualification?: {
     metric: string
     scope: '18_months' | 'career' | 'season'

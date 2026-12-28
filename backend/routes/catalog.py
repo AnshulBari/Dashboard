@@ -2,7 +2,7 @@
 
 from datetime import datetime, timedelta, timezone
 
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, Query, Response
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
@@ -11,6 +11,8 @@ from backend.services.coverage import coverage_report
 from backend.services.career_records import career_revision
 from backend.services.career_metadata import profile_revision
 from backend.services.career_health import career_health_snapshot, unavailable_career_health
+from backend.services.recent_coverage import recent_coverage_snapshot, recent_source_revision
+from backend.utils.validation import format_scope_clause
 from sqlalchemy.exc import SQLAlchemyError
 
 
@@ -20,6 +22,12 @@ router = APIRouter()
 @router.get('/coverage')
 def catalog_coverage(db: Session = Depends(get_db)):
     return coverage_report(db)
+
+
+@router.get('/recent-coverage')
+def catalog_recent_coverage(format: str | None = Query(default=None), db: Session = Depends(get_db)):
+    scope, _, _ = format_scope_clause('format', format)
+    return recent_coverage_snapshot(db, scope, scope != 'T20')
 
 
 def _date(value):
@@ -63,12 +71,12 @@ def catalog_status(response: Response, db: Session = Depends(get_db)):
         'last_success_at': None,
         'last_attempt_at': None,
         'last_status': 'not_configured',
-        'catalog_revision': _newest_revision(career_revision(db), profile_revision(db)),
+        'catalog_revision': _newest_revision(career_revision(db), profile_revision(db), recent_source_revision(db)),
         'pending_review': 0,
         'batch_pending': False,
         'next_retry_at': None,
         'coverage': {
-            'scope': 'Men\'s internationals between the 12 Test-playing nations, plus IPL',
+            'scope': 'Men\'s internationals involving at least one of the 12 Test-playing nations, plus IPL',
             'formats': ['T20I', 'ODI', 'Test', 'T20'],
             'career_totals': 'Profiles use published full-career summaries where verified. Unverified formats are explicitly marked as partial catalog totals.',
             'advanced_analytics': 'Advanced ball-by-ball metrics have separate historical coverage and are not extended by scorecard-only updates.',

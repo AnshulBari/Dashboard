@@ -14,6 +14,7 @@ import CountryFlag from '@/components/ui/CountryFlag'
 import PlayerPortrait from '@/components/ui/PlayerPortrait'
 import CricketPulseWidget from '@/components/CricketPulseWidget'
 import CatalogFreshness from '@/components/CatalogFreshness'
+import RecentCoverageNotice from '@/components/RecentCoverageNotice'
 import { USE_CRICKET_PULSE } from '@/lib/liveScores'
 import type { LiveMatch, MatchRow, PlayerRow, VenueRow } from '@/lib/api'
 import { displayPlayerMetric, playerCardMetrics, playerLeaderboardHref, playerProfileHref as profileHref } from '@/lib/playerCardMetrics'
@@ -263,6 +264,7 @@ export default function Dashboard() {
                 <EmptyState title="No player data" message="Choose another format or metric." />
               )}
             </div>
+            {!isIpl && !players.isLoading && !players.isError && <RecentCoverageNotice coverage={players.data?.coverage} compact />}
           </section>
 
           <section className="card-solid overflow-hidden">

@@ -23,6 +23,7 @@ from data_pipeline.ingestion.scorecard_totals import (
     refresh_career_totals,
 )
 from data_pipeline.ingestion.import_tracking import record_review, resolve_review, review_due
+from data_pipeline.ingestion.scorecard_scope import identity_holds as _identity_holds
 from data_pipeline.pipeline.competition_names import canonical_competition_name
 from data_pipeline.pipeline.player_identity import canonical_player_name
 from data_pipeline.pipeline.reader import normalize_result_type
@@ -65,7 +66,8 @@ def _update(db, table, row_id, values):
     db.execute(f"UPDATE {table} SET {assignments} WHERE id = :id", {**values, "id": row_id})
 
 
-def _player_id(db, name, registry, team_id=None):
+def _player_id(db, name, registry, team_id=None, identity_holds=None):
+    identity_holds = _identity_holds(db) if identity_holds is None else identity_holds
     source_id = registry.get(name)
     if not source_id:
         raise ReviewRequired(f"missing Cricsheet player ID for {name}")
@@ -75,6 +77,8 @@ def _player_id(db, name, registry, team_id=None):
         (source_id,), name,
     )
     if player_id:
+        if str(player_id) in identity_holds:
+            raise ReviewRequired(f"{name} resolves to an identity under review")
         return player_id
 
     player_id = _one(
@@ -106,6 +110,8 @@ def _player_id(db, name, registry, team_id=None):
                 player_id = source_profile
     if player_id is None:
         player_id = _insert(db, "players", canonical_name=canonical, team_id=team_id)
+    if str(player_id) in identity_holds:
+        raise ReviewRequired(f"{name} resolves to an identity under review")
 
     known_id = _one(
         db, "SELECT source_id FROM scorecard_player_ids WHERE player_id = ? "
@@ -128,7 +134,7 @@ def _scope(info):
     if info.get("gender") != "male":
         return None, event
     match_type = info.get("match_type")
-    if info.get("team_type") == "international" and set(teams).issubset(FULL_MEMBER_TEAMS):
+    if info.get("team_type") == "international" and set(teams).intersection(FULL_MEMBER_TEAMS):
         return {"T20": "T20I", "T20I": "T20I", "ODI": "ODI", "Test": "Test"}.get(match_type), event
     if event == IPL and info.get("team_type") == "club" and match_type == "T20":
         return "T20", event
@@ -309,8 +315,10 @@ def import_match(db, external_id, raw):
     needed.update(dict.fromkeys(name for _, name in (*batting, *bowling)))
     awards = info.get("player_of_match", [])
     needed.update(dict.fromkeys(awards[:1]))
+    identity_holds = _identity_holds(db)
     players = {
-        name: _player_id(db, name, registry, roster_teams.get(name) if match_format != "T20" else None)
+        name: _player_id(db, name, registry, roster_teams.get(name) if match_format != "T20" else None,
+                         identity_holds=identity_holds)
         for name in needed
     }
     for rows in (batting, bowling):
@@ -319,7 +327,7 @@ def import_match(db, external_id, raw):
     for row in batting.values():
         fielder = row["fielder"]
         if fielder in registry and fielder not in players:
-            players[fielder] = _player_id(db, fielder, registry)
+            players[fielder] = _player_id(db, fielder, registry, identity_holds=identity_holds)
 
     venue = info.get("venue")
     venue_id = None
@@ -402,7 +410,7 @@ def _source_matches(path):
 def import_sources(
     db, sources, *, since=None, start_after=None, limit=None,
     eligible_only=False, track_reviews=False, max_seconds=None, refresh_analytics=False,
-    refresh_scopes=(),
+    refresh_scopes=(), until=None, defer_new_analytics=False,
 ):
     counts = Counter()
     attempted = 0
@@ -428,12 +436,22 @@ def import_sources(
             found_files = True
             if start_after and external_id <= start_after:
                 continue
-            if since or eligible_only:
+            # Bound scans as well as imports: annual archives contain many
+            # out-of-scope domestic and associate-only fixtures.
+            if max_seconds is not None and time.monotonic() - started >= max_seconds:
+                finalize()
+                return {**counts, "next_after": last_id or "0"}
+            if since or until or eligible_only:
                 try:
                     info = json.loads(raw)["info"]
                     if since and info["dates"][0] < since:
+                        last_id = external_id
+                        continue
+                    if until and info["dates"][0] > until:
+                        last_id = external_id
                         continue
                     if _scope(info)[0] is None:
+                        last_id = external_id
                         continue
                 except (ValueError, KeyError, TypeError, IndexError, AttributeError):
                     pass  # Let the per-match savepoint quarantine malformed input.
@@ -475,7 +493,10 @@ def import_sources(
                     "ON src.external_id = m.external_id WHERE m.external_id = ?", (external_id,),
                 ).fetchone()
                 from data_pipeline.ingestion.scorecard_analytics import ANALYTICS_VERSION
-                if current and (status in {"added", "corrected"} or current[1] < ANALYTICS_VERSION):
+                needs_refresh = status == "corrected" or (
+                    not defer_new_analytics and (status == "added" or (current and current[1] < ANALYTICS_VERSION))
+                )
+                if current and needs_refresh:
                     changed_matches.add(current[0])
                     if before:
                         previous_scopes.add(tuple(before[1:]))

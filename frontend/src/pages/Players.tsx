@@ -7,6 +7,7 @@ import ErrorCard from '@/components/ui/ErrorCard'
 import EmptyState from '@/components/ui/EmptyState'
 import PlayerPortrait from '@/components/ui/PlayerPortrait'
 import PageFormatFilter from '@/components/ui/PageFormatFilter'
+import RecentCoverageNotice from '@/components/RecentCoverageNotice'
 import type { PlayerRow } from '@/lib/api'
 import { displayPlayerMetric, playerCardMetrics, playerProfileHref, playerSortOrder, validPlayerSort } from '@/lib/playerCardMetrics'
 import type { PlayerSort } from '@/lib/playerCardMetrics'
@@ -107,6 +108,7 @@ export default function Players() {
             : 'Search results show career statistics and career impact.'}
       </p>
       {players.data?.qualification?.description && <p className="text-xs text-gray-300" role="note">{players.data.qualification.description}</p>}
+      {recentStats && !players.isLoading && !players.isError && <RecentCoverageNotice coverage={players.data?.coverage} />}
 
       {/* Player Grid */}
       {players.isLoading ? (

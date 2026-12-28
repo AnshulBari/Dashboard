@@ -23,6 +23,7 @@ from sqlalchemy import text
 from backend.utils.database import get_db
 from backend.utils.validation import format_scope_clause
 from backend.services.player_statistics import player_population
+from backend.services.recent_coverage import recent_coverage_snapshot
 
 router = APIRouter()
 
@@ -165,4 +166,6 @@ def dashboard_summary(
         "recent_matches": matches_list,
         "top_venues": venues_list,
         "format": target_format,
+        "coverage": recent_coverage_snapshot(db, target_format, target_format != "T20")
+            if target_format != "T20" else None,
     }

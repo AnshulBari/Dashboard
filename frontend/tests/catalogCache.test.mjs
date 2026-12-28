@@ -20,9 +20,9 @@ test('eligibility presentation has an independent cache version while v4 mathema
   assert.equal(url.searchParams.get('recent_impact_model'), 'recent-impact-v3')
 })
 
-test('reviewed fixture scope gets fresh historical URLs even without a catalog revision', () => {
-  assert.equal(CAREER_SCOPE_VERSION, 'reviewed-fixtures-v1')
-  for (const endpoint of ['/players/player-1?format=T20I', '/matches/fixture-1', '/analytics/players/p1/career', '/teams/india', '/catalog/coverage']) {
+test('expanded Full Member opponent scope gets fresh historical URLs even without a catalog revision', () => {
+  assert.equal(CAREER_SCOPE_VERSION, 'full-member-opponents-v2')
+  for (const endpoint of ['/players/player-1?format=T20I', '/matches/fixture-1', '/analytics/players/p1/career', '/teams/india', '/catalog/coverage', '/catalog/recent-coverage']) {
     const url = new URL(withCatalogVersion(endpoint, null), 'https://crease.test')
     assert.equal(url.searchParams.get('career_scope'), CAREER_SCOPE_VERSION)
     assert.equal(url.searchParams.get('catalog_version'), null)
@@ -53,6 +53,7 @@ test('historical detail, list, and platform ranking queries are invalidated toge
     ['matches', 'scorecard', '123'],
     ['analytics', 'dataCompleteness'],
     ['catalog', 'coverage'],
+    ['catalog', 'recent-coverage'],
     ['rankings', 'platform', 'T20I', 'batting'],
     ['search', 'suggestions', 'Kohli', 'International'],
   ]) assert.equal(isHistoricalQuery(key), true)

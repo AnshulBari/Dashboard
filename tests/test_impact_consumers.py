@@ -118,9 +118,11 @@ def test_dashboard_summary_requests_recent_full_member_scores(monkeypatch):
         ]
 
     monkeypatch.setattr(dashboard, "player_population", population)
+    monkeypatch.setattr(dashboard, "recent_coverage_snapshot", lambda *_args: {"status": "unavailable"})
     result = dashboard.dashboard_summary(format="ODI", db=_DashboardDB())
     assert calls == [("ODI", {"recent_only": True, "full_members_only": True})]
     assert [row["id"] for row in result["top_players"]] == ["best", "old-order"]
+    assert result["coverage"]["status"] == "unavailable"
 
 
 def test_career_analytics_uses_new_scores_for_each_observed_format(monkeypatch):

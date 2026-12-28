@@ -150,7 +150,7 @@ def test_completed_scorecards_preview_replay_and_correct(tmp_path, monkeypatch, 
     with sqlite3.connect(database) as db:
         assert _career(db, 'player_batting_stats', 'Batter', 'runs') == (6,)
         assert db.execute("SELECT runs FROM player_recent_stats WHERE player_id = 'batter'").fetchone() == (1,)
-        assert db.execute('SELECT analytics_version FROM scorecard_imports').fetchone() == (1,)
+        assert db.execute('SELECT analytics_version FROM scorecard_imports').fetchone() == (2,)
 
     # A derived refresh failure rolls back the entire corrected scorecard,
     # career totals and source revision, despite the per-match savepoint release.

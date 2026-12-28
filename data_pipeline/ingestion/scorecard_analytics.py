@@ -6,13 +6,16 @@ Impact percentile ranks are consistent and corrections replace old contributions
 
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from math import isfinite
 from uuid import uuid4
 
+from data_pipeline.ingestion.scorecard_scope import (
+    eligible_player_clause, official_match_clause, rolling_window_start, table_available,
+)
 
-ANALYTICS_VERSION = 1
-WINDOW_DAYS = 548
+
+ANALYTICS_VERSION = 2
 _COMPLETED = "COALESCE(m.is_live, false) = false AND m.match_date <= :today AND m.result_type IN ('win', 'tie', 'draw', 'no_result', 'abandoned')"
 _REGULATION = "(m.format = 'Test' OR i.innings_number <= 2)"
 
@@ -40,7 +43,8 @@ def _rows(db, sql, params):
 
 
 def _refresh_recent(db, match_format, today):
-    params = {'format': match_format, 'today': today.isoformat(), 'cutoff': (today - timedelta(days=WINDOW_DAYS)).isoformat()}
+    params = {'format': match_format, 'today': today.isoformat(), 'cutoff': rolling_window_start(today).isoformat()}
+    completed = _COMPLETED + official_match_clause(db)
     db.execute('DELETE FROM player_recent_stats WHERE format = :format', params)
     db.execute(f"""
         INSERT INTO player_recent_stats
@@ -48,7 +52,7 @@ def _refresh_recent(db, match_format, today):
          runs, balls_faced, bowling_innings, wickets, balls_bowled, runs_conceded)
         WITH eligible AS (
             SELECT m.id, m.match_date, m.format FROM matches m
-            WHERE m.format = :format AND {_COMPLETED} AND m.match_date >= :cutoff
+            WHERE m.format = :format AND {completed} AND m.match_date >= :cutoff
         ), batting AS (
             SELECT s.player_id, COUNT(*) AS innings, SUM(s.runs) AS runs, SUM(s.balls) AS balls
             FROM match_batting_summary s JOIN innings i ON i.id = s.innings_id
@@ -72,6 +76,7 @@ def _refresh_recent(db, match_format, today):
                COALESCE(w.innings, 0), COALESCE(w.wickets, 0), COALESCE(w.balls, 0), COALESCE(w.runs, 0)
         FROM activity a LEFT JOIN batting b ON b.player_id = a.player_id
         LEFT JOIN bowling w ON w.player_id = a.player_id
+        WHERE 1 = 1 {eligible_player_clause(db, 'a')}
     """, params)
     return db.execute('SELECT COUNT(*) FROM player_recent_stats WHERE format = ?', (match_format,)).fetchone()[0]
 
@@ -124,15 +129,16 @@ def _refresh_impact(db, match_format, today):
     new players receive the existing model's neutral 50 for those components.
     """
     params = {'format': match_format, 'today': today.isoformat()}
+    completed = _COMPLETED + official_match_clause(db)
     rows = _rows(db, f"""
         WITH participants AS (
             SELECT player_id FROM player_batting_stats WHERE format = :format AND period = 'career'
             UNION SELECT player_id FROM player_bowling_stats WHERE format = :format AND period = 'career'
             UNION SELECT player_id FROM player_recent_stats WHERE format = :format
         ), appearances AS (
-            SELECT s.player_id, m.match_date FROM match_batting_summary s JOIN matches m ON m.id = s.match_id WHERE m.format = :format AND {_COMPLETED}
-            UNION SELECT s.player_id, m.match_date FROM match_bowling_summary s JOIN matches m ON m.id = s.match_id WHERE m.format = :format AND {_COMPLETED}
-            UNION SELECT s.player_id, m.match_date FROM scorecard_lineups s JOIN matches m ON m.id = s.match_id WHERE m.format = :format AND {_COMPLETED} AND m.total_deliveries > 0
+            SELECT s.player_id, m.match_date FROM match_batting_summary s JOIN matches m ON m.id = s.match_id WHERE m.format = :format AND {completed}
+            UNION SELECT s.player_id, m.match_date FROM match_bowling_summary s JOIN matches m ON m.id = s.match_id WHERE m.format = :format AND {completed}
+            UNION SELECT s.player_id, m.match_date FROM scorecard_lineups s JOIN matches m ON m.id = s.match_id WHERE m.format = :format AND {completed} AND m.total_deliveries > 0
         ), latest AS (SELECT player_id, MAX(match_date) AS latest_date FROM appearances GROUP BY player_id)
         SELECT p.player_id, b.innings AS bat_innings, b.runs AS bat_runs,
                b.batting_average AS bat_average, b.strike_rate AS bat_strike,
@@ -151,6 +157,7 @@ def _refresh_impact(db, match_format, today):
         LEFT JOIN player_recent_stats r ON r.player_id = p.player_id AND r.format = :format
         LEFT JOIN player_form f ON f.player_id = p.player_id AND f.format = :format
         LEFT JOIN latest l ON l.player_id = p.player_id
+        WHERE 1 = 1 {eligible_player_clause(db, 'p')}
     """, params)
     by_player = {row['player_id']: row for row in rows}
     def rank(field, eligible, *, invert=False, denominator=None):
@@ -212,16 +219,22 @@ def _refresh_impact(db, match_format, today):
         UNION SELECT player_id FROM player_bowling_stats WHERE format = :format AND period = 'career'
         UNION SELECT player_id FROM player_recent_stats WHERE format = :format)
     """, params)
+    if table_available(db, 'player_identity_reviews'):
+        db.execute(
+            "DELETE FROM player_form WHERE format = :format "
+            "AND player_id IN (SELECT player_id FROM player_identity_reviews)", params,
+        )
     return len(values)
 
 
 def _refresh_venue(db, venue_id, match_format, today):
     params = {'venue': venue_id, 'format': match_format, 'today': today.isoformat()}
+    completed = _COMPLETED + official_match_clause(db)
     summary = db.execute(f"""
         SELECT COUNT(DISTINCT m.id), AVG(CASE WHEN i.innings_number = 1 THEN i.total_runs END),
                AVG(CASE WHEN i.innings_number = 2 THEN i.total_runs END), MAX(i.total_runs), MIN(i.total_runs)
         FROM matches m LEFT JOIN innings i ON i.match_id = m.id AND {_REGULATION}
-        WHERE m.venue_id = :venue AND m.format = :format AND {_COMPLETED}
+        WHERE m.venue_id = :venue AND m.format = :format AND {completed}
     """, params).fetchone()
     if not summary[0]:
         db.execute('DELETE FROM venue_stats WHERE venue_id = ? AND format = ?', (venue_id, match_format))
@@ -234,12 +247,12 @@ def _refresh_venue(db, venue_id, match_format, today):
                SUM(CASE WHEN m.toss_decision = 'field' THEN 1 ELSE 0 END),
                SUM(CASE WHEN m.toss_decision = 'field' AND m.toss_winner_id = m.winner_id THEN 1 ELSE 0 END)
         FROM matches m LEFT JOIN innings i ON i.match_id = m.id AND i.innings_number = 2
-        WHERE m.venue_id = :venue AND m.format = :format AND {_COMPLETED} AND m.result_type = 'win'
+        WHERE m.venue_id = :venue AND m.format = :format AND {completed} AND m.result_type = 'win'
     """, params).fetchone()
     boundaries = db.execute(f"""
         SELECT SUM(s.fours), SUM(s.sixes), SUM(s.balls)
         FROM match_batting_summary s JOIN innings i ON i.id = s.innings_id JOIN matches m ON m.id = s.match_id
-        WHERE m.venue_id = :venue AND m.format = :format AND {_COMPLETED} AND {_REGULATION}
+        WHERE m.venue_id = :venue AND m.format = :format AND {completed} AND {_REGULATION}
     """, params).fetchone()
     def rate(numerator, denominator, scale=100):
         return round(float(numerator or 0) * scale / denominator, 2) if denominator else None
@@ -262,12 +275,13 @@ def _refresh_venue(db, venue_id, match_format, today):
 
 def _refresh_season(db, season_id, today):
     params = {'season': season_id, 'today': today.isoformat()}
+    completed = _COMPLETED + official_match_clause(db)
     db.execute('DELETE FROM season_player_stats WHERE season_id = ?', (season_id,))
     db.execute(f"""
         INSERT INTO season_player_stats
         (season_id, player_id, matches, batting_innings, not_outs, runs, balls_faced, fours, sixes,
          highest_score, fifties, hundreds, bowling_innings, balls_bowled, runs_conceded, wickets, maidens, best_wickets, best_runs)
-        WITH eligible AS (SELECT m.id, m.format FROM matches m WHERE m.season_id = :season AND {_COMPLETED}),
+        WITH eligible AS (SELECT m.id, m.format FROM matches m WHERE m.season_id = :season AND {completed}),
         batting AS (
             SELECT s.player_id, COUNT(*) AS innings, SUM(CASE WHEN s.is_not_out THEN 1 ELSE 0 END) AS not_outs,
                    SUM(s.runs) AS runs, SUM(s.balls) AS balls, SUM(s.fours) AS fours, SUM(s.sixes) AS sixes,
@@ -296,8 +310,9 @@ def _refresh_season(db, season_id, today):
                COALESCE(w.innings, 0), COALESCE(w.balls, 0), COALESCE(w.runs, 0),
                COALESCE(w.wickets, 0), COALESCE(w.maidens, 0), w.best_wickets, w.best_runs
         FROM activity a LEFT JOIN batting b ON b.player_id = a.player_id LEFT JOIN bowling w ON w.player_id = a.player_id
+        WHERE 1 = 1 {eligible_player_clause(db, 'a')}
     """, params)
-    first, last = db.execute(f'SELECT MIN(m.match_date), MAX(m.match_date) FROM matches m WHERE m.season_id = :season AND {_COMPLETED}', params).fetchone()
+    first, last = db.execute(f'SELECT MIN(m.match_date), MAX(m.match_date) FROM matches m WHERE m.season_id = :season AND {completed}', params).fetchone()
     db.execute('UPDATE seasons SET start_date = ?, end_date = ?, updated_at = ? WHERE id = ?',
                (first, last, datetime.now(timezone.utc).isoformat(), season_id))
 

@@ -183,6 +183,31 @@ class MatchClassificationReview(Base):
     __table_args__ = (CheckConstraint("scope = 'unofficial_t20'", name="match_classification_review_scope"),)
 
 
+class ScorecardSourceManifest(Base):
+    """Published fixture metadata for checking source-indexed recent coverage."""
+    __tablename__ = "scorecard_source_manifest"
+
+    source = Column(String(40), primary_key=True)
+    external_id = Column(String(100), primary_key=True)
+    match_date = Column(Date, nullable=False)
+    format = Column(String(20), nullable=False)
+    team_a = Column(String(200), nullable=False)
+    team_b = Column(String(200), nullable=False)
+    status = Column(String(30), nullable=False, default="available", server_default="available")
+    expected_innings = Column(Integer)
+    fingerprint = Column(String(64))
+    source_url = Column(Text)
+    checked_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
+    updated_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
+
+    __table_args__ = (
+        CheckConstraint("status IN ('available','pending','review','unavailable')", name="scorecard_source_status"),
+        CheckConstraint("expected_innings IS NULL OR expected_innings BETWEEN 0 AND 4", name="scorecard_source_innings"),
+        Index("idx_scorecard_source_window", "format", "match_date"),
+        Index("idx_scorecard_source_revision", "updated_at"),
+    )
+
+
 class Innings(Base):
     __tablename__ = "innings"
     
