@@ -112,6 +112,36 @@ def test_short_complete_cards_need_actual_batters_and_bowlers_not_eleven_dnb_row
     assert result["sources"][0]["checked_at"] == "2026-12-27T07:00:00Z"
 
 
+@pytest.mark.parametrize("fmt", ["ODI", "Test"])
+def test_reconciled_concussion_replacement_cards_can_have_twelve_batters(db, fmt):
+    mid = card(db, fmt=fmt)
+    iid = f"{mid}-2"
+    # Real indexed concussion-replacement innings have twelve participants,
+    # including zero-run batters. The extra player does not imply an extra wicket.
+    db.execute(text("""UPDATE innings SET total_runs=231,total_wickets=10,total_overs=46.5,
+        total_extras=8,extras_wides=8 WHERE id=:id"""), {"id": iid})
+    db.execute(text("""UPDATE match_batting_summary SET
+        runs=CASE WHEN player_id='Batter' THEN 100 ELSE 123 END,
+        balls=CASE WHEN player_id='Batter' THEN 140 ELSE 141 END,is_not_out=false
+        WHERE innings_id=:id"""), {"id": iid})
+    for number in range(10):
+        player = f"Replacement-{number}"
+        db.execute(text("INSERT INTO players(id,canonical_name) VALUES (:id,:id)"), {"id": player})
+        db.execute(text("""INSERT INTO match_batting_summary
+            (id,match_id,innings_id,player_id,batting_team_id,runs,balls,is_not_out)
+            VALUES (:id,:match,:innings,:player,'Scotland',0,0,:not_out)"""),
+            {"id": str(uuid4()), "match": mid, "innings": iid, "player": player,
+             "not_out": number >= 8})
+    db.execute(text("""UPDATE match_bowling_summary SET runs_conceded=231,balls_bowled=281,wickets=9
+        WHERE innings_id=:id"""), {"id": iid})
+    result = snapshot(db, scope=fmt)
+    assert result["complete_scorecard_matches"] == 1
+    assert result["incomplete_scorecards"] == 0
+    # Replacement allowances do not relax the legal-ball reconciliation.
+    db.execute(text("UPDATE match_bowling_summary SET balls_bowled=280 WHERE innings_id=:id"), {"id": iid})
+    assert snapshot(db, scope=fmt)["incomplete_scorecards"] == 1
+
+
 @pytest.mark.parametrize("mutation", [
     "DELETE FROM match_batting_summary WHERE player_id='Partner'",
     "DELETE FROM match_bowling_summary WHERE innings_id LIKE '%-2'",

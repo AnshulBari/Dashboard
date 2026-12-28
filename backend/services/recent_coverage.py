@@ -165,9 +165,10 @@ def _complete_innings(row: dict) -> bool:
         return False
     if row.get("bat_invalid") or row.get("bowl_invalid"):
         return False
-    # Two batsmen and one bowler can form a complete short chase; there is no
-    # requirement for eleven batting records or a full allocation of overs.
-    if not 1 <= row["bat_count"] <= 11 or not 1 <= row["bowl_count"] <= 11 or row["total_wickets"] > 10:
+    # Short chases need few participants; concussion replacements can make more
+    # than eleven players appear in one innings. Compact cards do not retain a
+    # trustworthy roster ceiling, so completeness follows their accounting.
+    if row["bat_count"] < 1 or row["bowl_count"] < 1 or row["total_wickets"] > 10:
         return False
     overs = float(row["total_overs"])
     if not math.isfinite(overs):
