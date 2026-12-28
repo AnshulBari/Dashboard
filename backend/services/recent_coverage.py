@@ -103,6 +103,10 @@ def _rows(db, scope: str, full_members_only: bool, today: date) -> list[dict]:
         held_predicate += (" OR EXISTS (SELECT 1 FROM player_identity_links l "
                            "JOIN player_identity_reviews h ON h.player_id=l.canonical_player_id "
                            "WHERE l.alias_player_id=s.player_id)")
+    bind = db.get_bind() if hasattr(db, "get_bind") else db.engine
+    # PostgreSQL can otherwise inline these aggregates under nested-loop joins
+    # and repeat every identity check for each returned innings.
+    materialized = "MATERIALIZED " if bind.dialect.name == "postgresql" else ""
     # Every summary aggregation starts from bounded selected matches. This is a
     # handful of set-based reads regardless of player/page size or catalog age.
     statement = text(f"""WITH indexed AS (
@@ -121,7 +125,7 @@ def _rows(db, scope: str, full_members_only: bool, today: date) -> list[dict]:
         FROM indexed src LEFT JOIN matches m ON m.external_id=src.external_id
         LEFT JOIN teams ta ON ta.id=m.team_a_id LEFT JOIN teams tb ON tb.id=m.team_b_id
         {classified_join} WHERE src.source_position=1
-      ), bat AS (
+      ), bat AS {materialized}(
         SELECT s.innings_id,COUNT(*) AS bat_count,SUM(s.runs) AS bat_runs,SUM(s.balls) AS bat_balls,
           SUM(CASE WHEN s.is_not_out THEN 0 ELSE 1 END) AS bat_outs,
           SUM(CASE WHEN s.runs IS NULL OR s.runs<0 OR s.balls IS NULL OR s.balls<0
@@ -131,7 +135,7 @@ def _rows(db, scope: str, full_members_only: bool, today: date) -> list[dict]:
         JOIN innings i ON i.id=s.innings_id AND i.match_id=s.match_id
         WHERE i.innings_number<=CASE WHEN x.format='Test' THEN 4 ELSE 2 END
         GROUP BY s.innings_id
-      ), bowl AS (
+      ), bowl AS {materialized}(
         SELECT s.innings_id,COUNT(*) AS bowl_count,SUM(s.runs_conceded) AS bowl_runs,
           SUM(s.balls_bowled) AS bowl_balls,SUM(s.wickets) AS bowl_wickets,
           SUM(CASE WHEN s.runs_conceded IS NULL OR s.runs_conceded<0

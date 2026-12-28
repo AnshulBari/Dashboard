@@ -225,6 +225,27 @@ def test_held_identities_warn_even_when_physical_scorecards_are_complete(db):
     assert "held player identity" in result["message"]
 
 
+def test_aggregate_cards_count_linked_and_direct_holds_once_per_match(db):
+    card(db, "101", fmt="T20I")
+    card(db, "102", fmt="ODI")
+    db.execute(text("INSERT INTO players(id,canonical_name) VALUES ('Canonical','Canonical')"))
+    db.execute(text("""INSERT INTO player_identity_links
+        (alias_player_id,canonical_player_id,evidence,created_at)
+        VALUES ('Partner','Canonical','{}','2026-12-27'),
+               ('Bowler','Canonical','{}','2026-12-27')"""))
+    db.execute(text("""INSERT INTO player_identity_reviews(player_id,reason,evidence,created_at)
+        VALUES ('Canonical','Unresolved identity','{}','2026-12-27'),
+               ('Batter','Unresolved identity','{}','2026-12-27')"""))
+    result = snapshot(db, scope="International")
+    assert result["source_indexed_matches"] == result["complete_scorecard_matches"] == 2
+    assert result["held_identity_matches"] == 2
+    assert result["incomplete_scorecards"] == 0
+    assert [(row["format"], row["complete_matches"], row["held_identity_matches"])
+            for row in result["formats"]] == [("T20I", 1, 1), ("ODI", 1, 1)]
+    t20i = snapshot(db, scope="T20I")
+    assert t20i["complete_scorecard_matches"] == t20i["held_identity_matches"] == 1
+
+
 def test_reviewed_unofficial_fixtures_are_excluded_from_official_denominator(db):
     mid = card(db, fmt="T20")
     db.execute(text("""INSERT INTO match_classification_reviews(match_id,reason,scope,evidence,reviewed_at)

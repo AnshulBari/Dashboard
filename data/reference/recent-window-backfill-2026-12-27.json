@@ -1,0 +1,487 @@
+{
+  "as_of": "2026-12-27",
+  "window": {
+    "start": "2025-06-27",
+    "end": "2026-12-27",
+    "label": "Last 18 months"
+  },
+  "scope": "Men's internationals involving at least one ICC Full Member; IPL unchanged",
+  "coverage_basis": "Published Cricsheet source archives only; no independent official fixture census",
+  "limitations": [
+    "The source withholds some Afghanistan matches and may omit other fixtures.",
+    "A complete source inventory does not establish coverage of every official fixture."
+  ],
+  "archives": [
+    {
+      "path": "data\\raw\\recent-window\\2025_male_json.zip",
+      "url": "https://cricsheet.org/downloads/2025_male_json.zip",
+      "sha256": "b38c1dce7e47fafc7cc14cca72270695fb012772b59d5b5a13a1da701cd238bc",
+      "bytes": 11747353,
+      "match_count": 1786,
+      "max_match_bytes": 847924,
+      "source_checked_at": "2026-12-27T17:49:02.650460+00:00",
+      "source_status_code": 200,
+      "local_modified_at": "2026-12-27T17:49:02.680860+00:00"
+    },
+    {
+      "path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "url": "https://cricsheet.org/downloads/2026_male_json.zip",
+      "sha256": "4b34fed5ac252a2c72681ddbbaca704ae195003b36ac2d57212dd4a32f5ce356",
+      "bytes": 11975937,
+      "match_count": 1937,
+      "max_match_bytes": 855201,
+      "source_checked_at": "2026-12-27T17:49:16.188253+00:00",
+      "source_status_code": 200,
+      "local_modified_at": "2026-12-27T17:49:16.217536+00:00"
+    }
+  ],
+  "before": {
+    "source_matches": 388,
+    "by_format": {
+      "Test": 58,
+      "ODI": 106,
+      "T20I": 224
+    },
+    "existing_complete": 375,
+    "missing_match": 13,
+    "safe_missing_matches": 10,
+    "missing_by_format": {
+      "T20I": 5,
+      "ODI": 8
+    },
+    "missing_matches_requiring_review": 3,
+    "review_missing_fixture_ids": [
+      "1549524",
+      "1549531",
+      "1549532"
+    ],
+    "existing_complete_with_held_identities": 49,
+    "latest_source_match": "2026-12-19",
+    "catalog_classification_reviews": 6,
+    "catalog_identity_reviews": 24,
+    "proposed_new_players": [
+      {
+        "source_id": "d2c250c8",
+        "name": "BD McDonough"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "external_id": "1549524",
+      "match_date": "2026-08-28",
+      "format": "T20I",
+      "teams": [
+        "Namibia",
+        "South Africa"
+      ],
+      "revision": 2,
+      "fingerprint": "8ec4b4a3be3ad75ef04865c9579f0d53b98076da202a8723e60b0eec79333c8e",
+      "source_url": "https://cricsheet.org/downloads/2026_male_json.zip",
+      "source_checked_at": "2026-12-27T17:49:16.188253+00:00",
+      "expected": {
+        "innings_count": 2,
+        "batting_count": 20,
+        "bowling_count": 13,
+        "innings_runs": 308,
+        "innings_wickets": 18,
+        "batting_runs": 297,
+        "batting_balls": 240,
+        "bowling_wickets": 18,
+        "bowling_balls": 240,
+        "bowling_runs": 304
+      },
+      "import_eligible": false,
+      "identity_issues": [
+        {
+          "code": "held_composite_identity",
+          "name": "D Jansen",
+          "source_id": "8dc152d1",
+          "player_id": "835857da-840a-4e6f-903d-95683d0be611"
+        }
+      ]
+    },
+    {
+      "external_id": "1549526",
+      "match_date": "2026-08-31",
+      "format": "T20I",
+      "teams": [
+        "Zimbabwe",
+        "Namibia"
+      ],
+      "revision": 2,
+      "fingerprint": "2d28e13a1506f4fdbf87c0dd82b4263d12b49acb8996dd13773c17b9649cbadd",
+      "source_url": "https://cricsheet.org/downloads/2026_male_json.zip",
+      "source_checked_at": "2026-12-27T17:49:16.188253+00:00",
+      "expected": {
+        "innings_count": 2,
+        "batting_count": 19,
+        "bowling_count": 13,
+        "innings_runs": 385,
+        "innings_wickets": 16,
+        "batting_runs": 370,
+        "batting_balls": 242,
+        "bowling_wickets": 14,
+        "bowling_balls": 240,
+        "bowling_runs": 381
+      },
+      "import_eligible": true,
+      "identity_issues": []
+    },
+    {
+      "external_id": "1549528",
+      "match_date": "2026-09-03",
+      "format": "T20I",
+      "teams": [
+        "Namibia",
+        "Zimbabwe"
+      ],
+      "revision": 2,
+      "fingerprint": "a4be162e21f05112fa3d8b692767de21c616e5ea0de16137843eff9ef21c428f",
+      "source_url": "https://cricsheet.org/downloads/2026_male_json.zip",
+      "source_checked_at": "2026-12-27T17:49:16.188253+00:00",
+      "expected": {
+        "innings_count": 2,
+        "batting_count": 15,
+        "bowling_count": 13,
+        "innings_runs": 315,
+        "innings_wickets": 11,
+        "batting_runs": 303,
+        "batting_balls": 229,
+        "bowling_wickets": 11,
+        "bowling_balls": 229,
+        "bowling_runs": 312
+      },
+      "import_eligible": true,
+      "identity_issues": []
+    },
+    {
+      "external_id": "1549529",
+      "match_date": "2026-09-04",
+      "format": "T20I",
+      "teams": [
+        "South Africa",
+        "Namibia"
+      ],
+      "revision": 2,
+      "fingerprint": "895cdf31055b49a1b587bfd3847bcf330e4e632b68980f55a93943bb41c5f2a5",
+      "source_url": "https://cricsheet.org/downloads/2026_male_json.zip",
+      "source_checked_at": "2026-12-27T17:49:16.188253+00:00",
+      "expected": {
+        "innings_count": 2,
+        "batting_count": 11,
+        "bowling_count": 12,
+        "innings_runs": 445,
+        "innings_wickets": 7,
+        "batting_runs": 413,
+        "batting_balls": 241,
+        "bowling_wickets": 7,
+        "bowling_balls": 240,
+        "bowling_runs": 428
+      },
+      "import_eligible": true,
+      "identity_issues": []
+    },
+    {
+      "external_id": "1549531",
+      "match_date": "2026-09-09",
+      "format": "ODI",
+      "teams": [
+        "South Africa",
+        "Namibia"
+      ],
+      "revision": 2,
+      "fingerprint": "64ce15c6a7e3c529cf7984fc85520aeb717ca5ae1de97d8f5c8a205be088340a",
+      "source_url": "https://cricsheet.org/downloads/2026_male_json.zip",
+      "source_checked_at": "2026-12-27T17:49:16.188253+00:00",
+      "expected": {
+        "innings_count": 2,
+        "batting_count": 18,
+        "bowling_count": 11,
+        "innings_runs": 510,
+        "innings_wickets": 14,
+        "batting_runs": 471,
+        "batting_balls": 487,
+        "bowling_wickets": 14,
+        "bowling_balls": 486,
+        "bowling_runs": 500
+      },
+      "import_eligible": false,
+      "identity_issues": [
+        {
+          "code": "held_composite_identity",
+          "name": "D Jansen",
+          "source_id": "8dc152d1",
+          "player_id": "835857da-840a-4e6f-903d-95683d0be611"
+        }
+      ]
+    },
+    {
+      "external_id": "1549532",
+      "match_date": "2026-09-11",
+      "format": "ODI",
+      "teams": [
+        "South Africa",
+        "Namibia"
+      ],
+      "revision": 2,
+      "fingerprint": "9d2cb2bd7ad9d5c12c947e7edc5862a9fd5b3103caf2baff2956ec8f9c5a9a1f",
+      "source_url": "https://cricsheet.org/downloads/2026_male_json.zip",
+      "source_checked_at": "2026-12-27T17:49:16.188253+00:00",
+      "expected": {
+        "innings_count": 2,
+        "batting_count": 22,
+        "bowling_count": 12,
+        "innings_runs": 513,
+        "innings_wickets": 19,
+        "batting_runs": 485,
+        "batting_balls": 552,
+        "bowling_wickets": 18,
+        "bowling_balls": 551,
+        "bowling_runs": 504
+      },
+      "import_eligible": false,
+      "identity_issues": [
+        {
+          "code": "held_composite_identity",
+          "name": "D Jansen",
+          "source_id": "8dc152d1",
+          "player_id": "835857da-840a-4e6f-903d-95683d0be611"
+        }
+      ]
+    },
+    {
+      "external_id": "1549533",
+      "match_date": "2026-09-13",
+      "format": "ODI",
+      "teams": [
+        "Namibia",
+        "South Africa"
+      ],
+      "revision": 2,
+      "fingerprint": "08273baa1ba07343f9f27a46cd6e7d9626b2bf9d6052be7ab4b3af936f14e2f7",
+      "source_url": "https://cricsheet.org/downloads/2026_male_json.zip",
+      "source_checked_at": "2026-12-27T17:49:16.188253+00:00",
+      "expected": {
+        "innings_count": 2,
+        "batting_count": 14,
+        "bowling_count": 12,
+        "innings_runs": 313,
+        "innings_wickets": 11,
+        "batting_runs": 287,
+        "batting_balls": 347,
+        "bowling_wickets": 10,
+        "bowling_balls": 347,
+        "bowling_runs": 302
+      },
+      "import_eligible": true,
+      "identity_issues": []
+    },
+    {
+      "external_id": "1552859",
+      "match_date": "2026-09-22",
+      "format": "T20I",
+      "teams": [
+        "India",
+        "Japan"
+      ],
+      "revision": 1,
+      "fingerprint": "c6bcd30fef513cc488922a0cb30727191f103c792ae91bd53d843e55ae262cec",
+      "source_url": "https://cricsheet.org/downloads/2026_male_json.zip",
+      "source_checked_at": "2026-12-27T17:49:16.188253+00:00",
+      "expected": {
+        "innings_count": 2,
+        "batting_count": 11,
+        "bowling_count": 6,
+        "innings_runs": 62,
+        "innings_wickets": 7,
+        "batting_runs": 57,
+        "batting_balls": 60,
+        "bowling_wickets": 6,
+        "bowling_balls": 60,
+        "bowling_runs": 62
+      },
+      "import_eligible": true,
+      "identity_issues": []
+    },
+    {
+      "external_id": "1558231",
+      "match_date": "2026-10-22",
+      "format": "ODI",
+      "teams": [
+        "Ireland",
+        "Namibia"
+      ],
+      "revision": 1,
+      "fingerprint": "c4be54a3173371f132e99e5e0c477295a08384e82c207ec500ca9d778c07d42c",
+      "source_url": "https://cricsheet.org/downloads/2026_male_json.zip",
+      "source_checked_at": "2026-12-27T17:49:16.188253+00:00",
+      "expected": {
+        "innings_count": 2,
+        "batting_count": 22,
+        "bowling_count": 12,
+        "innings_runs": 403,
+        "innings_wickets": 19,
+        "batting_runs": 375,
+        "batting_balls": 527,
+        "bowling_wickets": 18,
+        "bowling_balls": 527,
+        "bowling_runs": 386
+      },
+      "import_eligible": true,
+      "identity_issues": []
+    },
+    {
+      "external_id": "1558232",
+      "match_date": "2026-10-24",
+      "format": "ODI",
+      "teams": [
+        "Namibia",
+        "Ireland"
+      ],
+      "revision": 1,
+      "fingerprint": "4f65e291e412fae3ad7e3abf9e21c9a38c2e05bbb8bc400762ff42f2ede137d7",
+      "source_url": "https://cricsheet.org/downloads/2026_male_json.zip",
+      "source_checked_at": "2026-12-27T17:49:16.188253+00:00",
+      "expected": {
+        "innings_count": 2,
+        "batting_count": 19,
+        "bowling_count": 12,
+        "innings_runs": 611,
+        "innings_wickets": 16,
+        "batting_runs": 573,
+        "batting_balls": 585,
+        "bowling_wickets": 14,
+        "bowling_balls": 585,
+        "bowling_runs": 602
+      },
+      "import_eligible": true,
+      "identity_issues": []
+    },
+    {
+      "external_id": "1558233",
+      "match_date": "2026-10-27",
+      "format": "ODI",
+      "teams": [
+        "Namibia",
+        "Ireland"
+      ],
+      "revision": 1,
+      "fingerprint": "2cdf3efecf4dddbfc0c4f36d32ee77ca7f03ad6bcae03868d0378f4572fc6e6f",
+      "source_url": "https://cricsheet.org/downloads/2026_male_json.zip",
+      "source_checked_at": "2026-12-27T17:49:16.188253+00:00",
+      "expected": {
+        "innings_count": 2,
+        "batting_count": 18,
+        "bowling_count": 12,
+        "innings_runs": 569,
+        "innings_wickets": 16,
+        "batting_runs": 541,
+        "batting_balls": 569,
+        "bowling_wickets": 13,
+        "bowling_balls": 569,
+        "bowling_runs": 555
+      },
+      "import_eligible": true,
+      "identity_issues": []
+    },
+    {
+      "external_id": "1558234",
+      "match_date": "2026-10-30",
+      "format": "ODI",
+      "teams": [
+        "Ireland",
+        "Namibia"
+      ],
+      "revision": 1,
+      "fingerprint": "526e77e19a05565d5203b7e7bf9f45fd42fb03a01dac501d4e3e72d572a24fab",
+      "source_url": "https://cricsheet.org/downloads/2026_male_json.zip",
+      "source_checked_at": "2026-12-27T17:49:16.188253+00:00",
+      "expected": {
+        "innings_count": 2,
+        "batting_count": 21,
+        "bowling_count": 11,
+        "innings_runs": 466,
+        "innings_wickets": 18,
+        "batting_runs": 438,
+        "batting_balls": 548,
+        "bowling_wickets": 18,
+        "bowling_balls": 546,
+        "bowling_runs": 453
+      },
+      "import_eligible": true,
+      "identity_issues": []
+    },
+    {
+      "external_id": "1558235",
+      "match_date": "2026-11-01",
+      "format": "ODI",
+      "teams": [
+        "Ireland",
+        "Namibia"
+      ],
+      "revision": 1,
+      "fingerprint": "b0cd756635b5efea9847e76d37c91b13bbe4f753f2f4c2ec4c9b77529534b28c",
+      "source_url": "https://cricsheet.org/downloads/2026_male_json.zip",
+      "source_checked_at": "2026-12-27T17:49:16.188253+00:00",
+      "expected": {
+        "innings_count": 2,
+        "batting_count": 18,
+        "bowling_count": 9,
+        "innings_runs": 260,
+        "innings_wickets": 15,
+        "batting_runs": 254,
+        "batting_balls": 327,
+        "bowling_wickets": 14,
+        "bowling_balls": 327,
+        "bowling_runs": 260
+      },
+      "import_eligible": true,
+      "identity_issues": []
+    }
+  ],
+  "archive_version": "03a56cf607f75db09486672e91818fd664c978af0d9b2c1889f842b487057fb3",
+  "after": {
+    "source_matches": 388,
+    "by_format": {
+      "Test": 58,
+      "ODI": 106,
+      "T20I": 224
+    },
+    "existing_complete": 385,
+    "missing_match": 3,
+    "safe_missing_matches": 0,
+    "missing_by_format": {
+      "T20I": 1,
+      "ODI": 2
+    },
+    "missing_matches_requiring_review": 3,
+    "review_missing_fixture_ids": [
+      "1549524",
+      "1549531",
+      "1549532"
+    ],
+    "existing_complete_with_held_identities": 49,
+    "latest_source_match": "2026-12-19",
+    "catalog_classification_reviews": 6,
+    "catalog_identity_reviews": 24,
+    "proposed_new_players": []
+  },
+  "rollout": {
+    "completed_on": "2026-12-28",
+    "added_matches": 10,
+    "added_formats": {
+      "ODI": 6,
+      "T20I": 4
+    },
+    "unresolved_source_matches": [
+      "1549524",
+      "1549531",
+      "1549532"
+    ],
+    "backup_sha256": "87c6f3f13ebe04d633b7bbc7ae7db95cd6639fd2fcb7b497a9afc89d0a022808",
+    "retained_deliveries_in_serving_database": false,
+    "feature_commit": "50fbc6e",
+    "replacement_fix_commit": "f592257"
+  }
+}
