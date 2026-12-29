@@ -302,6 +302,8 @@ def _prepare(db, raw_plan):
             raise IdentitySplitError(f"Unhandled affected reference: {ref['table_name']}.{ref['column_name']}")
         if anchored and key in _SOURCE_OWNED:
             raise IdentitySplitError("A held source-owned career/profile/queue needs an independent provider ownership plan")
+        if anchored and key[0]=='player_identity_links':
+            raise IdentitySplitError('A composite with global aliases needs a separate alias-ownership review')
         if key in _MOVABLE:
             for row in anchored:
                 mid = str(row["id"] if ref["table_name"] == "matches" else row["match_id"])

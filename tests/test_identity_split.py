@@ -145,3 +145,13 @@ def test_dismissal_owner_requires_source_proof_even_when_registry_roster_matches
                {'anchor':plan['anchor_id'],'id':plan['matches'][0]['match_id']})
     with pytest.raises(IdentitySplitError,match='Dismissal identity'):
         preview_identity_split(db,plan)
+
+
+def test_global_alias_cannot_silently_keep_a_mixed_career_after_a_split(catalog):
+    db,plan=catalog
+    alias=str(uuid4())
+    db.execute(text("INSERT INTO players(id,canonical_name) VALUES(:id,'Alternate shared name')"),{'id':alias})
+    db.execute(text("""INSERT INTO player_identity_links(alias_player_id,canonical_player_id,evidence,created_at)
+        VALUES(:alias,:anchor,'{}','2026-12-27')"""),{'alias':alias,'anchor':plan['anchor_id']})
+    with pytest.raises(IdentitySplitError,match='alias-ownership review'):
+        preview_identity_split(db,plan)
