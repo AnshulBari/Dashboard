@@ -109,6 +109,8 @@ def profile_revision(db):
         sources.append("SELECT MAX(created_at) AS revision FROM player_identity_reviews")
     if metadata_available(db, "identity_links"):
         sources.append("SELECT MAX(created_at) AS revision FROM player_identity_links")
+    if metadata_available(db, "identity_splits", "anchor_player_id"):
+        sources.append("SELECT MAX(created_at) AS revision FROM player_identity_splits")
     if metadata_available(db, "match_classification", "match_id"):
         sources.append("SELECT MAX(reviewed_at) AS revision FROM match_classification_reviews")
     query = "SELECT MAX(revision) FROM (" + " UNION ALL ".join(sources) + ") changes"
@@ -136,4 +138,24 @@ def identity_review(db, player_id):
     if not metadata_available(db, "review"):
         return None
     reason = db.execute(text("SELECT reason FROM player_identity_reviews WHERE player_id=:id"), {"id": str(player_id)}).scalar()
-    return {"status": "under_review", "message": reason} if reason else None
+    if not reason:
+        return None
+    if metadata_available(db, "identity_splits", "anchor_player_id"):
+        rows = db.execute(text("""SELECT DISTINCT p.id,
+            COALESCE(NULLIF(TRIM(p.full_name),''),p.canonical_name) AS name,p.country,p.role
+            FROM player_identity_splits s JOIN players p ON p.id=s.canonical_player_id
+            WHERE s.anchor_player_id=:id AND s.anchor_player_id<>s.canonical_player_id
+              AND NOT EXISTS (SELECT 1 FROM player_identity_reviews h WHERE h.player_id=p.id)
+            ORDER BY name,p.id"""), {"id": str(player_id)}).mappings().all()
+        if len(rows) >= 2:
+            profiles = [{**dict(row), "id": str(row["id"]), "formats": []} for row in rows]
+            if metadata_available(db, "career", "format"):
+                from sqlalchemy import bindparam
+                statement = text("SELECT player_id,format FROM player_career_records WHERE player_id IN :ids ORDER BY format").bindparams(bindparam("ids", expanding=True))
+                formats = {}
+                for owner, fmt in db.execute(statement, {"ids": [profile["id"] for profile in profiles]}):
+                    formats.setdefault(str(owner), []).append(fmt)
+                for profile in profiles:
+                    profile["formats"] = formats.get(profile["id"], [])
+            return {"status": "identity_split", "message": "This historical entry combined different players. Choose the player you want to view.", "profiles": profiles}
+    return {"status": "under_review", "message": reason}

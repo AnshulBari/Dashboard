@@ -4,7 +4,7 @@ export const IMPACT_MODEL_VERSION = configuredImpactModel === 'v3' || configured
   ? 'career-impact-v3' : 'career-impact-v4'
 // Presentation eligibility is versioned separately from unchanged v4 arithmetic.
 export const IMPACT_PRESENTATION_VERSION = 'published-primary-v1'
-export const PLAYER_IDENTITY_VERSION = 'published-names-v1'
+export const PLAYER_IDENTITY_VERSION = 'registry-splits-v2'
 // Fixture classification changes response scope independently of score math.
 export const CAREER_SCOPE_VERSION = 'full-member-opponents-v2'
 const configuredRecentModel = import.meta.env?.VITE_RECENT_IMPACT_MODEL

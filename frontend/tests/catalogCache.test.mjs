@@ -70,7 +70,7 @@ test('an existing version is replaced rather than duplicated', () => {
 test('name presentation gets fresh historical cache entries even before the first revision check', () => {
   for (const endpoint of ['/venues/?recent_only=true', '/matches/one', '/matchups/', '/search/suggestions?q=Sachin', '/teams/india']) {
     const next = new URL(withCatalogVersion(endpoint, null), 'https://crease.test')
-    assert.equal(next.searchParams.get('player_identity'), 'published-names-v1')
+    assert.equal(next.searchParams.get('player_identity'), 'registry-splits-v2')
     assert.equal(next.searchParams.get('catalog_version'), null)
   }
 })

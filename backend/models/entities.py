@@ -401,6 +401,23 @@ class PlayerIdentityLink(Base):
     __table_args__ = (CheckConstraint("alias_player_id <> canonical_player_id", name="player_identity_link_not_self"),)
 
 
+class PlayerIdentitySplit(Base):
+    """Reviewed one-to-many separation; ambiguous bookmarks retain their anchor."""
+    __tablename__ = "player_identity_splits"
+
+    anchor_player_id = Column(UUID(as_uuid=True), ForeignKey("players.id"), primary_key=True)
+    registry_id = Column(String(100), primary_key=True)
+    canonical_player_id = Column(UUID(as_uuid=True), ForeignKey("players.id"), nullable=False)
+    reference = Column(Text, nullable=False)
+    evidence = Column(JSON, nullable=False, default=dict)
+    created_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
+
+    __table_args__ = (
+        CheckConstraint("anchor_player_id <> canonical_player_id", name="player_identity_split_not_self"),
+        Index("idx_player_identity_split_owner", "canonical_player_id"),
+    )
+
+
 class CareerSyncPlayer(Base):
     """Identity-bound, resumable source refresh queue; contains no credentials."""
     __tablename__ = "career_sync_players"

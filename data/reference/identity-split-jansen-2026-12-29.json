@@ -1,0 +1,294 @@
+{
+  "anchor_id": "835857da-840a-4e6f-903d-95683d0be611",
+  "reference": "data/reference/identity-split-jansen-2026-12-29.json",
+  "deactivate_anchor": true,
+  "people": [
+    {
+      "registry_id": "8dc152d1",
+      "player_id": "43791e4c-1845-54ad-aeb9-1613da99be87",
+      "name": "Duan Jansen",
+      "country": "South Africa",
+      "date_of_birth": "2000-05-01",
+      "team_id": "63bfac69-d9b5-46f3-ace1-88fe177774c3",
+      "aliases": [
+        "D Jansen"
+      ],
+      "provider_ids": {
+        "Cricbuzz": "18523",
+        "ICC": "70815",
+        "ESPN": "595954"
+      }
+    },
+    {
+      "registry_id": "c90346a0",
+      "player_id": "79c3ec94-b662-55a3-8c62-a54a7c2230c0",
+      "name": "Dollin Jansen",
+      "country": "Isle of Man",
+      "date_of_birth": "2006-03-10",
+      "team_id": "badcdccd-0e74-4010-becb-e38944c4c451",
+      "aliases": [
+        "D Jansen"
+      ],
+      "provider_ids": {
+        "Cricbuzz": "28502",
+        "ICC": "88080",
+        "ESPN": "1058501"
+      }
+    }
+  ],
+  "matches": [
+    {
+      "match_id": "0328b1ea-e95d-4934-b09c-abfbbecd37c5",
+      "external_id": "1279382",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1279382.json",
+      "source_sha256": "0e5d9e3292a645d82baedf10ee5e64c54bd2fee6ceda862d1400003a912d32b6"
+    },
+    {
+      "match_id": "96ddbb17-77fa-4c13-9f64-3e927628a124",
+      "external_id": "1321258",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1321258.json",
+      "source_sha256": "2e96b4e8a121645abc9408f64c9bd4ba4eb7e86aa55b372e850b6d709b9b01d1"
+    },
+    {
+      "match_id": "ba557747-afe5-4107-8fc5-2198d1e347a5",
+      "external_id": "1321263",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1321263.json",
+      "source_sha256": "d37048325e3c8e2e8a1b30a90b40c48c66456cbe4eaca452b5463a04a154340c"
+    },
+    {
+      "match_id": "babbda58-ae9d-49a1-ae70-2629ca4bc022",
+      "external_id": "1321268",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1321268.json",
+      "source_sha256": "cc06218c86d4335cf62bdc1399d8d952f4c3009ae3a22c337053cb880e2a88fd"
+    },
+    {
+      "match_id": "21134faf-5991-47a3-8d32-67645c1e362a",
+      "external_id": "1321276",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1321276.json",
+      "source_sha256": "5f0929d1b1f52726178354fc507858676f68659a5208a0216496d179744228a3"
+    },
+    {
+      "match_id": "a7dd821c-e28b-4a7f-b69f-bd7068b3e5d0",
+      "external_id": "1321280",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1321280.json",
+      "source_sha256": "e88e5de6dda42577c87abf353564418cc1a9590fb76c5527f1e5f6ee74127cf0"
+    },
+    {
+      "match_id": "5827d505-a75d-4b2e-851b-a1ef7efea458",
+      "external_id": "1354799",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1354799.json",
+      "source_sha256": "42465be1d492849a873f61b23de03b5f9aab05a5b4f89237375efe087b830bbc"
+    },
+    {
+      "match_id": "29e4a44b-e6e8-49d2-953e-0c2615a4b0c1",
+      "external_id": "1354800",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1354800.json",
+      "source_sha256": "728e0437ea58eabc89ca9b6170cb4133de15cd1607bfd4413ecd18940041e30c"
+    },
+    {
+      "match_id": "e12311d7-653d-42b7-8024-bb09e76ebfda",
+      "external_id": "1354801",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1354801.json",
+      "source_sha256": "db82c64f731395e8f6bbd8ea18e88ca5a79ba22e9722a7618d582c7200ad3378"
+    },
+    {
+      "match_id": "26eefd21-080b-4de3-b61b-c676a59dc11b",
+      "external_id": "1354802",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1354802.json",
+      "source_sha256": "50d4d0102b944ad801d7a974a596d3306353e44112d172553087ca76981bffb5"
+    },
+    {
+      "match_id": "a3bb247b-84b3-4126-80c9-427fb12c79d1",
+      "external_id": "1359496",
+      "registry_id": "8dc152d1",
+      "source_path": "data\\raw\\ipl_json.zip",
+      "source_member": "1359496.json",
+      "source_sha256": "5801a0444b5b50209631554661f3db34a8dd61008633c516488028b655ab6b32"
+    },
+    {
+      "match_id": "682dfd2b-09a3-4bb5-9c28-511cb0d6a251",
+      "external_id": "1525656",
+      "registry_id": "8dc152d1",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1525656.json",
+      "source_sha256": "df64d77d5eb083e6d9f8735f9c3ce00ec59db04aae156be6137148ecc8b3a0ce"
+    },
+    {
+      "match_id": "a4eed71d-d4d4-4b6e-bd1d-d45fdc724c25",
+      "external_id": "1525664",
+      "registry_id": "8dc152d1",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1525664.json",
+      "source_sha256": "8bd98e1218428792fb590ac62d29baa975e60903115fb8cefab23ad8a67be2c8"
+    },
+    {
+      "match_id": "34770f22-cb70-41b5-8bc1-ea3f4fd315c3",
+      "external_id": "1525666",
+      "registry_id": "8dc152d1",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1525666.json",
+      "source_sha256": "018535ca095b07b16735527ae0716c1ad0731d6e538d59ae06d95fadca01fb26"
+    },
+    {
+      "match_id": "0727cadf-27a3-4a66-9f68-dde438cdff53",
+      "external_id": "1533394",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1533394.json",
+      "source_sha256": "bfd0d25b6a37d62d5f4d76c10e252e974c07bc504887276538bb63a968b18bfd"
+    },
+    {
+      "match_id": "62a24fd7-21dd-4d60-be24-c54f80fa57f4",
+      "external_id": "1533395",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1533395.json",
+      "source_sha256": "3f003e6d713f7c402da300723ec8085b0e00cfd8c774391e1ccc89869e449de0"
+    },
+    {
+      "match_id": "d7b924d1-93c8-4867-9090-784874bf9a15",
+      "external_id": "1533396",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1533396.json",
+      "source_sha256": "45992f6e9397a9fd5fef9ab712937af7e695795f35f0329c40c6fd31a3c01a12"
+    },
+    {
+      "match_id": "f1a1c01a-bb73-4224-9ffb-9ada20a830cb",
+      "external_id": "1545662",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1545662.json",
+      "source_sha256": "d2d1fcbf73b19a48bce8513a2f55c486c1883e2721e941a868df777fd0773be3"
+    },
+    {
+      "match_id": "451714c5-0725-4481-adf3-b0514f714960",
+      "external_id": "1545665",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1545665.json",
+      "source_sha256": "b2ec84585e012436b50bf857428eb536b21d8a2284f4b8ac7369a12f6067f4bd"
+    },
+    {
+      "match_id": "2b24b035-4624-45bd-b61e-1e056912c0df",
+      "external_id": "1545669",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1545669.json",
+      "source_sha256": "72254d42ba64791b34a033cc99b81a3ead7205441c78afb26bce5c698690228f"
+    },
+    {
+      "match_id": "311adcee-75a6-482d-a759-a36a625d0b88",
+      "external_id": "1545682",
+      "registry_id": "c90346a0",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1545682.json",
+      "source_sha256": "3cf3f39ad984bd6ca4b8df673bbeb55e0159dcbc985130703f938596398d76ab"
+    },
+    {
+      "match_id": "cdd9ab02-46b9-434d-a647-ff0e46fc30db",
+      "external_id": "1549525",
+      "registry_id": "8dc152d1",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1549525.json",
+      "source_sha256": "1839aa1f23856dc8551985f46b91107bee3197f7e495e2d918b5df00dfcab050"
+    },
+    {
+      "match_id": "041e0806-ff57-46d0-8b10-6bc841086b35",
+      "external_id": "1549527",
+      "registry_id": "8dc152d1",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1549527.json",
+      "source_sha256": "14921b15ff8b02e0284f414c774794cd12bae151d57ce6dab37397caac2d2146"
+    },
+    {
+      "match_id": "28e6be1a-75a0-40fb-b941-a339cdff8e2e",
+      "external_id": "1549530",
+      "registry_id": "8dc152d1",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1549530.json",
+      "source_sha256": "0a319281d388bba9f7a585bc8cf08ce1d6bddc6a8aa119318a90116d88e0db8b"
+    }
+  ],
+  "pending_matches": [
+    {
+      "external_id": "1549524",
+      "source_path": "data/raw/recent-window/2026_male_json.zip",
+      "source_member": "1549524.json",
+      "source_sha256": "8ec4b4a3be3ad75ef04865c9579f0d53b98076da202a8723e60b0eec79333c8e"
+    },
+    {
+      "external_id": "1549531",
+      "source_path": "data/raw/recent-window/2026_male_json.zip",
+      "source_member": "1549531.json",
+      "source_sha256": "64ce15c6a7e3c529cf7984fc85520aeb717ca5ae1de97d8f5c8a205be088340a"
+    },
+    {
+      "external_id": "1549532",
+      "source_path": "data/raw/recent-window/2026_male_json.zip",
+      "source_member": "1549532.json",
+      "source_sha256": "9d2cb2bd7ad9d5c12c947e7edc5862a9fd5b3103caf2baff2956ec8f9c5a9a1f"
+    }
+  ],
+  "profiles": [
+    {
+      "registry_id": "8dc152d1",
+      "primary": true,
+      "path": "data\\processed\\jansen-identity-source-profiles-2026-12-29\\cricbuzz-18523.json",
+      "sha256": "152e8c85b69718991f79ec686af54f1551f78673e11bad9bbf5b2294fb025ea9"
+    },
+    {
+      "registry_id": "8dc152d1",
+      "primary": false,
+      "path": "data\\processed\\jansen-identity-source-profiles-2026-12-29\\icc-70815.json",
+      "sha256": "3cdea6cb79125ef7ca10a7245fd086e3bbbdcf79a3f77fe62aa2643af3ce59ae"
+    },
+    {
+      "registry_id": "c90346a0",
+      "primary": true,
+      "path": "data\\processed\\jansen-identity-source-profiles-2026-12-29\\icc-88080.json",
+      "sha256": "70162d6573647e13db560997da9f3ef4a4fc9582d16a204bcae93384a58461e7"
+    }
+  ],
+  "source_disputes": [
+    {
+      "player": "Dollin Jansen",
+      "fields": [
+        "balls_faced",
+        "role"
+      ],
+      "selected_source": "ICC",
+      "facts": {
+        "ICC": {
+          "T20I_balls_faced": 324,
+          "role": "All-rounder"
+        },
+        "Cricbuzz": {
+          "T20I_balls_faced": 325,
+          "role": "Bowler"
+        }
+      },
+      "policy": "Use the complete official ICC record; do not blend records. Retained raw catalog covers only17 of21 appearances."
+    }
+  ]
+}

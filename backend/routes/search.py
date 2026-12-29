@@ -19,6 +19,7 @@ from backend.utils.database import get_db
 from backend.utils.player_images import get_player_image_url
 from backend.utils.validation import FULL_MEMBER_TEAMS, validate_format_scope
 from backend.services.player_identity import identity_ctes, normalized_player_name
+from backend.services.career_records import metadata_available
 
 
 router = APIRouter()
@@ -43,6 +44,10 @@ def _players(db: Session, query: str, scope: str) -> list[dict]:
     }
     members = ", ".join(f":member_{index}" for index in range(len(FULL_MEMBER_TEAMS)))
     params.update({f"member_{index}": team for index, team in enumerate(FULL_MEMBER_TEAMS)})
+    # Retired people remain searchable. Only separated composite anchors are
+    # omitted; their existing bookmarks continue to show the profile chooser.
+    split_filter = ("WHERE NOT EXISTS (SELECT 1 FROM player_identity_splits s WHERE s.anchor_player_id=named.id)"
+                    if metadata_available(db, "identity_splits", "anchor_player_id") else "")
     # No form, career, delivery or scorecard tables are needed to suggest a
     # name. Retired players remain searchable, and source aliases resolve to
     # one canonical player instead of appearing as duplicate suggestions.
@@ -97,6 +102,7 @@ def _players(db: Session, query: str, scope: str) -> list[dict]:
           FROM matched JOIN players p ON p.id=matched.player_id LEFT JOIN teams t ON t.id = p.team_id
         )
         SELECT * FROM named
+        {split_filter}
         ORDER BY relevance,
           CASE WHEN national_team IN ({members}) THEN 0 ELSE 1 END,
           CASE WHEN is_active THEN 0 ELSE 1 END,

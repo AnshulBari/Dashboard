@@ -581,7 +581,11 @@ export interface PlayerDetail {
   role_source_url?: string | null
   profile_source_url?: string | null
   career_spans?: Array<{ format: string; first_match_date: string | null; last_match_date: string | null; source: string; source_url: string }>
-  identity_review?: { status: string; message: string } | null
+  identity_review?: {
+    status: string
+    message: string
+    profiles?: Array<{ id: string; name: string; country?: string | null; role?: string | null; formats: string[] }>
+  } | null
   classification_review?: PlayerClassificationReview | null
   scope_note?: string | null
   country: string | null

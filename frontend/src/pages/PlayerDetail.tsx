@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate, useOutletContext, useParams } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import {
-  Activity, ArrowLeft, Award, ChevronDown, CircleDot, Gauge, ShieldCheck,
+  Activity, ArrowLeft, ArrowRight, Award, ChevronDown, CircleDot, Gauge, ShieldCheck,
   Sparkles, Target, TrendingUp, Zap,
 } from 'lucide-react'
 import { usePlayer } from '@/hooks/useQueries'
@@ -13,6 +13,7 @@ import { queryKeys, type PlayerDetail as PlayerData } from '@/lib/api'
 import { groupCareerSources } from '@/lib/careerCoverage'
 import { MATCH_FORMATS } from '@/lib/matchFormats'
 import { canonicalPlayerLocation, playerDisplayName } from '@/lib/playerNames'
+import { identitySplitChoices, type IdentitySplitChoice } from '@/lib/identitySplit'
 
 interface PageContext { format: string; setFormat: (format: string) => void }
 
@@ -129,6 +130,7 @@ export default function PlayerDetail() {
   const previousIdentity = useRef<PlayerData>()
   useEffect(() => { if (player.data) previousIdentity.current = player.data }, [player.data])
   const identity = player.data || (previousIdentity.current?.id === id ? previousIdentity.current : undefined)
+  const splitChoices = identitySplitChoices(player.data?.identity_review, format, id)
 
   return (
     <div className="player-profile-content space-y-4">
@@ -145,8 +147,39 @@ export default function PlayerDetail() {
         <div className="card-solid">
           <ErrorCard title="Player profile unavailable" message="The player record could not be loaded. Choose another format or try again." onRetry={() => player.refetch()} />
         </div>
+      ) : splitChoices.length >= 2 ? (
+        <IdentitySplitChooser choices={splitChoices} message={player.data.identity_review?.message} />
       ) : <PlayerStatistics data={player.data} activeFormat={format} />}
     </div>
+  )
+}
+
+function IdentitySplitChooser({ choices, message }: { choices: IdentitySplitChoice[]; message?: string }) {
+  return (
+    <section className="card-solid overflow-hidden" aria-labelledby="identity-choice-heading">
+      <div className="panel-header">
+        <div>
+          <p className="panel-kicker">Player identity</p>
+          <h2 id="identity-choice-heading" className="mt-1 font-display text-base font-semibold text-white">Choose a player</h2>
+        </div>
+      </div>
+      <p className="px-5 pt-4 text-sm leading-relaxed text-gray-300">
+        {message || 'This name belongs to more than one player. Select the profile you want to view.'}
+      </p>
+      <div className="grid gap-3 p-4 sm:grid-cols-2">
+        {choices.map(choice => (
+          <Link key={choice.id} to={choice.href} className="group flex min-h-[96px] items-center gap-3 rounded-xl border border-white/10 bg-white/[.02] px-4 py-3 transition-colors hover:border-brand-400/50 hover:bg-white/[.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300 motion-reduce:transition-none">
+            <PlayerPortrait name={choice.name} size="sm" />
+            <span className="min-w-0 flex-1">
+              <strong className="block text-sm text-white">{choice.name}</strong>
+              {choice.country && <span className="mt-1 block text-xs text-gray-300">{choice.country}</span>}
+              <span className="mt-1 block text-xs text-gray-400">{choice.formats.map(value => value === 'T20' ? 'IPL' : value).join(' · ')}</span>
+            </span>
+            <ArrowRight className="h-4 w-4 shrink-0 text-brand-300" aria-hidden="true" />
+          </Link>
+        ))}
+      </div>
+    </section>
   )
 }
 
