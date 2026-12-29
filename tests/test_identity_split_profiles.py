@@ -94,3 +94,12 @@ def test_retired_person_remains_searchable_when_composite_anchors_are_hidden(db)
     db.execute(text("""INSERT INTO players(id,canonical_name,full_name,country,role,is_active)
         VALUES (:id,'Retired Batter','Retired Batter','South Africa','batsman',false)"""), {'id':retired})
     assert [row['id'] for row in _players(db,'Retired Batter','International')] == [retired]
+
+
+def test_search_does_not_open_an_empty_unsupported_format_for_a_split_person(db):
+    _,first,second=split_profiles(db)
+    odi={row['id']:row['href'] for row in _players(db,'D Jansen','ODI')}
+    assert odi[first]==f'/players/{first}?format=ODI'
+    assert odi[second]==f'/players/{second}'
+    t20i=_players(db,'D Jansen','T20I')
+    assert all(row['href'].endswith('?format=T20I') for row in t20i)

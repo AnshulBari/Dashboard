@@ -48,6 +48,16 @@ def _players(db: Session, query: str, scope: str) -> list[dict]:
     # omitted; their existing bookmarks continue to show the profile chooser.
     split_filter = ("WHERE NOT EXISTS (SELECT 1 FROM player_identity_splits s WHERE s.anchor_player_id=named.id)"
                     if metadata_available(db, "identity_splits", "anchor_player_id") else "")
+    unsupported_format = '0'
+    if split_filter and scope in {'Test','ODI','T20I'} and metadata_available(db,'career','format'):
+        params['requested_format']=scope
+        # Source-proven split profiles have a complete, explicit format list.
+        # Keep autocomplete light: these are indexed probes in the same query.
+        unsupported_format = """CASE WHEN EXISTS (
+            SELECT 1 FROM player_identity_splits s WHERE s.canonical_player_id=p.id)
+            AND NOT EXISTS (SELECT 1 FROM player_career_records r
+                WHERE r.player_id=p.id AND r.format=:requested_format)
+            THEN 1 ELSE 0 END"""
     # No form, career, delivery or scorecard tables are needed to suggest a
     # name. Retired players remain searchable, and source aliases resolve to
     # one canonical player instead of appearing as duplicate suggestions.
@@ -98,7 +108,7 @@ def _players(db: Session, query: str, scope: str) -> list[dict]:
                  AND LOWER(nt.canonical_name) NOT LIKE '% xi'
                ORDER BY a.is_current DESC, nt.canonical_name LIMIT 1),
               CASE WHEN t.canonical_name IN ({members}) THEN t.canonical_name END) AS national_team,
-            matched.relevance
+            matched.relevance, {unsupported_format} AS unsupported_format
           FROM matched JOIN players p ON p.id=matched.player_id LEFT JOIN teams t ON t.id = p.team_id
         )
         SELECT * FROM named
@@ -123,7 +133,7 @@ def _players(db: Session, query: str, scope: str) -> list[dict]:
         player_id = str(item["id"])
         # Selecting an IPL suggestion does not make the franchise view the
         # player's default profile, matching the rest of the dashboard.
-        suffix = f"?{urlencode({'format': scope})}" if scope not in {"International", "T20"} else ""
+        suffix = f"?{urlencode({'format': scope})}" if scope not in {"International", "T20"} and not item.get('unsupported_format') else ""
         role = {"batsman": "Batter", "bowler": "Bowler", "allrounder": "All-rounder",
                 "wicketkeeper": "Wicketkeeper"}.get(item.get("role"), "Player")
         subtitle = f"{item['national_team']} · {role}" if item.get("national_team") else role
