@@ -96,5 +96,18 @@ production frontend build succeeded. Browser checks on the first production
 deployment passed for the country-labelled chooser, both independent careers,
 the preserved Pakistan bookmark and unsupported ODI fallback at 393 × 852 and
 1440 × 900, without overflow or page errors. The prior Jansen scenarios also
-passed on both viewports. Final deployment verification for the lineup-count
-correction is recorded below after release.
+passed on both viewports.
+
+Runtime commit `92111e2` was pushed to `main` and deployed as
+`dpl_H2fZSSLWVEnBHZybCdvot28k943t`
+([production](https://crease-iota.vercel.app)). The home and health endpoints
+returned HTTP 200; the backend remains in Tokyo (`hnd1`). Final browser checks
+passed at both 393 × 852 and 1440 × 900, including the emitted appearance cache
+version and production recent-player response with 20 matches, 17 batting
+innings, 252 runs and 208 balls. Neither viewport had horizontal overflow or page
+errors. The prior Jansen split also passed its full browser regression scenarios
+on the final deployment.
+
+The compressed affected-row backups, retained provider/source evidence and
+post-commit read-only verification are kept locally in the ignored
+`data/processed/` directory. No new fixtures were imported in this phase.
