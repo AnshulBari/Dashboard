@@ -57,4 +57,44 @@ recalculate from the corrected ownership and selected source data.
 
 ## Validation and release
 
-Production execution and verification evidence is appended after validation.
+The full transaction passed rehearsal and rolled back before production apply.
+The actual apply committed with a compressed preimage backup and an unchanged
+affected-row hash. Read-only verification confirmed all 83 matches, 169 innings,
+1,444 batting rows and 984 bowling rows retain their original IDs and figures;
+only the reviewed player, dismissal and award ownership fields changed. The
+Pakistan player's already-correct ODI row stayed in place. Old opaque aggregate
+rows and the two explicitly quarantined provider rows remain unchanged on the
+held anchor. The recorded plan replays as `already_applied`.
+
+| Profile | International runs | International wickets | Career Impact v4 |
+| --- | ---: | ---: | ---: |
+| Pakistan | 542 | 0 | 29.23 |
+| France | 503 | 55 | 78.43 |
+
+Both profiles have independent ICC refresh bindings. The source-indexed recent
+fixtures with held identities decreased from 40 to 25. The frozen 27 December
+cohort remains 388/388 complete; the current 29 December window remains 387/387
+because one older Test has aged out. These are source-index counts, not an
+independent census of all official cricket. Other identity warnings remain.
+
+The read-back also exposed a general recent-view match-count issue: the Pakistan
+player had 20 verified appearances but only 17 batting innings, and the existing
+query counted 17 matches. Recent activity now includes verified playing lineups
+from fixtures with actual play, without adding batting/bowling innings, runs,
+balls or dismissals. Duplicate reviewed aliases count once; live, future,
+expired and no-play lineup entries do not add appearances. Missing lineup schema
+retains the legacy card-only fallback. Schema discovery remains cached and uses
+the existing metadata query, rather than adding per-player requests.
+
+His corrected recent record is 20 matches, 17 batting innings, 252 runs and 208
+balls. Recent Impact remains 37.60: the performance evidence did not change.
+`recent_appearances=source-lineups-v1` invalidates affected CDN and persisted
+browser responses independently of the unchanged impact methodology versions.
+
+All 709 backend regression tests and 54 frontend checks passed, and the
+production frontend build succeeded. Browser checks on the first production
+deployment passed for the country-labelled chooser, both independent careers,
+the preserved Pakistan bookmark and unsupported ODI fallback at 393 × 852 and
+1440 × 900, without overflow or page errors. The prior Jansen scenarios also
+passed on both viewports. Final deployment verification for the lineup-count
+correction is recorded below after release.

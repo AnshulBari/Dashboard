@@ -10,6 +10,8 @@ export const CAREER_SCOPE_VERSION = 'full-member-opponents-v2'
 const configuredRecentModel = import.meta.env?.VITE_RECENT_IMPACT_MODEL
 export const RECENT_IMPACT_MODEL_VERSION = configuredRecentModel === 'v2' || configuredRecentModel === 'scorecard-impact-v2'
   ? 'scorecard-impact-v2' : 'recent-impact-v3'
+// Played DNB lineup appearances change response counts without changing score math.
+export const RECENT_APPEARANCE_VERSION = 'source-lineups-v1'
 const IMPACT_ROOTS = new Set(['players', 'analytics', 'dashboard', 'rankings'])
 const HISTORICAL_ROOTS = new Set([
   'players', 'teams', 'matches', 'venues', 'competitions', 'matchups',
@@ -116,6 +118,11 @@ export function withCatalogVersion(endpoint: string, value = revision): string {
     url.searchParams.set('impact_presentation', IMPACT_PRESENTATION_VERSION)
     url.searchParams.set('recent_impact_model', RECENT_IMPACT_MODEL_VERSION)
   }
+  const appearances = segments[0] === 'players'
+    || (segments[0] === 'analytics' && segments[1] === 'players')
+    || (segments[0] === 'dashboard' && segments[1] === 'summary')
+    || segments[0] === 'rankings'
+  if (appearances) url.searchParams.set('recent_appearances', RECENT_APPEARANCE_VERSION)
   return `${url.pathname}${url.search}${url.hash}`
 }
 import type { QueryClient } from '@tanstack/react-query'

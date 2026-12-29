@@ -148,6 +148,54 @@ def test_recent_totals_use_actual_not_outs_and_include_cutoff_and_today(db):
     assert row["window"]["start"] == "2025-06-17"
 
 
+def lineup_table(db):
+    from backend.services.career_records import clear_schema_cache
+    db.execute(text('''CREATE TABLE scorecard_lineups(match_id TEXT,player_id TEXT,team_id TEXT,
+        PRIMARY KEY(match_id,player_id))'''))
+    clear_schema_cache()
+
+
+def lineup(db,pid,mid,team='India',deliveries=1):
+    db.execute(text('UPDATE matches SET total_deliveries=:balls WHERE id=:id'),{'id':mid,'balls':deliveries})
+    db.execute(text('INSERT INTO scorecard_lineups VALUES(:mid,:pid,:team)'),
+               {'mid':mid,'pid':pid,'team':entity_id(team)})
+
+
+def test_verified_dnb_lineups_count_matches_once_without_inventing_batting_innings(db):
+    lineup_table(db)
+    pid=player(db,'Wicketkeeper');partner=player(db,'Opening Batter');alias=player(db,'Keeper Source Alias')
+    db.execute(text("""INSERT INTO player_identity_links(alias_player_id,canonical_player_id,evidence,created_at)
+        VALUES(:alias,:pid,'{}','2026-12-17')"""),{'alias':alias,'pid':pid})
+    for when in ('2026-09-01','2026-10-01','2026-11-01'):
+        mid=bat(db,pid,when,runs=40,balls=40,not_out=when=='2026-09-01')
+        lineup(db,pid,mid)
+    before,=population(db)
+    dnb=bat(db,partner,'2026-12-01',runs=20,balls=10)
+    lineup(db,alias,dnb)
+    lineup(db,pid,dnb)  # two proven names for the same person are one appearance
+    after=next(p for p in population(db) if p['id']==pid)
+    assert (before['matches'],after['matches'])==(3,4)
+    for field in ('batting_innings','runs','balls_faced','not_outs','batting_average','strike_rate','bowling_innings','wickets'):
+        assert after[field]==before[field]
+    selected,=statistics.player_population(db,'ODI',True,True,today=TODAY,use_cache=False,player_id=alias)
+    assert selected['id']==pid and selected['matches']==4
+
+
+@pytest.mark.parametrize('when,options,deliveries',[
+    ('2025-06-16',{},1),('2026-12-18',{},1),('2026-12-01',{'is_live':True},1),
+    ('2026-12-01',{'result':'scheduled'},1),('2026-12-01',{'result':'abandoned'},0),
+])
+def test_lineups_outside_the_window_or_without_completed_play_do_not_add_appearances(db,when,options,deliveries):
+    lineup_table(db)
+    pid=player(db,'Wicketkeeper')
+    for played in ('2026-09-01','2026-10-01','2026-11-01'):
+        lineup(db,pid,bat(db,pid,played))
+    mid,_=match_innings(db,when,**options)
+    lineup(db,pid,mid,deliveries=deliveries)
+    row,=population(db)
+    assert row['matches']==row['batting_innings']==3
+
+
 def test_expired_future_live_unfinished_and_superover_cards_do_not_leak(db):
     pid = player(db)
     for when in ("2025-06-17", "2026-10-01", "2026-12-17"):

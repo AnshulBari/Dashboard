@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { QueryClient, QueryObserver } from '@tanstack/react-query'
-import { CAREER_SCOPE_VERSION, createCatalogBootstrap, getCatalogRevision, IMPACT_MODEL_VERSION, isHistoricalEndpoint, isHistoricalQuery, refreshHistoricalCatalog, setCatalogRevision, withCatalogVersion } from '../src/lib/catalogCache.ts'
+import { CAREER_SCOPE_VERSION, createCatalogBootstrap, getCatalogRevision, IMPACT_MODEL_VERSION, isHistoricalEndpoint, isHistoricalQuery, RECENT_APPEARANCE_VERSION, refreshHistoricalCatalog, setCatalogRevision, withCatalogVersion } from '../src/lib/catalogCache.ts'
 
 test('new catalog revisions preserve historical filters and give each import a new cache URL', () => {
   const first = new URL(withCatalogVersion('/matches/?format=ODI&recent_only=true&limit=6', '2026-12-16T08:00:00Z'), 'https://crease.test')
@@ -100,6 +100,42 @@ test('methodology changes do not split independent match, team, venue, competiti
     const result = new URL(withCatalogVersion(endpoint, 'source'), 'https://crease.test')
     assert.equal(result.searchParams.get('catalog_version'), 'source')
     assert.equal(result.searchParams.has('impact_model'), false)
+  }
+})
+
+test('played lineup appearance fixes refresh player consumers without changing impact methodology', () => {
+  assert.equal(RECENT_APPEARANCE_VERSION, 'source-lineups-v1')
+  for (const endpoint of [
+    '/players/?format=T20I&recent_only=true', '/players/?format=International&recent_only=false',
+    '/api/players/p1?format=ODI', '/players/p1/batting?format=ODI', '/players/p1/impact',
+    '/analytics/players/p1/career', '/dashboard/summary?format=T20I',
+    '/rankings/platform?format=Test', '/rankings/?source=platform&format=ODI',
+  ]) {
+    for (const revision of [null, 'same-source-revision']) {
+      const result = new URL(withCatalogVersion(endpoint, revision), 'https://crease.test')
+      assert.equal(result.searchParams.get('recent_appearances'), RECENT_APPEARANCE_VERSION)
+      assert.equal(result.searchParams.get('catalog_version'), revision)
+      assert.equal(result.searchParams.get('impact_model'), IMPACT_MODEL_VERSION)
+      assert.equal(result.searchParams.get('impact_presentation'), 'published-primary-v1')
+      assert.equal(result.searchParams.get('recent_impact_model'), 'recent-impact-v3')
+      const original = new URL(endpoint, 'https://crease.test')
+      for (const [key, value] of original.searchParams) assert.equal(result.searchParams.get(key), value)
+    }
+  }
+  const replaced = new URL(withCatalogVersion('/players/?recent_appearances=old&recent_appearances=older', null), 'https://crease.test')
+  assert.deepEqual(replaced.searchParams.getAll('recent_appearances'), [RECENT_APPEARANCE_VERSION])
+})
+
+test('played lineup appearance fixes keep unrelated endpoint cache keys unchanged', () => {
+  for (const endpoint of [
+    '/matches/1', '/teams/india', '/venues/1', '/competitions/cwc', '/matchups/',
+    '/catalog/coverage', '/catalog/recent-coverage', '/catalog/status', '/search/suggestions?q=Usman',
+    '/analytics/matches/1/detail', '/analytics/teams/india/history',
+    '/analytics/venues/1/players', '/analytics/data-completeness',
+    '/live/', '/rankings/icc?format=ODI', '/rankings/?source=icc&format=Test',
+  ]) {
+    const result = new URL(withCatalogVersion(endpoint, 'same-source'), 'https://crease.test')
+    assert.equal(result.searchParams.has('recent_appearances'), false)
   }
 })
 

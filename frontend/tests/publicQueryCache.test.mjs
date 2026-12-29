@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { QueryClient, QueryObserver } from '@tanstack/react-query'
 import { setupPublicQueryCache } from '../src/lib/publicQueryCache.ts'
-import { CAREER_SCOPE_VERSION, IMPACT_MODEL_VERSION, IMPACT_PRESENTATION_VERSION, PLAYER_IDENTITY_VERSION, RECENT_IMPACT_MODEL_VERSION, setCatalogRevision } from '../src/lib/catalogCache.ts'
+import { CAREER_SCOPE_VERSION, IMPACT_MODEL_VERSION, IMPACT_PRESENTATION_VERSION, PLAYER_IDENTITY_VERSION, RECENT_APPEARANCE_VERSION, RECENT_IMPACT_MODEL_VERSION, setCatalogRevision } from '../src/lib/catalogCache.ts'
 
 function storage() {
   const data = new Map()
@@ -60,6 +60,7 @@ test('unreviewed fixture snapshots never hydrate when score math and source revi
     saved.setItem('crease-public-content-v2', JSON.stringify({
       version: 2, impactModel: IMPACT_MODEL_VERSION, impactPresentation: IMPACT_PRESENTATION_VERSION,
       recentImpactModel: RECENT_IMPACT_MODEL_VERSION, playerIdentity: PLAYER_IDENTITY_VERSION,
+      recentAppearances: RECENT_APPEARANCE_VERSION,
       careerScope: oldScope, entries: [{ key, data: { runs: 99 }, updatedAt: Date.now(), revision: 'same-source' }],
     }))
     const cache = setupPublicQueryCache(queries, { storage: saved })
@@ -68,6 +69,32 @@ test('unreviewed fixture snapshots never hydrate when score math and source revi
     cache.flush()
     assert.equal(JSON.parse(saved.getItem('crease-public-content-v2')).careerScope, CAREER_SCOPE_VERSION)
     cache.dispose(); queries.clear()
+  }
+})
+
+test('old appearance counts never hydrate after a code fix with unchanged source and methodology versions', () => {
+  setCatalogRevision('same-source')
+  const key = ['players', 'list', { format: 'T20I', recent_only: true }]
+  for (const oldAppearances of [undefined, 'batting-bowling-only-v0']) {
+    const saved = storage(), queries = client()
+    saved.setItem('crease-public-content-v2', JSON.stringify({
+      version: 2, impactModel: IMPACT_MODEL_VERSION, impactPresentation: IMPACT_PRESENTATION_VERSION,
+      recentImpactModel: RECENT_IMPACT_MODEL_VERSION, playerIdentity: PLAYER_IDENTITY_VERSION,
+      careerScope: CAREER_SCOPE_VERSION, recentAppearances: oldAppearances,
+      entries: [{ key, data: { matches: 17, runs: 252 }, updatedAt: Date.now(), revision: 'same-source' }],
+    }))
+    const cache = setupPublicQueryCache(queries, { storage: saved })
+    assert.equal(queries.getQueryData(key), undefined)
+    queries.setQueryData(key, { matches: 20, runs: 252 })
+    cache.flush()
+    const published = JSON.parse(saved.getItem('crease-public-content-v2'))
+    assert.equal(published.recentAppearances, RECENT_APPEARANCE_VERSION)
+    assert.equal(published.impactModel, IMPACT_MODEL_VERSION)
+    assert.equal(published.recentImpactModel, RECENT_IMPACT_MODEL_VERSION)
+    cache.dispose(); queries.clear()
+    const reopened = client(), reopenedCache = setupPublicQueryCache(reopened, { storage: saved })
+    assert.deepEqual(reopened.getQueryData(key), { matches: 20, runs: 252 })
+    reopenedCache.dispose(); reopened.clear()
   }
 })
 

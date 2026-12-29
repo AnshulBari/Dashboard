@@ -72,12 +72,23 @@ def _format_rows(db, scope: str, recent_only: bool, today: date, player_id: str 
     selected_cards = " AND im.canonical_player_id = :selected_player_id" if player_id else ""
     if player_id:
         params["selected_player_id"] = player_id
+    lineup_appearances = ''
+    if all(metadata_available(db,'lineups',column) for column in ('match_id','player_id','team_id')):
+        bind = db.get_bind() if hasattr(db,'get_bind') else db.engine
+        table = 'crease_ingest.scorecard_lineups' if bind.dialect.name=='postgresql' else 'scorecard_lineups'
+        # A verified playing XI records a match appearance, even for a DNB
+        # wicketkeeper. It supplies no batting innings, balls or dismissals.
+        # Named squads in abandoned fixtures without play are not appearances.
+        lineup_appearances = f'''UNION SELECT im.canonical_player_id,m.format,m.id,m.match_date,l.team_id
+            FROM {table} l JOIN eligible m ON m.id=l.match_id
+            JOIN player_identity_map im ON im.player_id=l.player_id
+            WHERE m.total_deliveries>0 {selected_cards}'''
     # Read only regulation innings, completed matches, and actual scorecard
     # batting/bowling appearances. Two Test innings count separately; a DNB
     # lineup does not count as a batting innings or a dismissal.
     recent_ctes = f"""
         eligible AS (
-          SELECT m.id, m.format, m.match_date FROM matches m
+          SELECT m.id, m.format, m.match_date,m.total_deliveries FROM matches m
           WHERE {predicate} AND m.match_date >= :cutoff AND m.match_date <= :today
             {official_match_clause(db, 'm')}
             AND COALESCE(m.is_live, false) = false
@@ -121,6 +132,7 @@ def _format_rows(db, scope: str, recent_only: bool, today: date, player_id: str 
         ), appearances AS (
           SELECT player_id, format, match_id, match_date, batting_team_id AS team_id FROM bat_cards
           UNION SELECT player_id, format, match_id, match_date, bowling_team_id FROM bowl_cards
+          {lineup_appearances}
         ), activity AS (
           SELECT player_id, format, COUNT(DISTINCT match_id) AS matches,
             MAX(match_date) AS last_match_date FROM appearances GROUP BY player_id, format
