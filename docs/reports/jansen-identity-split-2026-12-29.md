@@ -66,5 +66,29 @@ counting, DNB appearances, original-source mismatches, changed preimages,
 unknown/live references, conflicting target histories, shared aliases, profile
 choices, retired-player search and format-preserving links. Desktop/mobile
 browser checks cover both people, the old bookmark, supported format switches
-and unsupported-format fallback. Production release evidence is appended after
-the final deployment verification.
+and unsupported-format fallback.
+
+## Production release
+
+Runtime commit `168d9d3` was pushed to `main` and deployed successfully on
+29 December 2026. Vercel deployment `dpl_Cx3ETzZ8KDTf5UwwVtMVJzC7XB2n`
+is available at [Crease](https://crease-iota.vercel.app), with the backend
+remaining in Tokyo (`hnd1`). The production home and health endpoints both
+returned HTTP 200.
+
+The final active backend regression suite passed all 681 tests. The frontend
+catalog/cache, career coverage, portraits, names, player-card metrics, recent
+coverage and identity-choice checks passed all 50 tests. The Vercel production
+build succeeded.
+
+Production browser checks passed at 393 × 852 and 1440 × 900. They exercised the
+old bookmark's two-person chooser, both independent careers, supported format
+switches, correct country labels and distinct autocomplete results. From an
+ODI-filtered search, Duan's link retains ODI while Dollin's link opens his default
+international record. Both viewports had no horizontal overflow or page errors.
+
+The post-commit, read-only data verification also confirmed unchanged figures in
+all original 24 fixtures, the two independent source-backed career records,
+registry ownership, refreshed recent totals and the coverage counts above.
+Compressed preimage backups and the detailed verification artifacts are retained
+locally under the ignored `data/processed/` directory.
