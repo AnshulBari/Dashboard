@@ -2,7 +2,9 @@
 
 A shared initial or surname is not an identity. A reviewed split retains the
 original composite UUID as a held ambiguity anchor and creates stable player
-UUIDs from the original registry identifiers. Old bookmarks offer the verified
+UUIDs from the original registry identifiers. An independently verified existing
+person keeps their original UUID instead of receiving a duplicate profile.
+Old bookmarks offer the verified
 profiles; they never redirect to a guessed person. Search suggestions show the
 separated people with their published names and countries.
 
@@ -19,11 +21,29 @@ and SHA-256 digest; date, format, teams, participant figures, dismissal owners
 and award owners must reconcile. Unknown affected foreign keys, live references,
 existing target histories and ambiguous alias relationships fail closed.
 
+A populated existing owner requires an explicit `existing_owner` review: exact
+player and full-reference hashes, matching published ICC identity and birth date,
+and original registry proof for every match-bound reference. All source bindings
+must identify that person. Holds, global identity links, existing ingestion
+baselines and unknown references still block reuse. Their original compact rows
+stay in place and contribute once when the separated baseline is rebuilt.
+
+Previously saved provider records on the composite remain blocked by default.
+An explicit `quarantined_source_records` review may retain exact, hash-bound
+career and refresh-queue rows on the held anchor. Its provider ID must match the
+independently verified owner. No record is copied to a child; each child receives
+a freshly validated complete career source and refresh binding. Unlisted,
+changed or profile-metadata records still fail closed.
+
 The first reviewed example is
 [`identity-split-jansen-2026-12-29.json`](../data/reference/identity-split-jansen-2026-12-29.json).
 Its raw source archives and provider payloads remain local operator inputs and
 are excluded from deployment. The source paths/digests bind a review to retained
 evidence; normal provider refreshes do not mutate that historical plan.
+
+The [Usman Khan review](../data/reference/identity-split-usman-khan-2026-12-29.json)
+demonstrates reusing an existing Pakistan profile while separating the France
+namesake and retaining the old mixed entry's provider records under its hold.
 
 ## Operator workflow
 

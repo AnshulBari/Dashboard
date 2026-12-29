@@ -1,0 +1,789 @@
+{
+  "anchor_id": "b3e1e362-9855-4b70-95c9-30e75dc1deac",
+  "reference": "data/reference/identity-split-usman-khan-2026-12-29.json",
+  "deactivate_anchor": true,
+  "people": [
+    {
+      "registry_id": "bafb9238",
+      "player_id": "4ede8ada-aca1-4e94-9133-6539d12baaa5",
+      "name": "Usman Khan",
+      "country": "Pakistan",
+      "date_of_birth": "1995-05-10",
+      "team_id": "23940cab-3bca-4ed1-88d6-41f026815692",
+      "aliases": [
+        "Usman Khan (2)"
+      ],
+      "provider_ids": {
+        "ICC": "67777",
+        "Cricbuzz": "19013",
+        "ESPN": "1123428"
+      },
+      "existing_owner": {
+        "player_sha256": "383c05f800da1863c5e79de10ee211c66c673044048939119aa354660a6b693d",
+        "references_sha256": "0957f8a574bffa31e39160b3ef5897f103c8b803f2caf5780f31857071baeba1",
+        "reason": "ICC67777, DOB1995-05-10 and original ODI1443556 registry bafb9238 establish this existing Pakistan person; preserve his UUID and scorecard."
+      }
+    },
+    {
+      "registry_id": "e8a552ef",
+      "player_id": "12648dd1-1329-59bb-aaad-07d33faf8cba",
+      "name": "Usman Khan",
+      "country": "France",
+      "date_of_birth": "1990-10-06",
+      "team_id": "907bc8c0-9311-46e9-8664-be7def47098d",
+      "aliases": [
+        "Usman Riaz Khan"
+      ],
+      "provider_ids": {
+        "ICC": "86975",
+        "ESPN": "467829"
+      }
+    }
+  ],
+  "matches": [
+    {
+      "match_id": "63420709-f8ed-459b-bf88-e3af69baf346",
+      "external_id": "1443554",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2025_male_json.zip",
+      "source_member": "1443554.json",
+      "source_sha256": "2b776bf4b732b03a02269770c77ca1e62401d6d378cf505b691c6c53d4fd6e66"
+    },
+    {
+      "match_id": "5a60f8a7-1efe-4da3-817c-26592ff73b80",
+      "external_id": "1443556",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2025_male_json.zip",
+      "source_member": "1443556.json",
+      "source_sha256": "b4e8bda802812c4343d129b0f43373fb82ebbbe75116f3d29f8b35f6b17195fa"
+    },
+    {
+      "match_id": "ecf1aaa3-8e02-4156-8b40-b93a46e57776",
+      "external_id": "1443553",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2025_male_json.zip",
+      "source_member": "1443553.json",
+      "source_sha256": "b06e2d3d9bb44036a5f45f37d60fd48ed9bc5ca9619088669d6e610b7f0f2c79"
+    },
+    {
+      "match_id": "c397c0f7-49c8-4a21-955d-9abb0e0d36b7",
+      "external_id": "1490882",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2025_male_json.zip",
+      "source_member": "1490882.json",
+      "source_sha256": "0b6493c4f40e1bc2fcc1ed0254279308cb9673c8fe2b1403c4e1142277c54ff6"
+    },
+    {
+      "match_id": "70280f36-c7de-44f4-b8a1-6066d9a8c59c",
+      "external_id": "1490886",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2025_male_json.zip",
+      "source_member": "1490886.json",
+      "source_sha256": "dad8c3a96b069b35a3107164e35fe5de210e7be8ab902fc2eed0de966772bff4"
+    },
+    {
+      "match_id": "7aa8e414-31e7-4a5b-8d49-ae5cf9bc1f14",
+      "external_id": "1490890",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2025_male_json.zip",
+      "source_member": "1490890.json",
+      "source_sha256": "34dd8c8d6d899a65a978fe86c002dd6c140391dfde19e6ed7be8a34b05b690a1"
+    },
+    {
+      "match_id": "8aa41e6e-ccb0-492e-aa66-9cdbdcd6aa05",
+      "external_id": "1501895",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2025_male_json.zip",
+      "source_member": "1501895.json",
+      "source_sha256": "eca115e8b0f7367fc94a639f7c2a1e93c9943eb392adda0903e5eb0fda455ba8"
+    },
+    {
+      "match_id": "02ff647c-29a2-4832-a421-1bda528c247e",
+      "external_id": "1501896",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2025_male_json.zip",
+      "source_member": "1501896.json",
+      "source_sha256": "78bab94a0987fdad4e7bda05bba3bf944c69bce37c2451aadb2fbd899139ef92"
+    },
+    {
+      "match_id": "8d0d0423-df60-4864-9f7d-6f0e1d4b3e31",
+      "external_id": "1501897",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2025_male_json.zip",
+      "source_member": "1501897.json",
+      "source_sha256": "bb3c6879f01af8dbfc261f372f0fdc9d673b3ab640975b5504d68cbbd5e8a7f4"
+    },
+    {
+      "match_id": "688f33bd-099c-478a-81be-d9738a6dfa29",
+      "external_id": "1502048",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2025_male_json.zip",
+      "source_member": "1502048.json",
+      "source_sha256": "76bef7d38d78224376aed0706ba6668ca66d3e7432bf885e34112e6836491c19"
+    },
+    {
+      "match_id": "62025961-01c9-48e5-a4e4-f1fa1715e3a0",
+      "external_id": "1502050",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2025_male_json.zip",
+      "source_member": "1502050.json",
+      "source_sha256": "b133eca32195cc5bf340b11fd550b8d2d1bacc28844de6a26ac5f9c3db4d18a2"
+    },
+    {
+      "match_id": "05b4277b-61e4-4f40-93a5-b7316888e732",
+      "external_id": "1502051",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2025_male_json.zip",
+      "source_member": "1502051.json",
+      "source_sha256": "742aa1692dce5bda961e919dbebdf1bee7d51f2239038cf75fabaeb4c6fe11c8"
+    },
+    {
+      "match_id": "ad9acf15-0f82-4ca5-b796-ac0c211c72b2",
+      "external_id": "1502053",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2025_male_json.zip",
+      "source_member": "1502053.json",
+      "source_sha256": "59bc7907054c8e946d850d011b08ffb3849781db782356440b17ff6019caddcd"
+    },
+    {
+      "match_id": "189408cd-6349-40a7-8310-46dbb9a7e2c7",
+      "external_id": "1502054",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2025_male_json.zip",
+      "source_member": "1502054.json",
+      "source_sha256": "228f12d5ee1a5bfdf4a0aaf5b73bafae4dc35c6f08e1c18dc8a2472248965d5f"
+    },
+    {
+      "match_id": "a86ca56a-c6a5-42b0-b233-4970c7cee5c4",
+      "external_id": "1528302",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1528302.json",
+      "source_sha256": "225c6bdf6abb587d0d6e2f85d765098756180bfa67590accbe3e27cbb4e26cdb"
+    },
+    {
+      "match_id": "a80596dd-8364-4c59-8148-ab77b929e60c",
+      "external_id": "1552776",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1552776.json",
+      "source_sha256": "6c3c11f88f50168cae2075bf44dbb0c8dd664bc8dd3c57578648cd6a3e36619c"
+    },
+    {
+      "match_id": "98015009-81eb-4f51-bfa2-bcd965416927",
+      "external_id": "1552779",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1552779.json",
+      "source_sha256": "99b2df4d4ebcaa328834ec101776a201c679b5d89b1a604241c504b0d9bb3e2b"
+    },
+    {
+      "match_id": "d7ca75be-83d7-4f39-97e0-90c35394b136",
+      "external_id": "1512719",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1512719.json",
+      "source_sha256": "169d8a32a98097e7e63944e1979334baee5fa4aab1b35a646e9a26ce7e0e37f5"
+    },
+    {
+      "match_id": "f8d4710a-07d2-42d4-aee1-b346c249be6a",
+      "external_id": "1512730",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1512730.json",
+      "source_sha256": "ac388be91437d2c30c16ae422a7edbc2a1efa39589de47db981bf70231d7599c"
+    },
+    {
+      "match_id": "47658cc8-7fc1-48e2-b997-a62b35d5f126",
+      "external_id": "1512745",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1512745.json",
+      "source_sha256": "72faf453d5a4212ea8324d3d8eb2ceb70aaaab4f68a9120ce19fad93119ac68b"
+    },
+    {
+      "match_id": "458c6abd-a06f-4521-bfe8-d645f09eb3e7",
+      "external_id": "1512753",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1512753.json",
+      "source_sha256": "4118efca1254f10b01ae17d8e07dab7b48c8788018edde6b2d6f3dc61635b7c9"
+    },
+    {
+      "match_id": "8aaf3d80-9c3a-4494-9452-cf78af104865",
+      "external_id": "1512763",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1512763.json",
+      "source_sha256": "18d7579f1f9ee5ff82d1f63b1d6ccdc50d933c3a9e08fabbfa1abcf08fa2bb62"
+    },
+    {
+      "match_id": "73a8a2c5-f5e0-407e-aa3f-01c2ae7eb27f",
+      "external_id": "1512768",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1512768.json",
+      "source_sha256": "2859f13ac095e5170e23794a20dddfbd5241e9963675da7ed774336f3b6d3acf"
+    },
+    {
+      "match_id": "9b2ac522-151e-46e5-9c92-59e18389e968",
+      "external_id": "1514480",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1514480.json",
+      "source_sha256": "1995b720c5099fc36547ed44f0f6c92f584505adf22c3f524d25fe84616149d3"
+    },
+    {
+      "match_id": "520ef871-a29b-4e4a-868d-7b8225ceacd9",
+      "external_id": "1514482",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1514482.json",
+      "source_sha256": "d26c9c1c4f60f036fa4ce690b335a03039b07b3df82ad085329d2c6c621ef633"
+    },
+    {
+      "match_id": "603f6ec8-70c0-4883-a349-bc0ddc202a47",
+      "external_id": "1519636",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1519636.json",
+      "source_sha256": "7b73bfdbda88ae4440f2f52dca4ddc6ce13621ae43af414aa9a222b1bae9c2a3"
+    },
+    {
+      "match_id": "9f51b18f-9f7c-4ae3-a8fd-c3e26c46436b",
+      "external_id": "1519637",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1519637.json",
+      "source_sha256": "567d8e440b60fd65dcdc99e373881494e9bb004ea3a9ae7a42b1d46f4f237b2d"
+    },
+    {
+      "match_id": "d474591e-331b-4c72-9c6e-d136499b921b",
+      "external_id": "1528299",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1528299.json",
+      "source_sha256": "1502ecbcf19112887766afea6ddb00b4dad6c856b085b24066884757c7c9082f"
+    },
+    {
+      "match_id": "b9c030e3-c4d8-4238-a6f9-901a146e6dd9",
+      "external_id": "1528300",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1528300.json",
+      "source_sha256": "a5091ad2451f595146a0014404f08111215fd0f74a8918433835542632576080"
+    },
+    {
+      "match_id": "e8de5a17-8b2b-4659-9280-f9fa775717b4",
+      "external_id": "1528303",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1528303.json",
+      "source_sha256": "63656aa3576162560ee0fed84acd854de0f25c7398a5af5d406518ba2f2e29a8"
+    },
+    {
+      "match_id": "66c4f82d-adf8-42e6-9557-a0a24144a94b",
+      "external_id": "1528306",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1528306.json",
+      "source_sha256": "b395ba7b6b36490855f3b0cb833915afcff45ee6a43e302392aee3cabd9d7b75"
+    },
+    {
+      "match_id": "b65e8acf-dfc5-47bd-ba55-b35aebbef617",
+      "external_id": "1528307",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1528307.json",
+      "source_sha256": "1855814918e64289b0c5065b4faa33a9c84d0cbc48fb64cb4811667684d1e6c6"
+    },
+    {
+      "match_id": "42c62cd5-f048-484b-8861-cdb2230eccc2",
+      "external_id": "1528308",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1528308.json",
+      "source_sha256": "cf27ead169b058966ff44ed3f06e0b60fbd759d65a63c7a5e5b1c7ca6668c591"
+    },
+    {
+      "match_id": "e3e42d5c-2271-4c18-87f3-d49c7660b6a2",
+      "external_id": "1534038",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1534038.json",
+      "source_sha256": "a59d2275d7611883109278779bf2f3cdf7e669b75dd52020e8075ecad70de447"
+    },
+    {
+      "match_id": "c994fa6f-c8f7-49ca-a20f-ba4d50f77801",
+      "external_id": "1534043",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1534043.json",
+      "source_sha256": "396ea74e62003cd5a41db1fc6bff97105d42207d8ea041edc689442cb2fd55d4"
+    },
+    {
+      "match_id": "ee0cf894-eb63-4e32-85d6-2e50f366bfc0",
+      "external_id": "1534046",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1534046.json",
+      "source_sha256": "081cc61c9c40404e3c29e077ac31d5640a715273f2e16f33ad543916f4214740"
+    },
+    {
+      "match_id": "adad692f-dfd6-4b6f-b4ea-7c0122080597",
+      "external_id": "1534054",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1534054.json",
+      "source_sha256": "3b48ae5f55a15fd4931a9fa6352aa6e68b78d0544ded7392f76c5943e07ef7f9"
+    },
+    {
+      "match_id": "c2047932-45fe-4d5c-919e-17286cc1c333",
+      "external_id": "1534058",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1534058.json",
+      "source_sha256": "2139479f167a3bf3d1629e73e0aed5a162066e676bcea7dd48ffed57fa762901"
+    },
+    {
+      "match_id": "fd39014b-d1c2-437d-aa71-c08e6e31fc75",
+      "external_id": "1546377",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1546377.json",
+      "source_sha256": "169c7f7226d9b0b57287400ed70fea8521150b4d2a0abde74138cb921cdbd470"
+    },
+    {
+      "match_id": "1d60760f-fb16-4e81-bcaf-6344c38bd8ed",
+      "external_id": "1546381",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1546381.json",
+      "source_sha256": "2fc8904fc19a2b2c9ee0efad1919c5837354a2e533039a1a61a740d5eb1017ea"
+    },
+    {
+      "match_id": "3fde81aa-cc4a-41b5-9fc6-ce8585da1e42",
+      "external_id": "1546385",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1546385.json",
+      "source_sha256": "22ca4988584faf49a173dbf0fc668d373e4c04f0d3576ea730292de771b213bf"
+    },
+    {
+      "match_id": "91f601c1-a015-45f3-816b-12c7bb0a899e",
+      "external_id": "1546386",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1546386.json",
+      "source_sha256": "f631994bb99278841b298cad608e295f4d5c1359f4e8e391ba3bb055e71924ab"
+    },
+    {
+      "match_id": "606f72a7-ec58-4eaa-a394-2501edc20f6e",
+      "external_id": "1546389",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\recent-window\\2026_male_json.zip",
+      "source_member": "1546389.json",
+      "source_sha256": "7e68481d53ea51193fe1f7eb7c859c2c7b533bf1ed2206ea1b66b6f5f42d084a"
+    },
+    {
+      "match_id": "cbf8cea2-704b-4710-be1f-031fc483e703",
+      "external_id": "1271446",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1271446.json",
+      "source_sha256": "514c9aeee097adfa574979f1e8259ce99291f0d9dc2927310539afa1c525559a"
+    },
+    {
+      "match_id": "96ae8967-73b7-4a90-b8ad-c24a5ce34cc6",
+      "external_id": "1271447",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1271447.json",
+      "source_sha256": "673efa712a90786d1532ee609824a690d31d0e66ec3a5e029153129cee9a5d65"
+    },
+    {
+      "match_id": "be268f47-99a3-44a8-ae5d-356553057e41",
+      "external_id": "1271448",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1271448.json",
+      "source_sha256": "40abdb1823d87ebc976e2a30ebf10b59749db4d36dcc32d1a6a4277deaee4f93"
+    },
+    {
+      "match_id": "adffc58d-beaf-4ac7-8696-599b428935bc",
+      "external_id": "1271449",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1271449.json",
+      "source_sha256": "98a419ab31165178b84822bb83a349bfc55954dfbdf1b5a5fa3bb11893153ce5"
+    },
+    {
+      "match_id": "a84739d2-190a-4b87-b015-e828e7794b2d",
+      "external_id": "1384582",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1384582.json",
+      "source_sha256": "bbdce7c73166e9fa80591ae2bf1b1176abf66123a3206002244d718f48d98d2f"
+    },
+    {
+      "match_id": "be8bafe0-eeca-45f6-9e91-061649c29863",
+      "external_id": "1384583",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1384583.json",
+      "source_sha256": "ef575e0665d1acb4583bc7e6ecabbf5afa1eba5dc128c4c68083debdc3e9cb9f"
+    },
+    {
+      "match_id": "eb0e3417-f86e-4aba-bd85-decae3288ea3",
+      "external_id": "1384585",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1384585.json",
+      "source_sha256": "a2d4d3150c603353939393587552b846ddcb12932a70646ecdd9f18c34014456"
+    },
+    {
+      "match_id": "7a3e309c-aaed-4915-bbdb-4109f3354adb",
+      "external_id": "1384587",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1384587.json",
+      "source_sha256": "a99cc9a9427f559dd4acb0929e4d1512d6e56023c430f24823a82d02725afc12"
+    },
+    {
+      "match_id": "da807b63-1674-49be-9aec-d97d72525db2",
+      "external_id": "1384588",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1384588.json",
+      "source_sha256": "55d5dc763a4b9b7b0f1f475381773097816c4b2bcd57c289f84c9c48a357a71d"
+    },
+    {
+      "match_id": "d4985537-5a01-4117-9a95-81e8a817f590",
+      "external_id": "1384591",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1384591.json",
+      "source_sha256": "9fafaf4b11afa509f3b17e9d67302fb67927500ee0bb9d49fe096e1740bab845"
+    },
+    {
+      "match_id": "976ce012-006c-4e10-90ba-cb4b330b3c29",
+      "external_id": "1384594",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1384594.json",
+      "source_sha256": "af90ca99f5c7050144ec285a80af673784dab77ea8ab56a5334066bbdaca9fb2"
+    },
+    {
+      "match_id": "ec7fad9a-fb3b-4d8a-a7da-0ce24f5093bb",
+      "external_id": "1384597",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1384597.json",
+      "source_sha256": "01fac85114291d3d38ad109093b8e8de062a6e377b42dbf3e04d5b3e12d6201b"
+    },
+    {
+      "match_id": "4988d8a5-7e98-4cda-9eab-7cfa02ee9ede",
+      "external_id": "1384598",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1384598.json",
+      "source_sha256": "0c9703f0d5f6ec8be9577b1488c77b461d6b4a11353a7e4a59ba304c9009703e"
+    },
+    {
+      "match_id": "bf7752a5-0e0b-4641-8169-0f9b5e2b3822",
+      "external_id": "1385690",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1385690.json",
+      "source_sha256": "097c46fb7f74c7d4cda660e9fb03bf8a4091301ee4119ce7f1f4c179d3b65c07"
+    },
+    {
+      "match_id": "94263467-7059-4e1b-8e6a-28ba8cf653a7",
+      "external_id": "1415711",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1415711.json",
+      "source_sha256": "9be1f17a9836211364937d02228a66793edd32e0d27aab5445210b4c479cb694"
+    },
+    {
+      "match_id": "defcec1e-9e59-4e28-bc8c-64aa25e522d1",
+      "external_id": "1415719",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1415719.json",
+      "source_sha256": "9610b19b945c6437703ce44ec54d00ea7db7e5b770081c70518741d0e473b666"
+    },
+    {
+      "match_id": "8c9dddcb-6e83-49e5-9b1d-1ccda4c9cfd6",
+      "external_id": "1415722",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1415722.json",
+      "source_sha256": "e4d34b971aeba29db2c3908004e49252a56f41f639889d689f098c7cb9e7403c"
+    },
+    {
+      "match_id": "54ed9564-5c11-4a4d-8875-7bb52c2df67f",
+      "external_id": "1415736",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1415736.json",
+      "source_sha256": "c27c8c68d67acf826f51d13eda2df301c8b81e5a3bbc85a03f4a49df91c851cd"
+    },
+    {
+      "match_id": "5496594e-0e27-4dac-9f03-b850250ada7d",
+      "external_id": "1424829",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1424829.json",
+      "source_sha256": "7d255a3d57212152584a6c6ee8b2a93ab72e97942a736158509322d3e740db32"
+    },
+    {
+      "match_id": "378412fc-b985-4e4c-9c94-01b39cab2012",
+      "external_id": "1424830",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1424830.json",
+      "source_sha256": "0e9598ba46c30058b88120e0685c9f08971b28186ab9b9f13bc99efc7ec6399a"
+    },
+    {
+      "match_id": "799e8467-c72c-4591-a114-a6511cb313d3",
+      "external_id": "1424831",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1424831.json",
+      "source_sha256": "72abfaa0a3397808cc8c09b6be8af04abb86763373031fc1d2bc6ce24eae23f8"
+    },
+    {
+      "match_id": "23582a9b-e353-460b-8646-b9041a7bade6",
+      "external_id": "1424832",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1424832.json",
+      "source_sha256": "2c5db78cd3c0d52f97ca93d63d65298b981b2e56563b77b92192b5b45e9bd562"
+    },
+    {
+      "match_id": "ec8892f6-563f-4e07-bef1-f806f69db6bf",
+      "external_id": "1424833",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1424833.json",
+      "source_sha256": "726940093f48b44d96ce9f727976ce1fd9d6b62c4bc1def991e36fd95b9cba83"
+    },
+    {
+      "match_id": "15c0574a-5570-43b6-a857-6cef83bbd669",
+      "external_id": "1426552",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1426552.json",
+      "source_sha256": "582af5c6abf4555cd2b3c3ab312d6d9b43448d09f4c87ea5acccea3a68d03ba7"
+    },
+    {
+      "match_id": "83e7ad61-d13e-4181-9924-bb126fe1bdc7",
+      "external_id": "1426553",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1426553.json",
+      "source_sha256": "007300b09c875cf6d2e50157c7ccc794904e5ef014d74883ee14a3d19d31d7b1"
+    },
+    {
+      "match_id": "c75189ca-cee2-490e-852e-0a4e05936673",
+      "external_id": "1426554",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1426554.json",
+      "source_sha256": "61fa861b8a06028684105e7210ecb49c4e1bfc39a65ea5ef326a3fdf01f3606c"
+    },
+    {
+      "match_id": "c879a3c2-36e4-495d-90dd-a4edb5e12eea",
+      "external_id": "1432194",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1432194.json",
+      "source_sha256": "2e67b9a882ddba0278db5635c490c6ba5d6e488db8a4838d3f2b9c4ce7a75e83"
+    },
+    {
+      "match_id": "4d4fb75c-0f72-4c5c-91ab-98e24c71a231",
+      "external_id": "1432195",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1432195.json",
+      "source_sha256": "38f5407cbdcddd90239750393011e7edfa1833229b18a0d62f3146c2900bc89e"
+    },
+    {
+      "match_id": "78279258-3a06-4287-a1b9-3072381cd119",
+      "external_id": "1432196",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1432196.json",
+      "source_sha256": "0f1133266a7274d71f8132aece6754acf0ff2db2b25b1ba2399112d54bec0425"
+    },
+    {
+      "match_id": "16e86eb3-47dc-43eb-9551-479201342873",
+      "external_id": "1432200",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1432200.json",
+      "source_sha256": "47093fc10d471b4b87dcd2c07ce653a0f49fbcd5dbcc687023d31597c098b335"
+    },
+    {
+      "match_id": "5f36300b-0f33-4a97-9531-17e25829fe0c",
+      "external_id": "1432211",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1432211.json",
+      "source_sha256": "fd88e8c0f235bf6f3d96ce17b06ceccab7ee2afe1fecc113a081a7b050bf5498"
+    },
+    {
+      "match_id": "9fc4d23f-4412-4152-81d5-3d1a7f3f3b00",
+      "external_id": "1432212",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1432212.json",
+      "source_sha256": "5a8117f146810dad2238507e155bb9ea7906391eaebdd0aa861c92649d5d392e"
+    },
+    {
+      "match_id": "249624f2-f442-47b8-925d-8dbe061be3ac",
+      "external_id": "1436473",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1436473.json",
+      "source_sha256": "6dab7c2f47418000b06eb9c2ac0c93b511ca3fe3c45ddccf5d685c46e4d9587b"
+    },
+    {
+      "match_id": "74ed4763-8032-4ac0-8453-b52e27f77d49",
+      "external_id": "1436478",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1436478.json",
+      "source_sha256": "a12b82aca5c579d82c851e5bfbdfa2bf53260cd5d19e6d0cc7102eaf164c36ac"
+    },
+    {
+      "match_id": "ed0ac20f-4a93-4de3-ab0d-5ae190d6f819",
+      "external_id": "1436484",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1436484.json",
+      "source_sha256": "b51c06e6eaf078d81db2ad45e4d9ae6d7357581dae235bf3beda93e5bdad1820"
+    },
+    {
+      "match_id": "a3ca7f38-b8fb-4234-a711-0efbcf4bb131",
+      "external_id": "1436489",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1436489.json",
+      "source_sha256": "c535e0b187d536d4dbabf84ba82f8ecfbd57da7ac304dd7c6d61326a6e2db4d4"
+    },
+    {
+      "match_id": "c487b099-817d-41e2-8a73-54c8df778418",
+      "external_id": "1436492",
+      "registry_id": "e8a552ef",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1436492.json",
+      "source_sha256": "a3e32ee0874b30c548733b1fab445d9ead81dc6a683815e626a0a43ea76d1622"
+    },
+    {
+      "match_id": "0807b402-660d-4c7e-8dce-883a20d2a85d",
+      "external_id": "1444652",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1444652.json",
+      "source_sha256": "761c89c1253f26a53bb0c2b0acc5f34ccc82a9053f0fe136b7dfc8b2ec93a62c"
+    },
+    {
+      "match_id": "fca744d6-7e4a-42aa-97dc-ace034f81d04",
+      "external_id": "1444653",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1444653.json",
+      "source_sha256": "3b52d139bbee016dc97a6ffadc1ad1733605b8a8fb99accf7313593466a9a97f"
+    },
+    {
+      "match_id": "e9f903fe-9e17-4162-924c-0c6fee20b0e9",
+      "external_id": "1444654",
+      "registry_id": "bafb9238",
+      "source_path": "data\\raw\\t20i\\t20s_json.zip",
+      "source_member": "1444654.json",
+      "source_sha256": "0292aef0ba7212ae4ec288151c65c6f6c64a5d3429be14c0fc54fbff63686385"
+    }
+  ],
+  "pending_matches": [],
+  "profiles": [
+    {
+      "registry_id": "bafb9238",
+      "primary": true,
+      "path": "data\\processed\\usman-identity-source-profiles-2026-12-29\\icc-67777.json",
+      "sha256": "8f056957e5501dcc29c1617693bd05aea10571bb41d976e15252e7cd5666cf9e"
+    },
+    {
+      "registry_id": "e8a552ef",
+      "primary": true,
+      "path": "data\\processed\\usman-identity-source-profiles-2026-12-29\\icc-86975.json",
+      "sha256": "128c4c7523c612f84f7aa375eb0318295838cba0491291616272ca61e72f4879"
+    }
+  ],
+  "quarantined_source_records": [
+    {
+      "table_name": "player_career_records",
+      "row_sha256": "31f553684bc6fba17699dd76432e01146d6092489efdddfe8cce700cb1aea6a2",
+      "registry_id": "e8a552ef",
+      "source": "ICC",
+      "source_player_id": "86975",
+      "reason": "Preserve this exact source-owned row on the held composite; fetch a complete independent ICC snapshot and queue for the separated France owner."
+    },
+    {
+      "table_name": "career_sync_players",
+      "row_sha256": "970fd5ad079d6c6c2e445fd5c12dbc324bfc389763aa30ec55fd9ca52a592469",
+      "registry_id": "e8a552ef",
+      "source": "ICC",
+      "source_player_id": "86975",
+      "reason": "Preserve this exact source-owned row on the held composite; fetch a complete independent ICC snapshot and queue for the separated France owner."
+    }
+  ],
+  "source_disputes": [
+    {
+      "player": "Usman Khan (Pakistan)",
+      "selected_source": "ICC",
+      "facts": {
+        "ICC_T20I_matches": 40,
+        "Cricbuzz_T20I_matches": 39,
+        "retained_played_T20I_rosters": 39,
+        "agreed_T20I_runs": 491
+      },
+      "policy": "Use the complete ICC record, independently corroborated by Cricket Australia; retain source differences without inventing an extra played scorecard."
+    },
+    {
+      "player": "Usman Khan (France)",
+      "selected_source": "ICC",
+      "facts": {
+        "ICC_runs": 503,
+        "ICC_bowling_balls": 697,
+        "ICC_runs_conceded": 821,
+        "retained_compact_runs": 503,
+        "retained_compact_bowling_balls": 691,
+        "retained_compact_runs_conceded": 816,
+        "Cricbuzz_two_profiles_runs_sum": 509,
+        "agreed_wickets": 55,
+        "ICC_role": "Bowler",
+        "Cricbuzz_role": "Batting Allrounder"
+      },
+      "policy": "Use one complete official ICC career record; never add the divided Cricbuzz histories or blend career denominators with compact cards. Preserve original scorecard figures."
+    }
+  ],
+  "independent_evidence": [
+    {
+      "source": "Cricket Australia",
+      "url": "https://www.cricket.com.au/players/CA%3A7764/usman-khan",
+      "detail": "Pakistan identity, birth date and official-format batting totals corroborate ICC67777."
+    },
+    {
+      "source": "France Cricket",
+      "url": "https://www.francecricket.com/wp-content/uploads/EDF-MAS-2021.pdf",
+      "detail": "Official France national squad lists Usman KHAN; original international rosters bind France player e8a552ef."
+    },
+    {
+      "source": "Original registry control",
+      "registry_id": "f0e722e0",
+      "detail": "Usman Shinwari is a separate player. No mixed-anchor fixture uses this control identity."
+    }
+  ]
+}

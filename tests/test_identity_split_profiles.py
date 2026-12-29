@@ -103,3 +103,19 @@ def test_search_does_not_open_an_empty_unsupported_format_for_a_split_person(db)
     assert odi[second]==f'/players/{second}'
     t20i=_players(db,'D Jansen','T20I')
     assert all(row['href'].endswith('?format=T20I') for row in t20i)
+
+
+def test_identical_published_names_remain_distinct_in_search_and_bookmark_choices(db):
+    anchor, first, second = split_profiles(db)
+    for pid,country in ((first,'Pakistan'),(second,'France')):
+        db.execute(text("""UPDATE players SET canonical_name='Usman Khan',
+            full_name='Usman Khan',country=:country WHERE id=:id"""),{'id':pid,'country':country})
+    db.execute(text("UPDATE players SET canonical_name='Usman Khan',full_name='Usman Khan' WHERE id=:id"),{'id':anchor})
+    found = _players(db,'Usman Khan','ODI')
+    assert {row['id'] for row in found} == {first,second}
+    assert all(row['label']=='Usman Khan' for row in found)
+    assert {row['subtitle'].split(' · ')[0] for row in found} == {'Pakistan','France'}
+    assert next(row['href'] for row in found if row['id']==first) == f'/players/{first}?format=ODI'
+    assert next(row['href'] for row in found if row['id']==second) == f'/players/{second}'
+    review = get_player(anchor,'International',db)['identity_review']
+    assert {(row['id'],row['country']) for row in review['profiles']} == {(first,'Pakistan'),(second,'France')}

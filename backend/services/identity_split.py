@@ -114,7 +114,13 @@ def _normal_plan(plan):
         registry = raw.get("registry_id")
         expected_id = canonical_player_uuid(registry)
         player_id = _uuid(raw.get("player_id", raw.get("new_player_id", expected_id)))
-        if player_id != expected_id or player_id == anchor:
+        existing_owner = raw.get('existing_owner')
+        if existing_owner is not None and (not isinstance(existing_owner,dict)
+            or any(not re.fullmatch(r'[0-9a-f]{64}',str(existing_owner.get(key,'')))
+                   for key in ('player_sha256','references_sha256'))
+            or not str(existing_owner.get('reason','')).strip()):
+            raise IdentitySplitError('An existing owner requires an exact independent identity review')
+        if (player_id != expected_id and not existing_owner) or player_id == anchor:
             raise IdentitySplitError("A split owner must use the stable registry UUID")
         name = clean_player_name(raw.get("name"))
         country = raw.get("country")
@@ -122,7 +128,8 @@ def _normal_plan(plan):
             raise IdentitySplitError("Published owner name and country are required")
         people.append({**raw, "registry_id": registry, "player_id": player_id, "name": name,
                        "country": country.strip(), "team_id": _uuid(raw["team_id"]) if raw.get("team_id") else None})
-    if len(people) < 2 or len({p["registry_id"] for p in people}) != len(people):
+    if (len(people) < 2 or len({p["registry_id"] for p in people}) != len(people)
+        or len({p['player_id'] for p in people}) != len(people)):
         raise IdentitySplitError("A composite split requires distinct verified people")
     matches = []
     for raw in plan.get("matches", []):
@@ -134,6 +141,15 @@ def _normal_plan(plan):
         matches.append({**raw, "match_id": mid, "external_id": external})
     if not matches or len({m["match_id"] for m in matches}) != len(matches) or len({m["external_id"] for m in matches}) != len(matches):
         raise IdentitySplitError("Expected distinct original fixtures")
+    quarantine = plan.get('quarantined_source_records', [])
+    if not isinstance(quarantine,list) or any(not isinstance(row,dict)
+        or row.get('table_name') not in {'player_career_records','career_sync_players'}
+        or row.get('registry_id') not in {p['registry_id'] for p in people}
+        or not re.fullmatch(r'[0-9a-f]{64}',str(row.get('row_sha256','')))
+        or not str(row.get('reason','')).strip() for row in quarantine):
+        raise IdentitySplitError('Quarantined provider records require an exact reviewed row and owner')
+    if len({(row['table_name'],row['row_sha256']) for row in quarantine}) != len(quarantine):
+        raise IdentitySplitError('Quarantined provider records must be distinct')
     return {**plan, "anchor_id": anchor, "reference": reference.strip(),
             "people": sorted(people, key=lambda p: p["registry_id"]),
             "matches": sorted(matches, key=lambda m: m["external_id"])}
@@ -285,23 +301,85 @@ def _prepare(db, raw_plan):
             "match_date": str(current["match_date"])[:10], "names": names,
             "batting": bat, "bowling": bowl,
             "innings_numbers": {str(i["id"]): i["innings_number"]-1 for i in compact["innings"] if str(i["match_id"])==match["match_id"]}}
+    existing_people = {}
     for person in people.values():
         if person["team_id"] and not _rows(db, "SELECT id FROM teams WHERE id=:id", {"id": person["team_id"]}):
             raise IdentitySplitError("Published primary team does not exist")
         existing = _rows(db, "SELECT * FROM players WHERE id=:id", {"id": person["player_id"]})
-        if existing and not ledger:
+        if existing and not ledger and not person.get('existing_owner'):
             raise IdentitySplitError("Stable owner UUID already exists without this split provenance")
+        if person.get('existing_owner'):
+            if not existing:
+                raise IdentitySplitError('The independently reviewed existing owner is absent')
+            existing_people[person['player_id']] = existing[0]
     inventory = _inventory(db)
     references = _reference_rows(db, inventory, {anchor, *(p["player_id"] for p in people.values())})
+    for person in people.values():
+        if not person.get('existing_owner') or ledger:
+            continue
+        existing = existing_people[person['player_id']]
+        owned = [{**ref,'rows':[row for row in ref['rows'] if str(row[ref['column_name']])==person['player_id']]}
+                 for ref in references]
+        proof = person['existing_owner']
+        if _digest(existing)!=proof['player_sha256'] or _digest(owned)!=proof['references_sha256']:
+            raise IdentitySplitError('The existing owner changed after its independent review')
+        if (not person.get('date_of_birth') or str(existing.get('date_of_birth'))[:10]!=person['date_of_birth']
+            or not person.get('provider_ids',{}).get('ICC')
+            or str(existing.get('icc_id'))!=str(person['provider_ids']['ICC'])):
+            raise IdentitySplitError('The existing owner birth date or published identity differs')
     moves, retained = [], []
+    quarantined = set()
     actual_counts = Counter()
     for ref in references:
         key = (ref["table_name"], ref["column_name"])
         anchored = [r for r in ref["rows"] if str(r[ref["column_name"]]) == anchor]
+        owned = [r for r in ref['rows'] if str(r[ref['column_name']]) in existing_people]
+        if owned and not ledger:
+            if key not in _MOVABLE | _RETAINED | _BOUND | _SOURCE_OWNED | _PROVENANCE:
+                raise IdentitySplitError(f'Unhandled existing-owner reference: {key[0]}.{key[1]}')
+            if key[0] in {'player_identity_links','player_identity_reviews','player_identity_splits','scorecard_career_baselines'}:
+                raise IdentitySplitError('An existing owner has unreviewed identity links, holds or ingestion baselines')
+            for row in owned:
+                owner = next(p for p in people.values() if p['player_id']==str(row[ref['column_name']]))
+                if key in _MOVABLE:
+                    mid = str(row['id'] if key[0]=='matches' else row['match_id'])
+                    context = source_context.get(mid)
+                    if not context or context['player']['player_id']!=owner['player_id']:
+                        raise IdentitySplitError('An existing-owner fixture lacks exact registry ownership')
+                    _validate_source_reference(db,key,row,context)
+                    if key[0]=='scorecard_lineups' and str(row['team_id'])!=context['team_id']:
+                        raise IdentitySplitError('Existing-owner lineup team differs from its source roster')
+                    actual_counts[(mid,f'{key[0]}.{key[1]}')] += 1
+                elif key[0] in {'player_career_records','career_sync_players'}:
+                    provider = (row.get('source') if key[0]=='player_career_records' else
+                                _decoded(row.get('identity_evidence')).get('source_provider','Cricbuzz'))
+                    if not provider or str(row.get('source_player_id'))!=str(owner.get('provider_ids',{}).get(provider,'')):
+                        raise IdentitySplitError('Existing-owner provider records refer to an unreviewed person')
+                    if key[0]=='player_career_records' and row.get('source_country')!=owner['country']:
+                        raise IdentitySplitError('Existing-owner source country differs from its reviewed identity')
+                elif key in _BOUND:
+                    registry = row.get('source_id') if key[0]=='scorecard_player_ids' or row.get('source')=='cricsheet' else None
+                    if registry is not None and registry!=owner['registry_id']:
+                        raise IdentitySplitError('Existing-owner registry binding differs from the reviewed person')
         if anchored and key not in _MOVABLE | _RETAINED | _BOUND | _SOURCE_OWNED | _PROVENANCE:
             raise IdentitySplitError(f"Unhandled affected reference: {ref['table_name']}.{ref['column_name']}")
         if anchored and key in _SOURCE_OWNED:
-            raise IdentitySplitError("A held source-owned career/profile/queue needs an independent provider ownership plan")
+            for row in anchored:
+                row_hash = _digest(row)
+                entries = [item for item in plan.get('quarantined_source_records',[])
+                           if item['table_name']==key[0] and item['row_sha256']==row_hash]
+                if len(entries)!=1:
+                    raise IdentitySplitError("A held source-owned career/profile/queue needs an independent provider ownership plan")
+                entry = entries[0]
+                source = (row.get('source') if key[0]=='player_career_records' else
+                          _decoded(row.get('identity_evidence')).get('source_provider','Cricbuzz'))
+                owner = people[entry['registry_id']]
+                provider_id = str(row.get('source_player_id',''))
+                if (source != entry.get('source') or provider_id != str(entry.get('source_player_id',''))
+                    or provider_id != str(owner.get('provider_ids',{}).get(source,''))):
+                    raise IdentitySplitError('Quarantined source identity differs from the independently verified owner')
+                quarantined.add((key[0],row_hash))
+            retained.append({'table':key[0],'column':key[1],'count':len(anchored),'policy':'held_source_quarantine'})
         if anchored and key[0]=='player_identity_links':
             raise IdentitySplitError('A composite with global aliases needs a separate alias-ownership review')
         if key in _MOVABLE:
@@ -327,12 +405,15 @@ def _prepare(db, raw_plan):
                 elif ref["table_name"] == "scorecard_player_ids" or registry is not None:
                     raise IdentitySplitError("An anchored registry binding is absent from the reviewed people")
         # New owners must not already have mixed data before the first apply.
-        if not ledger and any(str(r[ref["column_name"]]) != anchor for r in ref["rows"]):
+        if not ledger and any(str(r[ref["column_name"]]) not in {anchor,*existing_people} for r in ref["rows"]):
             raise IdentitySplitError("A target UUID already owns records before this split")
     for (mid, key), count in actual_counts.items():
         if key != "scorecard_lineups.player_id" and count > source_context[mid]["source_counts"][key]:
             raise IdentitySplitError("Catalog ownership references exceed original source participation")
-    state = {"anchor": anchor_rows, "review": reviews, "references": references, "compact": compact}
+    if len(quarantined) != len(plan.get('quarantined_source_records',[])):
+        raise IdentitySplitError('A reviewed provider quarantine row is absent or changed')
+    state = {"anchor": anchor_rows, "review": reviews, "references": references, "compact": compact,
+             **({'existing_people':existing_people} if existing_people else {})}
     return {"plan": plan, "plan_hash": plan_hash, "state_hash": _digest(state),
             "figure_hash": _figure_signature(compact), "ledger": ledger,
             "contexts": source_context, "moves": moves, "retained": retained}
@@ -497,6 +578,12 @@ def apply_identity_split(db, plan, *, expected_state_hash):
     anchor = prepared["plan"]["anchor_id"]
     now = datetime.now(timezone.utc).isoformat()
     for person in prepared["plan"]["people"]:
+        if person.get('existing_owner'):
+            db.execute(text('''UPDATE players SET country=:country,team_id=:team,cricsheet_id=:registry,
+                is_active=true,updated_at=:now WHERE id=:id'''),
+                {'id':person['player_id'],'country':person['country'],'team':person['team_id'],
+                 'registry':person['registry_id'],'now':now})
+            continue
         db.execute(text("""INSERT INTO players
             (id,canonical_name,full_name,country,team_id,cricsheet_id,is_active,created_at,updated_at)
             VALUES (:id,:name,:name,:country,:team,:registry,true,:now,:now)"""),

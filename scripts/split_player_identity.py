@@ -57,7 +57,7 @@ def apply_profiles(db,plan,inputs):
     people={p['registry_id']:p for p in plan['people']}
     for item,payload in inputs:
         person=people[item['registry_id']]
-        pid=canonical_player_uuid(item['registry_id'])
+        pid=person.get('player_id') or canonical_player_uuid(item['registry_id'])
         if item.get('primary'):
             rows=snapshot_rows(pid,payload)
             count+=save_snapshots(db,rows)
@@ -104,7 +104,8 @@ def import_unblocked(db,plan):
                     else:
                         raw=Path(match['source_path']).read_bytes()
                     output.writestr(match['external_id']+'.json',raw)
-            counts=import_sources(adapter,[archive],eligible_only=True,track_reviews=True,refresh_analytics=False)
+            counts=(import_sources(adapter,[archive],eligible_only=True,track_reviews=True,refresh_analytics=False)
+                    if pending else {})
         if counts.get('review') or counts.get('review_deferred'):
             raise ValueError('An unblocked scorecard failed validation; the split was rolled back')
         scopes=set()

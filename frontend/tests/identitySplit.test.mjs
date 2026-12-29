@@ -20,6 +20,18 @@ test('reviewed split identities keep their published names, countries and suppor
   assert.deepEqual(choices[1].formats,['T20I'])
 })
 
+test('two people with identical published names remain separate country-labelled choices',()=>{
+  const sameNames={...review,profiles:[
+    {...review.profiles[0],name:'Usman Khan',country:'Pakistan'},
+    {...review.profiles[1],name:'Usman Khan',country:'France'},
+  ]}
+  const choices=identitySplitChoices(sameNames,'ODI',anchor)
+  assert.deepEqual(choices.map(p=>[p.id,p.name,p.country,p.href]),[
+    [duan,'Usman Khan','Pakistan',`/players/${duan}?format=ODI`],
+    [dollin,'Usman Khan','France',`/players/${dollin}`],
+  ])
+})
+
 test('unsupported ODI, Test and IPL selections fall back to the default international view',()=>{
   for(const format of ['ODI','Test','T20']) {
     const choices=identitySplitChoices(review,format,anchor)

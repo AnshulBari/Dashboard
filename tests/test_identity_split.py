@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from backend.models import entities  # noqa: F401
 from backend.services.identity_split import (
-    IdentitySplitError, apply_identity_split, canonical_player_uuid, preview_identity_split,
+    IdentitySplitError, _digest, _inventory, _reference_rows, apply_identity_split, canonical_player_uuid, preview_identity_split,
 )
 from backend.utils.database import Base
 from data_pipeline.pipeline.scorecards import compute_innings_totals, compute_scorecard_from_json
@@ -155,3 +155,114 @@ def test_global_alias_cannot_silently_keep_a_mixed_career_after_a_split(catalog)
         VALUES(:alias,:anchor,'{}','2026-12-27')"""),{'alias':alias,'anchor':plan['anchor_id']})
     with pytest.raises(IdentitySplitError,match='alias-ownership review'):
         preview_identity_split(db,plan)
+
+
+def provider_quarantine(db,plan):
+    from test_career_reads import source
+    source(db,plan['anchor_id'],'T20I')
+    plan['people'][1]['provider_ids']={'Published source':'1'}
+    db.execute(text("""INSERT INTO career_sync_players
+        (player_id,source_player_id,source_name,source_url,identity_method,identity_evidence,next_check_at,attempts)
+        VALUES (:id,'1','Verified Player','https://example.com/player/1','reviewed',:evidence,'2026-12-29',0)"""),
+        {'id':plan['anchor_id'],'evidence':json.dumps({'source_provider':'Published source'})})
+    originals={table:dict(db.execute(text(f'SELECT * FROM {table} WHERE player_id=:id'),
+                  {'id':plan['anchor_id']}).mappings().one())
+               for table in ('player_career_records','career_sync_players')}
+    plan['quarantined_source_records']=[{'table_name':table,'row_sha256':_digest(row),
+        'registry_id':'c90346a0','source':'Published source','source_player_id':'1',
+        'reason':'Retain exact old source record on the held anchor; independently refresh the new owner.'}
+        for table,row in originals.items()]
+    return originals
+
+
+def test_explicit_provider_quarantine_preserves_old_rows_without_copying_them_to_either_person(catalog):
+    db,plan=catalog
+    originals=provider_quarantine(db,plan)
+    preview=preview_identity_split(db,plan)
+    apply_identity_split(db,plan,expected_state_hash=preview['state_hash'])
+    for table,before in originals.items():
+        assert dict(db.execute(text(f'SELECT * FROM {table}')).mappings().one())==before
+    assert db.execute(text('SELECT COUNT(*) FROM player_identity_reviews WHERE player_id=:id'),
+                      {'id':plan['anchor_id']}).scalar()==1
+    assert preview_identity_split(db,plan)['status']=='already_applied'
+
+
+@pytest.mark.parametrize('failure',['missing','changed_row','wrong_owner','wrong_provider','extra_row','profile_record'])
+def test_provider_quarantine_never_weakens_the_default_source_ownership_guard(catalog,failure):
+    db,plan=catalog
+    provider_quarantine(db,plan)
+    if failure=='missing': plan.pop('quarantined_source_records')
+    elif failure=='changed_row': db.execute(text("UPDATE career_sync_players SET attempts=1 WHERE player_id=:id"),{'id':plan['anchor_id']})
+    elif failure=='wrong_owner': plan['quarantined_source_records'][0]['registry_id']='8dc152d1'
+    elif failure=='wrong_provider': plan['quarantined_source_records'][0]['source_player_id']='different'
+    elif failure=='extra_row': plan['quarantined_source_records'].append({**plan['quarantined_source_records'][0],'row_sha256':'0'*64})
+    else: plan['quarantined_source_records'][0]['table_name']='player_profile_records'
+    with pytest.raises(IdentitySplitError):
+        preview_identity_split(db,plan)
+    assert db.execute(text('SELECT COUNT(*) FROM player_identity_splits')).scalar()==0
+
+
+def existing_owner(db,plan):
+    from test_career_reads import source
+    pid=str(uuid4())
+    db.execute(text("""INSERT INTO players(id,canonical_name,full_name,country,date_of_birth,icc_id,is_active)
+        VALUES(:id,'D Jansen (2)','Duan Jansen','South Africa','2000-05-01','70815',true)"""),{'id':pid})
+    source(db,pid,'T20I',country='South Africa')
+    db.execute(text('UPDATE match_batting_summary SET player_id=:pid WHERE player_id=:anchor AND match_id=:mid'),
+        {'pid':pid,'anchor':plan['anchor_id'],'mid':plan['matches'][0]['match_id']})
+    person=plan['people'][0]
+    person.update(player_id=pid,date_of_birth='2000-05-01',provider_ids={'ICC':'70815','Published source':'1'})
+    def bind_review():
+        person['existing_owner']={'player_sha256':_digest(dict(db.execute(text('SELECT * FROM players WHERE id=:id'),{'id':pid}).mappings().one())),
+            'references_sha256':_digest(_reference_rows(db,_inventory(db),{pid})),
+            'reason':'Exact birth date and ICC identity independently prove the existing source-backed person.'}
+    bind_review()
+    return pid,bind_review
+
+
+def test_a_verified_existing_person_keeps_their_uuid_source_records_and_original_scorecard(catalog):
+    db,plan=catalog
+    pid,_=existing_owner(db,plan)
+    card=tuple(db.execute(text('SELECT id,player_id,runs,balls FROM match_batting_summary WHERE player_id=:id'),{'id':pid}).one())
+    career=dict(db.execute(text('SELECT * FROM player_career_records WHERE player_id=:id'),{'id':pid}).mappings().one())
+    preview=preview_identity_split(db,plan)
+    apply_identity_split(db,plan,expected_state_hash=preview['state_hash'])
+    assert tuple(db.execute(text('SELECT id,player_id,runs,balls FROM match_batting_summary WHERE id=:id'),{'id':card[0]}).one())==card
+    assert dict(db.execute(text('SELECT * FROM player_career_records WHERE player_id=:id'),{'id':pid}).mappings().one())==career
+    assert db.execute(text('SELECT COUNT(*) FROM players WHERE id=:id'),{'id':canonical_player_uuid('8dc152d1')}).scalar()==0
+    assert db.execute(text('SELECT runs FROM player_batting_stats WHERE player_id=:id'),{'id':pid}).scalar()==4
+    assert preview_identity_split(db,plan)['status']=='already_applied'
+
+
+def test_reviewed_existing_owner_accepts_the_scheduler_legacy_cricbuzz_queue_contract(catalog):
+    db,plan=catalog
+    pid,bind_review=existing_owner(db,plan)
+    plan['people'][0]['provider_ids']['Cricbuzz']='19013'
+    db.execute(text("""INSERT INTO career_sync_players
+        (player_id,source_player_id,source_name,source_url,identity_method,identity_evidence,next_check_at,attempts)
+        VALUES(:id,'19013','Duan Jansen','https://www.cricbuzz.com/profiles/19013/player','reviewed','{}','2026-12-29',0)"""),{'id':pid})
+    bind_review()
+    assert preview_identity_split(db,plan)['status']=='ready'
+
+
+@pytest.mark.parametrize('failure',['missing_review','changed_reference','wrong_dob','wrong_icc','provider','unknown_fk','held','baseline','missing_fixture','duplicate_owner'])
+def test_existing_person_reuse_requires_complete_identity_and_reference_proof(catalog,failure):
+    db,plan=catalog
+    pid,bind_review=existing_owner(db,plan)
+    if failure=='missing_review': plan['people'][0].pop('existing_owner')
+    elif failure=='changed_reference': db.execute(text('UPDATE player_career_records SET runs=runs+1 WHERE player_id=:id'),{'id':pid})
+    elif failure=='wrong_dob': plan['people'][0]['date_of_birth']='2000-05-02'
+    elif failure=='wrong_icc': plan['people'][0]['provider_ids']['ICC']='different'
+    elif failure=='provider':
+        db.execute(text("UPDATE player_career_records SET source_player_id='different' WHERE player_id=:id"),{'id':pid});bind_review()
+    elif failure=='unknown_fk':
+        db.execute(text('CREATE TABLE unknown_owner_refs(id TEXT PRIMARY KEY,player_id TEXT REFERENCES players(id))'))
+        db.execute(text("INSERT INTO unknown_owner_refs VALUES('row',:id)"),{'id':pid});bind_review()
+    elif failure=='held':
+        db.execute(text("INSERT INTO player_identity_reviews(player_id,reason,evidence,created_at) VALUES(:id,'Not verified','{}','2026-12-29')"),{'id':pid});bind_review()
+    elif failure=='baseline':
+        db.execute(text("INSERT INTO scorecard_career_baselines VALUES('player_batting_stats',:id,'T20I','{}')"),{'id':pid});bind_review()
+    elif failure=='missing_fixture': plan['matches']=plan['matches'][1:]
+    else: plan['people'][1].update(player_id=pid,existing_owner=plan['people'][0]['existing_owner'])
+    with pytest.raises(IdentitySplitError): preview_identity_split(db,plan)
+    assert db.execute(text('SELECT COUNT(*) FROM player_identity_splits')).scalar()==0
