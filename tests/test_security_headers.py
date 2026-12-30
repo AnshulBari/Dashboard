@@ -45,7 +45,8 @@ def test_cors_permits_public_reads_but_not_credentialed_cross_origin_jobs():
 
 def test_deployment_csp_allows_the_score_widget_without_inline_script_or_framing():
     config=json.loads((Path(__file__).parents[1]/'vercel.json').read_text(encoding='utf-8'))
-    headers={h['key'].lower():h['value'] for rule in config['headers']
+    # Service-scoped headers must run after the gateway selects the frontend.
+    headers={h['key'].lower():h['value'] for rule in config['services']['frontend']['headers']
              if rule['source']=='/:path*' for h in rule['headers']}
     policy={part.strip().split()[0]:part.strip().split()[1:]
             for part in headers['content-security-policy'].split(';') if part.strip()}

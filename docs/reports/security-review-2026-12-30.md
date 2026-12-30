@@ -57,6 +57,12 @@ available after application.
   test fixture were excluded from the finding count.
 - An independent read-only source review found no blocking issue in the fixes.
 
+The first production verification caught missing static response headers even
+though the gateway configuration listed them. The frontend service now owns
+the security and asset-cache header rules, so they apply after service routing.
+The API independently sets its response headers in ASGI middleware. Deployment
+checks must inspect real responses, rather than accepting configuration alone.
+
 Detailed machine-readable audit and database verification artifacts are retained
 locally under ignored `data/processed/security-*` and
 `data/processed/dependency-audit-*` paths. Permission backups stay local; do not
