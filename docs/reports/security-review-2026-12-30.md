@@ -59,7 +59,8 @@ available after application.
 
 The first production verification caught missing static response headers even
 though the gateway configuration listed them. The frontend service now owns
-the security and asset-cache header rules, so they apply after service routing.
+the security and asset-cache header rules, so they apply after service routing,
+with an explicit homepage match alongside the nested-route rule.
 The API independently sets its response headers in ASGI middleware. Deployment
 checks must inspect real responses, rather than accepting configuration alone.
 

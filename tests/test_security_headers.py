@@ -56,3 +56,8 @@ def test_deployment_csp_allows_the_score_widget_without_inline_script_or_framing
     assert policy['frame-ancestors']==policy['object-src']==policy['base-uri']==["'none'"]
     assert policy['connect-src']==["'self'"]
     assert headers['x-content-type-options']=='nosniff'
+    # Vercel's service router needs an explicit root match as well as nested
+    # paths: verify homepage protection cannot drift from the SPA routes.
+    root_headers={h['key'].lower():h['value'] for rule in config['services']['frontend']['headers']
+                  if rule['source']=='/' for h in rule['headers']}
+    assert root_headers==headers
