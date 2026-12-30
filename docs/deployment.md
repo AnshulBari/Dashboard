@@ -17,7 +17,7 @@ Cricsheet (External Data)
 ## Prerequisites
 
 - Python 3.11+
-- Node.js 18+
+- Node.js 20+ (Node.js 22+ for the test scripts)
 - PostgreSQL (Supabase or local)
 - Java 8+ (for PySpark, optional)
 
@@ -45,9 +45,11 @@ and the optional native CricketData.org provider.
 ### 1. Backend
 
 ```bash
-cd backend
-pip install -r requirements.txt
-uvicorn backend.main:app --reload --port 8000
+# Run from the project root.
+python -m venv .venv
+source .venv/bin/activate   # Windows PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r backend/requirements.txt
+python -m uvicorn backend.main:app --reload --port 8000
 ```
 
 ### 2. Frontend

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowUpRight, Loader2, Search, Trophy, UserRound } from 'lucide-react'
 import { competitionApi, searchApi, type SearchSuggestion } from '@/lib/api'
+import { internalCatalogHref } from '@/lib/safeUrls'
 
 export default function GlobalSearch({ format }: { format: string }) {
   const [query, setQuery] = useState('')
@@ -47,7 +48,7 @@ export default function GlobalSearch({ format }: { format: string }) {
     retry: 1,
   })
   const current = term === debounced
-  const results = current ? suggestions.data?.suggestions || [] : []
+  const results = current ? (suggestions.data?.suggestions || []).filter(item => internalCatalogHref(item.href)) : []
   const loading = !current || suggestions.isFetching
 
   useEffect(() => { setActive(-1) }, [query, format])
@@ -56,12 +57,14 @@ export default function GlobalSearch({ format }: { format: string }) {
   }, [active, listId])
 
   const select = (item: SearchSuggestion) => {
+    const href = internalCatalogHref(item.href)
+    if (!href) return
     submission.current += 1
     setOpen(false)
     setActive(-1)
     setQuery(item.label)
     input.current?.blur()
-    navigate(item.href)
+    navigate(href)
   }
 
   const searchAll = async () => {

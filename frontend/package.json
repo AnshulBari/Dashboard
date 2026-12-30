@@ -12,6 +12,7 @@
     "test:portraits": "node --experimental-strip-types --test tests/playerPortraits.test.mjs",
     "test:careers": "node --experimental-strip-types --test tests/careerCoverage.test.mjs",
     "test:names": "node --experimental-strip-types --test tests/playerNames.test.mjs",
+    "test:security": "node --experimental-strip-types --test tests/safeUrls.test.mjs tests/liveScores.test.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -20,7 +21,7 @@
     "lucide-react": "^0.312.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.22.0",
+    "react-router-dom": "^7.18.8",
     "recharts": "^2.12.0"
   },
   "devDependencies": {
@@ -32,6 +33,9 @@
     "sharp": "^0.35.6",
     "tailwindcss": "^3.4.1",
     "typescript": "^5.3.0",
-    "vite": "^5.0.0"
+    "vite": "^6.4.6"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

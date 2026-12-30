@@ -425,7 +425,7 @@ class LiveService:
             self.cache.clear_inflight(cache_key)
             stale = self.cache.get_stale(cache_key)
             if stale:
-                logger.warning(f"Provider failed, returning stale data: {e}")
+                logger.warning("Live provider failed; returning stale data (%s)", type(e).__name__)
                 stale["cached"] = True
                 stale["stale"] = True
                 return stale
@@ -438,7 +438,7 @@ class LiveService:
                 "fetched_at": None,
                 "cached": False,
                 "stale": False,
-                "error": str(e),
+                "error": "Live score provider temporarily unavailable",
             }
 
     def get_match_detail(

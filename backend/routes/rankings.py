@@ -119,7 +119,7 @@ def get_platform_rankings(
 def get_icc_rankings(
     format: str = Query("Test", description="Test, ODI, T20I"),
     category: str = Query("batting", description="batting, bowling, allrounders, teams"),
-    refresh: bool = Query(False, description="Force refresh from provider"),
+    refresh: bool = Query(False, description="Refresh hint; provider cache remains enforced"),
 ):
     """
     Get official ICC rankings from external provider.
@@ -130,11 +130,13 @@ def get_icc_rankings(
     Note: ICC rankings are separate from platform-computed rankings.
     """
     fmt = validate_format(format)
+    if fmt not in {"Test", "ODI", "T20I"}:
+        raise HTTPException(status_code=400, detail="ICC rankings support Test, ODI and T20I only")
 
     if category == "teams":
         result = _rankings_service.get_team_rankings(
             format=fmt,
-            force_refresh=refresh,
+            force_refresh=False,
         )
     else:
         if category not in ("batting", "bowling", "allrounder", "allrounders"):
@@ -145,7 +147,7 @@ def get_icc_rankings(
         result = _rankings_service.get_player_rankings(
             format=fmt,
             category="allrounders" if category == "allrounder" else category,
-            force_refresh=refresh,
+            force_refresh=False,
         )
 
     result["official_url"] = "https://www.icc-cricket.com/rankings"

@@ -442,8 +442,8 @@ cricket-intelligence/
 
 ### Prerequisites
 
-- **Python 3.10+** — for the pipeline and backend
-- **Node.js 18+** — for the frontend
+- **Python 3.11+** — for the pipeline and backend
+- **Node.js 20+** — for the frontend (Node.js 22+ for the test scripts)
 - **Java** — NOT required for the pandas pipeline (only for the PySpark reference implementation)
 
 ### 1. Clone and Install
@@ -452,9 +452,13 @@ cricket-intelligence/
 git clone <repository-url>
 cd cricket-intelligence
 
-# Backend + pipeline dependencies
-pip install -r backend/requirements.txt
-pip install -r data_pipeline/requirements.txt
+# Isolate patched project dependencies from other Python applications.
+python -m venv .venv
+source .venv/bin/activate   # Windows PowerShell: .\.venv\Scripts\Activate.ps1
+
+# Backend + optional pipeline dependencies
+python -m pip install -r backend/requirements.txt
+python -m pip install -r data_pipeline/requirements.txt
 
 # Frontend dependencies
 cd frontend && npm install && cd ..

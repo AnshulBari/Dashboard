@@ -1,3 +1,5 @@
 # Optional plotting dependency for scripts/audit_career_impact.py.
 # Install alongside backend/requirements.txt; not a production dependency.
 matplotlib==3.11.2
+# Security floor for matplotlib's image dependency.
+Pillow>=13.0.0

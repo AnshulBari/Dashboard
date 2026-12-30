@@ -136,12 +136,12 @@ class TestErrorHandling:
         resp = client.get(f"/api/analytics/competitions/{fake_id}/summary")
         assert resp.status_code == 404
 
-    def test_invalid_profile_query_returns_400(self):
+    def test_profile_query_requires_operator_authentication(self):
         from backend.main import app
         from fastapi.testclient import TestClient
         client = TestClient(app)
         resp = client.get("/api/analytics/profile/nonexistent")
-        assert resp.status_code == 400
+        assert resp.status_code == 401
 
 
 # ============================================================

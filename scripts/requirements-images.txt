@@ -1,2 +1,2 @@
 -r ../backend/requirements.txt
-Pillow>=11.3.0
+Pillow>=13.0.0

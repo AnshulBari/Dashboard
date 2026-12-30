@@ -31,6 +31,7 @@ from backend.routes import career_job
 from backend.utils.cache_control import edge_cache_policy
 from backend.utils.database import init_db, close_db, engine
 from backend.services.catalog_revision import REQUEST_CATALOG_REVISION
+from backend.utils.security_headers import SecurityHeadersMiddleware, response_security_headers
 
 logger = logging.getLogger(__name__)
 
@@ -63,17 +64,19 @@ ALLOWED_ORIGINS = os.getenv(
     "CORS_ORIGINS",
     "http://localhost:5173,http://localhost:5174,http://localhost:5175,http://localhost:5176,http://localhost:3000,http://localhost:8080"
 ).split(",")
+ALLOWED_ORIGINS = [origin.strip().rstrip('/') for origin in ALLOWED_ORIGINS if origin.strip()]
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_credentials=False,
+    allow_methods=["GET", "HEAD", "OPTIONS"],
+    allow_headers=["Accept", "Content-Type"],
 )
 
 # GZip compression — reduces API egress by ~70-80% for JSON responses
 app.add_middleware(GZipMiddleware, minimum_size=500)
+app.add_middleware(SecurityHeadersMiddleware)
 
 
 @app.middleware("http")
@@ -130,6 +133,7 @@ async def global_exception_handler(request: Request, exc: Exception):
     return JSONResponse(
         status_code=500,
         content={"detail": "Internal server error"},
+        headers=response_security_headers(request.url.path, authorized_request='authorization' in request.headers),
     )
 
 

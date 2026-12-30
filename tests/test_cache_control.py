@@ -19,7 +19,7 @@ def test_live_data_uses_short_edge_cache() -> None:
     assert edge_cache_policy("/api/live/", {}) == LIVE
     assert LIVE.max_age == 10
     assert LIVE.stale_while_revalidate == 15
-    assert edge_cache_policy("/api/live/", {"refresh": "true"}) is None
+    assert edge_cache_policy("/api/live/", {"refresh": "true"}) == LIVE
 
 
 def test_dashboard_and_recent_lists_use_ten_minute_cache() -> None:
@@ -48,6 +48,8 @@ def test_operational_and_unknown_routes_are_not_cached() -> None:
     assert edge_cache_policy("/api/health", {}) is None
     assert edge_cache_policy("/docs", {}) is None
     assert edge_cache_policy("/api/private", {}) is None
+    assert edge_cache_policy("/api/analytics/profile/player_career", {}) is None
+    assert edge_cache_policy("/api/analytics/profile", {}) is None
 
 
 def test_cdn_header_enables_background_refresh_and_error_fallback() -> None:

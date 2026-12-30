@@ -8,6 +8,7 @@ import FormatBadge from '@/components/ui/FormatBadge'
 import CountryFlag from '@/components/ui/CountryFlag'
 import PlayerPortrait from '@/components/ui/PlayerPortrait'
 import { Skeleton } from '@/components/ui/Skeleton'
+import { externalLinkProps } from '@/lib/safeUrls'
 
 export default function MatchDetail() {
   const { id = '' } = useParams()
@@ -68,7 +69,7 @@ export default function MatchDetail() {
         <div className="card-solid space-y-2 border border-amber-300/20 p-4 text-sm text-amber-100" role="note" aria-label="Match classification">
           <p>{detail.scope_note}</p>
           <p className="text-xs text-gray-400">This scorecard is retained as a historical record. This fixture is excluded from official international statistics.</p>
-          <p className="text-xs"><Link to="/coverage" className="text-brand-300 underline underline-offset-2">Data coverage</Link>{detail.classification_review.source_urls.map((url, index) => <span key={url}> · <a href={url} target="_blank" rel="noopener noreferrer" className="text-brand-300 underline underline-offset-2">Classification source{detail.classification_review!.source_urls.length > 1 ? ` ${index + 1}` : ''}</a></span>)}</p>
+          <p className="text-xs"><Link to="/coverage" className="text-brand-300 underline underline-offset-2">Data coverage</Link>{detail.classification_review.source_urls.map((url, index) => <span key={url}> · <a {...externalLinkProps(url)} className="text-brand-300 underline underline-offset-2">Classification source{detail.classification_review!.source_urls.length > 1 ? ` ${index + 1}` : ''}</a></span>)}</p>
         </div>
       )}
 

@@ -13,6 +13,7 @@ import { queryKeys, type PlayerDetail as PlayerData } from '@/lib/api'
 import { groupCareerSources } from '@/lib/careerCoverage'
 import { MATCH_FORMATS } from '@/lib/matchFormats'
 import { canonicalPlayerLocation, playerDisplayName } from '@/lib/playerNames'
+import { externalLinkProps } from '@/lib/safeUrls'
 import { identitySplitChoices, type IdentitySplitChoice } from '@/lib/identitySplit'
 
 interface PageContext { format: string; setFormat: (format: string) => void }
@@ -246,14 +247,14 @@ function PlayerStatistics({ data, activeFormat }: { data: PlayerData; activeForm
           <div className="mb-3 space-y-1 text-amber-100" role="note" aria-label="Excluded non-international fixtures">
             <p>{data.scope_note}</p>
             {data.classification_review.matches.length > 0 && <p>Excluded fixtures: {data.classification_review.matches.map((match, index) => <span key={match.id}>{index > 0 && ' · '}<Link to={`/matches/${match.id}`} className="text-brand-300 underline underline-offset-2">{match.team_a && match.team_b ? `${match.team_a} v ${match.team_b}` : `Fixture ${index + 1}`}{match.match_date ? ` (${match.match_date})` : ''}</Link></span>)}</p>}
-            <p><Link to="/coverage" className="text-brand-300 underline underline-offset-2">Data coverage</Link>{data.classification_review.source_urls.map((url, index) => <span key={url}> · <a href={url} target="_blank" rel="noopener noreferrer" className="text-brand-300 underline underline-offset-2">Classification source{data.classification_review!.source_urls.length > 1 ? ` ${index + 1}` : ''}</a></span>)}</p>
+            <p><Link to="/coverage" className="text-brand-300 underline underline-offset-2">Data coverage</Link>{data.classification_review.source_urls.map((url, index) => <span key={url}> · <a {...externalLinkProps(url)} className="text-brand-300 underline underline-offset-2">Classification source{data.classification_review!.source_urls.length > 1 ? ` ${index + 1}` : ''}</a></span>)}</p>
           </div>
         )}
         {data.impact_details?.eligibility_status === 'missing_primary_inputs' && <p className="mb-2 text-amber-200">Career Impact is not rated: published inputs for this player's primary discipline are incomplete. Available components do not represent the whole career.</p>}
         {data.career_coverage?.complete ? <p>Verified full-career totals across all years and opponents{activeFormat === 'T20' ? ' within IPL' : ''}. Match-by-match and tournament views have separate catalog coverage. Unreported metrics are shown as —.</p>
           : data.classification_review?.withheld_formats?.length ? <p>Unavailable official career totals are shown as —. Any totals shown cover the available verified formats; excluded fixtures remain readable in their scorecards.</p>
           : <p>These totals include partial catalog records{unverifiedFormats?.length ? ` for ${unverifiedFormats.join(', ')}` : ''} while full-career records are verified. <Link to="/coverage" className="text-brand-400 underline">Check data coverage</Link></p>}
-        {sources.length > 0 && <p className="mt-1">Career sources: {sources.map((source, index) => <span key={source.url}>{index > 0 && ' · '}<a className="text-brand-300 underline" href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>{` (${source.formats.join(', ')}`}{source.checkedAt && `; checked ${new Date(source.checkedAt).toLocaleDateString()}`}{')'}</span>)}</p>}
+        {sources.length > 0 && <p className="mt-1">Career sources: {sources.map((source, index) => <span key={source.url}>{index > 0 && ' · '}<a className="text-brand-300 underline" {...externalLinkProps(source.url)}>{source.name}</a>{` (${source.formats.join(', ')}`}{source.checkedAt && `; checked ${new Date(source.checkedAt).toLocaleDateString()}`}{')'}</span>)}</p>}
       </div>
       <div className="profile-layout">
         <div className="space-y-4 lg:col-span-2">
@@ -309,7 +310,7 @@ function PlayerStatistics({ data, activeFormat }: { data: PlayerData; activeForm
             {data.profile_source_url && (
               <p className="border-t border-white/[.07] px-5 py-3 text-[10px] text-gray-400">
                 Technique details from{' '}
-                <a href={data.profile_source_url} target="_blank" rel="noopener noreferrer" className="text-brand-300 underline underline-offset-2">published profile</a>
+                <a {...externalLinkProps(data.profile_source_url)} className="text-brand-300 underline underline-offset-2">published profile</a>
               </p>
             )}
           </section>

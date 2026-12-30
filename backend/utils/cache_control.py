@@ -93,6 +93,8 @@ def edge_cache_policy(
     query_params: Mapping[str, str],
 ) -> EdgeCachePolicy | None:
     """Return the shared-cache policy for a public GET request."""
+    if _matches_prefix(path, "/api/analytics/profile"):
+        return None
     if path.rstrip('/') == '/api/catalog/status':
         return CATALOG_STATUS
     if _matches_prefix(path, "/api/search"):
@@ -102,8 +104,6 @@ def edge_cache_policy(
     if _matches_prefix(path, '/api/catalog/recent-coverage'):
         return RECENT
     if _matches_prefix(path, "/api/live"):
-        if _is_true(query_params.get("refresh")):
-            return None
         return LIVE
 
     if _matches_prefix(path, "/api/rankings/icc"):

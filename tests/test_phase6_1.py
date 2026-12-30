@@ -453,14 +453,17 @@ class TestLiveAPI:
         result2 = service.get_live_matches()
         assert result2["cached"] is True
 
-    def test_live_force_refresh(self):
+    def test_live_refresh_hint_keeps_shared_snapshot(self, monkeypatch):
         from backend.main import app
         from fastapi.testclient import TestClient
+        from backend.routes import live
 
+        snapshot = {"matches": [], "cached": True, "stale": False, "provider_available": True}
+        monkeypatch.setattr(live, "shared_live_matches", lambda service, engine: snapshot)
         client = TestClient(app)
         resp = client.get("/api/live/?refresh=true")
         assert resp.status_code == 200
-        assert resp.json()["cached"] is False
+        assert resp.json() == snapshot
 
 
 # ============================================================

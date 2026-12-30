@@ -6,7 +6,10 @@ Endpoints for comprehensive analytical queries.
 All queries use the existing serving tables (no deliveries dependency).
 """
 
-from fastapi import APIRouter, Query, HTTPException, Depends
+import hmac
+import os
+
+from fastapi import APIRouter, Query, HTTPException, Depends, Header, Response
 from typing import Optional
 from sqlalchemy.orm import Session
 from sqlalchemy import text
@@ -415,22 +418,44 @@ def data_completeness(db: Session = Depends(get_db)):
 # ============================================================
 
 
-@router.get("/profile/{query_name}")
+_PROFILE_HEADERS = {"Cache-Control": "private, no-store"}
+
+
+def _require_profile_access(response: Response, authorization: Optional[str] = Header(None)):
+    secret = os.getenv("SCORECARD_JOB_SECRET")
+    if not secret or not hmac.compare_digest(
+        (authorization or "").encode(), f"Bearer {secret}".encode()
+    ):
+        raise HTTPException(status_code=401, detail="Unauthorized", headers=_PROFILE_HEADERS)
+    response.headers.update(_PROFILE_HEADERS)
+
+
+@router.get("/profile/{query_name}", include_in_schema=False)
 def profile_query(
     query_name: str,
-    player_id: Optional[str] = Query(None),
-    team_id: Optional[str] = Query(None),
+    player_id: Optional[str] = Query(None, max_length=36),
+    team_id: Optional[str] = Query(None, max_length=36),
     format: str = Query("T20"),
+    _authorized: None = Depends(_require_profile_access),
     db: Session = Depends(get_db),
 ):
-    """Profile an analytical query for performance measurement."""
+    """Operator-only query timing; never expose or cache operational diagnostics."""
     VALID_QUERIES = {"player_career", "player_by_year", "team_by_format", "team_by_year"}
     if query_name not in VALID_QUERIES:
         raise HTTPException(
             status_code=400,
             detail=f"Unknown query: {query_name}. Available: {sorted(VALID_QUERIES)}",
+            headers=_PROFILE_HEADERS,
         )
-    fmt = validate_format(format)
+    identifier, field = (player_id, "player_id") if query_name.startswith("player_") else (team_id, "team_id")
+    if not identifier:
+        raise HTTPException(status_code=400, detail=f"{field} is required", headers=_PROFILE_HEADERS)
+    try:
+        validate_uuid(identifier, field)
+        fmt = validate_format(format)
+    except HTTPException as exc:
+        exc.headers = {**(exc.headers or {}), **_PROFILE_HEADERS}
+        raise
     conn = db.get_bind().connect()
     try:
         query_map = {

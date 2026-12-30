@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ExternalLink, RefreshCw } from 'lucide-react'
-import { CRICKET_PULSE_ORIGIN, LIVE_REFRESH_MS } from '@/lib/liveScores'
+import { CRICKET_PULSE_ORIGIN, CRICKET_PULSE_SANDBOX, LIVE_REFRESH_MS, liveEmbedHeight } from '@/lib/liveScores'
 
 interface CricketPulseWidgetProps {
   compact?: boolean
@@ -52,11 +52,9 @@ export default function CricketPulseWidget({ compact = false }: CricketPulseWidg
       if (inView && document.visibilityState === 'visible' && Date.now() - lastRequest >= LIVE_REFRESH_MS) reload()
     }
     const resize = (event: MessageEvent) => {
-      if (event.origin !== CRICKET_PULSE_ORIGIN || event.source !== frame.contentWindow) return
-      const data = event.data
-      if (!data || data.type !== 'cpl-embed-height' || typeof data.height !== 'number') return
-      if (Number.isFinite(data.height) && data.height >= 100 && data.height <= 4_000) {
-        setHeight(Math.ceil(data.height))
+      const nextHeight = liveEmbedHeight(event, frame.contentWindow)
+      if (nextHeight !== null) {
+        setHeight(nextHeight)
         loaded()
       }
     }
@@ -116,6 +114,7 @@ export default function CricketPulseWidget({ compact = false }: CricketPulseWidg
         className={`cricket-pulse-frame${compact ? ' cricket-pulse-frame-compact' : ''}`}
         style={{ height }}
         loading="lazy"
+        sandbox={CRICKET_PULSE_SANDBOX}
         referrerPolicy="strict-origin-when-cross-origin"
       />
     </div>

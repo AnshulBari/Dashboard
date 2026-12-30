@@ -20,7 +20,10 @@ data/cricket_intelligence.pre-*.db
 
 # Environment files
 .env
-.env.local
+.env.*
+.envrc
+!.env.example
+!**/.env.example
 .env*.local
 
 # Freebuff
